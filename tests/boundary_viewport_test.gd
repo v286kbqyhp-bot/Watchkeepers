@@ -1,0 +1,58 @@
+extends SceneTree
+## 真实图形渲染：窗口连续缩放后，幕面、光晕和外围花均完整可见。
+const DEFAULT_SCENE := "res://battle/boundary_cc0_trial/preview.tscn"
+var failures := 0
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var capture := SubViewport.new()
+	capture.size = Vector2i(1280, 720)
+	capture.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(capture)
+	var scene_path := OS.get_environment("BOUNDARY_PREVIEW_SCENE")
+	if scene_path.is_empty():
+		scene_path = DEFAULT_SCENE
+	var preview = load(scene_path).instantiate()
+	capture.add_child(preview)
+	await process_frame
+	var world: Node2D = preview.view.get_child(0)
+	var points: Array[Vector2] = []
+	for name in ["LaserBoundaryRear", "LaserBoundaryFront"]:
+		for polygon in world.get_node(name).get_children():
+			polygon.material.set_shader_parameter("preview_time", 0.5)
+			for point in polygon.polygon:
+				points.append(polygon.transform * point)
+	for flower in world.get_node("ExteriorFlowers").get_children():
+		var rect: Rect2 = flower.get_rect()
+		for point in [rect.position, rect.end, Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y)]:
+			points.append(flower.transform * point)
+	var folder := OS.get_environment("BOUNDARY_CAPTURE_DIR")
+	if folder.is_empty():
+		folder = "user://boundary-viewport-review"
+	DirAccess.make_dir_recursive_absolute(folder)
+	for dimensions in [Vector2i(1280,720), Vector2i(1440,900), Vector2i(1680,720),
+		Vector2i(1366,768), Vector2i(960,540), Vector2i(1920,1080),
+		Vector2i(1152,648), Vector2i(400,240), Vector2i(1280,720)]:
+		capture.size = dimensions
+		await process_frame
+		await process_frame
+		var factor: Vector2 = preview.display.size / Vector2(preview.view.size)
+		if factor.x != floorf(factor.x) or factor.x != factor.y:
+			failures += 1
+		if dimensions == Vector2i(1280,720) and factor.x != 3.0:
+			failures += 1
+		var clipped := 0
+		for point in points:
+			var screen_point: Vector2 = preview.display.position + (preview.view.canvas_transform * point) * factor
+			if not Rect2(Vector2.ZERO, Vector2(dimensions)).has_point(screen_point):
+				clipped += 1
+		failures += clipped
+		await RenderingServer.frame_post_draw
+		var screenshot := capture.get_texture().get_image()
+		if screenshot.save_png(folder + "/scene-%dx%d.png" % [dimensions.x, dimensions.y]) != OK:
+			failures += 1
+		print("viewport=", dimensions, " scale=", factor, " clipped_vertices=", clipped)
+	print("Boundary viewport failures=", failures)
+	quit(1 if failures else 0)

@@ -25,3 +25,9 @@ source_ground_trial 中四张地面/遮罩PNG是《沉星之序》Build 26825502
 仅本轮运行所需代码、派生缩略纹理、小花和截图纳入提交；没有原游戏包、GLB下载、历史大批截图、Ink checkout或Godot缓存。
 
 验证：Windows / Godot 4.7.2 Compatibility / NVIDIA RTX 3050 Ti。24帧导出退出0，检查两侧层结构、四边参数一致、草层为空；帧0/12像素存在差异。视觉为待审阅小样，未标最终定稿。
+
+2026-11-29 Mac 工作树收拢：
+Codex 将独立工作树的窗口缩放修复迁入主项目，按幕面、光晕和外围花的实际范围计算整数倍率。
+验证环境为 macOS / Apple M5 / Godot 4.7.2 Compatibility。原版在 1920×1080 与 1152×648 共出现20个越界点；修复后纯地景与最新水面预览的八尺寸及返回缩放测试均 failures=0。已目视核对水面预览的1280×720与1920×1080截图。Windows 本轮待验证。
+测试命令：godot --path game --script ../tests/boundary_viewport_test.gd
+测试最新水面时设置 BOUNDARY_PREVIEW_SCENE=res://battle/water_study/preview.tscn；通过 BOUNDARY_CAPTURE_DIR 指定截图目录。
