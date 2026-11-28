@@ -1,5 +1,7 @@
 # 寒林前哨战场美术源层与来源记录（Section 1–4, 6, 14–15）
 
+> 历史资料。旧森林战场运行资源及对应测试已于 2026-11-29 按作者要求删除，下文记录原版制作与审阅过程。当前预览入口为 `game/battle/water_study/preview.tscn`。
+
 本目录保存《16days》首张 2D 等轴森林战场 **关卡 1「寒林前哨」** 的 **Pixelorama v1.2.4 可编辑分层原件（`.pxo`，v8 格式）** 与配对 **OpenGL 切线空间法线原件（`*_normal.pxo`）**。对应运行时贴图位于 `game/battle/art/`，世界场景为 `game/battle/forest_battle_world.tscn`，带高清 UI 与战术标记的预览入口为 `game/battle/battle_preview.tscn`。
 
 ## 2026-11-27 边界迷雾试样
