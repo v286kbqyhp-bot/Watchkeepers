@@ -46,3 +46,5 @@ godot --path game --script ../tests/battle_viewport_test.gd
 纹章贴图测试预期 `failures=0`。`crest_render_preview.gd` 需真实图形渲染，不能加 `--headless`；可通过 `CREST_CAPTURE_DIR` 指定帧输出目录。交互审阅运行 `godot --path game res://../tests/crest_glint_live.tscn`，空格暂停／继续，R 重播。
 
 战场视口测试需要真实图形渲染，覆盖六种尺寸、棋盘坐标和 GUI 点选，通过 `BATTLE_CAPTURE_DIR` 指定截图目录。
+
+水面预览验证：`godot --path game --script ../tests/capture_water_study.gd`，需要真实图形渲染，核对单格、连续水域、L 形与边界水域，输出到 `docs/art/battle/water-study/`。遮罩重算使用 `python tests/bake_water_fields.py --reuse-masks`（需要 Pillow）。
