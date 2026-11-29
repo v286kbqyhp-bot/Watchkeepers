@@ -3,7 +3,7 @@ func _initialize() -> void:
 	call_deferred("capture")
 func capture() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/water_study/preview.tscn").instantiate()
+	var scene = load("res://../tests/battle/water/preview.tscn").instantiate()
 	root.add_child(scene)
 	await create_timer(1.0).timeout
 	var world = scene.view.get_child(0)

@@ -5,7 +5,7 @@
 | 入口 | 用途 |
 | --- | --- |
 | [game/](game/) | 正式 Godot 工程。用编辑器导入 [game/project.godot](game/project.godot) |
-| [tests/](tests/) | 无窗口运行的自动测试，独立于游戏资源目录 |
+| [tests/](tests/) | 自动测试与专项视觉预览，独立于游戏资源目录 |
 | [docs/design/](docs/design/) | 作者的策划、战斗流程图、开发日志和参考资料。从[游戏设计文档](docs/design/游戏设计文档.md)开始 |
 | [AGENTS.md](AGENTS.md) | 开发约定、测试命令与设计同步方式 |
 | [参赛要求与分工](docs/requirements.md) | 比赛交付及双端协作 |
@@ -18,9 +18,13 @@
 
 商店背景最新独立组合见 [原货架结构与同源木纹 v3](docs/art/shop/background-review-v3/README.md)。打开 [background_review.tscn](game/shop/background_review.tscn) 后按 F6：保留原货架与立柱，中层避让木柱；顶部天花板在最底层，吊灯、火苗、实时光影各自独立。前柜采用同源配色与木纹，背景下移消除缝隙，右侧预留交易按钮区。空格暂停、S 比较投影、1 查看底色、N 查看法线、0 恢复；整体效果待作者视觉确认。
 
-当前地景预览入口为 [水面与光幕场景](game/battle/water_study/preview.tscn)，在编辑器打开后按 F6 运行。W 切换水面，空格暂停水纹，1／2 切换水域布局。
+当前地形综合入口为 [terrain_scene.tscn](game/battle/terrain_scene.tscn)，在 Godot 打开后按 F6，包含连续地面、水、沙、原版动态草和持续燃烧，目前仅供视觉验证。水、沙、草、燃烧专项预览在 `tests/battle/{water,sand,grass,burning}/preview.tscn`，例如从仓库根运行 `godot --path game res://../tests/battle/water/preview.tscn`。历史 `water_study/preview.tscn` 等路径已迁移；目录与依赖约定见 [战斗目录说明](game/battle/README.md)。
 
 符文全套预览可打开 [catalog_preview.tscn](game/runes/catalog_preview.tscn) 后按 F6，显示锋锐、价值、逆转、烈焰、牵引五枚宝石符文。各枚的配色与刻印为本轮审阅方案，独立外观场景在 [game/runes/types/](game/runes/types/)。
+
+## 双端素材同步
+
+大型原始素材使用 Git LFS。两端先安装 Git LFS，首次拉取执行 `git lfs install`，再执行 `git pull` 与 `git lfs pull`，避免只拿到指针文件。`.gitattributes` 与原始素材一同提交；普通 Godot 缓存不参与同步。
 
 ## 开发记录
 
@@ -32,3 +36,7 @@
 2026-11-29，Codex 按作者反馈派生 Quaternius 已选货架与棚布部件，保存 Pixelorama 独立底色／法线层，编写商店组合、实时投影与烛火适配代码。来源、许可、实际检查和 AI 辅助修改范围记录于背景 v2 审阅文档；未接入正式主场景。
 
 2026-11-29，作者否定背景 v2 的去柱拉宽与纹理处理后，Codex 按作者截图恢复原货架比例与立柱，使用 Pixelorama 将同源木纹适配至柜体原层，整理独立天花板／吊灯／火苗／实时光影节点并核对实机。记录见背景 v3；旧认可原件保留。
+
+2026-11-29，按作者要求先保存并推送 Mac 工作区，再将 Windows 的 `codex/forest-laser-boundary` 目录整理合入 `main`。沿用新的地形／美术／显示／测试分层，保留 Mac 素材库、商店与符文记录，以及已删除旧森林运行样片的状态。大文件改用 Git LFS 同步。
+
+本次合并在 Mac / Godot 4.7.2 / Compatibility 下完成导入和主入口检查；出征、经济、纹章贴图、地形结构与八尺寸边界缩放检查均为零失败。综合预览的沙纹未达到 Windows 留存截图的显示效果；相关沙地 Shader 与 Windows 分支一致，差异原因待核查，未将本轮标为跨平台视觉验收通过。Windows 后续地图结构改动尚待推送后再次合入 `main`。

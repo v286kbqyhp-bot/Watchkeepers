@@ -1,6 +1,6 @@
 extends SceneTree
 ## 真实图形渲染：窗口连续缩放后，幕面、光晕和外围花均完整可见。
-const DEFAULT_SCENE := "res://battle/boundary_cc0_trial/preview.tscn"
+const DEFAULT_SCENE := "res://battle/terrain_scene.tscn"
 var failures := 0
 
 func _initialize() -> void:

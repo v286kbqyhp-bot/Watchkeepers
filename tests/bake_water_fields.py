@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'game/battle/water_study/fields'
+OUT = ROOT / 'game/battle/art/terrain/water/fields'
 OUT.mkdir(parents=True, exist_ok=True)
 W, H = 384, 192
 LAYOUTS = [

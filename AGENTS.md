@@ -6,6 +6,10 @@
 
 - `game/` 是 Godot 资源根。场景、运行时脚本、配表和已确认的游戏资产都放在这里。`res://` 从本目录起算。
 - `tests/` 放测试脚本、测试场景和测试专用数据。测试加载正式工程资源，正式场景和脚本只依赖游戏目录内的资源。
+- `game/art/` 保存跨系统复用的视觉资源与纯展示组件；`game/battle/art/` 保存战斗专用贴图、遮罩、图集及授权。二者不承载战斗规则或整场场景入口。
+- `game/battle/terrain/` 保存地形渲染脚本、Shader 与世界场景；`game/battle/presentation/` 负责像素视口与显示。综合地形展示入口是 `game/battle/terrain_scene.tscn`，目前是视觉集成，尚未接入护采回合规则。
+- 地形专项预览在 `tests/battle/`；历史及已否定试验在 `tests/battle/archive/`，不由游戏资源引用。`docs/art/` 保存可编辑原件、来源、审阅图和制作记录，不作为运行依赖。
+- `D:/16days-art-review` 是 Git 工作区名，不是 art 资源目录。不得因工作区名判断模块归属。当前渲染层沿用 base→water→sand→grass→burning 扩展关系；不得在地形渲染层新增伤害、回合、熄灭或蔓延规则。
 - `docs/design/` 保存作者 Obsidian 原稿的仓库快照。同步时保留文件名、空白设计稿和附件引用，核对内容。先确认最新版本，避免异端旧副本覆盖作者的新改动。参考手册用于研究《陷阵之志》；本作规则以作者策划为准。
 - `docs/requirements.md` 记录参赛要求和双端分工。Godot 缓存及本机导出成品留在版本库外。
 
@@ -66,8 +70,10 @@ godot --path game --script ../tests/crest_hover_test.gd
 
 水面预览验证：`godot --path game --script ../tests/capture_water_study.gd`，需要真实图形渲染，核对单格、连续水域、L 形与边界水域，输出到 `docs/art/battle/water-study/`。遮罩重算使用 `python tests/bake_water_fields.py --reuse-masks`（需要 Pillow）。
 
-幕布缩放回归使用 `godot --path game --script ../tests/boundary_viewport_test.gd`，需要真实图形渲染。通过 `BOUNDARY_PREVIEW_SCENE=res://battle/water_study/preview.tscn` 验证最新水面预览，`BOUNDARY_CAPTURE_DIR` 指定截图目录。八尺寸及缩放返回预期 `failures=0`。
+幕布缩放回归使用 `godot --path game --script ../tests/boundary_viewport_test.gd`，需要真实图形渲染。通过 `BOUNDARY_PREVIEW_SCENE=res://battle/terrain_scene.tscn` 验证最新水面预览，`BOUNDARY_CAPTURE_DIR` 指定截图目录。八尺寸及缩放返回预期 `failures=0`。
 
 符石材质预览验证：`godot --path game --script ../tests/capture_rune_glow.gd`，需要真实图形渲染和可见窗口，输出紫水晶、海蓝宝各两个角度至 `docs/art/runes/glow-study/`。正式武器效果在武器完成后联调。
 
 全套符文预览验证：`godot --path game --script ../tests/capture_rune_catalog.gd`，需要可见图形窗口。检查五个唯一 ID、五种刻印及两个运动时点截图，输出至 `docs/art/runes/catalog/`。
+
+地形分层验证：`godot --path game --script ../tests/battle/terrain_structure_test.gd`，检查四种专项预览和综合入口、极小窗口、燃烧材质恢复，并输出综合场景截图。预期 `Terrain structure failures=0`。
