@@ -59,3 +59,5 @@
 
 本轮将此前下载的 8 项 / 12 文件迁至 `D:/GameArtLibrary/16days/weapons`，未新增模型下载，未接入游戏。来源与哈希见 [原件清单](../weapons/assets.json)。
 
+
+岩石候选（用户已有 Fab 素材）：[原花岗岩](records/granite-rock.md) 偏矮未采用；[直立整岩](records/upright-rock.md) 按人物等高或略高方向转换，待审阅。

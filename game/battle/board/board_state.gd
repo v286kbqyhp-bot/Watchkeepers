@@ -4,7 +4,7 @@ extends Resource
 ## deployable: bool, stone_coverage: 0..1}。未指定格默认为普通地面。
 signal cell_changed(cell: Vector2i)
 signal deployment_changed
-const SURFACES := ["plain", "water", "sand", "grass", "stone"]
+const SURFACES := ["plain", "water", "sand", "grass", "stone", "pit"]
 @export var cells: Dictionary = {}
 @export var deploying := true:
 	set(value):
@@ -30,7 +30,11 @@ func set_cell(cell: Vector2i, patch: Dictionary) -> bool:
 		return false
 	var next := get_cell(cell)
 	for key in patch:
-		if key not in ["surface", "burning", "deployable", "stone_coverage"]:
+		if key not in ["surface", "burning", "deployable", "stone_coverage", "obstacle", "pit_ground"]:
+			return false
+		if key == "pit_ground" and patch[key] not in ["plain", "grass"]:
+			return false
+		if key == "obstacle" and patch[key] not in ["", "rock"]:
 			return false
 		if key == "surface" and patch[key] not in SURFACES:
 			return false

@@ -73,3 +73,8 @@ godot --path game --script ../tests/crest_hover_test.gd
 缩放验证：`godot --path game --script ../tests/boundary_viewport_test.gd`，保留 Mac 的边界可见范围与整数倍率修复，预期 `Boundary viewport failures=0`。
 
 新增入口、职责或数据接口时，必须同步根目录 `项目结构.md`。正式运行资源不得引用 tests/docs。
+
+
+路线 C 裂纹是作者在本会话明确授权的程序化 Shader 试验（2026-11-29），含烟尘可视化，外观待审阅。运行 `godot --path game --script ../tests/battle/ground_crack_test.gd` 验证完整播放、无效格拒绝和地形状态不变。
+
+地洞视觉试样：`surface = "pit"`，默认(2,6)。`terrain/pit/pit_layer.gd` 用一张格子数据图和一个多边形绘制所有洞，位于地面之上、对象与提示之下；`parallax_pit.gdshader` 改编自 binbun 的 CC0 Parallax mapping，固定等轴视角替代3D观察向量，保留层叠、噪声及流动，适配像素与土色。未接坠落死亡/移动规则。验证命令：`godot --path game --script ../tests/battle/pit_scene_test.gd`。

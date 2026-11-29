@@ -67,3 +67,8 @@ func _process(_delta: float) -> void:
 	var factor := display.size.x / float(view.size.x)
 	var point := view.canvas_transform.affine_inverse() * ((get_local_mouse_position()-display.position)/factor)
 	view.get_child(0).hover_at(point)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
+		var world := view.get_child(0)
+		world.play_ground_crack(world.deployment.hovered)
