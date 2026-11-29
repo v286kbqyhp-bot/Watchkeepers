@@ -1,0 +1,5 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://battle/battle_preview.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://../tests/battle/archive/source_ground_trial/world.tscn" id="2"]
+[node name="SourceGroundPreview" instance=ExtResource("1")]
+battle_world_scene = ExtResource("2")

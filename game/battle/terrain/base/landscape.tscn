@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle/terrain/base/landscape.gd" id="landscape_script"]
+
+[node name="ForestLandscape" type="Node2D"]
+texture_filter = 1
+script = ExtResource("landscape_script")

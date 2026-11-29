@@ -6,7 +6,7 @@ func _run() -> void:
 	vp.size = Vector2i(1280,720)
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(vp)
-	var packed := load("res://battle/boundary_cc0_trial/preview.tscn") as PackedScene
+	var packed := load("res://../tests/battle/archive/boundary_cc0_trial/preview.tscn") as PackedScene
 	if packed == null:
 		quit(1)
 		return
