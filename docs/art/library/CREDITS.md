@@ -26,3 +26,10 @@ CC BY 项目保留作者、作品链接、许可链接、修改说明及原作�
 上述为实际独立审阅使用记录，不表示正式商店的视觉采用或发布已经获批。
 
 商店 v3 按作者随后确认的截图恢复原 `Shelf_Arch` 与原 UV／比例，当前不引用 v2 的加宽衍生件。前柜十四部件改用该原尺寸货架的未照明竖板／横档纹理取样，保留原轮廓并加入同源法线细节；天花板取自同包原 `Stall_Empty` 棚布，原尺度取样后作为独立最底层背景。具体取样、像素原层与检查见 `docs/art/shop/background-review-v3/` 和 `art-work/2d/environments/shop-background-v3/`，仍属独立审阅。
+
+## 法杖样稿使用记录（尚未接入游戏）
+
+- Quixel Megascans：Aspen Branch（W037）、Tundra Dry Root（W083，两份）、Coast Rauk Scatter Root Dead M（W088）。来源与文件校验见 `art-work/3d/weapons/root-crystal-staff/sources.json`。许可：[Fab Standard License](https://www.fab.com/eula)，不改标为项目代码许可。
+- 修改：木质素材缩放、旋转、组合；宝石由助手按作者授权通过 Blender Python 创建切面几何和材质，作者随后手动调整造型摆放。
+- 仓库已按作者要求改为私有；当前原件、工程与 GLB 供同项目协作者同步使用，不作为公开独立素材分发。
+
