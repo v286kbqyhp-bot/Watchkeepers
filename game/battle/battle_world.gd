@@ -1,0 +1,99 @@
+extends Node2D
+## 唯一战场组装器：组合独立显示层，不继承水→沙→草→燃烧世界。
+const Board = preload("res://battle/board/board_state.gd")
+const Ground = preload("res://battle/terrain/base/landscape.gd")
+const Grass = preload("res://battle/terrain/grass/grass_layer.gd")
+const WaterField = preload("res://battle/terrain/water/water_field.gd")
+const Deployment = preload("res://battle/presentation/deployment_overlay.gd")
+var state: Resource
+var ground: Node2D
+var grass: Node2D
+var deployment: Node2D
+var ground_material: ShaderMaterial
+var elapsed := 0.0
+var water_cells: Array[Vector2i] = []
+var grass_cells: Array[Vector2i] = []
+var initialized := false
+var refresh_pending := false
+
+func _ready() -> void:
+	if state == null:
+		state = Board.new()
+	ground = Ground.new()
+	ground.name = "Ground"
+	add_child(ground)
+	ground_material = ground.get_node("ContinuousGround").material
+	ground_material.shader = preload("res://battle/terrain/sand/ground_sand.gdshader")
+	ground_material.set_shader_parameter("sand_color",preload("res://battle/art/terrain/sand/sand_color.jpg"))
+	ground_material.set_shader_parameter("sand_height",preload("res://battle/art/terrain/sand/sand_height.jpg"))
+	ground_material.set_shader_parameter("sand_normal",preload("res://battle/art/terrain/sand/sand_normal.jpg"))
+	deployment = Deployment.new()
+	deployment.name = "DeploymentOverlay"
+	deployment.state = state
+	deployment.z_index = -1
+	add_child(deployment)
+	state.cell_changed.connect(_queue_refresh)
+	state.deployment_changed.connect(_sync_phase)
+	refresh()
+	_sync_phase()
+
+func _queue_refresh(_cell: Vector2i) -> void:
+	# 同一帧批量改格只刷新一次。
+	if not refresh_pending:
+		refresh_pending = true
+		refresh.call_deferred()
+
+func refresh() -> void:
+	refresh_pending = false
+	ground_material.set_shader_parameter("sand_regions",_region_texture("sand"))
+	ground_material.set_shader_parameter("stone_regions",_region_texture("stone"))
+	var next_water: Array[Vector2i] = state.surface_cells("water")
+	if not initialized or next_water != water_cells:
+		water_cells = next_water
+		ground_material.set_shader_parameter("water_field",WaterField.build(water_cells))
+		ground_material.set_shader_parameter("water_enabled",not water_cells.is_empty())
+	var next_grass: Array[Vector2i] = state.surface_cells("grass")
+	if not initialized or next_grass != grass_cells:
+		grass_cells = next_grass
+		if is_instance_valid(grass):
+			remove_child(grass)
+			grass.queue_free()
+		grass = Grass.new()
+		grass.name = "GrassLayer"
+		grass.cells = grass_cells.duplicate()
+		grass.burning_cells = _burning_grass()
+		add_child(grass)
+	else:
+		grass.set_burning_cells(_burning_grass())
+	deployment.queue_redraw()
+	initialized = true
+
+func _burning_grass() -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for cell in state.flag_cells("burning"):
+		if cell in grass_cells:
+			result.append(cell)
+	return result
+
+func _region_texture(surface: String) -> ImageTexture:
+	var image := Image.create(12,12,false,Image.FORMAT_R8)
+	image.fill(Color.BLACK)
+	for cell in state.surface_cells(surface):
+		var coverage: float = state.get_cell(cell).get("stone_coverage",1.) if surface == "stone" else 1.
+		image.set_pixel(cell.x+2,cell.y+2,Color(coverage,0,0,1))
+	return ImageTexture.create_from_image(image)
+
+func _sync_phase() -> void:
+	ground.get_node("LaserBoundaryRear").visible = not state.deploying
+	ground.get_node("LaserBoundaryFront").visible = not state.deploying
+	deployment.queue_redraw()
+
+func hover_at(point: Vector2) -> void:
+	var cell := Board.from_world(point)
+	if deployment.hovered != cell:
+		deployment.hovered = cell
+		deployment.queue_redraw()
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	ground_material.set_shader_parameter("clock",elapsed)

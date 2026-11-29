@@ -1,0 +1,41 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battle/board/board_state.gd" id="1"]
+[resource]
+script = ExtResource("1")
+cells = {
+Vector2i(0, 5): {"surface": "stone", "stone_coverage": 0.6},
+Vector2i(1, 2): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(1, 3): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(1, 4): {"deployable": true},
+Vector2i(2, 2): {"surface": "water"},
+Vector2i(2, 3): {"surface": "water"},
+Vector2i(2, 4): {"surface": "sand"},
+Vector2i(2, 5): {"surface": "sand"},
+Vector2i(3, 2): {"surface": "water"},
+Vector2i(3, 3): {"surface": "water"},
+Vector2i(3, 4): {"surface": "water"},
+Vector2i(3, 5): {"surface": "sand"},
+Vector2i(3, 6): {"surface": "sand"},
+Vector2i(4, 0): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(4, 1): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(4, 2): {"surface": "water"},
+Vector2i(4, 3): {"surface": "water"},
+Vector2i(4, 4): {"surface": "water"},
+Vector2i(4, 5): {"surface": "sand"},
+Vector2i(4, 6): {"surface": "sand"},
+Vector2i(4, 7): {"surface": "stone", "stone_coverage": 0.6},
+Vector2i(5, 1): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(5, 2): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(5, 4): {"surface": "water"},
+Vector2i(5, 5): {"surface": "sand"},
+Vector2i(6, 1): {"surface": "grass"},
+Vector2i(6, 2): {"surface": "grass", "burning": true},
+Vector2i(6, 3): {"surface": "grass"},
+Vector2i(6, 5): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(6, 6): {"surface": "stone", "stone_coverage": 1.0},
+Vector2i(7, 2): {"surface": "grass", "burning": true},
+Vector2i(7, 3): {"surface": "grass"},
+Vector2i(7, 4): {"surface": "grass"},
+Vector2i(7, 5): {"surface": "stone", "stone_coverage": 1.0}
+}
+deploying = true

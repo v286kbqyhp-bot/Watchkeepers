@@ -17,7 +17,8 @@ func _run() -> void:
 	var preview = load(scene_path).instantiate()
 	capture.add_child(preview)
 	await process_frame
-	var world: Node2D = preview.view.get_child(0)
+	preview.view.get_child(0).state.deploying = false
+	var world: Node2D = preview.view.get_child(0).ground
 	var points: Array[Vector2] = []
 	for name in ["LaserBoundaryRear", "LaserBoundaryFront"]:
 		for polygon in world.get_node(name).get_children():
