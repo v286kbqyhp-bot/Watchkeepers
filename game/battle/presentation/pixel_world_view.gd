@@ -3,6 +3,8 @@ extends Control
 const BOARD_CENTER := Vector2(320, 164)
 const EDGE_PADDING := 2.0
 const BattleWorld = preload("res://battle/battle_world.gd")
+const AttackInteraction = preload("res://battle/presentation/attack_interaction.gd")
+@export var show_attack_interaction := true
 @export var board: Resource = preload("res://battle/board/default_board.tres")
 var view: SubViewport
 var display: TextureRect
@@ -32,6 +34,11 @@ func _ready() -> void:
 		get_window().min_size = Vector2i(frame_size)
 	resized.connect(_fit)
 	_fit()
+	if show_attack_interaction:
+		var interaction := AttackInteraction.new()
+		interaction.name = "AttackInteraction"
+		interaction.host = self
+		add_child(interaction)
 
 func _measure_frame() -> Vector2:
 	if view.get_child_count() == 0:
@@ -72,3 +79,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
 		var world := view.get_child(0)
 		world.play_ground_crack(world.deployment.hovered)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_S:
+		var world := view.get_child(0)
+		world.trigger_sand_dust(world.deployment.hovered)

@@ -1,0 +1,12 @@
+{
+  "failures": [],
+  "icons": [
+    "wet",
+    "dust",
+    "burning",
+    "dying"
+  ],
+  "layer_and_composite_readback": true,
+  "layers_per_icon": 3,
+  "software": "Pixelorama 1.2.4 native Project/PixelLayer/OpenSave"
+}

@@ -74,7 +74,17 @@ godot --path game --script ../tests/crest_hover_test.gd
 
 新增入口、职责或数据接口时，必须同步根目录 `项目结构.md`。正式运行资源不得引用 tests/docs。
 
-
 路线 C 裂纹是作者在本会话明确授权的程序化 Shader 试验（2026-11-29），含烟尘可视化，外观待审阅。运行 `godot --path game --script ../tests/battle/ground_crack_test.gd` 验证完整播放、无效格拒绝和地形状态不变。
 
+攻击交互样稿也复用唯一入口，由 `show_attack_interaction` 开关控制，不能复制新预览。真实输入验证：`godot --path game --script ../tests/battle/attack_interaction_test.gd`，预期 `Attack interaction failures=0`。
+
+
 地洞视觉试样：`surface = "pit"`，默认(2,6)。`terrain/pit/pit_layer.gd` 用一张格子数据图和一个多边形绘制所有洞，位于地面之上、对象与提示之下；`parallax_pit.gdshader` 改编自 binbun 的 CC0 Parallax mapping，固定等轴视角替代3D观察向量，保留层叠、噪声及流动，适配像素与土色。未接坠落死亡/移动规则。验证命令：`godot --path game --script ../tests/battle/pit_scene_test.gd`。
+
+三操作球与移动范围试样验证：godot --path game --script ../tests/battle/movement_balls_test.gd，预期 Movement balls failures=0。临时三点移动预算，不代表正式回合接入。
+
+状态图标试样验证：godot --path game --script ../tests/battle/status_icons_test.gd，预期 Status icons failures=0。
+
+武器选择范围UI验证：godot --path game --script ../tests/battle/weapon_targeting_test.gd，预期 Weapon targeting failures=0。
+
+行动反馈验证：godot --path game --script ../tests/battle/action_feedback_test.gd，预期 Action feedback failures=0。

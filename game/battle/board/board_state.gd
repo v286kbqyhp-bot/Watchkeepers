@@ -1,7 +1,7 @@
 extends Resource
 ## 展示状态，不计算移动、伤害、回合或部署是否合法。
 ## cells: Vector2i -> {surface: plain/water/sand/grass/stone, burning: bool,
-## deployable: bool, stone_coverage: 0..1}。未指定格默认为普通地面。
+## deployable: bool, threatened: bool, stone_coverage: 0..1}。未指定格默认为普通地面。
 signal cell_changed(cell: Vector2i)
 signal deployment_changed
 const SURFACES := ["plain", "water", "sand", "grass", "stone", "pit"]
@@ -30,7 +30,7 @@ func set_cell(cell: Vector2i, patch: Dictionary) -> bool:
 		return false
 	var next := get_cell(cell)
 	for key in patch:
-		if key not in ["surface", "burning", "deployable", "stone_coverage", "obstacle", "pit_ground"]:
+		if key not in ["surface", "burning", "deployable", "threatened", "sand_dust", "stone_coverage", "obstacle", "pit_ground"]:
 			return false
 		if key == "pit_ground" and patch[key] not in ["plain", "grass"]:
 			return false
@@ -38,7 +38,7 @@ func set_cell(cell: Vector2i, patch: Dictionary) -> bool:
 			return false
 		if key == "surface" and patch[key] not in SURFACES:
 			return false
-		if key in ["burning", "deployable"] and not patch[key] is bool:
+		if key in ["burning", "deployable", "threatened", "sand_dust"] and not patch[key] is bool:
 			return false
 		if key == "stone_coverage" and (not (patch[key] is float or patch[key] is int) or patch[key] < 0 or patch[key] > 1):
 			return false

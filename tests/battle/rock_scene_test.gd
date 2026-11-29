@@ -9,7 +9,7 @@ func run() -> void:
 	var world = scene.view.get_child(0)
 	assert(world.rocks.size() == 2)
 	assert(world.world_objects.y_sort_enabled)
-	var output := ProjectSettings.globalize_path("res://../docs/art/battle/upright-rock-candidate")
+	var output := ProjectSettings.globalize_path("res://../docs/art/battle/stylized-station-rock")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(output+"/in-scene.png")
 	assert(world.state.set_cell(Vector2i(2,0),{"obstacle":""}))

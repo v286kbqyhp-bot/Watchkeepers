@@ -1,0 +1,109 @@
+extends SceneTree
+var failures := 0
+func _initialize() -> void:
+	run.call_deferred()
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		failures += 1
+		push_error(message)
+func settle() -> void:
+	await process_frame
+	await process_frame
+	await process_frame
+func click_at(point: Vector2) -> void:
+	Input.warp_mouse(point)
+	await settle()
+	for pressed in [true,false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.global_position = point
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await process_frame
+func run() -> void:
+	root.size = Vector2i(1280,720)
+	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	root.add_child(scene)
+	await settle()
+	var ui = scene.get_node("AttackInteraction")
+	var world = scene.view.get_child(0)
+	ui.set_weapon("weapon_bow")
+	check(not world.deployment.visible and not world.attack_intent.visible,"Previous overlays hidden")
+	check(ui.attack_button.disabled,"Attack needs selected actor")
+	await click_at(ui._screen_point(ui.actor.position+Vector2(0,-9)))
+	check(ui.selected and not ui.attack_button.disabled,"Click selects player")
+	await create_timer(.3).timeout
+	await click_at(ui.attack_button.get_global_rect().get_center())
+	check(ui.targeting,"Attack button begins targeting")
+	# 鼠标绕角色近距离移动，覆盖短箭头、垂直方向与高曲率方向。
+	var origin: Vector2 = ui._screen_point(ui.actor.position+Vector2(0,-12))
+	for radius in [5.0, 12.0, 25.0, 45.0, 70.0]:
+		for direction in range(12):
+			Input.warp_mouse(origin+Vector2.from_angle(direction*TAU/12.0)*radius)
+			await settle()
+			await RenderingServer.frame_post_draw
+	Input.warp_mouse(origin+Vector2(45,0))
+	await settle()
+	await RenderingServer.frame_post_draw
+	var close_folder := ProjectSettings.globalize_path("res://../docs/art/battle/attack-interaction")
+	DirAccess.make_dir_recursive_absolute(close_folder)
+	root.get_texture().get_image().save_png(close_folder+"/close-arrow.png")
+	Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
+	await settle()
+	check(ui.over_enemy and ui.enemy.flashing,"Enemy hover flashes without changing system cursor")
+	check(ui.attack_overlay.show_corners and ui.attack_overlay.z_index < 0,"Corner frame below target")
+	ui.set_process(false)
+	ui.lock_clock = .8
+	ui.queue_redraw()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var folder := ProjectSettings.globalize_path("res://../docs/art/battle/attack-interaction")
+	DirAccess.make_dir_recursive_absolute(folder)
+	root.get_texture().get_image().save_png(folder+"/aiming.png")
+	if "--review" in OS.get_cmdline_user_args():
+		# 截图后恢复每帧更新，预览继续响应鼠标、锁定和箭头动画。
+		ui.set_process(true)
+		print("Attack review processing=", ui.is_processing())
+		return
+	ui.lock_clock = 3.3
+	var moving: Vector3 = ui.ribbon_span()
+	check(moving.x == 0 and moving.y > 0 and moving.y < 1,"Arrow grows with tail fixed to actor")
+	ui.queue_redraw()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(folder+"/traveling.png")
+	ui.lock_clock = 2.2
+	check(ui.ribbon_span().z == 0.,"Loop fades completely")
+	for sample in range(54):
+		ui.lock_clock = sample*.1
+		check(ui.ribbon_span().x == 0.,"Tail stays anchored throughout cycle")
+		ui.queue_redraw()
+		await process_frame
+		await RenderingServer.frame_post_draw
+	ui.lock_clock = 1.7
+	check(ui.ribbon_span().y == 1. and ui.ribbon_span().z > 0. and ui.ribbon_span().z < 1.,"Whole full-length arrow fades")
+	ui.over_enemy = false
+	check(ui.ribbon_span() == Vector3(0,1,1),"Unhovered arrow remains complete")
+	ui.set_process(true)
+	await click_at(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
+	check(not ui.targeting and not ui.enemy.flashing and not ui.attack_overlay.visible,"Confirm clears targeting feedback")
+	await create_timer(.3).timeout
+	await click_at(ui.attack_button.get_global_rect().get_center())
+	Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
+	await settle()
+	check(ui.is_processing() and ui.targeting and ui.over_enemy and ui.attack_overlay.show_corners,"Attack can restart after confirming target")
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	Input.parse_input_event(escape)
+	await settle()
+	check(not ui.targeting,"Escape cancels targeting")
+	print("Attack interaction failures=",failures)
+	quit(failures)
+
+
+
+
+
+

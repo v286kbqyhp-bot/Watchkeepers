@@ -5,9 +5,12 @@ const Ground = preload("res://battle/terrain/base/landscape.gd")
 const Grass = preload("res://battle/terrain/grass/grass_layer.gd")
 const WaterField = preload("res://battle/terrain/water/water_field.gd")
 const Deployment = preload("res://battle/presentation/deployment_overlay.gd")
+const AttackIntent = preload("res://battle/presentation/attack_intent_overlay.gd")
 const GroundCrack = preload("res://battle/terrain/cracks/ground_crack_effect.gd")
 const RockView = preload("res://battle/obstacles/rock_view.gd")
 const PitLayer = preload("res://battle/terrain/pit/pit_layer.gd")
+const Sandstorm = preload("res://battle/terrain/sand/sandstorm_layer.gd")
+var sandstorm: Node2D
 var pits: Node2D
 var world_objects: Node2D
 var rocks: Dictionary = {}
@@ -16,6 +19,7 @@ var state: Resource
 var ground: Node2D
 var grass: Node2D
 var deployment: Node2D
+var attack_intent: Node2D
 var ground_material: ShaderMaterial
 var elapsed := 0.0
 var water_cells: Array[Vector2i] = []
@@ -39,6 +43,11 @@ func _ready() -> void:
 	deployment.state = state
 	deployment.z_index = -1
 	add_child(deployment)
+	attack_intent = AttackIntent.new()
+	attack_intent.name = "AttackIntentOverlay"
+	attack_intent.state = state
+	attack_intent.z_index = 6
+	add_child(attack_intent)
 	ground_crack = GroundCrack.new()
 	ground_crack.name = "GroundCrackEffect"
 	add_child(ground_crack)
@@ -49,6 +58,9 @@ func _ready() -> void:
 	pits = PitLayer.new()
 	pits.name = "PitLayer"
 	add_child(pits)
+	sandstorm = Sandstorm.new()
+	sandstorm.name = "SandstormLayer"
+	add_child(sandstorm)
 	state.cell_changed.connect(_queue_refresh)
 	state.deployment_changed.connect(_sync_phase)
 	refresh()
@@ -62,6 +74,11 @@ func _queue_refresh(_cell: Vector2i) -> void:
 
 func refresh() -> void:
 	refresh_pending = false
+	var dusty: Array[Vector2i] = []
+	for cell in state.flag_cells("sand_dust"):
+		if state.get_cell(cell).get("surface", "plain") == "sand":
+			dusty.append(cell)
+	sandstorm.set_cells(dusty)
 	pits.set_cells(state.surface_cells("pit"))
 	var grass_ground := Image.create(12,12,false,Image.FORMAT_R8)
 	grass_ground.fill(Color.BLACK)
@@ -146,7 +163,23 @@ func _sync_rocks() -> void:
 	for cell in wanted:
 		if not rocks.has(cell):
 			var rock := RockView.new()
+			rock.variant = wanted.find(cell) % 4
 			rock.name = "Rock_%d_%d" % [cell.x,cell.y]
 			rock.position = Board.to_world(Vector2(cell))
 			world_objects.add_child(rock)
 			rocks[cell] = rock
+
+func trigger_sand_dust(cell: Vector2i) -> bool:
+	if not Board.inside(cell) or state.get_cell(cell).get("surface", "plain") != "sand":
+		return false
+	return state.set_cell(cell,{"sand_dust":true})
+
+func attach_water_contact(actor: Node2D) -> Node2D:
+	if actor.has_node("WaterContact"):
+		return actor.get_node("WaterContact")
+	var contact := preload("res://battle/terrain/water/unit_water_contact.gd").new()
+	contact.name = "WaterContact"
+	contact.state = state
+	contact.ground_material = ground_material
+	actor.add_child(contact)
+	return contact

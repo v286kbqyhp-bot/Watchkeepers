@@ -1,0 +1,48 @@
+extends Node2D
+## 血条固定头顶居中，状态紧凑排列在右侧。Node2D不接收鼠标，不决定伤害或死亡。
+const ORDER := ["wet","dust","burning","dying"]
+const TEXTURES := {
+	"wet": preload("res://battle/art/ui/status/wet.png"),
+	"dust": preload("res://battle/art/ui/status/dust.png"),
+	"burning": preload("res://battle/art/ui/status/burning.png"),
+	"dying": preload("res://battle/art/ui/status/dying.png")
+}
+const ICON_SIZE := 16.0
+const SPACING := 14.0
+const HEALTH_WIDTH := 24.0
+const HEALTH_GAP := 1.0
+var current_health := 3
+var maximum_health := 3
+var statuses: Array[String] = []
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+func set_statuses(values: Array) -> void:
+	var next: Array[String] = []
+	for key in ORDER:
+		if key in values: next.append(key)
+	if statuses == next: return
+	statuses = next
+	queue_redraw()
+func set_health(value: int, maximum: int) -> void:
+	maximum = maxi(1,maximum)
+	value = clampi(value,0,maximum)
+	if current_health == value and maximum_health == maximum: return
+	current_health = value
+	maximum_health = maximum
+	queue_redraw()
+func total_width() -> float:
+	return HEALTH_WIDTH if statuses.is_empty() else HEALTH_WIDTH+HEALTH_GAP+ICON_SIZE+(statuses.size()-1)*SPACING
+func health_rect() -> Rect2:
+	return Rect2(Vector2(-HEALTH_WIDTH*.5,-3),Vector2(HEALTH_WIDTH,6))
+func icon_center(index: int) -> Vector2:
+	return Vector2(HEALTH_WIDTH*.5+HEALTH_GAP+ICON_SIZE*.5+index*SPACING,0)
+func _draw() -> void:
+	var bar := health_rect()
+	draw_rect(bar,Color(.09,.10,.12,.95))
+	var inner := bar.grow(-1)
+	var segment_width := (inner.size.x-(maximum_health-1))/float(maximum_health)
+	for i in range(maximum_health):
+		var segment := Rect2(inner.position+Vector2(i*(segment_width+1),0),Vector2(segment_width,inner.size.y))
+		draw_rect(segment,Color(.88,.16,.20) if i < current_health else Color(.26,.28,.31))
+	for i in range(statuses.size()):
+		draw_texture_rect(TEXTURES[statuses[i]],Rect2(icon_center(i)-Vector2.ONE*ICON_SIZE*.5,Vector2.ONE*ICON_SIZE),false)
