@@ -1,21 +1,21 @@
 # 法杖用户调整版
 
-当前目录：`D:/GameArtLibrary/16days/weapons/02-working/staff-final/`。
+仓库已按作者要求设为私有，当前素材与工程用于同项目协作者的两台设备同步。
 
-- `staff.glb`：9,901,232 字节，5 个网格、4 个材质、9 张内嵌贴图，无灯光、相机和动画；已重新导入 Blender 验证。
-- `staff.blend`：可编辑源文件，紫色宝石含透射、自发光材质，保留轻量预览。
-- `user-adjusted.blend`：从用户当前窗口保存的手动调整原件。
-- `staff-detail.png`：当前渲染近景。
-- `export_staff.py`、`export-validation.json`、`user-transforms.json`、`sources.json`：导出、验证、用户变换和来源记录。
+## 当前交付
 
-验证所有网格世界变换与用户保存版本一致。GLB 含 KHR_materials_transmission，自发光不包含 Blender 后期光晕；目标引擎效果仍须配置与验收。
+- [法杖 GLB](../../../art-work/3d/weapons/root-crystal-staff/staff.glb)：约 9.9 MB，5 个网格、4 个材质、9 张内嵌贴图，无灯光、相机或动画；已重新导入 Blender 验证。
+- [可编辑工程](../../../art-work/3d/weapons/root-crystal-staff/staff.blend)：紫色宝石含透射、自发光材质，保持轻量预览。
+- [用户手动调整原件](../../../art-work/3d/weapons/root-crystal-staff/user-adjusted.blend)：改宝石材质前的当前窗口保存。
+- [渲染近景](staff-detail.png)。
+- [来源记录](../../../art-work/3d/weapons/root-crystal-staff/sources.json)、[导出验证](../../../art-work/3d/weapons/root-crystal-staff/export-validation.json)。
 
-旧 v001～v004 删除请求被自动审批阻止，已改为移入 `D:/GameArtLibrary/16days/weapons/04-archive/obsolete-staff-drafts/`，工作区仅保留当前成品。原始素材保留。
+全部已下载武器原件位于 `art-library/sources/3d/weapons/`，路径与 SHA-256 见 [assets.json](assets.json)，相对路径均以仓库根为基准。工程贴图已打包，GLB 贴图内嵌，不依赖 Windows 盘符。
 
-建议采用像素序列帧与实时 2D 特效的混合方式：动作形变和固定方向烘焙，游戏负责位移、命中、轨迹和拖尾，宝石发光遮罩单独导出。Ink Studio 尚未接入运行时，先作为可选离线风格化工具。
+`export_staff.py` 可在源工程所在目录通过 Blender 后台运行；用户摆放变换保留。GLB 的透射和自发光不等同于后期光晕，尚未完成 Godot 导入或游戏性能验收。
 
-## 本次公开仓库同步
+旧 v001～v004 试作不参与本次同步。当前建议像素序列帧与实时 2D 特效混合：形变和固定视角烘焙，游戏负责轨迹、命中、拖尾和宝石发光遮罩。
 
-仓库为 public。仅同步预览、来源、校验记录和导出脚本；含第三方原始网格/贴图的 GLB、Blend 与下载原件保留本地，未上传公开仓库。Fab Standard License 官方摘要允许私有仓库中的项目协作共享，不允许独立再分发素材：https://www.fab.com/eula 。
+## 授权
 
-共享记录位于 `art-work/3d/weapons/root-crystal-staff/`；脚本需放在本地 `user-adjusted.blend` 同目录运行。预览见 [杖头效果](staff-detail.png)。
+第三方模型与贴图保持 Fab Standard License，不改标为项目代码许可。私有仓库仅供同项目协作者使用；不得将这些原件/可提取模型单独公开再分发。官方说明：https://www.fab.com/eula 。宝石几何和材质由助手按作者授权制作，整体摆放经过作者手动调整。
