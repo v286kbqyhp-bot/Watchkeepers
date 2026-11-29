@@ -1,9 +1,3 @@
+# 各平台自动生成的缓存与系统文件；素材、工程和 AGENTS.md 均参与同步
 .godot/
 .DS_Store
-
-# 本地协作约定与 Fab 参考素材
-/AGENTS.md
-/local-assets/fab/
-
-# 完成双端同步后才使用的本地归档；当前 art-library/ 与 art-work/ 参与 Git 同步
-/local-assets/art-archive/
