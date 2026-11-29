@@ -77,3 +77,5 @@ godot --path game --script ../tests/crest_hover_test.gd
 全套符文预览验证：`godot --path game --script ../tests/capture_rune_catalog.gd`，需要可见图形窗口。检查五个唯一 ID、五种刻印及两个运动时点截图，输出至 `docs/art/runes/catalog/`。
 
 地形分层验证：`godot --path game --script ../tests/battle/terrain_structure_test.gd`，检查四种专项预览和综合入口、极小窗口、燃烧材质恢复，并输出综合场景截图。预期 `Terrain structure failures=0`。
+
+商店场景回归：`godot --headless --path game --script ../tests/shop_scene_test.gd`，检查正式 `game/shop/shop_scene.tscn` 货品加载、经济表报价、锁定、刷新、购买信号及余额不足保护。预期 `Shop scene test failures: 0`。
