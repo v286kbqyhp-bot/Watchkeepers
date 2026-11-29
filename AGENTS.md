@@ -1,6 +1,6 @@
 # 仓库目的
 
-本仓库用于开发和验证一款以守望为主题的单人 Game Jam 回合制战棋。使用 Godot 4.7.2 标准版和 GDScript。开发前先读 [README](README.md) 与[主策划](docs/design/游戏设计文档.md)，按本次任务查阅对应系统和附件。
+本仓库用于开发和验证一款以守望为主题的单人 Game Jam 回合制战棋。使用 Godot 4.7.2 标准版和 GDScript。开发前必须先读 [项目结构](项目结构.md)、[README](README.md) 与[主策划](docs/design/游戏设计文档.md)，按本次任务查阅对应系统和附件。
 
 ## 文件归属
 
@@ -8,8 +8,8 @@
 - `tests/` 放测试脚本、测试场景和测试专用数据。测试加载正式工程资源，正式场景和脚本只依赖游戏目录内的资源。
 - `game/art/` 保存跨系统复用的视觉资源与纯展示组件；`game/battle/art/` 保存战斗专用贴图、遮罩、图集及授权。二者不承载战斗规则或整场场景入口。
 - `game/battle/terrain/` 保存地形渲染脚本、Shader 与世界场景；`game/battle/presentation/` 负责像素视口与显示。综合地形展示入口是 `game/battle/terrain_scene.tscn`，目前是视觉集成，尚未接入护采回合规则。
-- 地形专项预览在 `tests/battle/`；历史及已否定试验在 `tests/battle/archive/`，不由游戏资源引用。`docs/art/` 保存可编辑原件、来源、审阅图和制作记录，不作为运行依赖。
-- `D:/16days-art-review` 是 Git 工作区名，不是 art 资源目录。不得因工作区名判断模块归属。当前渲染层沿用 base→water→sand→grass→burning 扩展关系；不得在地形渲染层新增伤害、回合、熄灭或蔓延规则。
+- 战场唯一入口为 `game/battle/terrain_scene.tscn`，F5/F6 使用同一场景。格子分布只放 `board/default_board.tres`，运行时通过 `BoardState.set_cell` 更新。禁止每新增地形/效果就复制 world 或 preview；测试注入状态复用唯一入口。旧专项预览已归档为 `tests/battle/archive/` 下不可运行的文本，不由游戏资源引用。`docs/art/` 保存可编辑原件、来源、审阅图和制作记录，不作为运行依赖。
+- `D:/16days-art-review` 是 Git 工作区名，不是 art 资源目录。不得因工作区名判断模块归属。当前渲染层由 BattleWorld 组合地面、草/燃烧与部署覆盖组件，禁止恢复 base→water→sand→grass→burning 继承链；不得在地形渲染层新增伤害、回合、熄灭或蔓延规则。
 - `docs/design/` 保存作者 Obsidian 原稿的仓库快照。同步时保留文件名、空白设计稿和附件引用，核对内容。先确认最新版本，避免异端旧副本覆盖作者的新改动。参考手册用于研究《陷阵之志》；本作规则以作者策划为准。
 - `docs/requirements.md` 记录参赛要求和双端分工。Godot 缓存及本机导出成品留在版本库外。
 
@@ -68,14 +68,26 @@ godot --path game --script ../tests/crest_hover_test.gd
 纹章贴图测试预期 `failures=0`。`crest_render_preview.gd` 需真实图形渲染，不能加 `--headless`；可通过 `CREST_CAPTURE_DIR` 指定帧输出目录。交互审阅运行 `godot --path game res://../tests/crest_glint_live.tscn`，空格暂停／继续，R 重播。
 
 
-水面预览验证：`godot --path game --script ../tests/capture_water_study.gd`，需要真实图形渲染，核对单格、连续水域、L 形与边界水域，输出到 `docs/art/battle/water-study/`。遮罩重算使用 `python tests/bake_water_fields.py --reuse-masks`（需要 Pillow）。
+战场结构验证：`godot --path game --script ../tests/battle/terrain_structure_test.gd`，验证单入口、格子状态变化、燃烧恢复、状态隔离并输出截图，预期 `Terrain structure failures=0`。
 
-幕布缩放回归使用 `godot --path game --script ../tests/boundary_viewport_test.gd`，需要真实图形渲染。通过 `BOUNDARY_PREVIEW_SCENE=res://battle/terrain_scene.tscn` 验证最新水面预览，`BOUNDARY_CAPTURE_DIR` 指定截图目录。八尺寸及缩放返回预期 `failures=0`。
+缩放验证：`godot --path game --script ../tests/boundary_viewport_test.gd`，保留 Mac 的边界可见范围与整数倍率修复，预期 `Boundary viewport failures=0`。
 
-符石材质预览验证：`godot --path game --script ../tests/capture_rune_glow.gd`，需要真实图形渲染和可见窗口，输出紫水晶、海蓝宝各两个角度至 `docs/art/runes/glow-study/`。正式武器效果在武器完成后联调。
+新增入口、职责或数据接口时，必须同步根目录 `项目结构.md`。正式运行资源不得引用 tests/docs。
 
-全套符文预览验证：`godot --path game --script ../tests/capture_rune_catalog.gd`，需要可见图形窗口。检查五个唯一 ID、五种刻印及两个运动时点截图，输出至 `docs/art/runes/catalog/`。
+路线 C 裂纹是作者在本会话明确授权的程序化 Shader 试验（2026-11-29），含烟尘可视化，外观待审阅。运行 `godot --path game --script ../tests/battle/ground_crack_test.gd` 验证完整播放、无效格拒绝和地形状态不变。
 
-地形分层验证：`godot --path game --script ../tests/battle/terrain_structure_test.gd`，检查四种专项预览和综合入口、极小窗口、燃烧材质恢复，并输出综合场景截图。预期 `Terrain structure failures=0`。
 
 商店场景回归：`godot --headless --path game --script ../tests/shop_scene_test.gd`，检查正式 `game/shop/shop_scene.tscn` 货品加载、经济表报价、锁定、刷新、购买信号及余额不足保护。预期 `Shop scene test failures: 0`。
+攻击交互样稿也复用唯一入口，由 `show_attack_interaction` 开关控制，不能复制新预览。真实输入验证：`godot --path game --script ../tests/battle/attack_interaction_test.gd`，预期 `Attack interaction failures=0`。
+
+
+地洞视觉试样：`surface = "pit"`，默认(2,6)。`terrain/pit/pit_layer.gd` 用一张格子数据图和一个多边形绘制所有洞，位于地面之上、对象与提示之下；`parallax_pit.gdshader` 改编自 binbun 的 CC0 Parallax mapping，固定等轴视角替代3D观察向量，保留层叠、噪声及流动，适配像素与土色。未接坠落死亡/移动规则。验证命令：`godot --path game --script ../tests/battle/pit_scene_test.gd`。
+
+三操作球与移动范围试样验证：godot --path game --script ../tests/battle/movement_balls_test.gd，预期 Movement balls failures=0。临时三点移动预算，不代表正式回合接入。
+
+状态图标试样验证：godot --path game --script ../tests/battle/status_icons_test.gd，预期 Status icons failures=0。
+
+武器选择范围UI验证：godot --path game --script ../tests/battle/weapon_targeting_test.gd，预期 Weapon targeting failures=0。
+
+行动反馈验证：godot --path game --script ../tests/battle/action_feedback_test.gd，预期 Action feedback failures=0。
+

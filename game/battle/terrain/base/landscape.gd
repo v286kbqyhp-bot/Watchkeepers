@@ -1,6 +1,6 @@
 @tool
 extends Node2D
-## 独立地景；无玩法占位物、地形物件、水晶、角色或战斗 UI。
+## 底图、外围装饰与光幕组件；格子分布由统一战场数据注入。
 ## 光幕高度为原生像素；显示按当前整数倍率放大。
 @export_range(4.0,30.0,1.0) var boundary_height := 22.0
 @export_range(0.0,1.0,0.01) var boundary_strength := 0.82
@@ -14,18 +14,6 @@ func _ready() -> void:
 	for key in ["dirt","grass","stone"]:
 		mat.set_shader_parameter(key+"_tex",load("res://battle/art/terrain/ground/"+key+".png"))
 	mat.set_shader_parameter("blend_breakup",load("res://battle/art/terrain/ground/blend_breakup.png"))
-	# 残砖按片区和零散残片布局，不连成道路。
-	var slabs := Image.create(12,12,false,Image.FORMAT_R8)
-	slabs.fill(Color.BLACK)
-	var slab_cells := [Vector2i(1,2),Vector2i(1,3),Vector2i(2,2),Vector2i(2,3),Vector2i(2,4),
-		Vector2i(4,0),Vector2i(4,1),Vector2i(5,1),Vector2i(5,2),
-		Vector2i(5,5),Vector2i(6,5),Vector2i(6,6),Vector2i(7,5),
-		Vector2i(0,5),Vector2i(4,7)]
-	for i in range(slab_cells.size()):
-		var c: Vector2i = slab_cells[i]
-		var coverage := 0.6 if i >= 13 else 1.0
-		slabs.set_pixel(c.x+2,c.y+2,Color(coverage,0,0,1))
-	mat.set_shader_parameter("stone_regions",ImageTexture.create_from_image(slabs))
 	ground.material = mat
 	add_child(ground)
 	_build_exterior_flowers()

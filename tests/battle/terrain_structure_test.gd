@@ -1,45 +1,78 @@
 extends SceneTree
+const Board = preload("res://battle/board/board_state.gd")
 var failures := 0
 func _initialize() -> void:
-	call_deferred("run")
+	run.call_deferred()
 func check(ok: bool, message: String) -> void:
 	if not ok:
 		failures += 1
 		push_error(message)
+func settle() -> void:
+	await process_frame
+	await process_frame
+	await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	for path in ["res://../tests/battle/water/preview.tscn", "res://../tests/battle/sand/preview.tscn", "res://../tests/battle/grass/preview.tscn", "res://../tests/battle/burning/preview.tscn", "res://battle/terrain_scene.tscn"]:
-		var packed = load(path)
-		check(packed is PackedScene, "Cannot load: "+path)
-		if not packed is PackedScene:
-			continue
-		var scene = packed.instantiate()
-		root.add_child(scene)
-		await process_frame
-		await process_frame
-		check(scene.view.get_child_count() == 1, "Exactly one world: "+path)
-		var world = scene.view.get_child(0)
-		check(world.has_node("ContinuousGround"), "Ground missing: "+path)
-		check(world.water_material != null, "Water material missing: "+path)
-		for dimensions in [Vector2i(1,1),Vector2i(640,360),Vector2i(1280,720)]:
-			scene.size = Vector2(dimensions)
-			scene._fit()
-			check(scene.view.size.x >= 2 and scene.view.size.y >= 2, "Invalid viewport size")
-		if "burning/" in path or "terrain_scene" in path:
-			world.igniting = false
-			world.set_burn_progress(1.)
-			world.sync_burn_visuals()
-			check(world.flame_layer.visible, "Burn layer missing")
-			world.set_burn_progress(0.)
-			check(world.grass_manager._pool[0].material == world.original_material, "Original grass not restored")
-			world.set_burn_progress(1.)
-		if path == "res://battle/terrain_scene.tscn" and DisplayServer.get_name() != "headless":
-			await process_frame
-			await RenderingServer.frame_post_draw
-			var output = ProjectSettings.globalize_path("res://../docs/art/battle/architecture-review")
-			DirAccess.make_dir_recursive_absolute(output)
-			root.get_texture().get_image().save_png(output+"/terrain-scene.png")
-		scene.queue_free()
-		await process_frame
+	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	root.add_child(scene)
+	await settle()
+	var world = scene.view.get_child(0)
+	var state = world.state
+	check(scene.view.get_child_count() == 1,"One battle world")
+	check(not world.ground.get_node("LaserBoundaryFront").visible,"Deployment starts without curtain")
+	var original = state.get_cell(Vector2i(1,4))
+	var leaked = state.get_cell(Vector2i(1,4))
+	leaked.surface = "water"
+	check(state.get_cell(Vector2i(1,4)) == original,"Reads must not mutate authoritative state")
+	check(not state.set_cell(Vector2i(-1,0),{"surface":"water"}),"Reject outside grid")
+	check(not state.set_cell(Vector2i(0,0),{"surface":"invalid"}),"Reject invalid terrain")
+	var water_before = world.ground_material.get_shader_parameter("water_field")
+	state.set_cell(Vector2i(1,4),{"deployable":false})
+	await settle()
+	check(world.ground_material.get_shader_parameter("water_field") == water_before,"UI changes must not rebake water")
+	state.set_cell(Vector2i(0,0),{"surface":"water"})
+	await settle()
+	var field: Image = world.ground_material.get_shader_parameter("water_field").get_image()
+	check(field.get_pixel(192,12).r > .5,"Water renders at newly assigned cell")
+	state.set_cell(Vector2i(0,0),{"surface":"sand"})
+	await settle()
+	field = world.ground_material.get_shader_parameter("water_field").get_image()
+	check(field.get_pixel(192,12).r < .5,"Old water removed when surface changes")
+	check(world.ground_material.get_shader_parameter("sand_regions").get_image().get_pixel(2,2).r > .5,"Sand gets same cell")
+	state.set_cell(Vector2i(0,0),{"surface":"grass","burning":true})
+	await settle()
+	check(Vector2i(0,0) in world.grass.cells,"Grass accepts arbitrary cell")
+	check(world.grass.flame_material.get_shader_parameter("burn_cells").get_image().get_pixel(0,0).r > .5,"Fire follows cell state")
+	for cell in state.flag_cells("burning"):
+		state.set_cell(cell,{"burning":false})
+	await settle()
+	check(not world.grass.flame_layer.visible,"Removing burn restores normal grass")
+	check(world.grass.grass_manager._pool[0].material == world.grass.original_material,"Normal material restored")
+	for cell in state.surface_cells("grass"):
+		state.set_cell(cell,{"surface":"plain"})
+	await settle()
+	check(world.grass.cells.is_empty(),"Empty grass layout supported")
+	state.deploying = false
+	check(world.ground.get_node("LaserBoundaryFront").visible,"Curtain follows phase")
+	for dimensions in [Vector2i(1,1),Vector2i(640,360),Vector2i(1280,720)]:
+		scene.size = Vector2(dimensions)
+		scene._fit()
+		check(scene.view.size.x >= 2 and scene.view.size.y >= 2,"Valid viewport size")
+	scene.queue_free()
+	await process_frame
+	scene = load("res://battle/terrain_scene.tscn").instantiate()
+	root.add_child(scene)
+	await settle()
+	world = scene.view.get_child(0)
+	check(world.state.get_cell(Vector2i(1,4)).get("deployable",false),"Independent state on reload")
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		var folder := ProjectSettings.globalize_path("res://../docs/art/battle/unified-structure")
+		DirAccess.make_dir_recursive_absolute(folder)
+		check(root.get_texture().get_image().save_png(folder+"/deployment.png") == OK,"Save deployment image")
+		world.state.deploying = false
+		await settle()
+		await RenderingServer.frame_post_draw
+		check(root.get_texture().get_image().save_png(folder+"/battle.png") == OK,"Save battle image")
 	print("Terrain structure failures=",failures)
 	quit(failures)

@@ -33,3 +33,17 @@ CC BY 项目保留作者、作品链接、许可链接、修改说明及原作�
 - 修改：木质素材缩放、旋转、组合；宝石由助手按作者授权通过 Blender Python 创建切面几何和材质，作者随后手动调整造型摆放。
 - 仓库已按作者要求改为私有；当前原件、工程与 GLB 供同项目协作者同步使用，不作为公开独立素材分发。
 
+
+## 战场地形试样使用记录
+
+- Quixel Megascans — Rock (shopk)，[来源](https://www.fab.com/listings/2341912b-38c4-4d83-aa01-b36ae5f422bb)，[Fab Standard License](https://www.fab.com/eula)。原模型转为四方向 2D 渲染，当前场景使用第 4 视角，未改造型。详见 `game/battle/art/terrain/rocks/ATTRIBUTION.md`。
+- binbun — [Parallax mapping](https://godotshaders.com/shader/parallax-mapping-2/)，[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。代码适配为像素等轴 2D 地洞，加入格子遮罩和地表取色；未复制页面媒体。详见 `game/battle/terrain/pit/ATTRIBUTION.md`。
+
+- REKIEX — [Sandstorm / Fog Shader (Godot 4.X)](https://godotshaders.com/shader/sandstorm-fog-shader-godot-4-x/)，MIT。当前沙尘试样保留二次噪声扰动，适配为 2D 多层切片和格子遮罩；许可随 `game/battle/terrain/sand/SANDSTORM_LICENSE.md` 保留。
+
+- Bruno Simon — folio-2025，MIT。参考物体材质中的水面高度白带算法，适配 2D 小腿遮挡与水沫。来源、版本与许可见 `game/battle/terrain/water/WADING_LICENSE.md`。
+
+
+2026-11-29：战场试放 Ghibli/Anime Style Rocks Smart Material，Stylized Station / 原网格 PixelGrapher，CC BY 4.0；仅转四方向像素精灵，外观待验收。[来源、许可及修改记录](records/stylized-station-rock.md)。
+
+上述苔藓岩石后续按作者要求增加地图配色 Shader（提亮石面、压低亮绿），原始素材未覆盖。

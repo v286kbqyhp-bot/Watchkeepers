@@ -2,7 +2,10 @@ extends Control
 ## 像素世界显示容器：只负责实例化、整数缩放和输入转交，不决定地形内容。
 const BOARD_CENTER := Vector2(320, 164)
 const EDGE_PADDING := 2.0
-@export var world_scene: PackedScene = preload("res://battle/terrain/base/landscape.tscn")
+const BattleWorld = preload("res://battle/battle_world.gd")
+const AttackInteraction = preload("res://battle/presentation/attack_interaction.gd")
+@export var show_attack_interaction := true
+@export var board: Resource = preload("res://battle/board/default_board.tres")
 var view: SubViewport
 var display: TextureRect
 var frame_size := Vector2(384, 216)
@@ -14,8 +17,10 @@ func _ready() -> void:
 	view.disable_3d = true
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(view)
-	if world_scene:
-		view.add_child(world_scene.instantiate())
+	var world := BattleWorld.new()
+	world.name = "BattleWorld"
+	world.state = board.duplicate(true)
+	view.add_child(world)
 	display = TextureRect.new()
 	display.name = "PixelDisplay"
 	display.texture = view.get_texture()
@@ -29,11 +34,16 @@ func _ready() -> void:
 		get_window().min_size = Vector2i(frame_size)
 	resized.connect(_fit)
 	_fit()
+	if show_attack_interaction:
+		var interaction := AttackInteraction.new()
+		interaction.name = "AttackInteraction"
+		interaction.host = self
+		add_child(interaction)
 
 func _measure_frame() -> Vector2:
 	if view.get_child_count() == 0:
 		return Vector2(384, 216)
-	var world := view.get_child(0)
+	var world := view.get_child(0).get_node("Ground")
 	for layer_name in ["LaserBoundaryRear", "LaserBoundaryFront", "ExteriorFlowers"]:
 		if not world.has_node(layer_name):
 			return Vector2(384, 216)
@@ -58,8 +68,17 @@ func _fit() -> void:
 	display.size = Vector2(view.size)*factor
 	display.position = ((size-display.size)*0.5).floor()
 
+func _process(_delta: float) -> void:
+	if not is_instance_valid(display) or view.get_child_count() == 0:
+		return
+	var factor := display.size.x / float(view.size.x)
+	var point := view.canvas_transform.affine_inverse() * ((get_local_mouse_position()-display.position)/factor)
+	view.get_child(0).hover_at(point)
+
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and view.get_child_count() > 0:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
 		var world := view.get_child(0)
-		if world.has_method("handle_key"):
-			world.handle_key(event.keycode)
+		world.play_ground_crack(world.deployment.hovered)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_S:
+		var world := view.get_child(0)
+		world.trigger_sand_dust(world.deployment.hovered)

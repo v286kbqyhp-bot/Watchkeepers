@@ -59,3 +59,8 @@
 
 本轮将此前下载的 8 项 / 12 文件迁至 `D:/GameArtLibrary/16days/weapons`，未新增模型下载，未接入游戏。来源与哈希见 [原件清单](../weapons/assets.json)。
 
+
+岩石候选（用户已有 Fab 素材）：[原花岗岩](records/granite-rock.md) 偏矮未采用；[直立整岩](records/upright-rock.md) 按人物等高或略高方向转换，待审阅。
+
+
+2026-11-29：战场试放 Ghibli/Anime Style Rocks Smart Material，Stylized Station / 原网格 PixelGrapher，CC BY 4.0；仅转四方向像素精灵，外观待验收。[来源、许可及修改记录](records/stylized-station-rock.md)。

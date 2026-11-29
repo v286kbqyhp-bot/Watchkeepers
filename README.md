@@ -10,7 +10,7 @@
 | [AGENTS.md](AGENTS.md) | 开发约定、测试命令与设计同步方式 |
 | [参赛要求与分工](docs/requirements.md) | 比赛交付及双端协作 |
 
-当前已实现营地配装、出征校验和经济试算。主场景为空入口。调数值可打开[经济配表](game/economy/prototype.tres)，在 Godot Inspector 中查看中文备注。
+**AI 开工先读 [项目结构](项目结构.md)。** 当前主入口是统一战场视觉展示；营地配装、出征校验和经济试算模块仍保留，尚未串成完整游戏。调数值可打开[经济配表](game/economy/prototype.tres)，在 Godot Inspector 中查看中文备注。
 
 柜台单独预览可打开 [counter_preview.tscn](game/shop/counter_preview.tscn) 后按 F6。当前展示补上独立背板的正面空柜，按原层组合、最近邻采样与整数倍率显示；[counter_normal_preview.tscn](game/shop/counter_normal_preview.tscn) 单独检查柜体法线的实时移动光效果。背板与法线效果待作者审阅。作者已选择 A 型带盖陈列盒并要求红绒凸起软包，单件原层、法线和 Godot 审阅入口见 [陈列盒样稿](docs/art/shop/display-box-v2/README.md)，尚未采用为正式商店资产。
 
@@ -18,7 +18,7 @@
 
 商店背景最新独立组合见 [原货架结构与同源木纹 v3](docs/art/shop/background-review-v3/README.md)。打开 [background_review.tscn](game/shop/background_review.tscn) 后按 F6：保留原货架与立柱，中层避让木柱；顶部天花板在最底层，吊灯、火苗、实时光影各自独立。前柜采用同源配色与木纹，背景下移消除缝隙，右侧预留交易按钮区。空格暂停、S 比较投影、1 查看底色、N 查看法线、0 恢复；整体效果待作者视觉确认。
 
-当前地形综合入口为 [terrain_scene.tscn](game/battle/terrain_scene.tscn)，在 Godot 打开后按 F6，包含连续地面、水、沙、原版动态草和持续燃烧，目前仅供视觉验证。水、沙、草、燃烧专项预览在 `tests/battle/{water,sand,grass,burning}/preview.tscn`，例如从仓库根运行 `godot --path game res://../tests/battle/water/preview.tscn`。历史 `water_study/preview.tscn` 等路径已迁移；目录与依赖约定见 [战斗目录说明](game/battle/README.md)。
+战场唯一入口为 [terrain_scene.tscn](game/battle/terrain_scene.tscn)，F5 与 F6 使用同一场景。水、沙、草、燃烧和绿色部署格由 [地图数据](game/battle/board/default_board.tres) 驱动。修改格子属性即可更换效果；不再创建专项 world/preview。当前地图仍为视觉验证布局，未接入角色部署及回合玩法。结构与扩展方式见 [项目结构](项目结构.md)，历史专项预览已转为不可运行文本归档。
 
 符文全套预览可打开 [catalog_preview.tscn](game/runes/catalog_preview.tscn) 后按 F6，显示锋锐、价值、逆转、烈焰、牵引五枚宝石符文。各枚的配色与刻印为本轮审阅方案，独立外观场景在 [game/runes/types/](game/runes/types/)。
 
@@ -40,3 +40,5 @@
 2026-11-29，按作者要求先保存并推送 Mac 工作区，再将 Windows 的 `codex/forest-laser-boundary` 目录整理合入 `main`。沿用新的地形／美术／显示／测试分层，保留 Mac 素材库、商店与符文记录，以及已删除旧森林运行样片的状态。大文件改用 Git LFS 同步。
 
 本次合并在 Mac / Godot 4.7.2 / Compatibility 下完成导入和主入口检查；出征、经济、纹章贴图、地形结构与八尺寸边界缩放检查均为零失败。综合预览的沙纹未达到 Windows 留存截图的显示效果；相关沙地 Shader 与 Windows 分支一致，差异原因待核查，未将本轮标为跨平台视觉验收通过。Windows 后续地图结构改动尚待推送后再次合入 `main`。
+
+2026-11-29，Codex 基于 main 58645ba，按作者要求将战场整理为单入口、统一格子数据与独立显示组件，移除地形继承链及重复预览，补充 AI 必读结构约定；保留 Mac 素材与缩放修复。

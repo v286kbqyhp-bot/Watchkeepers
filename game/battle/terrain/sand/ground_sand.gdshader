@@ -4,6 +4,7 @@ uniform sampler2D dirt_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D grass_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D stone_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D blend_breakup : filter_nearest, repeat_enable;
+uniform sampler2D pit_grass_regions : filter_nearest, repeat_disable;
 uniform sampler2D stone_regions : filter_nearest, repeat_disable;
 #include "res://battle/terrain/water/water_surface.gdshaderinc"
 uniform sampler2D sand_color : source_color, filter_linear_mipmap, repeat_enable;
@@ -84,6 +85,11 @@ void fragment(){
  float tone=texture(blend_breakup,uv*.31+vec2(.53,.7)).r;
  grass*=mix(vec3(.91,.95,.87),vec3(1.06,1.035,1.0),tone);
  vec3 terrain=mix(grass,dirt,soil_weight);
+ // 地洞保留其原地表种类；草底由同一地面材质绘制，洞层读取实际结果。
+ float grass_pit=texture(pit_grass_regions,(floor(cell+.5)+vec2(2.5))/12.).r;
+ vec2 grass_local=abs(fract(cell+.5)-.5);
+ float grass_blend=1.-smoothstep(.32,.50,max(grass_local.x,grass_local.y));
+ terrain=mix(terrain,grass,grass_pit*grass_blend);
  // 稀疏铺砖片区由布局图控制；接缝对齐逻辑格，残边被土草覆盖。
  float slab=texture(stone_regions,(floor(cell+.5)+vec2(2.5))/12.).r;
  vec2 local=fract(cell+.5);
