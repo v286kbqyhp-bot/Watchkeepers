@@ -4,3 +4,6 @@
 # 本地协作约定与 Fab 参考素材
 /AGENTS.md
 /local-assets/fab/
+
+# 完成双端同步后才使用的本地归档；当前 art-library/ 与 art-work/ 参与 Git 同步
+/local-assets/art-archive/
