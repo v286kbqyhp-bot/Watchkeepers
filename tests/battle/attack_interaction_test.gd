@@ -101,9 +101,3 @@ func run() -> void:
 	check(not ui.targeting,"Escape cancels targeting")
 	print("Attack interaction failures=",failures)
 	quit(failures)
-
-
-
-
-
-

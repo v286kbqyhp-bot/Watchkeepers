@@ -19,4 +19,3 @@ func _draw() -> void:
 	for quadrant in range(4):
 		var axis := Vector2.from_angle(PI * 0.25 + quadrant * PI * 0.5)
 		draw_line(axis * (10.0 + shift), axis * (23.0 + shift), red, STROKE, true)
-

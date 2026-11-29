@@ -54,4 +54,3 @@ func render() -> void:
 		await RenderingServer.frame_post_draw
 		viewport.get_texture().get_image().save_png(output+"/rock-%d.png" % i)
 	quit()
-

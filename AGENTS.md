@@ -90,4 +90,3 @@ godot --path game --script ../tests/crest_hover_test.gd
 武器选择范围UI验证：godot --path game --script ../tests/battle/weapon_targeting_test.gd，预期 Weapon targeting failures=0。
 
 行动反馈验证：godot --path game --script ../tests/battle/action_feedback_test.gd，预期 Action feedback failures=0。
-

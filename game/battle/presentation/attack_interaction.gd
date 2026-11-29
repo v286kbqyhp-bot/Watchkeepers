@@ -514,7 +514,3 @@ func _parameter_at_distance(lengths: PackedFloat32Array, distance: float) -> flo
 			var portion := (distance-lengths[i-1])/maxf(lengths[i]-lengths[i-1],.001)
 			return (i-1+portion)/float(lengths.size()-1)
 	return 1.
-
-
-
-
