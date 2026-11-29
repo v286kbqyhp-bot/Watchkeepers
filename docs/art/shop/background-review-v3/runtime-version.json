@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-29",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "committed": false,
+  "files": {
+    "game/shop/background_review/review.gd": "fae81558cbbb998408c8edef59219385190af16c88edb8e92101bcf95ffeb5a1",
+    "game/shop/background_review/surface.gdshader": "5d2d5c3de1f598b5c519db7934b119350734e1d217e12dfdc51d132f606dd96c",
+    "game/shop/background_review/flame.gdshader": "6d0c4b89506be83d36c4475c159e25756b995748a519216cb32508cfcd4c6ae8",
+    "game/shop/background_review/layout.json": "73746fe4c92c907a38e00ac0ce39943d90be4bc96ac644ca699227ea1836d2ff"
+  }
+}

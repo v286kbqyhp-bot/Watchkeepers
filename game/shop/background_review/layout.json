@@ -1,0 +1,1187 @@
+{
+  "native_size": [
+    640,
+    360
+  ],
+  "clear_color": "241b1a",
+  "layers": [
+    {
+      "key": "CeilingBackground",
+      "asset": "CeilingBackground",
+      "position": [
+        0,
+        0
+      ],
+      "role": 4
+    },
+    {
+      "key": "wall_shelf_00",
+      "asset": "Shelf_Arch",
+      "position": [
+        -40,
+        12
+      ],
+      "role": 1
+    },
+    {
+      "key": "wall_shelf_01",
+      "asset": "Shelf_Arch",
+      "position": [
+        104,
+        12
+      ],
+      "role": 1
+    },
+    {
+      "key": "wall_shelf_02",
+      "asset": "Shelf_Arch",
+      "position": [
+        248,
+        12
+      ],
+      "role": 1
+    },
+    {
+      "key": "wall_shelf_03",
+      "asset": "Shelf_Arch",
+      "position": [
+        392,
+        12
+      ],
+      "role": 1
+    },
+    {
+      "key": "wall_shelf_04",
+      "asset": "Shelf_Arch",
+      "position": [
+        536,
+        12
+      ],
+      "role": 1
+    },
+    {
+      "key": "stock_r0_c0_00_Bottle_1",
+      "asset": "Bottle_1",
+      "position": [
+        -26,
+        18
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r0_c0_01_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        -11,
+        33
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r0_c0_02_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        11,
+        26
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r0_c0_03_SmallBottles_1",
+      "asset": "SmallBottles_1",
+      "position": [
+        36,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r0_c0_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        77,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r0_c1_00_Vase_2",
+      "asset": "Vase_2",
+      "position": [
+        118,
+        28
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r0_c1_01_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        157,
+        22
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r0_c1_02_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        176,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r0_c1_03_Scroll_1",
+      "asset": "Scroll_1",
+      "position": [
+        191,
+        47
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r0_c1_04_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        228,
+        33
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r0_c2_00_Pouch_Large",
+      "asset": "Pouch_Large",
+      "position": [
+        262,
+        28
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r0_c2_01_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        303,
+        33
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r0_c2_02_Bottle_1",
+      "asset": "Bottle_1",
+      "position": [
+        325,
+        18
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r0_c2_03_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        340,
+        26
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r0_c2_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        365,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r0_c3_00_SmallBottles_1",
+      "asset": "SmallBottles_1",
+      "position": [
+        406,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r0_c3_01_Vase_4",
+      "asset": "Vase_4",
+      "position": [
+        447,
+        22
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r0_c3_02_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        474,
+        26
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r0_c3_03_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        499,
+        22
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r0_c3_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        518,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r0_c4_00_Cauldron",
+      "asset": "Cauldron",
+      "position": [
+        550,
+        20
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r0_c4_01_Candle_2",
+      "asset": "Candle_2",
+      "position": [
+        593,
+        27
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r0_c4_02_Bottle_1",
+      "asset": "Bottle_1",
+      "position": [
+        607,
+        18
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r0_c4_03_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        622,
+        33
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r0_c4_04_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        644,
+        26
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r0_c4_05_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        669,
+        30
+      ],
+      "role": 2,
+      "support_y": 56,
+      "row": 0,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r1_c0_00_SmallBottles_1",
+      "asset": "SmallBottles_1",
+      "position": [
+        -26,
+        96
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r1_c0_01_Vase_4",
+      "asset": "Vase_4",
+      "position": [
+        15,
+        88
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r1_c0_02_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        42,
+        92
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r1_c0_03_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        67,
+        88
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r1_c0_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        86,
+        96
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r1_c1_00_Cauldron",
+      "asset": "Cauldron",
+      "position": [
+        118,
+        86
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r1_c1_01_Candle_2",
+      "asset": "Candle_2",
+      "position": [
+        161,
+        93
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r1_c1_02_Bottle_1",
+      "asset": "Bottle_1",
+      "position": [
+        175,
+        84
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r1_c1_03_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        190,
+        99
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r1_c1_04_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        212,
+        92
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r1_c1_05_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        237,
+        96
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r1_c2_00_Bag",
+      "asset": "Bag",
+      "position": [
+        262,
+        82
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r1_c2_01_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        298,
+        92
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r1_c2_02_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        323,
+        99
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r1_c2_03_Chalice",
+      "asset": "Chalice",
+      "position": [
+        345,
+        90
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r1_c2_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        362,
+        96
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r1_c2_05_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        377,
+        88
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r1_c3_00_CandleStick_Triple",
+      "asset": "CandleStick_Triple",
+      "position": [
+        406,
+        81
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r1_c3_01_SmallBottles_1",
+      "asset": "SmallBottles_1",
+      "position": [
+        449,
+        96
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r1_c3_02_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        490,
+        99
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r1_c3_03_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        512,
+        92
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r1_c4_00_Pot_1",
+      "asset": "Pot_1",
+      "position": [
+        550,
+        106
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r1_c4_01_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        585,
+        88
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r1_c4_02_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        604,
+        92
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r1_c4_03_Rope_2",
+      "asset": "Rope_2",
+      "position": [
+        629,
+        115
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r1_c4_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        664,
+        96
+      ],
+      "role": 2,
+      "support_y": 122,
+      "row": 1,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r2_c0_00_CandleStick_Triple",
+      "asset": "CandleStick_Triple",
+      "position": [
+        -26,
+        150
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r2_c0_01_SmallBottles_1",
+      "asset": "SmallBottles_1",
+      "position": [
+        17,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r2_c0_02_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        58,
+        168
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r2_c0_03_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        80,
+        161
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 0,
+      "shelf_column": 0
+    },
+    {
+      "key": "stock_r2_c1_00_Pot_1",
+      "asset": "Pot_1",
+      "position": [
+        118,
+        175
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r2_c1_01_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        153,
+        157
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r2_c1_02_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        172,
+        161
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r2_c1_03_Rope_2",
+      "asset": "Rope_2",
+      "position": [
+        197,
+        184
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r2_c1_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        232,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 1,
+      "shelf_column": 1
+    },
+    {
+      "key": "stock_r2_c2_00_Scroll_2",
+      "asset": "Scroll_2",
+      "position": [
+        262,
+        180
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r2_c2_01_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        303,
+        161
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r2_c2_02_Bottle_1",
+      "asset": "Bottle_1",
+      "position": [
+        328,
+        153
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r2_c2_03_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        343,
+        168
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r2_c2_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        365,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_fill_075",
+      "asset": "SmallBottle",
+      "position": [
+        380,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 2,
+      "shelf_column": 2
+    },
+    {
+      "key": "stock_r2_c3_00_Bottle_1",
+      "asset": "Bottle_1",
+      "position": [
+        406,
+        153
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r2_c3_01_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        421,
+        168
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r2_c3_02_Potion_4",
+      "asset": "Potion_4",
+      "position": [
+        443,
+        161
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r2_c3_03_SmallBottles_1",
+      "asset": "SmallBottles_1",
+      "position": [
+        468,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r2_c3_04_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        509,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 3,
+      "shelf_column": 3
+    },
+    {
+      "key": "stock_r2_c4_00_Vase_2",
+      "asset": "Vase_2",
+      "position": [
+        550,
+        163
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r2_c4_01_Potion_2",
+      "asset": "Potion_2",
+      "position": [
+        589,
+        157
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r2_c4_02_SmallBottle",
+      "asset": "SmallBottle",
+      "position": [
+        608,
+        165
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r2_c4_03_Scroll_1",
+      "asset": "Scroll_1",
+      "position": [
+        623,
+        182
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "stock_r2_c4_04_Potion_1",
+      "asset": "Potion_1",
+      "position": [
+        660,
+        168
+      ],
+      "role": 2,
+      "support_y": 191,
+      "row": 2,
+      "column": 4,
+      "shelf_column": 4
+    },
+    {
+      "key": "hanging_chandelier_texture",
+      "asset": "Chandelier",
+      "position": [
+        230,
+        -18
+      ],
+      "role": 3
+    }
+  ],
+  "counter_position": [
+    -10,
+    164
+  ],
+  "flames": [
+    [
+      245,
+      32
+    ],
+    [
+      237,
+      37
+    ],
+    [
+      245,
+      44
+    ],
+    [
+      270,
+      50
+    ],
+    [
+      295,
+      48
+    ],
+    [
+      306,
+      36
+    ],
+    [
+      294,
+      29
+    ],
+    [
+      270,
+      27
+    ]
+  ],
+  "light_origin": [
+    270,
+    40
+  ],
+  "ui_reserved": [
+    {
+      "key": "BuySellReserved",
+      "rect": [
+        548,
+        208,
+        88,
+        60
+      ]
+    },
+    {
+      "key": "RefreshReserved",
+      "rect": [
+        548,
+        286,
+        88,
+        45
+      ]
+    },
+    {
+      "key": "SettingsReserved",
+      "rect": [
+        614,
+        4,
+        22,
+        22
+      ]
+    },
+    {
+      "key": "DustReserved",
+      "rect": [
+        480,
+        4,
+        126,
+        24
+      ]
+    }
+  ],
+  "right_button_strip": [
+    548,
+    200,
+    92,
+    160
+  ],
+  "shelf_source_geometry_changed": false,
+  "shelf_image_scale": [
+    1,
+    1
+  ],
+  "shelf_shift_y_from_v1": 10,
+  "ceiling_is_backmost": true,
+  "books_used": false,
+  "merchant_added": false,
+  "foreground_goods_added": false,
+  "visual_approval": false,
+  "shelf_shadow_rows": [
+    {
+      "support_y": 44,
+      "front_bottom_y": 54,
+      "receiver_height": 7
+    },
+    {
+      "support_y": 110,
+      "front_bottom_y": 120,
+      "receiver_height": 7
+    },
+    {
+      "support_y": 179,
+      "front_bottom_y": 189,
+      "receiver_height": 7
+    }
+  ]
+}

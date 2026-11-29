@@ -1,0 +1,144 @@
+{
+  "checked_date": "2026-11-29",
+  "failures": [],
+  "godot_version": "4.7.2-stable (official)",
+  "models": [
+    {
+      "error": 0,
+      "id": "Shelf_Simple",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Shelf_Arch",
+      "materials": 2,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 2,
+      "textures": 6
+    },
+    {
+      "error": 0,
+      "id": "Shelf_Small_Bottles",
+      "materials": 3,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 3,
+      "textures": 9
+    },
+    {
+      "error": 0,
+      "id": "Bottle_1",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "SmallBottle",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "SmallBottles_1",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Potion_1",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Potion_2",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Potion_4",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Pot_1",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Pot_1_Lid",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Vase_2",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Vase_4",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Scroll_1",
+      "materials": 2,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 4
+    },
+    {
+      "error": 0,
+      "id": "Scroll_2",
+      "materials": 2,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 4
+    },
+    {
+      "error": 0,
+      "id": "Anvil",
+      "materials": 1,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 1,
+      "textures": 3
+    },
+    {
+      "error": 0,
+      "id": "Anvil_Log",
+      "materials": 3,
+      "mesh_instances": 1,
+      "normal_mapped_materials": 3,
+      "textures": 9
+    }
+  ],
+  "scope": "Isolated raw glTF import check, no game integration or visual acceptance"
+}

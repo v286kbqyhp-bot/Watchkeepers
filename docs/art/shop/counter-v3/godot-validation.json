@@ -1,0 +1,22 @@
+{
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"max_channel_error": 0,
+	"reference_pixel_mismatches": 0,
+	"scales": [
+		2,
+		1
+	],
+	"sizes": [
+		[
+			1280,
+			720
+		],
+		[
+			960,
+			540
+		]
+	],
+	"sprite_layers": 12,
+	"visual_review": "pending_user_in_running_window"
+}

@@ -1,0 +1,119 @@
+{
+  "layers": [
+    {
+      "complete": "complete-parts/box_bottom.png",
+      "family": "wood",
+      "key": "box_bottom",
+      "layer": "parts/box_bottom.png",
+      "name": "盒身 · 底板",
+      "visible_layer_index": 0
+    },
+    {
+      "complete": "complete-parts/box_back.png",
+      "family": "wood",
+      "key": "box_back",
+      "layer": "parts/box_back.png",
+      "name": "盒壁 · 后壁",
+      "visible_layer_index": 1
+    },
+    {
+      "complete": "complete-parts/box_left.png",
+      "family": "wood",
+      "key": "box_left",
+      "layer": "parts/box_left.png",
+      "name": "盒壁 · 左壁",
+      "visible_layer_index": 2
+    },
+    {
+      "complete": "complete-parts/box_right.png",
+      "family": "wood",
+      "key": "box_right",
+      "layer": "parts/box_right.png",
+      "name": "盒壁 · 右壁",
+      "visible_layer_index": 3
+    },
+    {
+      "complete": "complete-parts/velvet_floor.png",
+      "family": "velvet",
+      "key": "velvet_floor",
+      "layer": "parts/velvet_floor.png",
+      "name": "红绒 · 底部软垫",
+      "visible_layer_index": 4
+    },
+    {
+      "complete": "complete-parts/velvet_left.png",
+      "family": "velvet",
+      "key": "velvet_left",
+      "layer": "parts/velvet_left.png",
+      "name": "红绒 · 左内壁",
+      "visible_layer_index": 5
+    },
+    {
+      "complete": "complete-parts/velvet_right.png",
+      "family": "velvet",
+      "key": "velvet_right",
+      "layer": "parts/velvet_right.png",
+      "name": "红绒 · 右内壁",
+      "visible_layer_index": 6
+    },
+    {
+      "complete": "complete-parts/box_front.png",
+      "family": "wood",
+      "key": "box_front",
+      "layer": "parts/box_front.png",
+      "name": "盒身 · 前壁与口沿",
+      "visible_layer_index": 7
+    },
+    {
+      "complete": "complete-parts/lid_wood.png",
+      "family": "wood",
+      "key": "lid_wood",
+      "layer": "parts/lid_wood.png",
+      "name": "盒盖 · 木框与厚度",
+      "visible_layer_index": 8
+    },
+    {
+      "complete": "complete-parts/lid_velvet.png",
+      "family": "velvet",
+      "key": "lid_velvet",
+      "layer": "parts/lid_velvet.png",
+      "name": "红绒 · 盒盖软垫",
+      "visible_layer_index": 9
+    },
+    {
+      "complete": "complete-parts/hinge_left.png",
+      "family": "brass",
+      "key": "hinge_left",
+      "layer": "parts/hinge_left.png",
+      "name": "连接件 · 左合页",
+      "visible_layer_index": -1
+    },
+    {
+      "complete": "complete-parts/hinge_right.png",
+      "family": "brass",
+      "key": "hinge_right",
+      "layer": "parts/hinge_right.png",
+      "name": "连接件 · 右合页",
+      "visible_layer_index": -1
+    }
+  ],
+  "lid_open_degrees": 100.0,
+  "lighting": "flat albedo only; no baked lighting, AO, cast shadows or gradients",
+  "mirror_pairs": {
+    "box_left": "box_right",
+    "box_right": "box_left",
+    "hinge_left": "hinge_right",
+    "hinge_right": "hinge_left",
+    "velvet_left": "velvet_right",
+    "velvet_right": "velvet_left"
+  },
+  "normal_maps": "pending_visual_approval",
+  "reference": "Sullivans Auctions, vintage inlaid jewellery box: open lid and red padded lining structure only",
+  "runtime_integration": "not_adopted",
+  "size": [
+    128,
+    80
+  ],
+  "status": "draft_rejected_by_user_work_paused",
+  "view": "front, weak perspective, bilateral symmetry"
+}

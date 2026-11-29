@@ -8,13 +8,11 @@ const ITEMS = [
 	["veteran", "老兵", "795047", "e7c48a", "b89167"],
 	["clear_eye", "清风", "598d7e", "edf1c6", "b2dfba"],
 	["vanguard", "先锋", "b25d36", "fff0bd", "e7ab5c"],
-	["ambush", "奇袭", "574364", "f2d6aa", "c78c9e"],
 	["hit_and_run", "游击", "417049", "f0e1ab", "a3c875"],
 	["phantom", "疾影", "61528b", "e7dcfa", "ad9ede"],
 	["turret", "重炮", "715443", "e7c995", "bd9670"],
 	["armor", "重甲", "405c75", "c4d9d7", "819fb6"],
 	["pulse_heal", "震荡", "297c7b", "e4efcb", "93d3b9"],
-	["claw", "狂猎", "943d3f", "f5d5a4", "e79b75"],
 	["ember_body", "熔岩", "713735", "f9b352", "f06a3e"],
 	["arrogance", "狂傲", "84476d", "f8d887", "d47b85"],
 	["mender", "抚慰", "5e8866", "f6e9c1", "b4d995"],
@@ -84,13 +82,6 @@ func symbol(key: String) -> Image:
 			poly([[13,25],[19,20],[19,25],[13,30]],accent)
 			poly([[35,25],[29,20],[29,25],[35,30]],accent)
 			box(21,31,6,2,accent)
-		"ambush":
-			poly([[25,11],[35,17],[37,29],[30,34],[18,34],[11,29],[13,17],[21,11]],accent)
-			poly([[18,18],[30,18],[32,26],[27,29],[20,29],[16,25]],Color("302333"))
-			box(19,22,3,2,ink)
-			box(27,22,3,2,ink)
-			poly([[30,14],[33,12],[32,25],[24,33],[21,30]],ink)
-			stroke([[20,28],[25,33]],accent)
 		"hit_and_run":
 			poly([[27,11],[33,11],[33,17],[23,27],[20,24]],ink)
 			stroke([[18,23],[25,30]],accent)
@@ -125,10 +116,6 @@ func symbol(key: String) -> Image:
 			poly([[24,40],[29,34],[19,34]],accent)
 			poly([[8,25],[14,20],[14,30]],accent)
 			poly([[40,25],[34,20],[34,30]],accent)
-		"claw":
-			poly([[18,11],[16,21],[13,29],[12,35],[18,30],[22,18]],ink)
-			poly([[26,10],[24,20],[21,29],[19,37],[25,31],[30,17]],ink)
-			poly([[34,13],[32,23],[29,30],[27,36],[33,31],[37,20]],ink)
 		"ember_body":
 			poly([[15,14],[27,11],[35,19],[34,31],[25,37],[14,32],[11,22]],Color("332d38"))
 			stroke([[22,13],[24,20],[20,25],[25,29],[23,35]],ink,2)
@@ -205,4 +192,4 @@ func run() -> void:
 		print("CREST_SAVED ",item[0])
 	var sheet = project_from_layers("全部纹章_静态初稿",sheet_layers,Vector2i(336,168))
 	assert(OpenSave.save_pxo_file(OUT+"全部纹章_静态初稿.pxo",false,sheet))
-	print("CREST_ALL_DONE 17")
+	print("CREST_ALL_DONE ",ITEMS.size())

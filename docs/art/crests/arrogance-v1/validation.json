@@ -1,0 +1,29 @@
+{
+  "visual_status": "awaiting author review",
+  "layer_ownership_audit": {
+    "crest": "arrogance",
+    "layers": [
+      "圆盘_晚霞底色",
+      "圆盘_高光阴影",
+      "背景_夕照天空_底色",
+      "背景_夕照天空_明暗",
+      "背景_火烧云_底色",
+      "背景_火烧云_明暗",
+      "太阳_直尖与波浪光芒_底色",
+      "太阳_直尖与波浪光芒_明暗",
+      "太阳_人面_底色",
+      "太阳_人面_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "64825b26c82aa3a5ac0cce6c881768b489d6d063d78bbe9a1bae93b2ec586e13"
+  },
+  "pxo_sha256": "64825b26c82aa3a5ac0cce6c881768b489d6d063d78bbe9a1bae93b2ec586e13",
+  "solid_alpha_only": true,
+  "contact_sheet_review": "2026-11-29: reviewed all 10 layers and final composite; sky bands separated from cloud shapes; bottom pixels belong only to rim."
+}

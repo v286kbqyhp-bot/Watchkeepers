@@ -1,0 +1,6 @@
+Shader code: CC0 1.0 Universal.
+Author: Loop_Box
+Source: https://godotshaders.com/shader/2d-fire-2/
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Verified: 2026-11-29
+The author page explicitly places shader code and code snippets under CC0. Images, videos and depicted assets are excluded and were not downloaded or used.

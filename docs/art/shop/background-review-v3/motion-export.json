@@ -1,0 +1,6 @@
+{
+  "failures": [],
+  "frames": 24,
+  "software": "Pixelorama native GIF exporter",
+  "source": "actual Godot frame captures, not game asset textures"
+}

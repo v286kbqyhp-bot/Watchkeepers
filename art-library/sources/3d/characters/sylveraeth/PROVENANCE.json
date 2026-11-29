@@ -1,0 +1,47 @@
+{
+  "id": "sylveraeth",
+  "name": "SYLVERAETH // The Autumn Soulkeeper",
+  "author": "6",
+  "author_url": "https://sketchfab.com/Atahan3D",
+  "source_url": "https://sketchfab.com/3d-models/sylveraeth-the-autumn-soulkeeper-a5c21d098a46468381c8218df3e18ca8",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "checked_date": "2026-11-29",
+  "ai_source": "yes",
+  "visual_status": "approved_candidate",
+  "technical_status": "not_ready",
+  "adoption_status": "not_integrated",
+  "download_status": "complete",
+  "files": [
+    {
+      "path": "art-library/sources/3d/characters/sylveraeth/original/source/SYLVERAETH  The Autumn Soulkeeper.glb",
+      "bytes": 84444564,
+      "sha256": "717548b1a91947df04f25538417c6e46c0ae142c9078050ae2a39df216feb937"
+    },
+    {
+      "path": "art-library/sources/3d/characters/sylveraeth/original/textures/gltf_embedded_0.jpeg",
+      "bytes": 17439144,
+      "sha256": "b134a46645f90fae23af7ac2616379a942590494a5ff9e513a5a6a82ad6f15fe"
+    },
+    {
+      "path": "art-library/sources/3d/characters/sylveraeth/original/textures/gltf_embedded_1@channels=B.jpeg",
+      "bytes": 1336414,
+      "sha256": "01e6b5d485de103f88d46194b2d70fb5ffa1b4b4be276943f0d0cb1fa0da49e9"
+    },
+    {
+      "path": "art-library/sources/3d/characters/sylveraeth/original/textures/gltf_embedded_1@channels=G.jpeg",
+      "bytes": 1529508,
+      "sha256": "cc14926427dbc430f3d4f03a852683d6fea05fb118923decc6ceb79abe8ac1c0"
+    },
+    {
+      "path": "art-library/sources/3d/characters/sylveraeth/original/textures/gltf_embedded_2.jpeg",
+      "bytes": 14124648,
+      "sha256": "fbe1be8d8a6550e15507c5ab771b46d6a3fc34b596849eb468b3e51e74d6368c"
+    },
+    {
+      "path": "art-library/sources/3d/characters/sylveraeth/sylveraeth-the-autumn-soulkeeper.zip",
+      "bytes": 118875044,
+      "sha256": "f6f2eaa2e3ff25621a2ea0f94a82d9d4c79b76109a35cc05dca43bdaee9a0c4c"
+    }
+  ]
+}

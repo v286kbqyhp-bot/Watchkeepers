@@ -1,0 +1,39 @@
+{
+  "counter_source_masks_preserved": true,
+  "date": "2026-11-29",
+  "documents": [
+    {
+      "composite_matches_png": true,
+      "file": "counter-pigment.pxo",
+      "layers": 14,
+      "layers_read_back_by_name": 14
+    },
+    {
+      "composite_matches_png": true,
+      "file": "counter-normal.pxo",
+      "layers": 14,
+      "layers_read_back_by_name": 14
+    },
+    {
+      "composite_matches_png": true,
+      "file": "background-pigment.pxo",
+      "layers": 84,
+      "layers_read_back_by_name": 84
+    },
+    {
+      "composite_matches_png": true,
+      "file": "background-normal.pxo",
+      "layers": 84,
+      "layers_read_back_by_name": 84
+    },
+    {
+      "composite_matches_png": true,
+      "file": "wood-source-patches.pxo",
+      "layers": 2,
+      "layers_read_back_by_name": 2
+    }
+  ],
+  "failures": [],
+  "lighting_baked_into_originals": false,
+  "software": "Pixelorama 1.2.4 native runtime"
+}

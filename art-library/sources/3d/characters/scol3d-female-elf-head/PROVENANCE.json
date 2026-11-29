@@ -1,0 +1,47 @@
+{
+  "id": "scol3d-female-elf-head",
+  "name": "Female Elf Head",
+  "author": "Scol3D",
+  "author_url": "https://sketchfab.com/seancollett88",
+  "source_url": "https://sketchfab.com/3d-models/female-elf-head-ff52160ba5184ea5968715c01c64d0f8",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "checked_date": "2026-11-29",
+  "ai_source": "unknown",
+  "visual_status": "approved_candidate",
+  "technical_status": "not_ready",
+  "adoption_status": "not_integrated",
+  "download_status": "complete",
+  "files": [
+    {
+      "path": "art-library/sources/3d/characters/scol3d-female-elf-head/female-elf-head.zip",
+      "bytes": 3234377,
+      "sha256": "82d17810cc659ea7c3712cedc70b2a220cfba2bed8dcc1f6a163b34080565cc6"
+    },
+    {
+      "path": "art-library/sources/3d/characters/scol3d-female-elf-head/original/source/Export_Head.fbx",
+      "bytes": 1071356,
+      "sha256": "6d5ac3141204208398d273612861c3a5c60393926131845db88bd4555e13a91e"
+    },
+    {
+      "path": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/EyeBrow.png",
+      "bytes": 364173,
+      "sha256": "d90a8d03f140d5fc28180e76bbdba2aaa264718ae292d69311a29252f7fc16e5"
+    },
+    {
+      "path": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/Eyes.jpg",
+      "bytes": 52925,
+      "sha256": "2a7d61c3dfd0b3d52ce98d9c4b96e29d1c6450648624209036622854d0a8b036"
+    },
+    {
+      "path": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/Face.jpg",
+      "bytes": 817510,
+      "sha256": "9f578276b1532bc3d801878c87869f3046ed310020d597e06cf765cbc3bc80d6"
+    },
+    {
+      "path": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/Hair.jpg",
+      "bytes": 927825,
+      "sha256": "80fddfe06453cf996e507ad685977d87098e1cd29bd75092751bffd3ced9d560"
+    }
+  ]
+}

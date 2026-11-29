@@ -1,0 +1,51 @@
+Source: https://opengameart.org/content/fantasy-props-megakit
+Retrieved: 2026-11-29
+
+Author:
+quaternius
+Tuesday, June 3, 2025 - 09:02
+Support quaternius on Patreon
+Art Type:
+3D Art
+Tags:
+Fantasy
+props
+medieval
+weapons
+market
+stylized
+sword
+axe
+furniture
+License(s):
+CC0
+Collections:
+3D Assets (CC0)
+All CC0 - Uploader: quaternius
+CC0 3D environments
+CC0 3d stuff
+fantasy
+Fishing Game
+Truly Truly Public Domain
+Favorites:
+18
+Preview:
+The
+Fantasy Props MEGAKIT
+is a pack of over 200 medieval props, ranging from weapons and tools to vegetables, potions, market stalls, chests, furniture, and more. Each model was carefully crafted using as few textures as possible for optimization (all 200 models use just 4 texture sets), and meshes with low poly counts. In the Source and Pro versions, models also include custom simple collisions and worn texture variants, effectively doubling the number of models.
+This here is the
+Standard
+version which includes 94 of those models. The complete Source version with the 200+ models and projects with everything already implemented in Unity (URP), Unreal and Godot. can be acquired on my website.
+https://quaternius.com/packs/fantasypropsmegakit.html
+You can also watch the trailer here
+https://youtu.be/Mnzrb98OQ7c?si=CIMiBjGNZUmJ-pGk
+File(s):
+fantasy_props_megakitstandard.zip
+73.7 Mb
+[
+658
+download(s)]
+Log in
+or
+register
+to post comments

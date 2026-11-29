@@ -1,0 +1,11 @@
+{
+  "author": "Loop_Box",
+  "title": "2D Fire",
+  "url": "https://godotshaders.com/shader/2d-fire-2/",
+  "verified_date": "2026-11-29",
+  "license": "CC0-1.0",
+  "code_sha256": "68c68d140569fce66e43c2a18b7babf72047f44d96a668f9ee0927c94b4bc495",
+  "used_portion": "Noise scrolling, sine-wave lateral UV displacement tapered toward the wick.",
+  "images_or_video_used": false,
+  "adaptation": "Analytic candle silhouette and 3-color pixel bands retain existing wick positions; runtime NoiseTexture2D and light intensity are driven by Godot FastNoiseLite."
+}

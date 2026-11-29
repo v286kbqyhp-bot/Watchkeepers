@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://runes/rune_visual.gd" id="1"]
+
+[node name="rune_value" type="Node3D"]
+script = ExtResource("1")
+rune_id = "rune_value"
+display_name = "价值"
+glow_color = Color(1.0, 0.66, 0.18, 1)
+glyph_cell = Vector2i(3, 1)

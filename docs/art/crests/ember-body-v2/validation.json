@@ -1,0 +1,44 @@
+{
+  "visual_status": "awaiting author review",
+  "layer_ownership_audit": {
+    "crest": "ember_body",
+    "layers": [
+      "圆盘_暗红底色",
+      "圆盘_高光阴影",
+      "背景_喷发烟云_底色",
+      "背景_喷发烟云_明暗",
+      "背景_火山岩体_底色",
+      "背景_火山岩体_明暗",
+      "背景_喷流与熔岩河_底色",
+      "背景_喷流与熔岩河_明暗",
+      "背景_喷发飞溅",
+      "心室_岩壳_底色",
+      "心室_岩壳_明暗",
+      "血管_主动脉与管口岩壳_底色",
+      "血管_主动脉与管口岩壳_明暗",
+      "熔岩_裂缝与管口_底色",
+      "熔岩_裂缝与管口_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "07c3c22fbccbed1485648d5f1afe19faf4ca2627228fac2fcde0817750d08dc4"
+  },
+  "pxo_sha256": "07c3c22fbccbed1485648d5f1afe19faf4ca2627228fac2fcde0817750d08dc4",
+  "original_layers_preserved": [
+    "圆盘_暗红底色",
+    "圆盘_高光阴影",
+    "心室_岩壳_底色",
+    "心室_岩壳_明暗",
+    "血管_主动脉与管口岩壳_底色",
+    "血管_主动脉与管口岩壳_明暗",
+    "熔岩_裂缝与管口_底色",
+    "熔岩_裂缝与管口_明暗"
+  ],
+  "all_original_cel_bytes_unchanged": true,
+  "contact_sheet_review": "2026-11-29: all 15 layers visually reviewed; smoke, volcano, lava and ejecta separate; original rim and heart preserved."
+}

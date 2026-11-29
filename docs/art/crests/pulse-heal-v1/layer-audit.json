@@ -1,0 +1,25 @@
+[
+  {
+    "crest": "pulse_heal",
+    "layers": [
+      "圆盘_墨绿底色",
+      "圆盘_高光阴影",
+      "光球_球面_底色",
+      "光球_球面_明暗",
+      "气流_外围弧线_底色",
+      "气流_外围弧线_明暗",
+      "人物_施法者与飘发_底色",
+      "人物_施法者与飘发_明暗",
+      "法杖_杖身与光芒_底色",
+      "法杖_杖身与光芒_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "02f0d756616295c029664d12e31e2b44e36ffeb2f0809dd703b4dda56e6b5dd0"
+  }
+]

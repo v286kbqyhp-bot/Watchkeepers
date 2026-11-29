@@ -1,0 +1,39 @@
+{
+  "bytes": 9901232,
+  "sha256": "72c5ab64b712adeaba64df00b2fb853118249f7b01a8084d36663e246dead3a3",
+  "meshes": 5,
+  "materials": 4,
+  "embedded_images": 9,
+  "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_transmission"
+  ],
+  "user_transforms_preserved": true,
+  "gem_material": {
+    "doubleSided": true,
+    "emissiveFactor": [
+      0.1559999907910825,
+      0.045499998524785035,
+      0.62399996316433
+    ],
+    "extensions": {
+      "KHR_materials_clearcoat": {
+        "clearcoatFactor": 0.44999998807907104
+      },
+      "KHR_materials_transmission": {
+        "transmissionFactor": 0.6499999761581421
+      }
+    },
+    "name": "Gem | polished violet transmission and emission",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.1599999964237213,
+        0.03500000014901161,
+        0.5199999809265137,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.11999999731779099
+    }
+  }
+}

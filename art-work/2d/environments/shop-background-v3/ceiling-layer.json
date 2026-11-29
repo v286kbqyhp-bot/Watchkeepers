@@ -1,0 +1,11 @@
+{
+  "opaque_crop": [
+    0,
+    3,
+    170,
+    58
+  ],
+  "placement": "backmost 640x200 ceiling background, tiled at native pixel scale",
+  "source": "Stall_Empty original roof at unchanged geometry and UV scale",
+  "source_pixels_resized": false
+}

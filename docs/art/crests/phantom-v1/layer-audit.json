@@ -1,0 +1,23 @@
+[
+  {
+    "crest": "phantom",
+    "layers": [
+      "圆盘_深蓝底色",
+      "圆盘_高光阴影",
+      "背景_速度斜纹_底色",
+      "背景_速度斜纹_明暗",
+      "尾气_卷云与气流_底色",
+      "尾气_卷云与气流_明暗",
+      "皮靴_鞋面靴筒绑带_底色",
+      "皮靴_鞋面靴筒绑带_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "cda9e48a7da08b37734ddaf37eb70be1a1f0043114fb7bb95ac23d37674fdd5a"
+  }
+]

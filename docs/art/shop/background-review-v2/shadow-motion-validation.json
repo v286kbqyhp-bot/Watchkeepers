@@ -1,0 +1,12 @@
+{
+  "all_shadow_changes": 140870,
+  "all_shadow_time_response_pixels": 63779,
+  "ceiling_shadow_changes": 0,
+  "ceiling_shadow_time_response_pixels": 0,
+  "background_shadow_changes": 51325,
+  "background_shadow_time_response_pixels": 32772,
+  "foreground_shadow_changes": 39759,
+  "foreground_shadow_time_response_pixels": 19872,
+  "frozen_shadow_repeat_difference": 0,
+  "first_capture_vs_warmed_difference": 0
+}

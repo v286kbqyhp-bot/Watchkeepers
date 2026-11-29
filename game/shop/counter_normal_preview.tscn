@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://shop/counter_normal_preview.gd" id="1"]
+[ext_resource type="PackedScene" path="res://shop/counter.tscn" id="2"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_light"]
+gradient = SubResource("Gradient_light")
+width = 1024
+height = 1024
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[node name="CounterNormalPreview" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Counter" parent="." instance=ExtResource("2")]
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.45, 0.45, 0.45, 1)
+
+[node name="MovingLight" type="PointLight2D" parent="."]
+position = Vector2(400, 160)
+energy = 0.65
+texture = SubResource("GradientTexture_light")
+texture_scale = 2.5
+height = 360.0

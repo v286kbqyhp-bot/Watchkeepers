@@ -1,0 +1,28 @@
+[
+  {
+    "crest": "armor",
+    "layers": [
+      "圆盘_暗红底色",
+      "圆盘_高光阴影",
+      "背景_暗红斜纹_底色",
+      "装甲_内衬与腰侧_底色",
+      "装甲_内衬与腰侧_明暗",
+      "装甲_三段腹甲_底色",
+      "装甲_三段腹甲_明暗",
+      "装甲_胸甲_底色",
+      "装甲_胸甲_明暗",
+      "装甲_双肩甲_底色",
+      "装甲_双肩甲_明暗",
+      "装甲_领口_底色",
+      "装甲_领口_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "6128b462cd65db72b11c294a8998331395943ef002b7743c6c74c6af04f414fa"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "visual_status": "awaiting author review",
+  "layer_ownership_audit": {
+    "crest": "turret",
+    "layers": [
+      "圆盘_浅蓝底色",
+      "圆盘_高光阴影",
+      "背景_残墙_底色",
+      "背景_残墙_明暗",
+      "人物_衣领_底色",
+      "人物_衣领_明暗",
+      "人物_头部与表情_底色",
+      "人物_头部与表情_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "26b3322a5d2975ff6c1a6bac63e77f466ed7962b7469586d1f3793812d132f46"
+  },
+  "pxo_sha256": "26b3322a5d2975ff6c1a6bac63e77f466ed7962b7469586d1f3793812d132f46"
+}

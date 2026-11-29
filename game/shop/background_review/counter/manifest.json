@@ -1,0 +1,187 @@
+{
+  "cabinet_relative_height": 2.17,
+  "camera": "(0.0, -24.0, 2.65)",
+  "columns": 4.0,
+  "game_asset_adoption": false,
+  "height_gain": 0.4,
+  "layers": [
+    {
+      "complete": "complete-parts/base.png",
+      "complete_normal": "complete-normals/base_normal.png",
+      "key": "base",
+      "layer": "parts/base.png",
+      "name": "底座 · 整块承托与前沿",
+      "normal": "normals/base_normal.png",
+      "visible_layer_index": 0.0
+    },
+    {
+      "complete": "complete-parts/lower_floor.png",
+      "complete_normal": "complete-normals/lower_floor_normal.png",
+      "key": "lower_floor",
+      "layer": "parts/lower_floor.png",
+      "name": "下层底板 · 有深度的水平板",
+      "normal": "normals/lower_floor_normal.png",
+      "visible_layer_index": 1.0
+    },
+    {
+      "complete": "complete-parts/left_side.png",
+      "complete_normal": "complete-normals/left_side_normal.png",
+      "key": "left_side",
+      "layer": "parts/left_side.png",
+      "name": "左侧板 · 完整厚板",
+      "normal": "normals/left_side_normal.png",
+      "visible_layer_index": 2.0
+    },
+    {
+      "complete": "complete-parts/divider_1.png",
+      "complete_normal": "complete-normals/divider_1_normal.png",
+      "key": "divider_1",
+      "layer": "parts/divider_1.png",
+      "name": "纵向隔板 · 1",
+      "normal": "normals/divider_1_normal.png",
+      "visible_layer_index": 3.0
+    },
+    {
+      "complete": "complete-parts/divider_2.png",
+      "complete_normal": "complete-normals/divider_2_normal.png",
+      "key": "divider_2",
+      "layer": "parts/divider_2.png",
+      "name": "纵向隔板 · 2",
+      "normal": "normals/divider_2_normal.png",
+      "visible_layer_index": 4.0
+    },
+    {
+      "complete": "complete-parts/divider_3.png",
+      "complete_normal": "complete-normals/divider_3_normal.png",
+      "key": "divider_3",
+      "layer": "parts/divider_3.png",
+      "name": "纵向隔板 · 3",
+      "normal": "normals/divider_3_normal.png",
+      "visible_layer_index": 5.0
+    },
+    {
+      "complete": "complete-parts/right_side.png",
+      "complete_normal": "complete-normals/right_side_normal.png",
+      "key": "right_side",
+      "layer": "parts/right_side.png",
+      "name": "右侧板 · 有厚度的端板",
+      "normal": "normals/right_side_normal.png",
+      "visible_layer_index": 6.0
+    },
+    {
+      "complete": "complete-parts/middle_shelf.png",
+      "complete_normal": "complete-normals/middle_shelf_normal.png",
+      "key": "middle_shelf",
+      "layer": "parts/middle_shelf.png",
+      "name": "中层板 · 前后贯通的板面",
+      "normal": "normals/middle_shelf_normal.png",
+      "visible_layer_index": 7.0
+    },
+    {
+      "complete": "complete-parts/back_support.png",
+      "complete_normal": "complete-normals/back_support_normal.png",
+      "key": "back_support",
+      "layer": "parts/back_support.png",
+      "name": "后横档 · 背板支撑",
+      "normal": "normals/back_support_normal.png",
+      "visible_layer_index": -1.0
+    },
+    {
+      "complete": "complete-parts/back_panel.png",
+      "complete_normal": "complete-normals/back_panel_normal.png",
+      "key": "back_panel",
+      "layer": "parts/back_panel.png",
+      "name": "背板 · 整面封闭木板",
+      "normal": "normals/back_panel_normal.png",
+      "visible_layer_index": 8.0
+    },
+    {
+      "complete": "complete-parts/front_beam.png",
+      "complete_normal": "complete-normals/front_beam_normal.png",
+      "key": "front_beam",
+      "layer": "parts/front_beam.png",
+      "name": "台面下横梁 · 木材厚度",
+      "normal": "normals/front_beam_normal.png",
+      "visible_layer_index": 9.0
+    },
+    {
+      "complete": "complete-parts/left_end_frame.png",
+      "complete_normal": "complete-normals/left_end_frame_normal.png",
+      "key": "left_end_frame",
+      "layer": "parts/left_end_frame.png",
+      "name": "左侧框 · 榫接边框",
+      "normal": "normals/left_end_frame_normal.png",
+      "visible_layer_index": 10.0
+    },
+    {
+      "complete": "complete-parts/right_end_frame.png",
+      "complete_normal": "complete-normals/right_end_frame_normal.png",
+      "key": "right_end_frame",
+      "layer": "parts/right_end_frame.png",
+      "name": "右侧框 · 榫接边框",
+      "normal": "normals/right_end_frame_normal.png",
+      "visible_layer_index": 11.0
+    },
+    {
+      "complete": "complete-parts/tabletop.png",
+      "complete_normal": "complete-normals/tabletop_normal.png",
+      "key": "tabletop",
+      "layer": "parts/tabletop.png",
+      "name": "台面 · 整块厚木板",
+      "normal": "normals/tabletop_normal.png",
+      "visible_layer_index": 12.0
+    },
+    {
+      "complete": "complete-parts/top_rim.png",
+      "complete_normal": "complete-normals/top_rim_normal.png",
+      "key": "top_rim",
+      "layer": "parts/top_rim.png",
+      "name": "台面收边 · 下沿木线",
+      "normal": "normals/top_rim_normal.png",
+      "visible_layer_index": 13.0
+    }
+  ],
+  "lighting": "material pigment only; no painted outlines, AO or highlights; all illumination is runtime",
+  "material_adaptation": {
+    "geometry_alpha_unchanged": true,
+    "grain_normal_strength": 0.35,
+    "horizontal_crop": [
+      16,
+      46,
+      126,
+      5
+    ],
+    "lighting_baked": false,
+    "source": "original-scale Shelf_Arch same pigment pixels",
+    "vertical_crop": [
+      98,
+      124,
+      48,
+      50
+    ]
+  },
+  "mirror_pairs": {
+    "divider_1": "divider_3",
+    "divider_3": "divider_1",
+    "left_end_frame": "right_end_frame",
+    "left_side": "right_side",
+    "right_end_frame": "left_end_frame",
+    "right_side": "left_side"
+  },
+  "normal_format": "OpenGL +X +Y +Z, camera-space surface normals, geometry-derived; not generated from albedo brightness",
+  "normal_transparency": "exactly matches each albedo layer",
+  "previous_source": "counter-v6",
+  "rear_structure": "closed independent back panel",
+  "rear_width_ratio": 0.941404544558001,
+  "revision_scope": "Low contrast board-direction texture only; original cabinet geometry and normals preserved",
+  "rows": 2.0,
+  "size": [
+    560.0,
+    224.0
+  ],
+  "status": "author_approved_visual_baseline",
+  "target": "(0.0, 0.75, 1.12)",
+  "view": "front, horizontal rails, reduced perspective, bilateral symmetry",
+  "visual_approval_date": "2026-11-29",
+  "visual_approval_record": "../counter-material-review-v3/approval.json"
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-29",
+  "documents": [
+    {
+      "composite_and_png_match": true,
+      "file": "background-pigment.pxo",
+      "layers": 88,
+      "layers_read_back_by_name": 88,
+      "originals_are_unlit": true
+    },
+    {
+      "composite_and_png_match": true,
+      "file": "background-normal.pxo",
+      "layers": 88,
+      "layers_read_back_by_name": 88,
+      "originals_are_unlit": true
+    },
+    {
+      "composite_and_png_match": true,
+      "file": "sprite-library-pigment.pxo",
+      "layers": 25,
+      "layers_read_back_by_name": 25,
+      "originals_are_unlit": true
+    },
+    {
+      "composite_and_png_match": true,
+      "file": "sprite-library-normal.pxo",
+      "layers": 25,
+      "layers_read_back_by_name": 25,
+      "originals_are_unlit": true
+    }
+  ],
+  "failures": [],
+  "gif_is_runtime_review_recording": true,
+  "lighting_baked_into_originals": false,
+  "software": "Pixelorama 1.2.4 native project runtime"
+}

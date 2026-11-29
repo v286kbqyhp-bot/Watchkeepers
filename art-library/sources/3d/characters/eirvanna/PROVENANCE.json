@@ -1,0 +1,47 @@
+{
+  "id": "eirvanna",
+  "name": "EIRVANNA // The Ivory Frost Oracle",
+  "author": "6",
+  "author_url": "https://sketchfab.com/Atahan3D",
+  "source_url": "https://sketchfab.com/3d-models/eirvanna-the-ivory-frost-oracle-8956fbef43bf4db9a9cae95987bab55b",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "checked_date": "2026-11-29",
+  "ai_source": "yes",
+  "visual_status": "approved_candidate",
+  "technical_status": "not_ready",
+  "adoption_status": "not_integrated",
+  "download_status": "complete",
+  "files": [
+    {
+      "path": "art-library/sources/3d/characters/eirvanna/eirvanna-the-ivory-frost-oracle.zip",
+      "bytes": 103944371,
+      "sha256": "36e70b84d901ada368b707bf23e7a981fbdd5a33c7d905932e011dda29e7fc96"
+    },
+    {
+      "path": "art-library/sources/3d/characters/eirvanna/original/source/EIRVANNA  The Ivory Frost Oracle.glb",
+      "bytes": 76833800,
+      "sha256": "90e25ceada9b76a247539cc340943f2e2feef2935121767db628f056cdc397f1"
+    },
+    {
+      "path": "art-library/sources/3d/characters/eirvanna/original/textures/gltf_embedded_0.jpeg",
+      "bytes": 13162773,
+      "sha256": "07576a54d84b5d576d3a4dc8d7e40b4c8335f2e48ce841ecd8a7bccc062d6cae"
+    },
+    {
+      "path": "art-library/sources/3d/characters/eirvanna/original/textures/gltf_embedded_1@channels=B.jpeg",
+      "bytes": 1058077,
+      "sha256": "9efc037270e99e18ae65734d446ff1104d6ec430387172efd82cb377a95a2d94"
+    },
+    {
+      "path": "art-library/sources/3d/characters/eirvanna/original/textures/gltf_embedded_1@channels=G.jpeg",
+      "bytes": 1342013,
+      "sha256": "8adf1b4b39a507fa715397ebfedb8839bb2bf1e511438284db223887c4a0be89"
+    },
+    {
+      "path": "art-library/sources/3d/characters/eirvanna/original/textures/gltf_embedded_2.jpeg",
+      "bytes": 11546944,
+      "sha256": "05d51c57c4492c2a7e48960ff1f04ab2342092a25e0594d9ad0db301ec8fd3b8"
+    }
+  ]
+}

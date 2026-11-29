@@ -1,0 +1,130 @@
+{
+  "blender": "5.3.0",
+  "source": "Export_Head.fbx",
+  "objects": [
+    {
+      "name": "EyeHair",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.1091608926653862,
+        0.03644240275025368,
+        0.03225208446383476
+      ],
+      "modifiers": [],
+      "vertices": 570,
+      "polygons": 888,
+      "triangles": 888,
+      "uv_layers": [
+        "UVMap",
+        "UVMap.001",
+        "UVMap.002"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "EyeBrowLashses"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Eyes",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.08892224729061127,
+        0.03328165039420128,
+        0.020145758986473083
+      ],
+      "modifiers": [],
+      "vertices": 458,
+      "polygons": 864,
+      "triangles": 864,
+      "uv_layers": [
+        "UVMap",
+        "UVMap.001"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Eyes"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Face",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.2168143391609192,
+        0.2656690180301666,
+        0.19388878345489502
+      ],
+      "modifiers": [],
+      "vertices": 5565,
+      "polygons": 10826,
+      "triangles": 10826,
+      "uv_layers": [
+        "UVMap.002"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Face"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Hair",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.13914531469345093,
+        0.17586053907871246,
+        0.2569223642349243
+      ],
+      "modifiers": [],
+      "vertices": 6062,
+      "polygons": 11864,
+      "triangles": 11864,
+      "uv_layers": [
+        "UVMap.002"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Hair"
+      ],
+      "shape_keys": []
+    }
+  ],
+  "actions": [],
+  "images": [
+    {
+      "name": "Eyes",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Eyes.png",
+      "external_exists": false
+    },
+    {
+      "name": "FullBake",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Face.jpg",
+      "external_exists": false
+    },
+    {
+      "name": "Hair",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Hair.jpg",
+      "external_exists": false
+    }
+  ]
+}

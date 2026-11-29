@@ -1,0 +1,136 @@
+{
+	"author_date": "2026-11-29",
+	"floor_padding_rise": 0.065,
+	"game_asset_adoption": false,
+	"layers": [
+		{
+			"complete": "complete-parts/body_bottom.png",
+			"complete_normal": "complete-normals/body_bottom_normal.png",
+			"key": "body_bottom",
+			"layer": "parts/body_bottom.png",
+			"name": "盒身 · 底板",
+			"normal": "normals/body_bottom_normal.png",
+			"visible_layer_index": 0
+		},
+		{
+			"complete": "complete-parts/body_back.png",
+			"complete_normal": "complete-normals/body_back_normal.png",
+			"key": "body_back",
+			"layer": "parts/body_back.png",
+			"name": "盒壁 · 后壁",
+			"normal": "normals/body_back_normal.png",
+			"visible_layer_index": 1
+		},
+		{
+			"complete": "complete-parts/body_left.png",
+			"complete_normal": "complete-normals/body_left_normal.png",
+			"key": "body_left",
+			"layer": "parts/body_left.png",
+			"name": "盒壁 · 左壁",
+			"normal": "normals/body_left_normal.png",
+			"visible_layer_index": 2
+		},
+		{
+			"complete": "complete-parts/body_right.png",
+			"complete_normal": "complete-normals/body_right_normal.png",
+			"key": "body_right",
+			"layer": "parts/body_right.png",
+			"name": "盒壁 · 右壁",
+			"normal": "normals/body_right_normal.png",
+			"visible_layer_index": 3
+		},
+		{
+			"complete": "complete-parts/floor_pad.png",
+			"complete_normal": "complete-normals/floor_pad_normal.png",
+			"key": "floor_pad",
+			"layer": "parts/floor_pad.png",
+			"name": "红绒软包 · 盒底",
+			"normal": "normals/floor_pad_normal.png",
+			"visible_layer_index": 4
+		},
+		{
+			"complete": "complete-parts/body_front.png",
+			"complete_normal": "complete-normals/body_front_normal.png",
+			"key": "body_front",
+			"layer": "parts/body_front.png",
+			"name": "盒身 · 前壁与口沿",
+			"normal": "normals/body_front_normal.png",
+			"visible_layer_index": 5
+		},
+		{
+			"complete": "complete-parts/lid_wood.png",
+			"complete_normal": "complete-normals/lid_wood_normal.png",
+			"key": "lid_wood",
+			"layer": "parts/lid_wood.png",
+			"name": "盒盖 · 木框与背板",
+			"normal": "normals/lid_wood_normal.png",
+			"visible_layer_index": 6
+		},
+		{
+			"complete": "complete-parts/lid_pad.png",
+			"complete_normal": "complete-normals/lid_pad_normal.png",
+			"key": "lid_pad",
+			"layer": "parts/lid_pad.png",
+			"name": "红绒软包 · 凸起上盖",
+			"normal": "normals/lid_pad_normal.png",
+			"visible_layer_index": 7
+		},
+		{
+			"complete": "complete-parts/hinge_left.png",
+			"complete_normal": "complete-normals/hinge_left_normal.png",
+			"key": "hinge_left",
+			"layer": "parts/hinge_left.png",
+			"name": "连接件 · 左合页",
+			"normal": "normals/hinge_left_normal.png",
+			"visible_layer_index": 8
+		},
+		{
+			"complete": "complete-parts/hinge_right.png",
+			"complete_normal": "complete-normals/hinge_right_normal.png",
+			"key": "hinge_right",
+			"layer": "parts/hinge_right.png",
+			"name": "连接件 · 右合页",
+			"normal": "normals/hinge_right_normal.png",
+			"visible_layer_index": 9
+		},
+		{
+			"complete": "complete-parts/foot_left.png",
+			"complete_normal": "complete-normals/foot_left_normal.png",
+			"key": "foot_left",
+			"layer": "parts/foot_left.png",
+			"name": "支脚 · 左侧楔脚",
+			"normal": "normals/foot_left_normal.png",
+			"visible_layer_index": -1
+		},
+		{
+			"complete": "complete-parts/foot_right.png",
+			"complete_normal": "complete-normals/foot_right_normal.png",
+			"key": "foot_right",
+			"layer": "parts/foot_right.png",
+			"name": "支脚 · 右侧楔脚",
+			"normal": "normals/foot_right_normal.png",
+			"visible_layer_index": -1
+		}
+	],
+	"lid_open_degrees": 110.0,
+	"lid_padding_rise": 0.14,
+	"lighting": "flat albedo pigment only, all illumination calculated in Godot",
+	"mirror_pairs": {
+		"body_left": "body_right",
+		"body_right": "body_left",
+		"foot_left": "foot_right",
+		"foot_right": "foot_left",
+		"hinge_left": "hinge_right",
+		"hinge_right": "hinge_left"
+	},
+	"normal_format": "OpenGL +X +Y +Z, smooth geometric pillow normals",
+	"padding": "rounded rectangular dome, corner compression; smooth geometric normals plus subtle non-periodic fibre directions",
+	"pose_degrees": 7.0,
+	"selected_reference": "A / London Fine 18.7200-8; solid padded velvet lid replaces glass at author request",
+	"size": [
+		128,
+		80
+	],
+	"status": "single_sample_user_visual_review_pending",
+	"view": "front, no yaw, weak perspective"
+}

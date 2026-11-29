@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://runes/rune_visual.gd" id="1"]
+
+[node name="rune_sharp" type="Node3D"]
+script = ExtResource("1")
+rune_id = "rune_sharp"
+display_name = "锋锐"
+glow_color = Color(0.4, 0.78, 1.0, 1)
+glyph_cell = Vector2i(4, 0)

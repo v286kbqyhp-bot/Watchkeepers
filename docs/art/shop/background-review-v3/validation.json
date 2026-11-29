@@ -1,0 +1,136 @@
+{
+  "background_layer_count": 84,
+  "background_stock_count": 77,
+  "cast_shadow_affected_pixels": 127732,
+  "date": "2026-11-29",
+  "display_size": [
+    1280,
+    720
+  ],
+  "empty_foreground_box_count": 8,
+  "failures": [],
+  "flame_count": 8,
+  "flame_positions": [
+    [
+      245.0,
+      32.0
+    ],
+    [
+      237.0,
+      37.0
+    ],
+    [
+      245.0,
+      44.0
+    ],
+    [
+      270.0,
+      50.0
+    ],
+    [
+      295.0,
+      48.0
+    ],
+    [
+      306.0,
+      36.0
+    ],
+    [
+      294.0,
+      29.0
+    ],
+    [
+      270.0,
+      27.0
+    ]
+  ],
+  "frame_rate": 12,
+  "godot": "4.7.2-stable (official)",
+  "light_mask_reason": "one lamp split into independent receiver/caster groups to avoid 2D self-shadow",
+  "light_movement_affected_pixels": 110555,
+  "main_game_scene_changed": false,
+  "motion_changed_pixels": [
+    0,
+    94792,
+    66961,
+    31931,
+    58703,
+    16596,
+    83774,
+    68456,
+    18249,
+    73667,
+    99348,
+    47374,
+    19584,
+    58374,
+    45730,
+    71531,
+    79029,
+    96562,
+    33329,
+    65556,
+    37430,
+    70649,
+    9352,
+    9502
+  ],
+  "motion_frames": 24,
+  "native_size": [
+    640,
+    360
+  ],
+  "nearest_integer_grid_mismatch_pixels": 0,
+  "occluder_contour_count": 136,
+  "paused_frame_difference_pixels": 0,
+  "pigment_composition_mismatch_pixels": 0,
+  "pigment_reference": "independent Pixelorama background-pigment.png, counter-pigment.png and original empty-box layers",
+  "real_point_light_count": 6,
+  "right_button_strip": [
+    548.0,
+    200.0,
+    92.0,
+    160.0
+  ],
+  "runtime_mesh_instance_3d_count": 0,
+  "shadow_filter": "Godot PCF13",
+  "ui_reserved": [
+    {
+      "key": "BuySellReserved",
+      "rect": [
+        548.0,
+        208.0,
+        88.0,
+        60.0
+      ]
+    },
+    {
+      "key": "RefreshReserved",
+      "rect": [
+        548.0,
+        286.0,
+        88.0,
+        45.0
+      ]
+    },
+    {
+      "key": "SettingsReserved",
+      "rect": [
+        614.0,
+        4.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "key": "DustReserved",
+      "rect": [
+        480.0,
+        4.0,
+        126.0,
+        24.0
+      ]
+    }
+  ],
+  "visual_approval": "pending_author_review"
+}

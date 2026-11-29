@@ -1,0 +1,104 @@
+{
+  "all_exports_match_native_pixels": true,
+  "binary_alpha": true,
+  "composite_matches_native_layers": true,
+  "embedded_reference_images": 0,
+  "layers": [
+    {
+      "bounds": "[P: (3, 12), S: (505, 203)]",
+      "name": "柜身 · 木板基底",
+      "png": "parts/body.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (8, 24), S: (498, 176)]",
+      "name": "柜身 · 顺纹与接缝",
+      "png": "parts/body_grain.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (20, 34), S: (105, 53)]",
+      "name": "布衬 · 上排 1",
+      "png": "parts/lining_1_1.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (140, 34), S: (105, 53)]",
+      "name": "布衬 · 上排 2",
+      "png": "parts/lining_1_2.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (260, 34), S: (105, 53)]",
+      "name": "布衬 · 上排 3",
+      "png": "parts/lining_1_3.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (380, 34), S: (105, 53)]",
+      "name": "布衬 · 上排 4",
+      "png": "parts/lining_1_4.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (20, 129), S: (105, 53)]",
+      "name": "布衬 · 下排 1",
+      "png": "parts/lining_2_1.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (140, 129), S: (105, 53)]",
+      "name": "布衬 · 下排 2",
+      "png": "parts/lining_2_2.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (260, 129), S: (105, 53)]",
+      "name": "布衬 · 下排 3",
+      "png": "parts/lining_2_3.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (380, 129), S: (105, 53)]",
+      "name": "布衬 · 下排 4",
+      "png": "parts/lining_2_4.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (16, 31), S: (473, 161)]",
+      "name": "陈列木框 · 八格独立开口",
+      "png": "parts/display_frames.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (20, 33), S: (464, 156)]",
+      "name": "陈列木框 · 木质纹路",
+      "png": "parts/frame_grain.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (0, 1), S: (511, 215)]",
+      "name": "台面与横档 · 木材基底",
+      "png": "parts/tabletop_rails.png",
+      "source_pixels_match_export": true
+    },
+    {
+      "bounds": "[P: (19, 4), S: (475, 208)]",
+      "name": "台面与横档 · 顺纹细节",
+      "png": "parts/tabletop_grain.png",
+      "source_pixels_match_export": true
+    }
+  ],
+  "normal_map_status": "not_in_static_draft",
+  "size": [
+    512,
+    216
+  ],
+  "status": "source_structure_verified_visual_rejected",
+  "author_feedback_date": "2026-11-28",
+  "author_feedback": [
+    "柜体过于平面，缺少合理立体结构与纵深",
+    "柜体中间的梯形布衬不符合要求",
+    "柜台先重做结构，之后单独制作打开的红绒珠宝盒，再做法线和程序光照"
+  ]
+}

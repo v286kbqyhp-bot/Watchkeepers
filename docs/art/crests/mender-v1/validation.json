@@ -1,0 +1,33 @@
+{
+  "visual_status": "awaiting author review",
+  "layer_ownership_audit": {
+    "crest": "mender",
+    "layers": [
+      "圆盘_教堂石墙底色",
+      "圆盘_高光阴影",
+      "背景_石窗框_底色",
+      "背景_石窗框_明暗",
+      "背景_蓝绿彩玻璃_底色",
+      "背景_蓝绿彩玻璃_明暗",
+      "背景_窗格铅条_底色",
+      "背景_窗格铅条_明暗",
+      "修服_黑色头纱与长袍_底色",
+      "修服_黑色头纱与长袍_明暗",
+      "修服_米白头巾与袖口_底色",
+      "修服_米白头巾与袖口_明暗",
+      "人物_闭眼面容_底色",
+      "人物_闭眼面容_明暗",
+      "人物_合十双手_底色",
+      "人物_合十双手_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "2f9cf337a306b8d132883543162f12ce26979cf5fa3887b8bdfb34f0d2c7dd62"
+  },
+  "pxo_sha256": "2f9cf337a306b8d132883543162f12ce26979cf5fa3887b8bdfb34f0d2c7dd62"
+}

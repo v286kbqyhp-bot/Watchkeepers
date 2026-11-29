@@ -1,0 +1,550 @@
+{
+  "assets": [
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        8.0,
+        10.0,
+        160.0,
+        206.0
+      ],
+      "id": "Shelf_Arch",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        160.0,
+        206.0
+      ],
+      "source": "Shelf_Arch.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.622576, -0.614475, -0.004849), S: (1.245151, 1.58917, 0.311611)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        7.0,
+        8.0,
+        166.0,
+        43.0
+      ],
+      "id": "Shelf_Simple",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        166.0,
+        43.0
+      ],
+      "source": "Shelf_Simple.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.592505, -0.201069, 0.043531), S: (1.183854, 0.308721, 0.292286)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        7.0,
+        7.0,
+        166.0,
+        98.0
+      ],
+      "id": "Shelf_Small_Bottles",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        166.0,
+        98.0
+      ],
+      "source": "Shelf_Small_Bottles.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.56865, -0.019115, 0.010097), S: (1.137134, 0.64738, 0.284579)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        3.0,
+        2.0,
+        12.0,
+        38.0
+      ],
+      "id": "Bottle_1",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        12.0,
+        38.0
+      ],
+      "source": "Bottle_1.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.055779, 0.001576, -0.056445), S: (0.112743, 0.364667, 0.11289)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        1.0,
+        12.0,
+        26.0
+      ],
+      "id": "SmallBottle",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        12.0,
+        26.0
+      ],
+      "source": "SmallBottle.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.030212, 0.0, -0.024608), S: (0.060424, 0.11946, 0.049217)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        2.0,
+        38.0,
+        26.0
+      ],
+      "id": "SmallBottles_1",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        38.0,
+        26.0
+      ],
+      "source": "SmallBottles_1.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.112894, 0.001301, -0.027891), S: (0.215054, 0.145388, 0.055781)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        2.0,
+        19.0,
+        23.0
+      ],
+      "id": "Potion_1",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        19.0,
+        23.0
+      ],
+      "source": "Potion_1.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.056934, -0.000396, -0.056934), S: (0.113869, 0.140382, 0.113869)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        2.0,
+        16.0,
+        34.0
+      ],
+      "id": "Potion_2",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        16.0,
+        34.0
+      ],
+      "source": "Potion_2.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.063718, -0.000176, -0.063718), S: (0.127436, 0.261517, 0.127436)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        2.0,
+        22.0,
+        30.0
+      ],
+      "id": "Potion_4",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        22.0,
+        30.0
+      ],
+      "source": "Potion_4.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.073859, -0.000176, -0.073859), S: (0.147719, 0.200559, 0.147719)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        9.0,
+        32.0,
+        16.0
+      ],
+      "id": "Pot_1",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        32.0,
+        16.0
+      ],
+      "source": "Pot_1.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.269657, -0.022608, -0.243009), S: (0.539315, 0.223816, 0.486019)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        2.0,
+        26.0,
+        14.0
+      ],
+      "id": "Pot_1_Lid",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        26.0,
+        14.0
+      ],
+      "source": "Pot_1_Lid.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.269657, -0.022608, -0.243009), S: (0.539315, 0.280462, 0.486019)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        3.0,
+        36.0,
+        28.0
+      ],
+      "id": "Vase_2",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        36.0,
+        28.0
+      ],
+      "source": "Vase_2.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.347341, -0.000894, -0.347341), S: (0.694683, 0.516313, 0.694683)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        4.0,
+        2.0,
+        24.0,
+        34.0
+      ],
+      "id": "Vase_4",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        24.0,
+        34.0
+      ],
+      "source": "Vase_4.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.179817, 0.000782, -0.179817), S: (0.359635, 0.485458, 0.359635)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.447214, 0.894427)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        6.0,
+        34.0,
+        9.0
+      ],
+      "id": "Scroll_1",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        34.0,
+        9.0
+      ],
+      "source": "Scroll_1.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.120694, 0.000995, -0.02544), S: (0.243892, 0.058787, 0.063116)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.447214, 0.894427)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        8.0,
+        38.0,
+        11.0
+      ],
+      "id": "Scroll_2",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        38.0,
+        11.0
+      ],
+      "source": "Scroll_2.gltf",
+      "source_folder": "selected-glTF",
+      "world_bounds": "[P: (-0.112721, 0.000414, -0.02544), S: (0.232942, 0.058709, 0.063678)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        4.0,
+        33.0,
+        40.0
+      ],
+      "id": "Bag",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        33.0,
+        40.0
+      ],
+      "source": "Bag.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.329773, 0.002417, -0.243903), S: (0.655177, 0.799153, 0.544393)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        4.0,
+        38.0,
+        28.0
+      ],
+      "id": "Pouch_Large",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        38.0,
+        28.0
+      ],
+      "source": "Pouch_Large.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.113792, 0.000708, -0.04801), S: (0.225493, 0.159102, 0.11982)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        4.0,
+        40.0,
+        36.0
+      ],
+      "id": "Cauldron",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        40.0,
+        36.0
+      ],
+      "source": "Cauldron.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.494551, -0.002832, -0.471979), S: (0.989101, 0.815533, 0.943958)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        1.0,
+        14.0,
+        32.0
+      ],
+      "id": "Chalice",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        14.0,
+        32.0
+      ],
+      "source": "Chalice.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.059211, -0.000933, -0.062258), S: (0.118422, 0.256684, 0.124517)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        2.0,
+        3.0,
+        40.0,
+        41.0
+      ],
+      "id": "CandleStick_Triple",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        40.0,
+        41.0
+      ],
+      "source": "CandleStick_Triple.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.218193, -0.000845, -0.06598), S: (0.442329, 0.463253, 0.136358)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        2.0,
+        11.0,
+        17.0
+      ],
+      "id": "Candle_1",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        11.0,
+        17.0
+      ],
+      "source": "Candle_1.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.047016, 0.000735, -0.057329), S: (0.093881, 0.131989, 0.107867)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        2.0,
+        11.0,
+        29.0
+      ],
+      "id": "Candle_2",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        11.0,
+        29.0
+      ],
+      "source": "Candle_2.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.046766, 0.002289, -0.049853), S: (0.0944, 0.25113, 0.097544)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        5.0,
+        32.0,
+        7.0
+      ],
+      "id": "Rope_2",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        32.0,
+        7.0
+      ],
+      "source": "Rope_2.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.383322, -0.003281, -0.445523), S: (0.807822, 0.123579, 0.845)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.099504, 0.995037)",
+      "candle_tips": [],
+      "crop": [
+        1.0,
+        6.0,
+        34.0,
+        5.0
+      ],
+      "id": "Rope_3",
+      "normal_alpha_mismatches": 0.0,
+      "normal_invalid_pixels": 0.0,
+      "size": [
+        34.0,
+        5.0
+      ],
+      "source": "Rope_3.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.829602, -0.02714, -0.512678), S: (1.228007, 0.101754, 0.950765)]"
+    },
+    {
+      "camera_direction": "(0.0, 0.33035, 0.943858)",
+      "candle_tips": [
+        [
+          14.8630638122559,
+          49.7346725463867
+        ],
+        [
+          6.77258110046387,
+          54.7379760742188
+        ],
+        [
+          15.3126659393311,
+          62.15283203125
+        ],
+        [
+          39.90625,
+          68.2038497924805
+        ],
+        [
+          64.7339019775391,
+          66.3391342163086
+        ],
+        [
+          75.5845565795898,
+          53.8292388916016
+        ],
+        [
+          63.5287933349609,
+          46.8504486083984
+        ],
+        [
+          39.9305801391602,
+          44.9635772705078
+        ]
+      ],
+      "crop": [
+        16,
+        18,
+        80,
+        95
+      ],
+      "id": "Chandelier",
+      "normal_alpha_mismatches": 0,
+      "normal_invalid_pixels": 0,
+      "size": [
+        80,
+        95
+      ],
+      "source": "Chandelier.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.651257, -1.421715, -0.651257), S: (1.302515, 1.457632, 1.302515)]"
+    }
+  ],
+  "date": "2026-11-29",
+  "failures": [],
+  "geometry_changed": false,
+  "godot": "4.7.2-stable (official)",
+  "lighting_baked": false,
+  "passes": [
+    "unlit pigment with fixed tonal range compressed",
+    "camera-space surface normal including original tangent normal detail",
+    "geometric depth, no illumination"
+  ],
+  "source": "Quaternius CC0 Standard",
+  "vertex_value_groups_flattened": true,
+  "visual_approval": false
+}

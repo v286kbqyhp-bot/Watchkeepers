@@ -1,6 +1,6 @@
 # 免费商用美术候选
 
-核对日期：2026-11-29。以下均为公开页面核对，模型原包均未下载、未实测、未正式采用。每个素材后续下载需另建完整登记和保存许可证据。收费整包/付费档不在本清单范围内。
+核对日期：2026-11-29。下载、检查与采用状态以各条目及详情记录为准，外观认可不等于技术验收。下载素材需保存完整登记和许可证据。收费整包/付费档不在本清单范围内。
 
 | ID / 素材与预览入口 | 作者 | 页面许可 | 可取部分 / 状态与限制 |
 | --- | --- | --- | --- |
@@ -11,4 +11,44 @@
 | `quaternius-rpg` · [RPG Character Pack](https://quaternius.com/packs/rpgcharacters.html) | Quaternius | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 6 个奇幻角色，页面称带绑定/动作，提供 FBX/Blend/glTF；可参考身体与服装，外观未选定 |
 | `kaykit-adventurers-free` · [KayKit Adventurers 免费档](https://kaylousberg.itch.io/kaykit-adventurers) | Kay Lousberg | CC0（下载时保存包内文本） | 圆润卡通身体、露头变体及披风，曾展示 Rogue/Ranger，作者要求继续找，未选定；收费源文件不在免费范围 |
 
-当前优先级以用户点名的 Fenwillow 为先，其他条目保留供部件比较。许可核对通过不等于外观或技术验收通过。
+2026-11-29 后续要求：Fenwillow 保留为外观参考，作者认为不适合直接制作；当前优先寻找有骨骼、可复用动作的角色及独立动作库。许可核对通过不等于外观或技术验收通过。
+
+## 角色与骨骼动作第二轮
+
+作者后续反馈：动作库先保留，尚未仔细审阅具体动作；本轮人物外观被否定，Demon Witch、MadTroll 冒险者、Aliza、Emma 不再作为推荐角色。以下人物条目仅留作检索历史，不能因有骨骼就重新推荐或接入。
+
+详细页面核对、免费范围、视觉差异和排除项见 [第二轮检索记录](records/character-animation-search-20261129.md)。以下均未取得可校验原包、未适配、未采用。
+
+| 素材 / 预览入口 | 作者 | 许可 | 可取部分与限制 |
+| --- | --- | --- | --- |
+| [Universal Animation Library Standard](https://quaternius.itch.io/universal-animation-library) | Quaternius；协作动画师 Gonzalo Furnier | CC0 | 免费预览标明 45 动作；120+ 是整套宣传范围，不能算作免费档数量 |
+| [Universal Animation Library 2 Standard](https://quaternius.itch.io/universal-animation-library-2) | Quaternius；协作动画师 Gonzalo Furnier | CC0 | 免费 42 动作，包括剑击、格挡、击退；Source 工程收费 |
+| [KayKit Character Animations Free 1.1](https://kaylousberg.itch.io/kaykit-character-animations) | Kay Lousberg | CC0 | 页面列 161 动作，包含施法/近战/移动；非 KayKit 人物需重定向，原版 .blend 收费；下载事件超时，未取得原包 |
+| [Demon Witch](https://sketchfab.com/3d-models/demon-witch-stylized-game-ready-character-035acf9e15544c969094eec6dbf2f66b) | ZeRealSpone (@SponeTarba) | CC BY 4.0 | 红黑衣、紫色皮肤、露头有角；约 63.1K 三角面，作者称 Rigify 绑定，未明确附动作 |
+| [low poly adventurer](https://sketchfab.com/3d-models/low-poly-adventurer-4374b3f0aff5479fa94cbefb547a8ab0) | MadTrollStudio | CC BY 4.0 | 蓝衣、棕裤、胡须男性；约 22.3K 三角面，作者称附 rig；有设计参考链接待追溯 |
+| [Aliza – Fantasy Hunter](https://sketchfab.com/3d-models/aliza-fantasy-hunter-character-ee207d88e9214808b15948eba01f9cab) | shejashrestha | CC BY 4.0 | 露头、浅发、绿衣深裤；作者称带骨骼与动作，约 283.6K 三角面，动作列表待检查 |
+| [Emma – Stylized Adventure Character](https://sketchfab.com/3d-models/emma-stylized-adventure-character-790391aec68649dab097e5b83d0351a4) | Sunny (@sanaullahrais) | CC BY 4.0 | 约 15.5K 三角面；明确未绑定，只保留作外观/部件候选；本次完整预览未加载成功 |
+
+## 角色第三轮：外观优先
+
+**最新确认（2026-11-29）**：作者认可第四轮全部六项外观（EIRVANNA、AELTHORYS、SYLVERAETH、Female Elf Head、Female Fantasy Armor 2、Full Body Male Armor）。状态为外观认可候选，进入原件下载与结构检查；不是最终组合、动画验收或正式接入。见[确认与检查更新](records/character-fantasy-search-20261129.md)。
+
+作者后续否定本轮偏现代卡通的方向。当前最新候选见[第四轮：精致奇幻、露头与独立部件](records/character-fantasy-search-20261129.md)，包括 EIRVANNA、AELTHORYS、SYLVERAETH、Scol3D 独立精灵头与 Kaan Tezcan 两套衣甲。仅候选，未选定、未下载、未接入；动作库保留。
+
+作者要求扩大搜索、提高外观质量。已目视核对和记录的新候选包括 Blender Studio 的 Spring、Rain、Snow、Ellie、Einar，以及 Sketchfab 的 The Knight of Tomorrow；另留 Elf Guardian、ASTREON 的服装/部件线索及 Blendkit 的 Kunji 日式人物。免费获取与许可均以具体记录为准，未定稿、未下载、未适配。
+
+见 [第三轮预览与来源清单](records/character-visual-search-20261129.md)。动作库原样保留；外观选择优先，不能因为模型方便绑定而降低外观筛选标准。
+
+## 武器特效
+
+- [Tiny Magic Glyphs](records/tiny-magic-glyphs.md) · Emcee Flesher。作者认可特效方向，保留为武器附魔特效候选。已按 CC0 1.0 保存原图与许可，待武器实测。
+
+## 商店背景
+
+- [货架小物件与灯具扩展候选](records/shop-props-lighting-20261129.md)：现有 Quaternius 原包另提取 9 件小物和 2 件灯具，已用原模型渲染预览；另核对 Syntaxes of Play 的草药／天平和 Poly Haven 的木框烛灯，均为免费 CC0 页面来源。新增候选尚未由作者选定，未接入商店。
+
+- [Fantasy Props MegaKit — Standard 免费档](records/quaternius-fantasy-props-standard.md) · Quaternius，包内 CC0 1.0 已核对。作者认可货架、图纸和罐子方向；已从作者 OpenGameArt 发布页下载完整 94 模型原包，提取 15 件商店部件与 2 件后续铁砧部件，并保留底色／法线／ORM。书模型未提取。Godot 4.7.2 独立导入 17 件通过；底色含手绘亮边，严格无烘焙材质与 2D 配准法线仍待适配，尚未接入正式游戏。Pro/Source 付费档不在本次范围。
+
+## 符石材质
+
+- [发光宝石符文试样](records/rune-gem-study.md) · Paul Wortmann 石形与 Emcee Flesher 刻印，均为 CC0。作者初步认可紫水晶、海蓝宝效果，待武器完成后联调。

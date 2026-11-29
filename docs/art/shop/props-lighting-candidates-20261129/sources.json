@@ -1,0 +1,90 @@
+{
+  "checked_date": "2026-11-29",
+  "scope": [
+    "Shelf clutter candidates",
+    "Hanging light candidates"
+  ],
+  "review_status": "not_author_selected_not_game_adopted",
+  "existing_pack": {
+    "id": "quaternius-fantasy-props-standard",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/fantasy-props-megakit",
+    "files": "art-library/sources/3d/environments/quaternius-fantasy-props-standard/candidate-inventory-20261129.json",
+    "notes": [
+      "9 shelf props + chandelier and wall-hung lantern inspected from original glTF",
+      "Actual original mesh and textures used, not concept art",
+      "Source painted accents still require later unbaked-material adaptation"
+    ]
+  },
+  "external_candidates": [
+    {
+      "id": "synofplay-medieval-cafe",
+      "creator": "Syntaxes of Play",
+      "source": "https://synofplay.itch.io/medieval-caf-asset-pack-free",
+      "preview": "https://img.itch.zone/aW1hZ2UvMzkyNDI0MS8yMzM5OTMyNy5qcGc=/original/C6cX6F.jpg",
+      "license": "CC0-1.0 per author page",
+      "free": true,
+      "ai": "No generative AI reported by creator",
+      "useful_parts": [
+        "drying herbs",
+        "balance scale",
+        "basket of jars",
+        "bottles"
+      ],
+      "visual_differences": [
+        "Semi-realistic textured props; whole cafe furniture/food theme is outside current shop scope"
+      ],
+      "preview_visually_inspected": true,
+      "model_downloaded": false,
+      "normal_maps": "Author page reports normals and roughness; actual files not checked",
+      "source_blend": "Author page reports all-in-one Blender and individual FBX",
+      "technical_acceptance": false
+    },
+    {
+      "id": "polyhaven-wooden-lantern-01",
+      "creator": "James Ray Cock / Poly Haven",
+      "source": "https://polyhaven.com/a/wooden_lantern_01",
+      "preview": "https://cdn.polyhaven.com/asset_img/primary/wooden_lantern_01.png?height=760&quality=95&v=ddb2c1b6",
+      "license": "CC0-1.0",
+      "license_source": "https://polyhaven.com/license",
+      "free": true,
+      "ai": "Not individually marked on checked page",
+      "useful_parts": [
+        "wood-and-glass candle lantern"
+      ],
+      "visual_differences": [
+        "More realistic than Quaternius",
+        "Portable lantern with handle, no ceiling chain supplied in observed preview"
+      ],
+      "preview_visually_inspected": true,
+      "model_downloaded": false,
+      "normal_maps": "Official files API lists separate normal GL maps for wood/metal and glass; actual files not checked",
+      "technical_acceptance": false
+    },
+    {
+      "id": "polyhaven-lantern-chandelier-01",
+      "creator": "Kirill Sannikov / Poly Haven",
+      "source": "https://polyhaven.com/a/lantern_chandelier_01",
+      "license": "CC0-1.0",
+      "free": true,
+      "preview_visually_inspected": true,
+      "model_downloaded": false,
+      "screening_result": "Not preferred: ornate Victorian electrical bulb fixture differs from the medieval candle-shop direction; not proposed for direct adoption"
+    }
+  ],
+  "review_files": [
+    {
+      "path": "shelf-props.png",
+      "sha256": "8f984a59f69cf6fc6d4c3cd44b5a45c2bf5a4a4e79b81ac61d2fbc696e851ae6"
+    },
+    {
+      "path": "quaternius-lights.png",
+      "sha256": "d9e7335c64b6bb2d8782834be4a568a268c08c8eb6d7657fbf64c517c4260446"
+    },
+    {
+      "path": "gallery-check.json",
+      "sha256": "9cf0b66ff1029687a800beebf4ed787117c444b6bb0824319b17379bfffc440d"
+    }
+  ]
+}

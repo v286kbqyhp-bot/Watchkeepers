@@ -1,0 +1,25 @@
+{
+  "visual_status": "awaiting author review",
+  "layer_ownership_audit": {
+    "crest": "ember_body",
+    "layers": [
+      "圆盘_暗红底色",
+      "圆盘_高光阴影",
+      "心室_岩壳_底色",
+      "心室_岩壳_明暗",
+      "血管_主动脉与管口岩壳_底色",
+      "血管_主动脉与管口岩壳_明暗",
+      "熔岩_裂缝与管口_底色",
+      "熔岩_裂缝与管口_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "2dc3a4e870f07af98eb3a97bd193a1c07c3c5ec69eda60272ffb1f7bb4043a98"
+  },
+  "pxo_sha256": "2dc3a4e870f07af98eb3a97bd193a1c07c3c5ec69eda60272ffb1f7bb4043a98"
+}

@@ -1,0 +1,142 @@
+{
+  "background_layer_count": 57,
+  "background_stock_count": 54,
+  "cast_shadow_affected_pixels": 140870,
+  "date": "2026-11-29",
+  "display_size": [
+    1280,
+    720
+  ],
+  "empty_foreground_box_count": 8,
+  "failures": [],
+  "flame_count": 8,
+  "flame_positions": [
+    [
+      245.0,
+      32.0
+    ],
+    [
+      237.0,
+      37.0
+    ],
+    [
+      245.0,
+      44.0
+    ],
+    [
+      270.0,
+      50.0
+    ],
+    [
+      295.0,
+      48.0
+    ],
+    [
+      306.0,
+      36.0
+    ],
+    [
+      294.0,
+      29.0
+    ],
+    [
+      270.0,
+      27.0
+    ]
+  ],
+  "frame_rate": 12,
+  "godot": "4.7.2-stable (official)",
+  "light_mask_reason": "one lamp split into independent receiver/caster groups to avoid 2D self-shadow",
+  "light_movement_affected_pixels": 95411,
+  "main_game_scene_changed": false,
+  "motion_changed_pixels": [
+    0,
+    87790,
+    64584,
+    31920,
+    58417,
+    17475,
+    79396,
+    66532,
+    19036,
+    70898,
+    91128,
+    48254,
+    20251,
+    58054,
+    45888,
+    68851,
+    75455,
+    88988,
+    34466,
+    64920,
+    37974,
+    68573,
+    9526,
+    9431
+  ],
+  "motion_frames": 24,
+  "native_size": [
+    640,
+    360
+  ],
+  "nearest_integer_grid_mismatch_pixels": 0,
+  "occluder_contour_count": 94,
+  "paused_frame_difference_pixels": 0,
+  "pigment_composition_mismatch_pixels": 0,
+  "real_point_light_count": 5,
+  "right_button_strip": [
+    548.0,
+    160.0,
+    92.0,
+    200.0
+  ],
+  "runtime_mesh_instance_3d_count": 0,
+  "shadow_filter": "Godot PCF13",
+  "ui_reserved": [
+    {
+      "key": "BuySellReserved",
+      "rect": [
+        548.0,
+        175.0,
+        88.0,
+        60.0
+      ]
+    },
+    {
+      "key": "RefreshReserved",
+      "rect": [
+        548.0,
+        260.0,
+        88.0,
+        45.0
+      ]
+    },
+    {
+      "key": "SettingsReserved",
+      "rect": [
+        614.0,
+        4.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "key": "DustReserved",
+      "rect": [
+        480.0,
+        4.0,
+        126.0,
+        24.0
+      ]
+    }
+  ],
+  "visual_approval": "pending_author_review",
+  "approved_original_assets_hash_mismatches": [],
+  "background_cast_shadow_changed_pixels": 62194,
+  "foreground_cast_shadow_changed_pixels": 39759,
+  "ceiling_cast_shadow_changed_pixels": 2544,
+  "outside_flame_max_rgb_change_per_frame": 16,
+  "outside_flame_changed_pixels_frame_00_to_12": 57577,
+  "right_button_strip_art_overlap": []
+}

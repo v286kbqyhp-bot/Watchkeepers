@@ -29,7 +29,7 @@
 - **来源与分发权限。** 来源清单、候选状态和署名记录放在 `docs/art/library/`。免费商用不等于允许公开分发原始素材，提交原包前核对该项；第三方素材保留原许可证，不统一改成项目代码的 MIT/AGPL 或原创资产许可。`AGENTS.md` 与 `docs/art/library/README.md` 均同步到 Git，保证 Mac 与 Windows 使用相同约定。
 - **每项都可追溯。** 使用 `docs/art/library/ASSET_TEMPLATE.md` 记录素材名、作者、原始页面、许可证名称/版本/链接、核对日期、下载文件及 SHA-256、使用部件、修改、工程与成品位置、AI 标记、外观和技术状态。下载时保存包内 LICENSE/README/署名文件，缺少时保存授权页面证据并注明来源。不能只写作者姓名替代全部许可义务。
 - **统一署名与参赛声明。** 候选登记在 `docs/art/library/CANDIDATES.md`，实际采用时更新 `docs/art/library/CREDITS.md`，按许可证列出作者、素材名、来源、许可及修改说明，并同步最终作品致谢/随包声明。CC0 也保留内部来源记录。AI 生成来源如实记录并按赛事要求申报，用户选中的第三方 AI 素材不等于允许助手自行生成素材。
-- **精灵候选。** 作者认可 `FENWILLOW // The Meadowlight Wanderer` 的外观，来源为 Sketchfab 作者 `6 (@Atahan3D)`。2026-11-29 页面标注 CC BY 4.0（不是 CC0）、Generated with AI、约 2M 三角面。先作为优先候选，骨骼、拆件、材质和动作均待实查，不能标成可直接使用的成品。详情见 `docs/art/library/records/fenwillow.md`。
+- **精灵参考与角色动作。** 作者认可 `FENWILLOW // The Meadowlight Wanderer` 的外观，随后表示不适合直接拿来制作；当前保留为外观参考，优先另找已绑定角色、独立部件与可复用骨骼动作。该精灵来自 Sketchfab 作者 `6 (@Atahan3D)`，2026-11-29 页面标注 CC BY 4.0（不是 CC0）、Generated with AI、约 2M 三角面；骨骼、拆件、材质和动作均待实查。详情见 `docs/art/library/records/fenwillow.md`，新候选见 `docs/art/library/records/character-animation-search-20261129.md`。人体动作重定向不等于披风/头发自动获得摆动，也不等于本作悬浮武器动作已完成，须分别核对。
 
 ### 纹章逐枚人工审核（作者 2026-11-27 明确要求）
 
@@ -67,3 +67,7 @@ godot --path game --script ../tests/crest_hover_test.gd
 水面预览验证：`godot --path game --script ../tests/capture_water_study.gd`，需要真实图形渲染，核对单格、连续水域、L 形与边界水域，输出到 `docs/art/battle/water-study/`。遮罩重算使用 `python tests/bake_water_fields.py --reuse-masks`（需要 Pillow）。
 
 幕布缩放回归使用 `godot --path game --script ../tests/boundary_viewport_test.gd`，需要真实图形渲染。通过 `BOUNDARY_PREVIEW_SCENE=res://battle/water_study/preview.tscn` 验证最新水面预览，`BOUNDARY_CAPTURE_DIR` 指定截图目录。八尺寸及缩放返回预期 `failures=0`。
+
+符石材质预览验证：`godot --path game --script ../tests/capture_rune_glow.gd`，需要真实图形渲染和可见窗口，输出紫水晶、海蓝宝各两个角度至 `docs/art/runes/glow-study/`。正式武器效果在武器完成后联调。
+
+全套符文预览验证：`godot --path game --script ../tests/capture_rune_catalog.gd`，需要可见图形窗口。检查五个唯一 ID、五种刻印及两个运动时点截图，输出至 `docs/art/runes/catalog/`。

@@ -1,0 +1,796 @@
+{
+  "asset_id": "quaternius-fantasy-props-standard",
+  "retrieved_date": "2026-11-29",
+  "creator": "Quaternius",
+  "landing_page": "https://opengameart.org/content/fantasy-props-megakit",
+  "download_url": "https://opengameart.org/sites/default/files/fantasy_props_megakitstandard.zip",
+  "archive": "fantasy_props_megakitstandard.zip",
+  "archive_bytes": 73727082,
+  "archive_sha256": "0bc1e5843c9f245c44bda82f97f738b09f88fe51bb34d2a69a7847a969f868e3",
+  "archive_crc_checked": true,
+  "license": "CC0-1.0",
+  "selection": {
+    "shop_shelves": [
+      "Shelf_Simple",
+      "Shelf_Arch",
+      "Shelf_Small_Bottles"
+    ],
+    "shop_bottles": [
+      "Bottle_1",
+      "SmallBottle",
+      "SmallBottles_1",
+      "Potion_1",
+      "Potion_2",
+      "Potion_4"
+    ],
+    "shop_pots": [
+      "Pot_1",
+      "Pot_1_Lid",
+      "Vase_2",
+      "Vase_4"
+    ],
+    "shop_scrolls": [
+      "Scroll_1",
+      "Scroll_2"
+    ],
+    "blacksmith_deferred": [
+      "Anvil",
+      "Anvil_Log"
+    ]
+  },
+  "excluded_from_shop": [
+    "all Book* models",
+    "Anvil",
+    "Anvil_Log"
+  ],
+  "models": [
+    {
+      "id": "Shelf_Simple",
+      "category": "shop_shelves",
+      "triangles": 480,
+      "primitives": 1,
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Furniture"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Furniture_Normal.png",
+        "T_Trim_Furniture_BaseColor.png",
+        "T_Trim_Furniture_ORM.png"
+      ],
+      "nodes": [
+        "Shelf_Simple"
+      ]
+    },
+    {
+      "id": "Shelf_Arch",
+      "category": "shop_shelves",
+      "triangles": 1286,
+      "primitives": 2,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Metal",
+        "MI_Trim_Furniture"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Metal_Normal.png",
+        "T_Trim_Metal_BaseColor.png",
+        "T_Trim_Metal_ORM.png",
+        "T_Trim_Furniture_Normal.png",
+        "T_Trim_Furniture_BaseColor.png",
+        "T_Trim_Furniture_ORM.png"
+      ],
+      "nodes": [
+        "Shelf_Arch"
+      ]
+    },
+    {
+      "id": "Shelf_Small_Bottles",
+      "category": "shop_shelves",
+      "triangles": 5234,
+      "primitives": 3,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex",
+        "MI_Trim_Metal",
+        "MI_Trim_Furniture"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png",
+        "T_Trim_Metal_Normal.png",
+        "T_Trim_Metal_BaseColor.png",
+        "T_Trim_Metal_ORM.png",
+        "T_Trim_Furniture_Normal.png",
+        "T_Trim_Furniture_BaseColor.png",
+        "T_Trim_Furniture_ORM.png"
+      ],
+      "nodes": [
+        "Shelf_Small_Bottles"
+      ]
+    },
+    {
+      "id": "Bottle_1",
+      "category": "shop_bottles",
+      "triangles": 312,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Bottle_1"
+      ]
+    },
+    {
+      "id": "SmallBottle",
+      "category": "shop_bottles",
+      "triangles": 130,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "SmallBottle"
+      ]
+    },
+    {
+      "id": "SmallBottles_1",
+      "category": "shop_bottles",
+      "triangles": 486,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "SmallBottles_1"
+      ]
+    },
+    {
+      "id": "Potion_1",
+      "category": "shop_bottles",
+      "triangles": 440,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Potion_1"
+      ]
+    },
+    {
+      "id": "Potion_2",
+      "category": "shop_bottles",
+      "triangles": 472,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Potion_2"
+      ]
+    },
+    {
+      "id": "Potion_4",
+      "category": "shop_bottles",
+      "triangles": 536,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Potion_4"
+      ]
+    },
+    {
+      "id": "Pot_1",
+      "category": "shop_pots",
+      "triangles": 1068,
+      "primitives": 1,
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Metal"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Metal_Normal.png",
+        "T_Trim_Metal_BaseColor.png",
+        "T_Trim_Metal_ORM.png"
+      ],
+      "nodes": [
+        "Pot_1"
+      ]
+    },
+    {
+      "id": "Pot_1_Lid",
+      "category": "shop_pots",
+      "triangles": 1292,
+      "primitives": 1,
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Metal"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Metal_Normal.png",
+        "T_Trim_Metal_BaseColor.png",
+        "T_Trim_Metal_ORM.png"
+      ],
+      "nodes": [
+        "Pot_1_Lid"
+      ]
+    },
+    {
+      "id": "Vase_2",
+      "category": "shop_pots",
+      "triangles": 598,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Vase_2"
+      ]
+    },
+    {
+      "id": "Vase_4",
+      "category": "shop_pots",
+      "triangles": 598,
+      "primitives": 1,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Vase_4"
+      ]
+    },
+    {
+      "id": "Scroll_1",
+      "category": "shop_scrolls",
+      "triangles": 512,
+      "primitives": 2,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Page_Empty",
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [
+        "MI_Page_Empty"
+      ],
+      "image_uris": [
+        "T_Page_Noise.png",
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Scroll_1"
+      ]
+    },
+    {
+      "id": "Scroll_2",
+      "category": "shop_scrolls",
+      "triangles": 672,
+      "primitives": 2,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Page_Empty",
+        "MI_Trim_Props_Vertex"
+      ],
+      "materials_missing_normal": [
+        "MI_Page_Empty"
+      ],
+      "image_uris": [
+        "T_Page_Noise.png",
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Scroll_2"
+      ]
+    },
+    {
+      "id": "Anvil",
+      "category": "blacksmith_deferred",
+      "triangles": 750,
+      "primitives": 2,
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Metal"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Metal_Normal.png",
+        "T_Trim_Metal_BaseColor.png",
+        "T_Trim_Metal_ORM.png"
+      ],
+      "nodes": [
+        "Anvil"
+      ]
+    },
+    {
+      "id": "Anvil_Log",
+      "category": "blacksmith_deferred",
+      "triangles": 3808,
+      "primitives": 3,
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "material_names": [
+        "MI_Trim_Furniture",
+        "MI_Trim_Metal",
+        "MI_Trim_Props"
+      ],
+      "materials_missing_normal": [],
+      "image_uris": [
+        "T_Trim_Furniture_Normal.png",
+        "T_Trim_Furniture_BaseColor.png",
+        "T_Trim_Furniture_ORM.png",
+        "T_Trim_Metal_Normal.png",
+        "T_Trim_Metal_BaseColor.png",
+        "T_Trim_Metal_ORM.png",
+        "T_Trim_Props_Normal.png",
+        "T_Trim_Props_BaseColor.png",
+        "T_Trim_Props_ORM.png"
+      ],
+      "nodes": [
+        "Anvil_Log"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "selected-glTF/Anvil.bin",
+      "archive_member": "Exports/glTF/Anvil.bin",
+      "bytes": 24020,
+      "sha256": "d52a9ab436577e8ee8ca00b2929b15595a60b0294c6275a39ecfe1f27408bfcf"
+    },
+    {
+      "path": "selected-glTF/Anvil.gltf",
+      "archive_member": "Exports/glTF/Anvil.gltf",
+      "bytes": 3189,
+      "sha256": "29e0a6a19f9a579ffe8d463c2a8d445c531a39271ba4eab9754d3f5d9f9d9ce1"
+    },
+    {
+      "path": "selected-glTF/Anvil_Log.bin",
+      "archive_member": "Exports/glTF/Anvil_Log.bin",
+      "bytes": 130880,
+      "sha256": "7d3d078f1be72c9c56abc0ee2fc5dfa23826b8a03beaaa756d27054a7443919c"
+    },
+    {
+      "path": "selected-glTF/Anvil_Log.gltf",
+      "archive_member": "Exports/glTF/Anvil_Log.gltf",
+      "bytes": 5580,
+      "sha256": "878f803a0d8d7a4db5ad31f4839bc87ac03fd409cb69e30aa078c00729a38df2"
+    },
+    {
+      "path": "selected-glTF/Bottle_1.bin",
+      "archive_member": "Exports/glTF/Bottle_1.bin",
+      "bytes": 13952,
+      "sha256": "9f4147c9184b86c92f7cc290e525815ad5728141b59bb2a02dc4f0547273c68d"
+    },
+    {
+      "path": "selected-glTF/Bottle_1.gltf",
+      "archive_member": "Exports/glTF/Bottle_1.gltf",
+      "bytes": 2413,
+      "sha256": "d23c52823303be9d7bbe068b069b8c470294f5c5a40986948ff35bc0d0d48d60"
+    },
+    {
+      "path": "selected-glTF/Pot_1.bin",
+      "archive_member": "Exports/glTF/Pot_1.bin",
+      "bytes": 37160,
+      "sha256": "eebe6918dbdc743501bdcb2d9f576a52028eb3451bdcf95d92674b97918cafc9"
+    },
+    {
+      "path": "selected-glTF/Pot_1.gltf",
+      "archive_member": "Exports/glTF/Pot_1.gltf",
+      "bytes": 2185,
+      "sha256": "d925a5e5541d83d2d1885b9d3928fbf553cf4a37ff902cf22d33280805efcf6f"
+    },
+    {
+      "path": "selected-glTF/Pot_1_Lid.bin",
+      "archive_member": "Exports/glTF/Pot_1_Lid.bin",
+      "bytes": 46120,
+      "sha256": "5c125852b29cf3afa17ec2f0a28585651cb9fbc6b1dd84339288a3a0d504ec8a"
+    },
+    {
+      "path": "selected-glTF/Pot_1_Lid.gltf",
+      "archive_member": "Exports/glTF/Pot_1_Lid.gltf",
+      "bytes": 2196,
+      "sha256": "b8455f37f1eee179893d08a396aff3b6e715878d1a2bedcdaa4ea6b596d9b5b2"
+    },
+    {
+      "path": "selected-glTF/Potion_1.bin",
+      "archive_member": "Exports/glTF/Potion_1.bin",
+      "bytes": 18200,
+      "sha256": "6838b7e7a740a91f3bbdce0c79482638f095a79f90e2e1a59158c9750171665c"
+    },
+    {
+      "path": "selected-glTF/Potion_1.gltf",
+      "archive_member": "Exports/glTF/Potion_1.gltf",
+      "bytes": 2418,
+      "sha256": "fc53caca616741a21790b54a742a4fe3b4b3dfc88f4d50716fa8f65eece5c2ef"
+    },
+    {
+      "path": "selected-glTF/Potion_2.bin",
+      "archive_member": "Exports/glTF/Potion_2.bin",
+      "bytes": 19672,
+      "sha256": "f1eb3a0b72839076d0836f6fd0ae28c79a2b7759ba5aec09260aae1dccfc5d33"
+    },
+    {
+      "path": "selected-glTF/Potion_2.gltf",
+      "archive_member": "Exports/glTF/Potion_2.gltf",
+      "bytes": 2418,
+      "sha256": "42d889170fdad73d6f3f38070ecb0ae1b928de96ce71d78856dcebdbec7d3a15"
+    },
+    {
+      "path": "selected-glTF/Potion_4.bin",
+      "archive_member": "Exports/glTF/Potion_4.bin",
+      "bytes": 22536,
+      "sha256": "e656d1279c6e010cf6330f1b690f8de083c90255d945aa69cfd7506881ab3050"
+    },
+    {
+      "path": "selected-glTF/Potion_4.gltf",
+      "archive_member": "Exports/glTF/Potion_4.gltf",
+      "bytes": 2418,
+      "sha256": "1040842ccc81da5f3204ed14bbae38e84e73c63abc899ab0e43a29e969bfdd2d"
+    },
+    {
+      "path": "selected-glTF/Scroll_1.bin",
+      "archive_member": "Exports/glTF/Scroll_1.bin",
+      "bytes": 20112,
+      "sha256": "884fe80cb3075c274acbac22d44e1cb6dba63ac3e62d7df167ccbf52f8f35308"
+    },
+    {
+      "path": "selected-glTF/Scroll_1.gltf",
+      "archive_member": "Exports/glTF/Scroll_1.gltf",
+      "bytes": 3954,
+      "sha256": "f8b03860718121bfe6975b31996a0bb36e978e208a7df5a52fe4b0f3efbb14aa"
+    },
+    {
+      "path": "selected-glTF/Scroll_2.bin",
+      "archive_member": "Exports/glTF/Scroll_2.bin",
+      "bytes": 28392,
+      "sha256": "5e1dfa4c4eaa03b3841f6f2cc1948e4a54b17b3a1e165890981e4186b4e30427"
+    },
+    {
+      "path": "selected-glTF/Scroll_2.gltf",
+      "archive_member": "Exports/glTF/Scroll_2.gltf",
+      "bytes": 3968,
+      "sha256": "4dfb8f44b30afdbe1f65f922484484c6a41ecc3ae2a9ccc6a4f5f6a7314bba1d"
+    },
+    {
+      "path": "selected-glTF/Shelf_Arch.bin",
+      "archive_member": "Exports/glTF/Shelf_Arch.bin",
+      "bytes": 64836,
+      "sha256": "4e1d171e1a4c1ad593e0aea94f89ba29cff757a4f385043a1ef01a0f7633004c"
+    },
+    {
+      "path": "selected-glTF/Shelf_Arch.gltf",
+      "archive_member": "Exports/glTF/Shelf_Arch.gltf",
+      "bytes": 4332,
+      "sha256": "f8fb72e169162f99e47abbf530307f4a70e967b8b5eaf3844295cc9a212a574f"
+    },
+    {
+      "path": "selected-glTF/Shelf_Simple.bin",
+      "archive_member": "Exports/glTF/Shelf_Simple.bin",
+      "bytes": 22016,
+      "sha256": "0064b2a3fc0f3252c55587ec582a49e085b2aa05dca2aa33e9e6a313f88139c6"
+    },
+    {
+      "path": "selected-glTF/Shelf_Simple.gltf",
+      "archive_member": "Exports/glTF/Shelf_Simple.gltf",
+      "bytes": 2224,
+      "sha256": "aaddd9bf393cf4ed685a810f1d03cfe2a27dba98c060f889e09a968f91d91106"
+    },
+    {
+      "path": "selected-glTF/Shelf_Small_Bottles.bin",
+      "archive_member": "Exports/glTF/Shelf_Small_Bottles.bin",
+      "bytes": 229484,
+      "sha256": "af17c1712a12f1ca7b1fa15462605848a379cec403ebf76eedc42fdf43d63221"
+    },
+    {
+      "path": "selected-glTF/Shelf_Small_Bottles.gltf",
+      "archive_member": "Exports/glTF/Shelf_Small_Bottles.gltf",
+      "bytes": 6266,
+      "sha256": "acc121bf8385e8cf4a928a7ce0ac73dc2639ef89fc5f71e3b52a83c6eec51f93"
+    },
+    {
+      "path": "selected-glTF/SmallBottle.bin",
+      "archive_member": "Exports/glTF/SmallBottle.bin",
+      "bytes": 5700,
+      "sha256": "b94056fc489201a821cb474a54e1ee455e990c1ac52a5617f6d26520d2ce1c09"
+    },
+    {
+      "path": "selected-glTF/SmallBottle.gltf",
+      "archive_member": "Exports/glTF/SmallBottle.gltf",
+      "bytes": 2392,
+      "sha256": "70447d0fe55cbbf87ba61caafca816cf26133a57326a462dc575c1d45b72f10c"
+    },
+    {
+      "path": "selected-glTF/SmallBottles_1.bin",
+      "archive_member": "Exports/glTF/SmallBottles_1.bin",
+      "bytes": 20556,
+      "sha256": "723e7877365cec968535bc92d5c1c905ae52d8c09b60e7799ba097c2c1173010"
+    },
+    {
+      "path": "selected-glTF/SmallBottles_1.gltf",
+      "archive_member": "Exports/glTF/SmallBottles_1.gltf",
+      "bytes": 2423,
+      "sha256": "dd4b7672bd0faccd8ca6da0d7a70b7689127ece17c255e49a448dafe3fc6d4fd"
+    },
+    {
+      "path": "selected-glTF/T_Page_Noise.png",
+      "archive_member": "Textures/T_Page_Noise.png",
+      "bytes": 7486734,
+      "sha256": "4d4069a8d588dab3dcd36f9ea309fc617815b766ce225b78bcd487751585e312",
+      "width": 4096,
+      "height": 4096
+    },
+    {
+      "path": "selected-glTF/T_Trim_Furniture_BaseColor.png",
+      "archive_member": "Textures/T_Trim_Furniture_BaseColor.png",
+      "bytes": 2232961,
+      "sha256": "075fbc9ec2fabc15732bd4025b6f63a0b25762df38440d06bf30437565d39bab",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Furniture_Normal.png",
+      "archive_member": "Textures/T_Trim_Furniture_Normal.png",
+      "bytes": 3485710,
+      "sha256": "3340c4cc47ff06d5e94a2dbe2a2a12d914d0ef055fcf66f63d876666bd160e42",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Furniture_ORM.png",
+      "archive_member": "Textures/T_Trim_Furniture_ORM.png",
+      "bytes": 2064585,
+      "sha256": "7bf417e82baf313793c5791bf48cdc8e573f1f7136197785bf0eb235cb0f8153",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Metal_BaseColor.png",
+      "archive_member": "Textures/T_Trim_Metal_BaseColor.png",
+      "bytes": 1361221,
+      "sha256": "50422bbda9661effc259caf8b386224cac4b5ca811d2c5b3b8b25ae8efc714db",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Metal_Normal.png",
+      "archive_member": "Textures/T_Trim_Metal_Normal.png",
+      "bytes": 3625541,
+      "sha256": "ab7315c864c9a9e6d716c940a599928506e1569d3b0c9085f8f1a64ec520d790",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Metal_ORM.png",
+      "archive_member": "Textures/T_Trim_Metal_ORM.png",
+      "bytes": 1871475,
+      "sha256": "7407bccfc39ca74ecd68a61217395959bf56ac2063e6c93b384b11f07f5687c5",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Props_BaseColor.png",
+      "archive_member": "Textures/T_Trim_Props_BaseColor.png",
+      "bytes": 2263132,
+      "sha256": "75225a4ccfd8cc358c871de7a7a3cab7118ef197419a88464e807b81716215c8",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Props_Normal.png",
+      "archive_member": "Textures/T_Trim_Props_Normal.png",
+      "bytes": 4441458,
+      "sha256": "c4b28a8ba8efe3108cd11356ecab67e8bf75a10cebf29c78ee7724552c305a3e",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/T_Trim_Props_ORM.png",
+      "archive_member": "Textures/T_Trim_Props_ORM.png",
+      "bytes": 3017151,
+      "sha256": "2d83d8df79aca2c8f630d389b43f09113afee98e746dfd42ddc3ce3302a136a2",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "selected-glTF/Vase_2.bin",
+      "archive_member": "Exports/glTF/Vase_2.bin",
+      "bytes": 21188,
+      "sha256": "1dce19b5d65d83c271b4ca1340446a482aefbd4a03dac61bb2a94ca3c71f99ea"
+    },
+    {
+      "path": "selected-glTF/Vase_2.gltf",
+      "archive_member": "Exports/glTF/Vase_2.gltf",
+      "bytes": 2407,
+      "sha256": "92218a88b02bac2bf4b3855dff452f209068cbfd58724585b7bf20556ac17ab5"
+    },
+    {
+      "path": "selected-glTF/Vase_4.bin",
+      "archive_member": "Exports/glTF/Vase_4.bin",
+      "bytes": 22028,
+      "sha256": "3348683b971156e44965efbcec6008970adc73d9efe97a5131965e216cac892f"
+    },
+    {
+      "path": "selected-glTF/Vase_4.gltf",
+      "archive_member": "Exports/glTF/Vase_4.gltf",
+      "bytes": 2412,
+      "sha256": "bfc60358ab3bab21ff6fed8141ea9bc910877f752ef2bb5a22f6215086aa17e3"
+    }
+  ],
+  "technical_limits": [
+    "Original glTF and texture bytes are unchanged; dependency images copied beside glTF to satisfy the original relative URIs.",
+    "Every selected mesh supplies vertex normals and UVs. Source files have no TANGENT attribute; tangent generation belongs to the importer.",
+    "Supplied normal images describe tangent-space surface detail. 2D camera-space normals have not yet been exported.",
+    "Furniture and props BaseColor atlases were visually inspected: painted edge highlights and dark accents are present; these files are not accepted as the requested strictly unbaked albedo.",
+    "Scroll paper material MI_Page_Empty has no normal texture and contains no weapon blueprint drawing.",
+    "Godot import success does not mean visual acceptance, 2D conversion, lighting adaptation or formal game integration."
+  ],
+  "formal_game_adoption": false,
+  "archive_model_count": 94,
+  "archive_format_counts": {
+    ".fbx": 94,
+    ".bin": 94,
+    ".gltf": 94,
+    ".mtl": 94,
+    ".obj": 94,
+    ".txt": 1,
+    ".jpg": 3,
+    ".png": 17
+  },
+  "license_sha256": "edad12240087a33e08fc031e4e66c2b2b4b2a6d4f086339bde04f741b385fbda",
+  "selected_model_count": 17,
+  "selected_file_count": 44,
+  "visual_inspection": {
+    "furniture_basecolor_viewed": true,
+    "props_basecolor_viewed": true,
+    "furniture_normal_viewed": true,
+    "strict_unbaked_albedo_accepted": false,
+    "runtime_relighting_accepted": false,
+    "two_dimensional_normal_exported": false
+  }
+}

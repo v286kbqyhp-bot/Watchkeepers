@@ -54,15 +54,6 @@
     "layers": 4
   },
   {
-    "id": "crest_ambush",
-    "name": "奇袭纹章",
-    "size": [
-      48,
-      48
-    ],
-    "layers": 4
-  },
-  {
     "id": "crest_hit_and_run",
     "name": "游击纹章",
     "size": [
@@ -101,15 +92,6 @@
   {
     "id": "crest_pulse_heal",
     "name": "震荡纹章",
-    "size": [
-      48,
-      48
-    ],
-    "layers": 4
-  },
-  {
-    "id": "crest_claw",
-    "name": "狂猎纹章",
     "size": [
       48,
       48

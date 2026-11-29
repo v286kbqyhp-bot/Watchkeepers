@@ -1,0 +1,18 @@
+{
+	"canvas_texture_parts": 14,
+	"directional_response": {
+		"negative_x_left": 88.2243793591216,
+		"negative_x_right": 49.2040856184453,
+		"positive_x_left": 49.2842200326944,
+		"positive_x_right": 88.2348485355428,
+		"positive_y_bottom": 48.6910824240182,
+		"positive_y_top": 92.7760155128912
+	},
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"normal_import_matches_source": true,
+	"shadows": "not_part_of_this_normal_check",
+	"unlit_horizontal_mismatched_pixels": 0,
+	"unlit_pixel_mismatches": 0,
+	"visual_review": "pending_user"
+}

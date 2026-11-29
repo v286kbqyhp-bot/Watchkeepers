@@ -1,0 +1,182 @@
+{
+  "id": "kaan-full-body-male-armor",
+  "name": "Free - Full Body Male Armor",
+  "author": "Kaan Tezcan",
+  "author_url": "https://sketchfab.com/kaanTezcan",
+  "source_url": "https://sketchfab.com/3d-models/free-full-body-male-armor-7c73bd8c84b6458e831ddad4df775a04",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "checked_date": "2026-11-29",
+  "ai_source": "unknown",
+  "visual_status": "approved_candidate",
+  "technical_status": "not_ready",
+  "adoption_status": "not_integrated",
+  "download_status": "complete",
+  "files": [
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/free-full-body-male-armor.zip",
+      "bytes": 532615995,
+      "sha256": "1c343fd651755ed446b62d210aa70cbbf90a67ffa1067aa295ad487149eb7df4"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/source/Armor.fbx",
+      "bytes": 2107276,
+      "sha256": "c674b091f863ab584d818d16e7e57f97f6598aa734163711389f02453e0961ea"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ArmArmor_Base_color.png",
+      "bytes": 23255083,
+      "sha256": "ebb23fc9ae6054bb1fd7cdfa48539002fea2af00476362f3f317c71d8ec717f8"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ArmArmor_Metallic.png",
+      "bytes": 5611904,
+      "sha256": "3ad103b297d3741d1382cd787754edd0f11a5660c3e7b69483dfb1bad9a4331d"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ArmArmor_Mixed_AO.png",
+      "bytes": 4239186,
+      "sha256": "5eeac6acfbdf01940b43bea9669e78cf70c2d11566187e2cbb3e96cea15aff8c"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ArmArmor_Normal_DirectX.png",
+      "bytes": 63265442,
+      "sha256": "20de7cc99fe81b62423eb19939f8e12e55c0ad5746be469493d621a3177c571a"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ArmArmor_Roughness.png",
+      "bytes": 7502168,
+      "sha256": "acd13b465e1724950d8d1631d4d72e14563d0fbde497425a89333fae4c0f0180"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestArmor_Base_color.png",
+      "bytes": 21176086,
+      "sha256": "b86930fc3bfc7ca667917cfad7f7416e54389569833c0ebf1393d36d9d1295fc"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestArmor_Metallic.png",
+      "bytes": 5839627,
+      "sha256": "84f7554c30d098a17bae8615bf246c9ea1f4e5c7edeb28de5b82df09fa265a77"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestArmor_Mixed_AO.png",
+      "bytes": 4712847,
+      "sha256": "a9a3dc4a922945ed7d2fed8e63d8a9b870998b4f3dfb6d403190875181b1ad15"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestArmor_Normal_DirectX.png",
+      "bytes": 60534014,
+      "sha256": "532df6a41ff26685953a619b2ba026621a87f438e85dbebbfabcf474346b5cb7"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestArmor_Roughness.png",
+      "bytes": 8491795,
+      "sha256": "cd1d67fbea81eb5642b41f557652a2f7af7373b172ed31eb2500359b41c68ebd"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestParts_Base_color.png",
+      "bytes": 23944328,
+      "sha256": "d248b6b8301e6273d089d638d3864abd421d1d5cf52a4ea7dd681a7ca19f6615"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestParts_Metallic.png",
+      "bytes": 6989218,
+      "sha256": "b3a8556f6996f57d8b594a46e987724c7099d124f14765e3429a1db01587fa2a"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestParts_Mixed_AO.png",
+      "bytes": 4581256,
+      "sha256": "d510042e5f98d4d858629225fa57e5457acd45a95968bf93110313e6112a7154"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestParts_Normal_DirectX.png",
+      "bytes": 62809080,
+      "sha256": "fca1866e1a4918487cbe235302de38eecb7d24e67d7ed7b5a483d26ad4005762"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/ChestParts_Roughness.png",
+      "bytes": 7735818,
+      "sha256": "bf7b868cee8afee36502c39593aafaaf982b240588d1c7279c70200af68c14c7"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloak_Base_color.png",
+      "bytes": 26563996,
+      "sha256": "08c6d22809eeed7dc82eb508436f4051a1ee80e66ea6747bfc5537fef2d6385b"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloak_Metallic.png",
+      "bytes": 1485067,
+      "sha256": "ddb3d399e61e16a2ab67bfc8617b555ecc05174fa865b7f26fb7328da897f92b"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloak_Mixed_AO.png",
+      "bytes": 1999339,
+      "sha256": "493b39a1456ddbc365b297d67b1468088ee6695ec0fcdddcf76907f1f1b4e878"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloak_Normal_DirectX.jpg",
+      "bytes": 23178684,
+      "sha256": "ee68d9f139b23ff1af6e24b0bf5a1d5eba8e6108772875f3906f2b4fe1668cf6"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloak_Opacity.png",
+      "bytes": 368338,
+      "sha256": "520ee66d7a6369d561f4edde8aea1197adbb3318edcfdb985f65e6752b6b40d2"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloak_Roughness.png",
+      "bytes": 8344584,
+      "sha256": "9d9ccbe4ea0884decb781afca01271b6f4da7a75d513cd156ee82b528ff63eec"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloth_Base_color.png",
+      "bytes": 12820399,
+      "sha256": "157193af12d982a8bb2c585b6c4327fcd922f65a6794c69c8305ec97b282c5ea"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloth_Metallic.png",
+      "bytes": 16411,
+      "sha256": "f790625c24510389aba626a3b4ea80806ad5012b1f838bfbee3b69dd87e3a70e"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloth_Mixed_AO.png",
+      "bytes": 3172726,
+      "sha256": "70053f8e854cb0d6cb223a447e23f3a137e1c4ae4f79546826e418100eef7f20"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloth_Normal_DirectX.png",
+      "bytes": 46640494,
+      "sha256": "5522deb512672cf6719dbdbd15ff0428abc75481d3ccb2754902918dcffe7d2d"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/Cloth_Roughness.png",
+      "bytes": 4363038,
+      "sha256": "aceb93271006ac78c47d8a08f496a6979783eeaa368acaeb39f53f41923cf94e"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/LegArmor.001_Base_color.png",
+      "bytes": 18456088,
+      "sha256": "a5e81b1779b7f429e1d1a50ea4d3e554871321f900890101c1d747f9bc06afff"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/LegArmor.001_Metallic.png",
+      "bytes": 5321513,
+      "sha256": "315f19b4bff0515b18d494b005304cf4493959116fc8ba5119130c9bacff8ced"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/LegArmor.001_Mixed_AO.png",
+      "bytes": 3587445,
+      "sha256": "e03a1aea3c2a951a3e4514947e534399805207fe2626bf6fc8761b08b10228a8"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/LegArmor.001_Normal_DirectX.png",
+      "bytes": 56393805,
+      "sha256": "831e0bd1d312f016e8c2488cc62e6fad0d96b178574e7c3353c6f14d66362840"
+    },
+    {
+      "path": "art-library/sources/3d/clothing/kaan-full-body-male-armor/original/textures/LegArmor.001_Roughness.png",
+      "bytes": 7104474,
+      "sha256": "f7d1631d7b2ecc03562f0ce9ea0d4579ce986eb4a9b862d7762110a4bf387f09"
+    }
+  ]
+}

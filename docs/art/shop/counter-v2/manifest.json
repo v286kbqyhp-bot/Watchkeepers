@@ -1,0 +1,108 @@
+{
+  "camera": "(0.0, -10.0, 2.35)",
+  "columns": 4,
+  "layers": [
+    {
+      "complete": "complete-parts/base.png",
+      "key": "base",
+      "layer": "parts/base.png",
+      "name": "底座 · 整块承托与前沿",
+      "visible_layer_index": 0
+    },
+    {
+      "complete": "complete-parts/lower_floor.png",
+      "key": "lower_floor",
+      "layer": "parts/lower_floor.png",
+      "name": "下层底板 · 有深度的水平板",
+      "visible_layer_index": 1
+    },
+    {
+      "complete": "complete-parts/left_side.png",
+      "key": "left_side",
+      "layer": "parts/left_side.png",
+      "name": "左侧板 · 完整厚板",
+      "visible_layer_index": 2
+    },
+    {
+      "complete": "complete-parts/divider_1.png",
+      "key": "divider_1",
+      "layer": "parts/divider_1.png",
+      "name": "纵向隔板 · 1",
+      "visible_layer_index": 3
+    },
+    {
+      "complete": "complete-parts/divider_2.png",
+      "key": "divider_2",
+      "layer": "parts/divider_2.png",
+      "name": "纵向隔板 · 2",
+      "visible_layer_index": 4
+    },
+    {
+      "complete": "complete-parts/divider_3.png",
+      "key": "divider_3",
+      "layer": "parts/divider_3.png",
+      "name": "纵向隔板 · 3",
+      "visible_layer_index": 5
+    },
+    {
+      "complete": "complete-parts/right_side.png",
+      "key": "right_side",
+      "layer": "parts/right_side.png",
+      "name": "右侧板 · 有厚度的端板",
+      "visible_layer_index": 6
+    },
+    {
+      "complete": "complete-parts/middle_shelf.png",
+      "key": "middle_shelf",
+      "layer": "parts/middle_shelf.png",
+      "name": "中层板 · 前后贯通的板面",
+      "visible_layer_index": 7
+    },
+    {
+      "complete": "complete-parts/back_support.png",
+      "key": "back_support",
+      "layer": "parts/back_support.png",
+      "name": "后横档 · 开放柜背支撑",
+      "visible_layer_index": -1
+    },
+    {
+      "complete": "complete-parts/front_beam.png",
+      "key": "front_beam",
+      "layer": "parts/front_beam.png",
+      "name": "台面下横梁 · 木材厚度",
+      "visible_layer_index": 8
+    },
+    {
+      "complete": "complete-parts/end_frame.png",
+      "key": "end_frame",
+      "layer": "parts/end_frame.png",
+      "name": "右侧框 · 榫接边框",
+      "visible_layer_index": 9
+    },
+    {
+      "complete": "complete-parts/tabletop.png",
+      "key": "tabletop",
+      "layer": "parts/tabletop.png",
+      "name": "台面 · 整块厚木板",
+      "visible_layer_index": 10
+    },
+    {
+      "complete": "complete-parts/top_rim.png",
+      "key": "top_rim",
+      "layer": "parts/top_rim.png",
+      "name": "台面收边 · 下沿木线",
+      "visible_layer_index": 11
+    }
+  ],
+  "lighting": "flat face colours, no baked illumination",
+  "reference": "Scott Landon Antiques, 1890 Mercantil General Store Counter",
+  "rows": 2,
+  "size": [
+    560,
+    224
+  ],
+  "status": "cabinet_structure_confirmed_godot_preview_review_pending",
+  "target": "(0.0, 0.75, 0.9)",
+  "view": "front, horizontal rails, no side rotation",
+  "godot_preview": "res://shop/counter_preview.tscn"
+}

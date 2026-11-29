@@ -1,0 +1,61 @@
+{
+  "blender": "5.3.0",
+  "source": "EIRVANNA  The Ivory Frost Oracle.glb",
+  "objects": [
+    {
+      "name": "Mesh_0",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        1.0455639362335205,
+        0.9750609993934631,
+        1.903130054473877
+      ],
+      "modifiers": [],
+      "vertices": 1056865,
+      "polygons": 1949470,
+      "triangles": 1949470,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Material_0"
+      ],
+      "shape_keys": []
+    }
+  ],
+  "actions": [],
+  "images": [
+    {
+      "name": "Image_0",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "file": "",
+      "external_exists": false
+    },
+    {
+      "name": "Image_1",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "file": "",
+      "external_exists": false
+    },
+    {
+      "name": "Image_2",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "file": "",
+      "external_exists": false
+    }
+  ]
+}

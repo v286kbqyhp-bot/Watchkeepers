@@ -1,0 +1,80 @@
+{
+  "checked_date": "2026-11-29",
+  "asset_id": "quaternius-fantasy-props-standard",
+  "creator": "Quaternius",
+  "sources": [
+    {
+      "url": "https://quaternius.com/packs/fantasypropsmegakit.html",
+      "observed": [
+        "CC0 license",
+        "free and paid tiers differ",
+        "Blender source and engine demo scenes belong to paid Source tier"
+      ]
+    },
+    {
+      "url": "https://quaternius.itch.io/fantasy-props-megakit",
+      "observed": [
+        "Standard ZIP advertised as 143 MB, free",
+        "CC0 1.0 Universal",
+        "commercial use permitted",
+        "no generative AI reported by creator",
+        "FBX, OBJ, glTF"
+      ]
+    },
+    {
+      "url": "https://img.itch.zone/aW1nLzIxNTAwODk1LnBuZw==/original/s9gINY.png",
+      "observed": [
+        "Standard Free preview",
+        "94 assets advertised in the free tier",
+        "wooden shelves, bottles, crates, sacks and stalls visible"
+      ],
+      "visually_inspected": true
+    },
+    {
+      "url": "https://opengameart.org/content/fantasy-props-megakit",
+      "observed": [
+        "Uploaded by quaternius on 2025-06-03",
+        "Standard edition with 94 models",
+        "CC0 license and direct archive link",
+        "73727082-byte original archive obtained from page link"
+      ],
+      "local_html": "art-library/sources/3d/environments/quaternius-fantasy-props-standard/license-evidence/opengameart-source-20261129.html",
+      "local_text": "art-library/sources/3d/environments/quaternius-fantasy-props-standard/license-evidence/opengameart-source-20261129.txt"
+    }
+  ],
+  "download": {
+    "original_itch_attempt": "Timed out; no local file verified at that time.",
+    "source": "author OpenGameArt upload",
+    "url": "https://opengameart.org/sites/default/files/fantasy_props_megakitstandard.zip",
+    "local_file_verified": true,
+    "path": "art-library/sources/3d/environments/quaternius-fantasy-props-standard/fantasy_props_megakitstandard.zip",
+    "bytes": 73727082,
+    "sha256": "0bc1e5843c9f245c44bda82f97f738b09f88fe51bb34d2a69a7847a969f868e3",
+    "zip_crc_passed": true
+  },
+  "archive_inventory_verified": true,
+  "package_license_verified": true,
+  "unbaked_albedo_verified": false,
+  "normal_map_availability_verified": true,
+  "author_selected": true,
+  "adapted": false,
+  "adopted_in_game": false,
+  "archive_model_count": 94,
+  "selected_model_count": 17,
+  "license_file": "art-library/sources/3d/environments/quaternius-fantasy-props-standard/License_Standard.txt",
+  "albedo_visual_finding": "Furniture and props atlases contain painted edge highlights and dark accents; not accepted as strictly unbaked albedo.",
+  "normal_limitations": [
+    "Only original 3D tangent-space detail maps supplied.",
+    "Scroll paper material has no normal texture.",
+    "2D view-space normal exports not yet made."
+  ],
+  "author_selection": {
+    "date": "2026-11-29",
+    "shelves": "All shown shelf variants allowed; cover the whole background as a shelf wall.",
+    "clutter": "Reuse pots and scrolls; allow later original 2D potion bottles and weapon blueprint details.",
+    "exclude": "Books",
+    "defer": "Anvil for blacksmith, no current shop integration."
+  },
+  "dependency_paths_repaired_without_content_changes": true,
+  "godot_import_check": "art-library/sources/3d/environments/quaternius-fantasy-props-standard/godot-import-check.json"
+}

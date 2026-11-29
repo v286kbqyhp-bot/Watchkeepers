@@ -1,0 +1,184 @@
+{
+	"added_back_panel_pixels": 46026.0,
+	"albedo_mirror_mismatches": 0.0,
+	"all_native_layers_match_exported_png": true,
+	"complete_parts": 15.0,
+	"embedded_reference_images": 0.0,
+	"geometry_snapshot_file_sha256": {
+		"author_counter.gd": "3eb2f19fd587fa219e198cf8ea0ec9b44fde77b3b02b702027561cd948181c3e",
+		"complete-normals/back_panel_normal.png": "918716c491661c55e5e463dcc703f7a6e2e2b1161ca3deb08316143627a99e6f",
+		"complete-normals/back_support_normal.png": "2e10fe6369ac42c1a14f254949100d746ab47248e6bbdeca68c35fd481fdce6a",
+		"complete-normals/base_normal.png": "75f620163394c2546ed1ec358b0b1c8583d8fa512638fe76dad1db8314443c22",
+		"complete-normals/divider_1_normal.png": "7efea1660db404671e3fc7521b42ff44d77683ea11a2484e7911d0cebee48e92",
+		"complete-normals/divider_2_normal.png": "3586e68814207e9310e0954c8e2c8375831729fd768cf138371f0e096d351377",
+		"complete-normals/divider_3_normal.png": "74881379e0c8ae46f6d6a836105b2698b4199b7fdbeec8f31ae2b5d615fe3452",
+		"complete-normals/front_beam_normal.png": "8352848900ab2d296354a207c9021176c5cef4b718dd214338c559150964113c",
+		"complete-normals/left_end_frame_normal.png": "cdf742235021e9aa8f6e1322c15cfc66af107d4957e9b71d0224373fa62bdc99",
+		"complete-normals/left_side_normal.png": "3fb5438b320aa302a9ac5309c952b703c0436ba21c7823dde3c0f4aaa8867166",
+		"complete-normals/lower_floor_normal.png": "7a0e1381bcc8d196795de916f285a762eebd69f775f42cdc328c768ba49715ce",
+		"complete-normals/middle_shelf_normal.png": "61107557a6b4b48257017ba5ba8b051764466094491350dc0e679fdb5aa9c788",
+		"complete-normals/right_end_frame_normal.png": "fbf3878038e7b390481c86f6d350dc14f6d164dfce3444f696b3e805bc68f523",
+		"complete-normals/right_side_normal.png": "b2507e06016affc7c73b28205ef6608034695b05f63aac8d285ca05f160f9afa",
+		"complete-normals/tabletop_normal.png": "f8e33f79f05dc51538511513aa0794019a88416bf396726e7b97c04b3e831ea0",
+		"complete-normals/top_rim_normal.png": "a47fd26577704acdee6a59324b855ee86c1792fa469e3820c851b01834ee9969",
+		"complete-parts/back_panel.png": "faf75f4f60254bf3ae857beceb9d390977789f974f061782db0298d70285b924",
+		"complete-parts/back_support.png": "fa2b36dc9e332d20d071c1893ea435dc98556037676b49f68a51cdad6d0f4a97",
+		"complete-parts/base.png": "625ca03272b33062e10a5d414fdea3c1094068f65a24f122999d254e79da7c05",
+		"complete-parts/divider_1.png": "2934b3306a7d81b2fd97edec3626b5b7f1d0df97277258f34471cd778ab7bc82",
+		"complete-parts/divider_2.png": "4d6633b1a17451763e697ab3b472b58d6c91eade6ee2f25aaec741ea2f0a48cf",
+		"complete-parts/divider_3.png": "7e5543b477189e411aaa38b0132a69c87749105b57c620c529e9b6d7b42fc466",
+		"complete-parts/front_beam.png": "9e7a2f0614a1063e3d880fc4018ad1212ca316d87a6cc4dc77fb6934854186e0",
+		"complete-parts/left_end_frame.png": "14f6ac335a5a39931b15bcda3bffe68a5dcca659eb2c7ef5548dcdf73d3c16a1",
+		"complete-parts/left_side.png": "58c82c4fb0c67215cf1460aafe5c4f0d483423fc578ec5ceccaaf2ced12d8435",
+		"complete-parts/lower_floor.png": "d32692009657e1dfadc27fd80816ecc1098e2c6ff6774ba7a6fb81e6e412f3c2",
+		"complete-parts/middle_shelf.png": "346ea5eb6bfc125b0965974c32c275f48d55d464d02b102f1434a70d7c1f2f0b",
+		"complete-parts/right_end_frame.png": "afd44cb849236f2279c082ada255954d07b21c63f1cbfd50434fa24a96d8203e",
+		"complete-parts/right_side.png": "aadd1ff3888f1cc48015fbc343b9249a6f97b35a2ca479bbde6edaa79022da2d",
+		"complete-parts/tabletop.png": "9e323dad6fb6bbc5b81fe248250950594208a903f10d715106da0cd45a952de1",
+		"complete-parts/top_rim.png": "682405a7f4453c99718d95714b28a7ed4b864b180e2af7ac565a2cb949adf3e9",
+		"counter-complete-normals.pxo": "ef116a191ecdf5ae5016cd99165fdb95662ab2b480f727d1a3c8ab6857ad98cd",
+		"counter-complete-parts.pxo": "4c5223a3c3df4631879bf6f25ac009494f577657065667f9f5ecf1a773d443a1",
+		"counter-normal.pxo": "2d80bd7844a14913c04ad5e64a0217a9a99b1352dbd0c49a029842e28168e69c",
+		"counter-review-2x.png": "0070c71e9f96c63dcea1d74afb21e5b1245bc1ad9679e18f6da0d8fc166c7a21",
+		"counter.png": "f9edd952822f38b42365eff08f55eec9e00ad44b7eeac481d1e7b5ed3356293b",
+		"counter.pxo": "24b224cdc1f03d0b217bbbe9e5fc18c2714a939d3f7a60324811b5cc060385de",
+		"counter_normal.png": "732b49eddd0528576cef5a3e05382785252ce168cef0d07ff20e126e00f39454",
+		"layer-review.png": "463deb41d2ccb01fefbf10a023d0c2bb9fd9356efc159de216542204fc03a4bc",
+		"normal-review-2x.png": "f131368a4f1817c33a1850fc1dc3adf08144c071648771a4c06ddd983359b985",
+		"normals/back_panel_normal.png": "6741333e25e2ad775cb1e1aae8a7047d3d82d800f8b546a23e59879c110e4a2f",
+		"normals/back_support_normal.png": "2f4d1abe15c48b1b892f61f6915dc4fda911da4d8dd52a8356356f0a4a5f750c",
+		"normals/base_normal.png": "8d305c0c8745b2257e992b346b0b2a671399e98affd3551def56aa4f50d9ab47",
+		"normals/divider_1_normal.png": "fbfb96cf965c00e0010b8e548bbd70fa18b9bc417e61f27f1c172b32589f88cc",
+		"normals/divider_2_normal.png": "c6ed43936ab3e3f7d35b5b7720716a0e50eccd6985da8e7374df5f8f4c146c28",
+		"normals/divider_3_normal.png": "3971b658f2775c81501fd81496c9f47c2047df665755b91b83eca42d30337962",
+		"normals/front_beam_normal.png": "74511292120674c522c4bd8beb56a819eeb3facd709031b7107b423502350b3c",
+		"normals/left_end_frame_normal.png": "4a9684665dd36391036f9ddd39c4a23cfff469dcf309859a802c0f4eb0a2d7ab",
+		"normals/left_side_normal.png": "56576dbe6e2a3ee92b88a1e9c1b17abd4022547bce1bfd485f4424253428a287",
+		"normals/lower_floor_normal.png": "c1fcfa5766bb7358bdd6c824da9c8874152a24c94cfc314c2f6818bae164659c",
+		"normals/middle_shelf_normal.png": "c5441320122d9439d3b991ae39830f620b454b49f9467dd29d2daae4b534e9fe",
+		"normals/right_end_frame_normal.png": "fd92d52d9953cfe90628614d3f5ddeb297773a674791010c5b4e364d99b54bfa",
+		"normals/right_side_normal.png": "140ac6d83f9db445df2edc50f8706dc3d8a9001431b0878d5af4deac02203c72",
+		"normals/tabletop_normal.png": "f8e33f79f05dc51538511513aa0794019a88416bf396726e7b97c04b3e831ea0",
+		"normals/top_rim_normal.png": "cdb89c7c558b905a21237bcf7e4f63d09efa0d499f67ce35bbf114a0b58d7047",
+		"parts/back_panel.png": "f368ee748e87f387c17afc982abe1f01a3d9c7524bf9bccd878feff657e417de",
+		"parts/back_support.png": "2f4d1abe15c48b1b892f61f6915dc4fda911da4d8dd52a8356356f0a4a5f750c",
+		"parts/base.png": "f9c6b29db99a875ac16c2b4d1f81c7838c8291b2a856ec59bcf3e2b20cb63b25",
+		"parts/divider_1.png": "ab82d13f3cb2985a49bb4ab7109582b3ed80586be1bb5fdb80e18d84bc9d1949",
+		"parts/divider_2.png": "a6a89fb5391f20e5a9dd0f604c00a478c448e83febb9bb130d12159d2a939d03",
+		"parts/divider_3.png": "aafd4a9fa6d4317c7d8e68e71dec7a1275b4d1c3bc92c3aa67a92f72f34f6386",
+		"parts/front_beam.png": "6140e2e455dbf7e6b216859a31a3e83bf83eb10d089ac450452536d081d08ba6",
+		"parts/left_end_frame.png": "23eccafa3db05f18d536f78b4b3869210d95ed79843dcd9a64d471ceed72b812",
+		"parts/left_side.png": "a569cd630a73ebdcf97631b1e0403bb813f08c4e08533a8c5f5cf077c6b641b0",
+		"parts/lower_floor.png": "22fef7d24937319c524d3a55f6c8e42f625e8ad20727a398ff85d6ed0ff01472",
+		"parts/middle_shelf.png": "eafa6891f0ef51f91d7cfedfa1eb6ba1ce02f89f7a3234d37f075d07fff9f9b4",
+		"parts/right_end_frame.png": "21253db81df55acaf377895cda0aca0fc9555726ebe022c4686f5c229433a616",
+		"parts/right_side.png": "0a03100689c310d7bc99f5dced0dfcc0e29da47c98dae9f982ea9a41cdd17e4b",
+		"parts/tabletop.png": "1145a1f5a7c9f01fb864eb9ee8eb143b92a2abc37bc79ca3a0f88b7c651c1c7a",
+		"parts/top_rim.png": "62e5688113a0a64957dff44eb866fdfdfd960473ee9128d3fcf174d5fd2ee37c",
+		"pixelorama-source-editor.png": "939299de40e794e78a2d0d72749cd2cbfdb4e6a084e5416130c2b5a493e8dbc2"
+	},
+	"max_normal_length_error": 0.00609314993549225,
+	"native_albedo_and_normal_alpha_exact": true,
+	"native_png_readback_failures": [],
+	"normal_format": "OpenGL +X +Y +Z",
+	"parts": [
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "base",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "lower_floor",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "left_side",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "divider_1",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "divider_2",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "divider_3",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "right_side",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "middle_shelf",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "back_support",
+			"normal_direction_mirror": true,
+			"visible": false
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "back_panel",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "front_beam",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "left_end_frame",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "right_end_frame",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "tabletop",
+			"normal_direction_mirror": true,
+			"visible": true
+		},
+		{
+			"albedo_normal_alpha_exact": true,
+			"key": "top_rim",
+			"normal_direction_mirror": true,
+			"visible": true
+		}
+	],
+	"previous_opaque_pixels_changed": 0.0,
+	"size": [
+		560.0,
+		224.0
+	],
+	"source": "geometric surface normals, not diffuse luminance",
+	"visible_layers": 14.0,
+	"visual_acceptance": "pending_user"
+}

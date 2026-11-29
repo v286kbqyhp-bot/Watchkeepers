@@ -1,0 +1,23 @@
+{
+  "original_shelf_native_size": [
+    160,
+    206
+  ],
+  "shelf_image_scale": [
+    1,
+    1
+  ],
+  "counter_geometry_alpha_mismatch_pixels": 0,
+  "counter_source_grain_mismatch_pixels": 0,
+  "counter_invalid_normal_pixels": 0,
+  "rear_counter_join_row": 193,
+  "rear_counter_join_uncovered_pixels": 0,
+  "upper_background_uncovered_pixels": 0,
+  "stock_count": 77,
+  "middle_row_post_intersections": 0,
+  "approved_original_files_changed": [],
+  "shadow_time_response_pixels": 62956,
+  "same_time_repeat_difference_pixels": 0,
+  "capture_vs_warmed_difference_pixels": 0,
+  "failures": []
+}

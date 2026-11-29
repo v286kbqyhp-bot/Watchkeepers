@@ -1,0 +1,52 @@
+[
+  {
+    "id": "W037",
+    "name": "Aspen Branch",
+    "role": "staff_assembly_component",
+    "source": "https://www.fab.com/listings/f5a0abed-fdbe-43d8-a55f-8d8e079e5597",
+    "publisher": "Quixel Megascans",
+    "ownership": "observed_in_user_library",
+    "license_label": "Fab Standard License",
+    "status": "used_in_editable_draft_not_game_validated",
+    "files": [
+      {
+        "path": "art-library/sources/3d/weapons/W037/aspen_branch_thrrfblda_low.glb",
+        "bytes": 3352500,
+        "sha256": "a7381f0f95251af8cd56206b13a4c201c0f89d01178bbba34653da676eb5caba"
+      }
+    ]
+  },
+  {
+    "id": "W083",
+    "name": "Tundra Dry Root (vjcvehh)",
+    "role": "staff_assembly_component",
+    "source": "https://www.fab.com/listings/63e4947d-7194-4912-8071-1234ec2b618d",
+    "publisher": "Quixel Megascans",
+    "ownership": "observed_in_user_library",
+    "license_label": "Fab Standard License",
+    "status": "used_in_editable_draft_not_game_validated",
+    "files": [
+      {
+        "path": "art-library/sources/3d/weapons/W083/tundra_dry_root_vjcvehh_low.glb",
+        "bytes": 3744964,
+        "sha256": "d476ff7c2d9770b53d2b632204a6ca420545207c7b61a079555da31d501f6e11"
+      }
+    ]
+  },
+  {
+    "id": "W088",
+    "name": "Coast Rauk Scatter Root Dead M",
+    "source": "https://www.fab.com/listings/d77fc156-6c0a-4277-b941-5e3de2daccb1",
+    "publisher": "Quixel Megascans",
+    "license_label": "Fab Standard License",
+    "ownership": "observed_in_user_library",
+    "status": "staff_v003_draft",
+    "files": [
+      {
+        "path": "art-library/sources/3d/weapons/W088/coast_rauk_scatter_root_dead_m_wfdmddfr_low.glb",
+        "bytes": 2846560,
+        "sha256": "0680cb409292a3226a224c58ec9960aaf85246441bf11404d511465ee11ebefd"
+      }
+    ]
+  }
+]

@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-29",
+  "status": "source_candidates_not_author_selected",
+  "source": "existing CC0 Standard archive",
+  "user_request": [
+    "Find extra shelf props",
+    "Find hanging lights"
+  ],
+  "models": [
+    "Chandelier",
+    "Lantern_Wall",
+    "Bag",
+    "Pouch_Large",
+    "Cauldron",
+    "Chalice",
+    "CandleStick_Triple",
+    "Candle_1",
+    "Candle_2",
+    "Rope_2",
+    "Rope_3"
+  ],
+  "files": [
+    {
+      "path": "candidates-glTF/Bag.bin",
+      "source_member": "Exports/glTF/Bag.bin",
+      "bytes": 27188,
+      "sha256": "6bf8ad99d0048264aa37157a92f394ab32aeeb5270dab2f3f76282b1eda4e012"
+    },
+    {
+      "path": "candidates-glTF/Bag.gltf",
+      "source_member": "Exports/glTF/Bag.gltf",
+      "bytes": 4318,
+      "sha256": "ccbf22a9162a2a2173caa7346e796b8f92a86dbbbe02a196530bf5642293e545"
+    },
+    {
+      "path": "candidates-glTF/CandleStick_Triple.bin",
+      "source_member": "Exports/glTF/CandleStick_Triple.bin",
+      "bytes": 74368,
+      "sha256": "35bf25557f28b7c6b4824d6f876698485b3131f09d619c994787573166a4309c"
+    },
+    {
+      "path": "candidates-glTF/CandleStick_Triple.gltf",
+      "source_member": "Exports/glTF/CandleStick_Triple.gltf",
+      "bytes": 3900,
+      "sha256": "a65eea34c6af2372ce4490341481d48a17a2611e9815229bac060b6d5e13fa08"
+    },
+    {
+      "path": "candidates-glTF/Candle_1.bin",
+      "source_member": "Exports/glTF/Candle_1.bin",
+      "bytes": 6200,
+      "sha256": "18ce193bb732642969a897b709dd2aa5b59c7fdb87ddc330152794e48b9d981b"
+    },
+    {
+      "path": "candidates-glTF/Candle_1.gltf",
+      "source_member": "Exports/glTF/Candle_1.gltf",
+      "bytes": 2191,
+      "sha256": "9539cc17bdc7b774ae7adbfe9c148e89f81e3eba09079d7310f0b789113b6cad"
+    },
+    {
+      "path": "candidates-glTF/Candle_2.bin",
+      "source_member": "Exports/glTF/Candle_2.bin",
+      "bytes": 6124,
+      "sha256": "0d7edbc4ddb7bff3939fb6285b3a2311e4839c823196b44a83786d023a755fe5"
+    },
+    {
+      "path": "candidates-glTF/Candle_2.gltf",
+      "source_member": "Exports/glTF/Candle_2.gltf",
+      "bytes": 2191,
+      "sha256": "4856167e1e1c6c039d9f6d162e7cf6e98586640a04d57ccb759c631d91deab39"
+    },
+    {
+      "path": "candidates-glTF/Cauldron.bin",
+      "source_member": "Exports/glTF/Cauldron.bin",
+      "bytes": 62712,
+      "sha256": "63fd1b9d8d44a12fcb421f74a4f3d806f023b4aa1be9391a7c313a996a8f7f4b"
+    },
+    {
+      "path": "candidates-glTF/Cauldron.gltf",
+      "source_member": "Exports/glTF/Cauldron.gltf",
+      "bytes": 2195,
+      "sha256": "3937dcadb9b920ae88d7674009b73e2da6c6d9f73d0f4fe6e79408a04dbffec1"
+    },
+    {
+      "path": "candidates-glTF/Chalice.bin",
+      "source_member": "Exports/glTF/Chalice.bin",
+      "bytes": 15644,
+      "sha256": "5e71580a7eb8e26254edcdcb95ca5d5f4412354e7fb2124a0d1e9331bcf7e7f9"
+    },
+    {
+      "path": "candidates-glTF/Chalice.gltf",
+      "source_member": "Exports/glTF/Chalice.gltf",
+      "bytes": 2197,
+      "sha256": "435d3f90c2be5f1d76cfd8a5d2f478ee9d384370f0a583e7c2d1e14fa870d271"
+    },
+    {
+      "path": "candidates-glTF/Chandelier.bin",
+      "source_member": "Exports/glTF/Chandelier.bin",
+      "bytes": 266680,
+      "sha256": "6ee3fc5a8dcd4b5ff5e7fa9a5d057f1744c8f0721d9b878e245fa9136f8c4bbd"
+    },
+    {
+      "path": "candidates-glTF/Chandelier.gltf",
+      "source_member": "Exports/glTF/Chandelier.gltf",
+      "bytes": 6259,
+      "sha256": "2fa74c8bb413a86430aa0be69ef2d82cc6cdc6d9505567410dc0abf34b37e272"
+    },
+    {
+      "path": "candidates-glTF/Lantern_Wall.bin",
+      "source_member": "Exports/glTF/Lantern_Wall.bin",
+      "bytes": 120036,
+      "sha256": "fe9f3816130587308b73bb8b4b28031b71fe9405a111f115463022709fa04b2e"
+    },
+    {
+      "path": "candidates-glTF/Lantern_Wall.gltf",
+      "source_member": "Exports/glTF/Lantern_Wall.gltf",
+      "bytes": 2203,
+      "sha256": "9e7623e1d3a16f9212ff7cb41c939746435187f0071bd94849ee7bc6a59785a2"
+    },
+    {
+      "path": "candidates-glTF/Pouch_Large.bin",
+      "source_member": "Exports/glTF/Pouch_Large.bin",
+      "bytes": 31580,
+      "sha256": "e83904bdef5ea9b4038f0005a76d5e47367900b4af2bdd44e9869af6e042967b"
+    },
+    {
+      "path": "candidates-glTF/Pouch_Large.gltf",
+      "source_member": "Exports/glTF/Pouch_Large.gltf",
+      "bytes": 4306,
+      "sha256": "9af4639dfbf39f07142e3491e62e80161164ec0729dc92e9cb0d00abc50d3358"
+    },
+    {
+      "path": "candidates-glTF/Rope_2.bin",
+      "source_member": "Exports/glTF/Rope_2.bin",
+      "bytes": 34904,
+      "sha256": "412afce0c7a43f3b8d87ade3298ef4d76b2124937ec8bc1809fe471a6b7b56cb"
+    },
+    {
+      "path": "candidates-glTF/Rope_2.gltf",
+      "source_member": "Exports/glTF/Rope_2.gltf",
+      "bytes": 2223,
+      "sha256": "2df33e9eef473315c9c65abf63152c2ee264c53391e244e1a5cebe77cb0826bf"
+    },
+    {
+      "path": "candidates-glTF/Rope_3.bin",
+      "source_member": "Exports/glTF/Rope_3.bin",
+      "bytes": 41624,
+      "sha256": "8c647df0b8dce95ed0a3310ff5f42c7c38dc9b20298f74bed9833abf077dd7ec"
+    },
+    {
+      "path": "candidates-glTF/Rope_3.gltf",
+      "source_member": "Exports/glTF/Rope_3.gltf",
+      "bytes": 2225,
+      "sha256": "b87badbc1eeff6905b5f89d7d4096e57eb80378239e74f4b4b925701dca6a874"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Cloth_BaseColor.png",
+      "source_member": "Textures/T_Trim_Cloth_BaseColor.png",
+      "bytes": 1936754,
+      "sha256": "c4d0e14506e05cc56e7ca62ebeeb2d45de055296a55e5a8e9c1330ff8ff1833a"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Cloth_Normal.png",
+      "source_member": "Textures/T_Trim_Cloth_Normal.png",
+      "bytes": 3920858,
+      "sha256": "e91a490f94bc00707fb5be08045e316b4a18962f07a3b6e3d9d7c2058cfc51c0"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Cloth_ORM.png",
+      "source_member": "Textures/T_Trim_Cloth_ORM.png",
+      "bytes": 623426,
+      "sha256": "9bdaa0d1be8c393b07d6185165d73c7cddc058d5c123ad49449945f45a7e0c0d"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Furniture_BaseColor.png",
+      "source_member": "Textures/T_Trim_Furniture_BaseColor.png",
+      "bytes": 2232961,
+      "sha256": "075fbc9ec2fabc15732bd4025b6f63a0b25762df38440d06bf30437565d39bab"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Furniture_Normal.png",
+      "source_member": "Textures/T_Trim_Furniture_Normal.png",
+      "bytes": 3485710,
+      "sha256": "3340c4cc47ff06d5e94a2dbe2a2a12d914d0ef055fcf66f63d876666bd160e42"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Furniture_ORM.png",
+      "source_member": "Textures/T_Trim_Furniture_ORM.png",
+      "bytes": 2064585,
+      "sha256": "7bf417e82baf313793c5791bf48cdc8e573f1f7136197785bf0eb235cb0f8153"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Metal_BaseColor.png",
+      "source_member": "Textures/T_Trim_Metal_BaseColor.png",
+      "bytes": 1361221,
+      "sha256": "50422bbda9661effc259caf8b386224cac4b5ca811d2c5b3b8b25ae8efc714db"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Metal_Normal.png",
+      "source_member": "Textures/T_Trim_Metal_Normal.png",
+      "bytes": 3625541,
+      "sha256": "ab7315c864c9a9e6d716c940a599928506e1569d3b0c9085f8f1a64ec520d790"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Metal_ORM.png",
+      "source_member": "Textures/T_Trim_Metal_ORM.png",
+      "bytes": 1871475,
+      "sha256": "7407bccfc39ca74ecd68a61217395959bf56ac2063e6c93b384b11f07f5687c5"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Props_BaseColor.png",
+      "source_member": "Textures/T_Trim_Props_BaseColor.png",
+      "bytes": 2263132,
+      "sha256": "75225a4ccfd8cc358c871de7a7a3cab7118ef197419a88464e807b81716215c8"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Props_Normal.png",
+      "source_member": "Textures/T_Trim_Props_Normal.png",
+      "bytes": 4441458,
+      "sha256": "c4b28a8ba8efe3108cd11356ecab67e8bf75a10cebf29c78ee7724552c305a3e"
+    },
+    {
+      "path": "candidates-glTF/T_Trim_Props_ORM.png",
+      "source_member": "Textures/T_Trim_Props_ORM.png",
+      "bytes": 3017151,
+      "sha256": "2d83d8df79aca2c8f630d389b43f09113afee98e746dfd42ddc3ce3302a136a2"
+    }
+  ],
+  "selected_for_game": false,
+  "visual_approval": false,
+  "notes": [
+    "Separate from previously selected shelf/bottle/scroll originals.",
+    "Lantern_Wall is a wall-mounted fixture, not a standalone ceiling chandelier.",
+    "Source textures include painted tonal accents; no claim of strict unbaked albedo."
+  ]
+}

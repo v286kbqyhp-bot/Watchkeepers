@@ -1,0 +1,67 @@
+{
+	"anchors": [
+		[
+			34,
+			50
+		],
+		[
+			155,
+			50
+		],
+		[
+			277,
+			50
+		],
+		[
+			398,
+			50
+		],
+		[
+			34,
+			117
+		],
+		[
+			155,
+			117
+		],
+		[
+			277,
+			117
+		],
+		[
+			398,
+			117
+		]
+	],
+	"box_count": 8,
+	"box_frame_overlap_pixels": 0,
+	"box_visible_bounds": "[P: (14, 20), S: (100, 40)]",
+	"contact_changed_pixels": 10746,
+	"date": "2026-11-29",
+	"directional_light_changed_pixels": 14315,
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"formal_game_asset_adoption": false,
+	"light_bands": [
+		"ffffffff",
+		"808080ff",
+		"404040ff",
+		"bfbfbfff"
+	],
+	"native_resolution": [
+		560,
+		224
+	],
+	"nearest_grid_pixel_mismatches": 0,
+	"padding_directional_response": {
+		"left_facing_left_light": 61.7692329820532,
+		"left_facing_right_light": 37.8846165853051,
+		"right_facing_left_light": 37.8846165853051,
+		"right_facing_right_light": 61.7692329820532
+	},
+	"runtime_atlas_content": "normal directions and semantic part IDs only, no illumination image",
+	"source_albedo_has_baked_lighting": false,
+	"source_layer_count": 102,
+	"unlit_source_pixel_mismatches": 0,
+	"visual_review": "pending_user"
+}

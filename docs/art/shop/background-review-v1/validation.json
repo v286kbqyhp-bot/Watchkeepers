@@ -1,0 +1,85 @@
+{
+  "background_layer_count": 88,
+  "background_stock_count": 82,
+  "date": "2026-11-29",
+  "display_size": [
+    1280,
+    720
+  ],
+  "empty_foreground_box_count": 8,
+  "failures": [],
+  "flame_count": 8,
+  "flame_positions": [
+    [
+      295.0,
+      32.0
+    ],
+    [
+      287.0,
+      37.0
+    ],
+    [
+      295.0,
+      44.0
+    ],
+    [
+      320.0,
+      50.0
+    ],
+    [
+      345.0,
+      48.0
+    ],
+    [
+      356.0,
+      36.0
+    ],
+    [
+      344.0,
+      29.0
+    ],
+    [
+      320.0,
+      27.0
+    ]
+  ],
+  "frame_rate": 12,
+  "godot": "4.7.2-stable (official)",
+  "main_game_scene_changed": false,
+  "motion_changed_pixels": [
+    0,
+    15825,
+    16233,
+    1242,
+    13907,
+    15457,
+    14103,
+    11452,
+    2183,
+    5461,
+    5797,
+    1962,
+    402,
+    41,
+    2775,
+    10634,
+    10598,
+    11769,
+    4588,
+    10150,
+    15543,
+    21685,
+    22681,
+    7915
+  ],
+  "motion_frames": 24,
+  "native_size": [
+    640,
+    360
+  ],
+  "nearest_integer_grid_mismatch_pixels": 0,
+  "pigment_composition_mismatch_pixels": 0,
+  "runtime_mesh_instance_3d_count": 0,
+  "visual_approval": "pending_author_review",
+  "evidence_runtime": "art-work/2d/environments/shop-background-v1/runtime-v1"
+}

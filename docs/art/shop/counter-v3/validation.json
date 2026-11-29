@@ -1,0 +1,84 @@
+{
+  "binary_alpha": true,
+  "complete_native_parts": 13,
+  "embedded_reference_images": 0,
+  "layers": [
+    {
+      "assembly_layer_index": 0.0,
+      "complete_source_matches_png": true,
+      "name": "底座 · 整块承托与前沿"
+    },
+    {
+      "assembly_layer_index": 1.0,
+      "complete_source_matches_png": true,
+      "name": "下层底板 · 有深度的水平板"
+    },
+    {
+      "assembly_layer_index": 2.0,
+      "complete_source_matches_png": true,
+      "name": "左侧板 · 完整厚板"
+    },
+    {
+      "assembly_layer_index": 3.0,
+      "complete_source_matches_png": true,
+      "name": "纵向隔板 · 1"
+    },
+    {
+      "assembly_layer_index": 4.0,
+      "complete_source_matches_png": true,
+      "name": "纵向隔板 · 2"
+    },
+    {
+      "assembly_layer_index": 5.0,
+      "complete_source_matches_png": true,
+      "name": "纵向隔板 · 3"
+    },
+    {
+      "assembly_layer_index": 6.0,
+      "complete_source_matches_png": true,
+      "name": "右侧板 · 有厚度的端板"
+    },
+    {
+      "assembly_layer_index": 7.0,
+      "complete_source_matches_png": true,
+      "name": "中层板 · 前后贯通的板面"
+    },
+    {
+      "assembly_layer_index": -1.0,
+      "complete_source_matches_png": true,
+      "name": "后横档 · 开放柜背支撑"
+    },
+    {
+      "assembly_layer_index": 8.0,
+      "complete_source_matches_png": true,
+      "name": "台面下横梁 · 木材厚度"
+    },
+    {
+      "assembly_layer_index": 9.0,
+      "complete_source_matches_png": true,
+      "name": "右侧框 · 榫接边框"
+    },
+    {
+      "assembly_layer_index": 10.0,
+      "complete_source_matches_png": true,
+      "name": "台面 · 整块厚木板"
+    },
+    {
+      "assembly_layer_index": 11.0,
+      "complete_source_matches_png": true,
+      "name": "台面收边 · 下沿木线"
+    }
+  ],
+  "normal_maps": "not_started_pending_cabinet_review",
+  "png_matches_native_assembly": true,
+  "size": [
+    560,
+    224
+  ],
+  "status": "source_structure_verified_visual_approval_pending",
+  "view": "front, horizontal crosspieces",
+  "visible_native_layers": 12,
+  "height_pixels_before": 136,
+  "height_pixels_current": 166,
+  "rear_width_ratio": 0.941404544558001
+}

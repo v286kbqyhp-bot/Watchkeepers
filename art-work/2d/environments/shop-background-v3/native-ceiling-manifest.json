@@ -1,0 +1,29 @@
+{
+  "assets": [
+    {
+      "camera_direction": "(0.0, -0.432731, 0.901523)",
+      "candle_tips": [],
+      "crop": [
+        14,
+        4,
+        172,
+        74
+      ],
+      "id": "Ceiling",
+      "normal_alpha_mismatches": 0,
+      "normal_invalid_pixels": 0,
+      "size": [
+        172,
+        74
+      ],
+      "source": "Stall_Empty.gltf",
+      "source_folder": "candidates-glTF",
+      "world_bounds": "[P: (-0.912141, 2.157271, -0.44633), S: (1.824282, 0.465094, 0.917874)]"
+    }
+  ],
+  "failures": [],
+  "geometry_scale_changed": false,
+  "lighting_baked": false,
+  "source_model": "Stall_Empty",
+  "uv_changed": false
+}

@@ -1,0 +1,190 @@
+{
+  "complete_native_parts": 12,
+  "date": "2026-11-29",
+  "failures": [],
+  "formal_game_asset_adoption": false,
+  "godot_unlit_pixel_mismatches": 0,
+  "lid_albedo_palette_size": 3,
+  "lid_normal_directions": 1358,
+  "lighting_grid": "native texel resolution then nearest upscaling",
+  "minimum_normal_z": -0.00392156885936856,
+  "native_contours": [
+    {
+      "alpha_mismatches": 0,
+      "key": "body_bottom/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_bottom/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_back/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_back/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_left/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_left/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_right/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_right/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "floor_pad/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "floor_pad/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_front/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "body_front/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "lid_wood/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "lid_wood/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "lid_pad/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "lid_pad/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "hinge_left/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "hinge_left/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "hinge_right/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "hinge_right/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "foot_left/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "foot_left/visible"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "foot_right/complete"
+    },
+    {
+      "alpha_mismatches": 0,
+      "key": "foot_right/visible"
+    }
+  ],
+  "runtime_light_response": {
+    "negative_x_left": 93.314397200434,
+    "negative_x_right": 40.5871232188391,
+    "positive_x_left": 40.7462141184475,
+    "positive_x_right": 93.2878820504993
+  },
+  "used_pixel_rect": "[P: (25, 13), S: (78, 54)]",
+  "visible_native_layers": 10,
+  "visual_review": "pending_user",
+  "worst_normal_length_error": 0.0107459425926208,
+  "artifact_sha256": {
+    "godot-one-box-unlit-1280.png": "a3b8d493ac18343a9d3d1b321419e0a8231996e23d4b1795d31ee7524cef2489",
+    "box-normal-4x.png": "732dcb494eb97c2c5057f11f18fa207b0a81d78d290db70de7046a8c9cb39c66",
+    "verify_artifacts.gd": "051927bfa7486eceae1db4059b062a1824adefe08854485955eb18500cd0f302",
+    "display_box_normal.png": "5bebff90a71d97f63fdc4812c3c863121eb28730e50baf9a6fbb24f9c5df6a88",
+    "display-box.png": "5125fc92c4c9176d254b7b6e3045f6596b8290b27320a14fce27f7ef0b6a9010",
+    "godot-box-padded-4x.png": "5932e10cf0e4b5cf08b8b016a66a0194ebd613ccf019b8f11bf42b1ade3c59d0",
+    "display-box-complete-normals.pxo": "ab55592335fb00c8d2b834a985b0ab4579328f169335bbcbe31c59b21e3b9dc7",
+    "godot-box-unlit-4x.png": "1b60d3c61a9660e9a8c91bab8bee809e8ff5f46ff6103108058d00624ad8a910",
+    "display-box.pxo": "e65233182e39aa8978b53660c47c80392ed95397f4d4c97486a1ee18d80f3f3a",
+    "layer-review.png": "26572c233d36e57660d733fb67a654222536fae3c75370b1308f37be1377ef80",
+    "godot-box-light-left.png": "06865c1563833f54a5359d15a1f8fc8771dfe75596ae3280096e93f976a8e867",
+    "README.md": "61635bae5248b0e115e4013edb2c5f9379cf9ef9a60b9fae82c99526f826b492",
+    "display-box-complete-parts.pxo": "a7549778f0585ef233f20bce9a86e72ba42ec9663ddd93e762666f718e165154",
+    "pixelorama-source-editor.png": "1e61f718ecffa82840eef9dc5f663a67d2b4b51f849b8baae5c7ff5e0c703976",
+    "godot-one-box-1280.png": "a4c35b8fccb294f5b7171d1ca29406eb22ef5b468968b5bbb8836c9ae6374af1",
+    "box-albedo-4x.png": "b2be4041f9269b9bd1befb446a87ed17e99e501a53fd88074b91426c03205591",
+    "manifest.json": "c3b88a5be6c6afc35f429fd913b3400478019173dc274a7348d81d9a9595990e",
+    "godot-box-light-right.png": "0eebe6b27bc9389ab089e962631a2fb96fd48e8bdf50084334fe3d3f69b6ac5a",
+    "author_display_box.gd": "67e4adc1636d41e42a97077ea9b3684b0ac1bbabb2b2b60b16c1f27bcec9c129",
+    "review_display_box.gd": "fc317d5509123b3ae8eda5c0678943d77901f4200a1c719175902cb8f1a62517",
+    "display-box-normal.pxo": "79ab909159eab505d4f0bde0ee73da3de8c724a8655b2a9b9c56f2e5b546d66a",
+    "parts/body_front.png": "2f287d355b6f477917cb07d0bb9d173c06392790e0af253dec4355458011ef7b",
+    "parts/body_right.png": "34d6b43aa978880535f45deea84cdf39612078640e0afcf9f581b97be0124157",
+    "parts/lid_wood.png": "e118bdec57a506959ac6bd84f664405db80ccdec7e52af44a84b470cf77c94fd",
+    "parts/foot_right.png": "b43c25306c2943f88ccbb4f036f51eb92facecb713cdb72d0effca7e24ef37b6",
+    "parts/lid_pad.png": "f6726ec5d163b45b1da6e8f111e84947ba274eae88bf072dbef5ec15cd05977f",
+    "parts/foot_left.png": "b43c25306c2943f88ccbb4f036f51eb92facecb713cdb72d0effca7e24ef37b6",
+    "parts/floor_pad.png": "6d246c21995b6c436a59ac17c515711adb9d93b4333adfe96d65580ea63a73eb",
+    "parts/body_left.png": "92d90fdd341d517d92069d89097d01d2d01147cefe3e02252a6b1b194c910a0f",
+    "parts/body_bottom.png": "7c89393ff7fff0bbf4ac289b810378f905387c029abe6d1dd7fefdc8d849eddb",
+    "parts/hinge_right.png": "655f5a664f6da8740b1bba24322c44c427e6666aeaceaaeb4ad45b6aae8b9302",
+    "parts/body_back.png": "60998f88c7d45a5334f1b333bab842e843fbac81649630d5751072e54c383a27",
+    "parts/hinge_left.png": "c63572bcc44c867184fc03561b241ce95fba1fbf117046235fd07c418567111e",
+    "complete-parts/body_front.png": "b792f7ddf472ee76abf0c3d78fde6b8566d48e8f328eb4e227724f5e0ec1cb79",
+    "complete-parts/body_right.png": "39c5e1d3f56d649b6afb16dce1230995e6d17145225fb76b301304ad6530ae3f",
+    "complete-parts/lid_wood.png": "8e246bb5362ed2cb348661e54ade4ff8d94731f5a281b8f4017e5a3edb6a1d48",
+    "complete-parts/foot_right.png": "bd81b4bbf25cee95a4adadb4a286fa7d23ab70c4a2fa877b93707488c842bed5",
+    "complete-parts/lid_pad.png": "f6726ec5d163b45b1da6e8f111e84947ba274eae88bf072dbef5ec15cd05977f",
+    "complete-parts/foot_left.png": "0223e75dca6e0a6fcd5d52b4b4817c1d142d9ebfe53145268c254d4998ae08ca",
+    "complete-parts/floor_pad.png": "d64a9684afb6b936dd06f90b8153e2cf03e2e1946edbd6120a5f9e6ab0e8de76",
+    "complete-parts/body_left.png": "9b4c04e09b128e98caedea5a2d04e05eb54fe95184029953c8f4a16cb1b12f77",
+    "complete-parts/body_bottom.png": "36e4d7007afa2608aff25496b2f22edf32698ae5f6addefaa3cb691e46535406",
+    "complete-parts/hinge_right.png": "6bc560d9bb4bb04728656e1b2085af0a688b2039785d04157547d01cc14177e0",
+    "complete-parts/body_back.png": "4c333b013493f11e7b33598484b31f7940195b90608a5750168199613c86568a",
+    "complete-parts/hinge_left.png": "cc9980635ab30f4f24d524ee517e8e47043ea8f92831b238b44490bf10914e7a",
+    "normals/body_bottom_normal.png": "f2de25fbde435376bb3435e0441d180524596dfc9b6573f303bb4fe62e6882a6",
+    "normals/body_left_normal.png": "a62ca877cdba4e93b92b75a1ba5663871741c8ce24881f57472c23cabda6657f",
+    "normals/floor_pad_normal.png": "fb9c42d82ad0eb223b1562441fd7a64a3021771ca9fe848e8350fef008fcdb78",
+    "normals/body_right_normal.png": "690b60bab376a13e73e57068ee4b20df2b836c680b7dea1d9568d1794395f8a1",
+    "normals/body_back_normal.png": "a5b23a82c402bbe68266b103ea80718cdae24381f2b7d779160cf4293bbf3856",
+    "normals/foot_right_normal.png": "b43c25306c2943f88ccbb4f036f51eb92facecb713cdb72d0effca7e24ef37b6",
+    "normals/lid_wood_normal.png": "7d324779fe4ea97dd99f5eff02ae52e67f813da93acbcb04383e8db837537631",
+    "normals/body_front_normal.png": "a2d285c21090378b2e03414eaeb93eb3062c134875ed02af53f182991dd5ccac",
+    "normals/hinge_left_normal.png": "62bce3b5cc264c25ae5ed85da86da8678d941887d832e6129b08fecd3a9c7718",
+    "normals/foot_left_normal.png": "b43c25306c2943f88ccbb4f036f51eb92facecb713cdb72d0effca7e24ef37b6",
+    "normals/hinge_right_normal.png": "de43d457aab409efc4a4eb12788152411deb61011f07fef42dde4c710fc5e189",
+    "normals/lid_pad_normal.png": "6107e6358a37b1e610b0899a11d40dcde2572778e1b01d8e3fedd8124d301df1",
+    "complete-normals/body_bottom_normal.png": "d75e7248cda773fe09a1db4a4c44ef64872078d98978c49fdce98e31ea00774c",
+    "complete-normals/body_left_normal.png": "f955b2aba6873f5bc9e928c152699bb197b4d396db52433dd6a966acbcda425a",
+    "complete-normals/floor_pad_normal.png": "ed80cd41b565a1620e549675c678a64d8d960405a32238d1c8570b3d9a5bc3ac",
+    "complete-normals/body_right_normal.png": "89242708691b1a8fe788d454a72e9e50a9be0f64c3ab93d4ccd5f7697678e30c",
+    "complete-normals/body_back_normal.png": "6c7f46a0057d6278b53e603f13e705cbf290af05ceb3417c1f0a7b11ebf19030",
+    "complete-normals/foot_right_normal.png": "62ef099294b014685d527be5dcecd9f6c66b2b0b01c56d963da61a7c8d54ca25",
+    "complete-normals/lid_wood_normal.png": "ae0f365807a9f0ae9acd866fd97972b52425d66059ff2f7d96916d5aea132057",
+    "complete-normals/body_front_normal.png": "a2d285c21090378b2e03414eaeb93eb3062c134875ed02af53f182991dd5ccac",
+    "complete-normals/hinge_left_normal.png": "169e2edfc760a03aa4a5f59d5873b69dd9830ba330e5786a15c36f7c44efd6c1",
+    "complete-normals/foot_left_normal.png": "ef62a0067dd659ddc8ea3e484a75c6a28af9fe4624abb3e185d42777f438793c",
+    "complete-normals/hinge_right_normal.png": "6574bc665906f3c47acaef587ecbe98a16614f54c5db13d139231d8600f34be2",
+    "complete-normals/lid_pad_normal.png": "6107e6358a37b1e610b0899a11d40dcde2572778e1b01d8e3fedd8124d301df1"
+  }
+}

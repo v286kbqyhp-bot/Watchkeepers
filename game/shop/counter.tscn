@@ -1,0 +1,159 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Texture2D" path="res://shop/art/counter/base.png" id="C1"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/base_normal.png" id="N1"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/lower_floor.png" id="C2"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/lower_floor_normal.png" id="N2"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/left_side.png" id="C3"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/left_side_normal.png" id="N3"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/divider_1.png" id="C4"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/divider_1_normal.png" id="N4"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/divider_2.png" id="C5"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/divider_2_normal.png" id="N5"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/divider_3.png" id="C6"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/divider_3_normal.png" id="N6"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/right_side.png" id="C7"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/right_side_normal.png" id="N7"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/middle_shelf.png" id="C8"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/middle_shelf_normal.png" id="N8"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/back_panel.png" id="C9"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/back_panel_normal.png" id="N9"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/front_beam.png" id="C10"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/front_beam_normal.png" id="N10"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/left_end_frame.png" id="C11"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/left_end_frame_normal.png" id="N11"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/right_end_frame.png" id="C12"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/right_end_frame_normal.png" id="N12"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/tabletop.png" id="C13"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/tabletop_normal.png" id="N13"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/top_rim.png" id="C14"]
+[ext_resource type="Texture2D" path="res://shop/art/counter/normals/top_rim_normal.png" id="N14"]
+
+[sub_resource type="CanvasTexture" id="CT_base"]
+diffuse_texture = ExtResource("C1")
+normal_texture = ExtResource("N1")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_lower_floor"]
+diffuse_texture = ExtResource("C2")
+normal_texture = ExtResource("N2")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_left_side"]
+diffuse_texture = ExtResource("C3")
+normal_texture = ExtResource("N3")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_divider_1"]
+diffuse_texture = ExtResource("C4")
+normal_texture = ExtResource("N4")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_divider_2"]
+diffuse_texture = ExtResource("C5")
+normal_texture = ExtResource("N5")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_divider_3"]
+diffuse_texture = ExtResource("C6")
+normal_texture = ExtResource("N6")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_right_side"]
+diffuse_texture = ExtResource("C7")
+normal_texture = ExtResource("N7")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_middle_shelf"]
+diffuse_texture = ExtResource("C8")
+normal_texture = ExtResource("N8")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_back_panel"]
+diffuse_texture = ExtResource("C9")
+normal_texture = ExtResource("N9")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_front_beam"]
+diffuse_texture = ExtResource("C10")
+normal_texture = ExtResource("N10")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_left_end_frame"]
+diffuse_texture = ExtResource("C11")
+normal_texture = ExtResource("N11")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_right_end_frame"]
+diffuse_texture = ExtResource("C12")
+normal_texture = ExtResource("N12")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_tabletop"]
+diffuse_texture = ExtResource("C13")
+normal_texture = ExtResource("N13")
+texture_filter = 1
+
+[sub_resource type="CanvasTexture" id="CT_top_rim"]
+diffuse_texture = ExtResource("C14")
+normal_texture = ExtResource("N14")
+texture_filter = 1
+
+[node name="Counter" type="Node2D"]
+texture_filter = 1
+
+[node name="base" type="Sprite2D" parent="."]
+texture = SubResource("CT_base")
+centered = false
+
+[node name="lower_floor" type="Sprite2D" parent="."]
+texture = SubResource("CT_lower_floor")
+centered = false
+
+[node name="left_side" type="Sprite2D" parent="."]
+texture = SubResource("CT_left_side")
+centered = false
+
+[node name="divider_1" type="Sprite2D" parent="."]
+texture = SubResource("CT_divider_1")
+centered = false
+
+[node name="divider_2" type="Sprite2D" parent="."]
+texture = SubResource("CT_divider_2")
+centered = false
+
+[node name="divider_3" type="Sprite2D" parent="."]
+texture = SubResource("CT_divider_3")
+centered = false
+
+[node name="right_side" type="Sprite2D" parent="."]
+texture = SubResource("CT_right_side")
+centered = false
+
+[node name="middle_shelf" type="Sprite2D" parent="."]
+texture = SubResource("CT_middle_shelf")
+centered = false
+
+[node name="back_panel" type="Sprite2D" parent="."]
+texture = SubResource("CT_back_panel")
+centered = false
+
+[node name="front_beam" type="Sprite2D" parent="."]
+texture = SubResource("CT_front_beam")
+centered = false
+
+[node name="left_end_frame" type="Sprite2D" parent="."]
+texture = SubResource("CT_left_end_frame")
+centered = false
+
+[node name="right_end_frame" type="Sprite2D" parent="."]
+texture = SubResource("CT_right_end_frame")
+centered = false
+
+[node name="tabletop" type="Sprite2D" parent="."]
+texture = SubResource("CT_tabletop")
+centered = false
+
+[node name="top_rim" type="Sprite2D" parent="."]
+texture = SubResource("CT_top_rim")
+centered = false

@@ -1,0 +1,57 @@
+{
+	"anchors": [
+		[
+			34,
+			37
+		],
+		[
+			155,
+			37
+		],
+		[
+			277,
+			37
+		],
+		[
+			398,
+			37
+		],
+		[
+			34,
+			104
+		],
+		[
+			155,
+			104
+		],
+		[
+			277,
+			104
+		],
+		[
+			398,
+			104
+		]
+	],
+	"box_count": 8,
+	"box_frame_overlap_pixels": 0,
+	"box_layers_each": 10,
+	"date": "2026-11-29",
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"flat_back_board_brightness_span": 0.0,
+	"lighting": {
+		"ambient": "(0.56, 0.57, 0.6, 1.0)",
+		"animated": false,
+		"fill": "225 degrees, energy 0.04, height 0.85",
+		"key": "three weak directional samples, 25/45/65 degrees, energy 0.12 each, height 0.75",
+		"specular": "disabled"
+	},
+	"native_lighting_grid_pixel_mismatches": 0,
+	"unlit_source_pixel_mismatches": 0,
+	"velvet_brightness_span_p90_p10": {
+		"previous_test_light": 29.0000020712614,
+		"soft_light": 10.3333365172148
+	},
+	"visual_review": "pending_user"
+}

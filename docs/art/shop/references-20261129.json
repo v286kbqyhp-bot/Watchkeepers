@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-29",
+  "status": "reference_candidates_pending_author_selection",
+  "scope": "Research only: cabinet and empty padded flip-lid box; no asset or shader changes.",
+  "collaboration": {
+    "service": "Antigravity",
+    "conversation_id": "61acfd35-2a72-4fed-b5f2-02c94151c8e0",
+    "model_seen_in_ui": "Gemini 4 Neon High",
+    "request_sent_and_execution_verified": true,
+    "first_reference_report_received": true,
+    "supplemental_report_received": true,
+    "actual_exchange_completed": true
+  },
+  "constraints": [
+    "Front view and structurally bilateral cabinet",
+    "Two rows, four bays, enclosed rear panel",
+    "Retain selected A flip lid, padded red velvet on both lid and floor",
+    "Albedo pigment and physical material markings only; separate normals; Godot runtime lighting",
+    "Reference selection does not authorize integration or visual redesign"
+  ],
+  "references": [
+    {
+      "id": "oak-counter-detail",
+      "found_by": "Codex; previously selected structural reference, now reviewed close-up",
+      "title": "Scott Landon — 1890 Mercantil General Store Counter",
+      "source_url": "https://www.scottlandonantiques.com/products/antique-french-shop-apothecary-oak-counter",
+      "image_url": "https://www.scottlandonantiques.com/cdn/shop/files/IMG_14062.heic?v=1726688659&width=1946",
+      "visually_reviewed": true,
+      "licence": "Photograph reuse permission not established; structural study only",
+      "observe": [
+        "Stepped tabletop edge profile",
+        "Horizontal and vertical board grain directions",
+        "Board joins, edge rounding, and small surface wear"
+      ],
+      "difference": "The photograph is a side view of real furniture; it does not change the selected front camera or approved bay structure."
+    },
+    {
+      "id": "padded-red-box",
+      "found_by": "Codex",
+      "title": "The Old Jewellery Box Shop — Beautifully Refurbished Oak Antique Jewellery Box JB593",
+      "source_url": "https://www.theoldjewelleryboxshop.co.uk/item/Beautifully-Refurbished-Oak-Antique-Jewellery-Box",
+      "image_url": "https://www.theoldjewelleryboxshop.co.uk/shared/images/content/bus_50886/gandi/img/Antique-Converted-Jewellery-Box-6.webp",
+      "visually_reviewed": true,
+      "licence": "Photograph reuse permission not established; construction and fabric study only",
+      "observe": [
+        "Padded red plush velvet in the lid and floor",
+        "Visible lid rim and body inner wall thickness",
+        "Flat hinge leaves, hinge barrel and recess",
+        "Soft upholstery tucked beneath a rigid border"
+      ],
+      "difference": "Photo includes patterned inner wall paper, a front clasp and a raised lid angle. These are candidate details, not approved additions."
+    },
+    {
+      "id": "wood-clusters",
+      "found_by": "Codex",
+      "title": "Pedro Medeiros / Saint11 — Wood",
+      "source_url": "https://saint11.art/blog/pixel-art-tutorials/",
+      "image_url": "https://saint11.art/img/pixel-tutorials/Wood.gif",
+      "visually_reviewed": true,
+      "licence": "Tutorial series CC BY 4.0, verified in author repository https://github.com/saint11/Saint11Tutorials",
+      "observe": [
+        "Large plank forms and bevels before texture",
+        "Grain and knots organized as connected shapes",
+        "Texture follows the board direction"
+      ],
+      "difference": "Tutorial demonstrations include painted shading; only material and construction study is proposed, with game lighting kept separate."
+    },
+    {
+      "id": "furniture-breakdown",
+      "found_by": "Gemini, independently verified and viewed by Codex",
+      "title": "Raymond Schlitter / SLYNYRD — Pixelblog 35 Top Down Interiors",
+      "source_url": "https://www.slynyrd.com/blog/2021/11/30/pixelblog-35-top-down-interiors",
+      "image_url": "https://images.squarespace-cdn.com/content/v1/551a19f8e4b0e8322a93850a/dbb8bb00-1b79-4652-8426-05629239e2eb/96-Furniture_1.png",
+      "visually_reviewed": true,
+      "licence": "Author tutorial, asset reuse permission not established; visual study only",
+      "observe": [
+        "Furniture construction progression from base form to frame and drawers",
+        "Small clusters distinguish countertop, front panel, joints and recesses"
+      ],
+      "difference": "3/4 top-down 16x16 tilemap with a different palette; this is a construction/detail example, not a proposed view or color replacement."
+    },
+    {
+      "id": "raven-interiors",
+      "found_by": "Codex",
+      "title": "Clockwork Raven — Raven Fantasy Interiors",
+      "source_url": "https://clockworkraven.itch.io/raven-fantasy-pixel-art-tileset-interiors",
+      "image_url": "https://img.itch.zone/aW1nLzYzNzQ0MzEuZ2lm/original/OfqzQr.gif",
+      "visually_reviewed": true,
+      "licence": "Paid pack; author page permits modification and commercial projects, prohibits separate redistribution. No purchase or integration performed.",
+      "observe": [
+        "Counter front inset panels and frame separation",
+        "Different scales of grain marks",
+        "Wood and cloth value grouping"
+      ],
+      "difference": "Top-down scene, miniature props, baked example lighting; useful for pixel mark comparison, not the selected cabinet geometry."
+    },
+    {
+      "id": "winlu-interior",
+      "found_by": "Gemini; source URL corrected and previews visually reviewed by Codex",
+      "title": "WinLu — Winlu Fantasy Tileset - Interior",
+      "source_url": "https://winlu.itch.io/winlu-fantasy-tileset-interior",
+      "image_url": "https://img.itch.zone/aW1hZ2UvMTU1OTg4Mi8yNDk2NzE1Ni5wbmc=/original/w4OSpW.png",
+      "visually_reviewed": true,
+      "licence": "Paid pack; creator permits commercial use and modification, disallows asset redistribution or resale. No purchase or integration.",
+      "observe": [
+        "Counter edge thickness and inset front panels",
+        "Grain varies with board width and direction",
+        "Cupboard framing and shelving joints",
+        "Sparse wear and material separation"
+      ],
+      "difference": "Top-down view and muted finished lighting; only woodworking construction and pixel density are proposed as detail references."
+    },
+    {
+      "id": "franuka-interior",
+      "found_by": "Gemini; independently verified and viewed by Codex",
+      "title": "Franuka — Fantasy RPG Interior pack",
+      "source_url": "https://franuka.itch.io/fantasy-rpg-interior-pack",
+      "image_url": "https://img.itch.zone/aW1nLzEyNTg5MTI0LnBuZw==/original/X9yGfr.png",
+      "visually_reviewed": true,
+      "licence": "Paid pack; author permits commercial and non-commercial projects and editing, excludes redistribution as-is or resale.",
+      "observe": [
+        "Warm wood construction and compact colored cloth areas",
+        "Clean edge clusters and recessed cabinet fronts"
+      ],
+      "difference": "Base sprites are 16px and scaled versions are provided; details are much smaller than the foreground cabinet, so this is a mark and palette reference."
+    }
+  ],
+  "joint_observations": [
+    "Cabinet faces lack clear board junctions, bevel profiles and physical grain organization.",
+    "Box hinges read as two flat marks; lid rim, inner walls and the lid/body junction need a coherent construction reference.",
+    "Soft padding lacks a clearly legible rolled shoulder and tuck seam; isolated symmetric dots do not establish fabric structure."
+  ],
+  "gemini_candidates_checked": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Revolver,_percussion_(AM_1959.8.1-28).jpg",
+      "purpose": "Wood case and hinges",
+      "note": "Museum catalogue verifies red velvet-lined hinged case; candidate photo not visually inspected by Codex."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Box,_jewellery_(AM_1998.54.1-12).jpg",
+      "purpose": "Lid/body join and box rim",
+      "note": "Catalogue describes BLUE velvet, CC BY 4.0 Auckland Museum. Not a red velvet color reference; candidate photo not visually inspected by Codex."
+    }
+  ],
+  "recommended_for_author_review": [
+    "padded-red-box",
+    "winlu-interior",
+    "wood-clusters",
+    "oak-counter-detail"
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "crest": "bloodlust",
+    "layers": [
+      "圆盘_纯黑底色",
+      "圆盘_高光阴影",
+      "牙齿_上排与长獠牙_底色",
+      "牙齿_上排与长獠牙_明暗",
+      "牙齿_下排_底色",
+      "牙齿_下排_明暗",
+      "血液_口内积血与不对称溢血_底色",
+      "血液_口内积血与不对称溢血_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "9589fe77b2233c7bc56ff69c9f05783c8877a4c18cb35c0d99303db9bae6ded3"
+  }
+]

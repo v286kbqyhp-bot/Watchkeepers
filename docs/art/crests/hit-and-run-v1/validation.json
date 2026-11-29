@@ -1,0 +1,33 @@
+{
+  "visual_status": "awaiting author review",
+  "layer_ownership_audit": {
+    "crest": "hit_and_run",
+    "layers": [
+      "圆盘_森林底色",
+      "圆盘_高光阴影",
+      "背景_远树与雾_底色",
+      "背景_远树与雾_明暗",
+      "背景_近处树干_底色",
+      "背景_近处树干_明暗",
+      "背景_树叶_底色",
+      "背景_树叶_明暗",
+      "射手_人物_底色",
+      "射手_人物_明暗",
+      "武器_木长弓_底色",
+      "武器_木长弓_明暗",
+      "武器_弓弦_底色",
+      "武器_弓弦_明暗",
+      "武器_箭杆羽毛箭头_底色",
+      "武器_箭杆羽毛箭头_明暗"
+    ],
+    "rim_layer": "圆盘_高光阴影",
+    "rim_index": 1,
+    "all_nonempty": true,
+    "outside_pixels": 0,
+    "decoration_rim_overlap": 0,
+    "bottom_owned_by_rim": true,
+    "pxo_png_match": true,
+    "pxo_sha256": "feb48529878dbb1866ba660adefc49c3afd04d4f501ae1552481912076b8193d"
+  },
+  "pxo_sha256": "feb48529878dbb1866ba660adefc49c3afd04d4f501ae1552481912076b8193d"
+}
