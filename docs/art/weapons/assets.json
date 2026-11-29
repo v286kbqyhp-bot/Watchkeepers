@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-28",
+  "download_policy": "Only selected lightweight parts for user-authorized staff draft; other candidates remain preview-only.",
+  "assets": [
+    {
+      "id": "sword_claymore_01",
+      "name": "长剑",
+      "role": "weapon",
+      "source": "https://www.fab.com/listings/4ba3a3be-01cb-47f7-b008-eb081bb0d193",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/sword_claymore_01/historic_medieval_weapon_sword_claymore_01_xiwldii_high.zip",
+          "bytes": 24033817,
+          "sha256": "cd0ba0d114e5ccfa815903c25b7810ff5493ae212633ab72614b3054c98d4d57",
+          "validation": {
+            "type": "zip_crc",
+            "entries": 13,
+            "has_fbx": true
+          }
+        },
+        {
+          "path": "01-originals/sword_claymore_01/historic_medieval_weapon_sword_claymore_01_xiwldii_mid.glb",
+          "bytes": 9428956,
+          "sha256": "c771f20b43c37c14364a3a94f22b509c517524eb72707fd5264274d285950db5",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bow_wood_01",
+      "name": "木弓 01",
+      "role": "weapon",
+      "source": "https://www.fab.com/listings/b2efd0bc-48c9-4b3f-bb22-6f52373d6151",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/bow_wood_01/historic_medieval_weapon_bow_wood_01_xiwkeab_high.zip",
+          "bytes": 18711843,
+          "sha256": "2457a349030209a662ddd7658fbd5a35f2aba1fa63379a5084aeaaac368ed60d",
+          "validation": {
+            "type": "zip_crc",
+            "entries": 13,
+            "has_fbx": true
+          }
+        },
+        {
+          "path": "01-originals/bow_wood_01/historic_medieval_weapon_bow_wood_01_xiwkeab_mid.glb",
+          "bytes": 6595264,
+          "sha256": "ef54be4b89917d2e1a2c851f0e094db67b4611e4ebaea112c8be5b54f412f866",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bow_wood_02",
+      "name": "木弓 02",
+      "role": "weapon",
+      "source": "https://www.fab.com/listings/aa6895c8-bcf8-4b8d-9a09-8f7f7b8a0471",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/bow_wood_02/historic_medieval_weapon_bow_wood_02_xiwkdjb_high.zip",
+          "bytes": 20892493,
+          "sha256": "1adb220c05532df23bf540f4ae882bdcae5aff8789ef6b1a4b2c38d380ba1c97",
+          "validation": {
+            "type": "zip_crc",
+            "entries": 13,
+            "has_fbx": true
+          }
+        },
+        {
+          "path": "01-originals/bow_wood_02/historic_medieval_weapon_bow_wood_02_xiwkdjb_mid.glb",
+          "bytes": 7285056,
+          "sha256": "3018ecb7a0349f4a221ace57b6f3710da1dfbdf2bb1694f5bd62e0ab1be12a1a",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "hammer_02",
+      "name": "战锤",
+      "role": "weapon",
+      "source": "https://www.fab.com/listings/3aa29952-c6f8-406a-b154-955f5918b338",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_high.zip",
+          "bytes": 40522311,
+          "sha256": "0c40a2f7fbca2f349264d2441e802f98485182147ad283de97f1b05e52d9dfdd",
+          "validation": {
+            "type": "zip_crc",
+            "entries": 13,
+            "has_fbx": true
+          }
+        },
+        {
+          "path": "01-originals/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+          "bytes": 7294148,
+          "sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "quartz_02",
+      "name": "石英晶簇",
+      "role": "crystal",
+      "source": "https://www.fab.com/listings/1e7f565f-ee01-4afa-a86e-67a909fe1395",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/quartz_02/historic_gemstone_mineral_quartz_stone_hard_02_wlrmech_mid.glb",
+          "bytes": 13801296,
+          "sha256": "3e4c5884a6dda012c8a7a908a1f2d7ec73e4a77cb8808769746184b960ba60a6",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "wooden_branch",
+      "name": "分叉木枝",
+      "role": "shaft",
+      "source": "https://www.fab.com/listings/6561f0f6-015f-49cf-909f-3c4866e1805f",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/wooden_branch/wooden_branch_rkiwn_mid.glb",
+          "bytes": 14299464,
+          "sha256": "5718638c48857b9233a64ac8d21a20aa17c1eb41902b0ee6dd05c457cefc1430",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "wicker_ball",
+      "name": "藤编球",
+      "role": "binding",
+      "source": "https://www.fab.com/listings/6bf896ea-b7c4-49b8-a12a-970673f77c1e",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/wicker_ball/historic_miscellaneous_ball_wicker_old_wgylejs_mid.glb",
+          "bytes": 12875152,
+          "sha256": "1267db1083523b2a193438ffb9303e9939c32865932e3ec4339969dd47136f64",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "metal_pipe",
+      "name": "金属管段",
+      "role": "shaft",
+      "source": "https://www.fab.com/listings/af663336-5f4b-4335-9d14-934cf6769d95",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "original_downloaded_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/metal_pipe/industrial_miscellaneous_pipe_segment_metal_rusty_yhbgadg_mid.glb",
+          "bytes": 14865028,
+          "sha256": "02bca88ca6bc06c532b11ff59a8eeb70bc7453808f33c414f24466f243345873",
+          "validation": {
+            "type": "glb_structure",
+            "meshes": 1,
+            "materials": 1,
+            "images": 3,
+            "external_resources": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "W037",
+      "name": "Aspen Branch",
+      "role": "staff_assembly_component",
+      "source": "https://www.fab.com/listings/f5a0abed-fdbe-43d8-a55f-8d8e079e5597",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "used_in_editable_draft_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/W037/aspen_branch_thrrfblda_low.glb",
+          "bytes": 3352500,
+          "sha256": "a7381f0f95251af8cd56206b13a4c201c0f89d01178bbba34653da676eb5caba"
+        }
+      ]
+    },
+    {
+      "id": "W081",
+      "name": "Tundra Dry Root (vjcvedv)",
+      "role": "staff_assembly_component",
+      "source": "https://www.fab.com/listings/d1b83fd4-b452-4bfc-a45e-1f555b4cc280",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "used_in_editable_draft_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/W081/tundra_dry_root_vjcvedv_low.glb",
+          "bytes": 1951420,
+          "sha256": "98876bc706c0865c25c5e406d9cdaf7921211bfeb9feac541d646d1dfa2bf419"
+        }
+      ]
+    },
+    {
+      "id": "W083",
+      "name": "Tundra Dry Root (vjcvehh)",
+      "role": "staff_assembly_component",
+      "source": "https://www.fab.com/listings/63e4947d-7194-4912-8071-1234ec2b618d",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "used_in_editable_draft_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/W083/tundra_dry_root_vjcvehh_low.glb",
+          "bytes": 3744964,
+          "sha256": "d476ff7c2d9770b53d2b632204a6ca420545207c7b61a079555da31d501f6e11"
+        }
+      ]
+    },
+    {
+      "id": "W005",
+      "name": "Amethyst Stone",
+      "role": "staff_assembly_component",
+      "source": "https://www.fab.com/listings/86af11fc-7b49-4d0e-b278-b66bd1b3f0b8",
+      "publisher": "Quixel Megascans",
+      "ownership": "observed_in_user_library",
+      "license_label": "Fab Standard License",
+      "status": "used_in_editable_draft_not_game_validated",
+      "files": [
+        {
+          "path": "01-originals/W005/historic_gemstone_mineral_amethyst_stone_hard_xgogahrh_low.glb",
+          "bytes": 2937492,
+          "sha256": "9dc8874b30c10d71339ec6233eb08911c22d2eaa86e27611e9af488afc177e0a"
+        }
+      ]
+    },
+    {
+      "id": "W088",
+      "name": "Coast Rauk Scatter Root Dead M",
+      "source": "https://www.fab.com/listings/d77fc156-6c0a-4277-b941-5e3de2daccb1",
+      "publisher": "Quixel Megascans",
+      "license_label": "Fab Standard License",
+      "ownership": "observed_in_user_library",
+      "status": "staff_v003_draft",
+      "files": [
+        {
+          "path": "01-originals/W088/coast_rauk_scatter_root_dead_m_wfdmddfr_low.glb",
+          "bytes": 2846560,
+          "sha256": "0680cb409292a3226a224c58ec9960aaf85246441bf11404d511465ee11ebefd"
+        }
+      ]
+    }
+  ],
+  "storage_root": "D:\\GameArtLibrary\\16days\\weapons",
+  "storage_policy": "2026-11-28 user requested downloaded files outside working area; no new downloads"
+}

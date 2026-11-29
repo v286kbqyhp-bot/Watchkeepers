@@ -8,3 +8,9 @@
 正式采用时从 [候选清单](CANDIDATES.md) 和 `records/` 中填写，按素材而不是只按作者合并去重。发布时把相关条目及必要许可证文件带入发行包和致谢，不能只写姓名。
 
 CC BY 项目保留作者、作品链接、许可链接、修改说明及原作者要求保留的声明；MIT 项目保留版权和完整许可文本；CC0 项目可自愿致谢，但来源仍留档。不得把所有第三方内容统一重标为游戏代码的许可证。
+
+## 法杖样稿使用记录（尚未接入游戏）
+
+- Quixel Megascans：Aspen Branch（W037）、Tundra Dry Root（W083，两份）、Coast Rauk Scatter Root Dead M（W088）。来源与文件校验见 `art-work/3d/weapons/root-crystal-staff/sources.json`。许可：[Fab Standard License](https://www.fab.com/eula)，不改标为项目代码许可。
+- 修改：木质素材缩放、旋转、组合；宝石由助手按作者授权通过 Blender Python 创建切面几何和材质，作者随后手动调整造型摆放。
+- 此次公开仓库只提供渲染预览与记录，不分发第三方模型或贴图源文件。

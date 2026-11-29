@@ -12,3 +12,9 @@
 | `kaykit-adventurers-free` · [KayKit Adventurers 免费档](https://kaylousberg.itch.io/kaykit-adventurers) | Kay Lousberg | CC0（下载时保存包内文本） | 圆润卡通身体、露头变体及披风，曾展示 Rogue/Ranger，作者要求继续找，未选定；收费源文件不在免费范围 |
 
 当前优先级以用户点名的 Fenwillow 为先，其他条目保留供部件比较。许可核对通过不等于外观或技术验收通过。
+
+## 武器与法杖零件候选（2026-11-28）
+
+[打开 105 项带图素材清单](weapon-catalog.html) · [结构化清单](weapon-parts.json)。来自用户 Fab 已有库，覆盖水晶矿石、枝条、树根、藤编、绳索、金属管件与武器部件。当前仅作外观筛选，逐项许可、文件类型与可拆分性待核对，不等同于本页上方已经核对免费商用许可的候选。用户已要求暂停下载，选定后再处理。
+
+本轮将此前下载的 8 项 / 12 文件迁至 `D:/GameArtLibrary/16days/weapons`，未新增模型下载，未接入游戏。来源与哈希见 [原件清单](../weapons/assets.json)。
