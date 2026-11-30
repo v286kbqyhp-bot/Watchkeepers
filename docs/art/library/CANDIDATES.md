@@ -64,3 +64,5 @@
 
 
 2026-11-29：战场试放 Ghibli/Anime Style Rocks Smart Material，Stylized Station / 原网格 PixelGrapher，CC BY 4.0；仅转四方向像素精灵，外观待验收。[来源、许可及修改记录](records/stylized-station-rock.md)。
+
+水晶采集器：[Elixir Collector - Clash Royale](records/crystal-collector.md)，Bernardo de Aquino，模型 CC BY 4.0。作者认可结构并授权自制贴图与水晶改造，工作动画已接原战场审阅；仍为粉丝模型本地试样，不列入可商用定稿。现已完成三态显示；受损按作者确认表现为管子、玻璃裂开并往外冒气。

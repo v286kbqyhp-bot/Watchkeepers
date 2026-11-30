@@ -47,3 +47,11 @@ CC BY 项目保留作者、作品链接、许可链接、修改说明及原作�
 2026-11-29：战场试放 Ghibli/Anime Style Rocks Smart Material，Stylized Station / 原网格 PixelGrapher，CC BY 4.0；仅转四方向像素精灵，外观待验收。[来源、许可及修改记录](records/stylized-station-rock.md)。
 
 上述苔藓岩石后续按作者要求增加地图配色 Shader（提亮石面、压低亮绿），原始素材未覆盖。
+
+## 水晶采集器本地审阅
+
+后续按作者要求缩短上管、缩小显示，并导出晶体遮罩用于青蓝呼吸发光 Shader。
+
+Bernardo de Aquino (@Bernardo3D)，[Elixir Collector - Clash Royale](https://sketchfab.com/3d-models/elixir-collector-clash-royale-217ac6060d3f4df294905f695450b1ea)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。使用管道、罐壁、底座及泵体；修改材质、制作烘焙贴图、液体改晶体、增加工作动画及像素渲染。运行资源随附 SOURCE_LICENSE.md，详情见 [记录](records/crystal-collector.md)。粉丝原作设计权未转授，当前为作者选定的本地审阅素材，未列为可商用定稿。
+
+水晶采集器后续派生：同模型补齐受损管壁/玻璃裂纹、局部泄气、迟滞动画及摧毁残骸，原始来源和许可不变。

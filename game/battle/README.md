@@ -11,6 +11,7 @@ AI 开工先读 [项目结构](../../../项目结构.md)与根目录 AGENTS.md�
 - `terrain/water/`、`sand/`：地面材质、岸线数据和水沙效果。
 - `terrain/grass/`、`burning/`：独立草叶组件与燃烧材质。
 - `art/terrain/`：贴图、遮罩、授权。
+- `units/`：独立单位显示组件，当前包含水晶采集器；`art/units/` 保存其运行图集与授权。
 
 不要新建各地形的 world.tscn 或 preview.tscn。新增效果在同一地图内改格子状态；测试也载入同一个场景。
 部署状态显示绿框并隐藏光幕，战斗显示状态相反。当前只是视觉与数据接口，尚无角色落位、回合结算、光幕升起过渡；不把展示接口当成玩法完成。
@@ -69,3 +70,7 @@ action_info_panel.gd负责侧边说明窗，仅攻击和技能按钮悬停显示
 2026-11-29 石头试放更新：`obstacles/rock_view.gd` 使用 Stylized Station 苔藓岩石四朝向像素贴图，来源网格 PixelGrapher，CC BY 4.0。仍在同一 `terrain_scene.tscn` 的 WorldObjects 中与单位共享 Y 排序。四个方向按地图岩石序号循环；外观待作者验收。模型及渲染工程分别位于 `art-library/sources/3d/terrain/stylized-station-rock/` 与 `art-work/3d/terrain/stylized-station-rock/`。
 
 岩石配色由 `battle/obstacles/rock_palette.gdshader` 独立处理，按贴图颜色区分苔藓与石面，原模型和 PNG 保留；色板与强度可在 Shader uniform 中调整。
+
+水晶采集器三态：唯一战场默认 (5,6)，`collector: bool` 表示独立占位，`collector_state` 为 working/damaged/destroyed（默认 working），均不改变 surface。BattleWorld 原位更新 WorldObjects 下的同一节点，与人物/石头共享 Y 排序。完好和受损各用 24 帧/12 fps 图集，摧毁用单帧残骸；场内缩放 0.68。受损管壁/玻璃裂开，collector_steam.gd/.gdshader 按投影位置从两处裂口向外冒气；摧毁停播、灭光，余气 0.4 秒散尽。底部下拉菜单或 5/6/7 切换供审阅。working=false 可暂停机械与晶光。状态展示保留现有占位；生命、收益和正式回合转换尚未接入。验证：`godot --path game --script ../tests/battle/crystal_collector_test.gd`；追加 `-- --review` 直接停在受损态。制作与来源见 docs/art/battle/crystal-collector/README.md。
+
+采集器发光：units/crystal_collector_glow.gdshader 读取同帧 crystal-mask.png，青蓝内发光按两秒周期轻微呼吸，附两原生像素范围的柔光；不提亮不透明木材和金属。遮罩由 Blender 同镜头几何生成，保留前方罐沿遮挡与玻璃透过率。glow_strength=0 关闭、1 默认，animation_time 以秒为单位随工作动画推进。上管直段缩短 0.65 模型单位，独立于整体缩放。采集器测试增加实际像素对比，验证发光、呼吸与非晶体区域原色。

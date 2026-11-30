@@ -9,6 +9,7 @@ var attack_overlay: Node2D
 var attack_cells: Array[Vector2i] = []
 var aimed_cell := Vector2i(-1,-1)
 var weapon_picker: OptionButton
+var collector_picker: OptionButton
 var last_attack_cell := Vector2i(-1,-1)
 @export var source_cell := Vector2i(1,4)
 @export var target_cell := Vector2i(4,4)
@@ -118,6 +119,16 @@ func _ready() -> void:
 	hint.text = "点击蓝色方块选择角色 · 绿色方块是地精占位"
 	hint.add_theme_font_size_override("font_size",18)
 	row.add_child(hint)
+	collector_picker = OptionButton.new()
+	collector_picker.name = "CollectorStatePicker"
+	collector_picker.custom_minimum_size = Vector2(190,44)
+	for caption in ["采集器 · 完好工作", "采集器 · 受损", "采集器 · 已摧毁"]:
+		collector_picker.add_item(caption)
+	collector_picker.tooltip_text = "5 完好工作 / 6 受损冒气 / 7 摧毁"
+	collector_picker.item_selected.connect(preview_collector_state)
+	row.add_child(collector_picker)
+	world.state.cell_changed.connect(_sync_collector_picker)
+	_sync_collector_picker(Vector2i.ZERO)
 	weapon_picker = OptionButton.new()
 	weapon_picker.custom_minimum_size = Vector2(130,44)
 	for label in WeaponTargeting.NAMES: weapon_picker.add_item(label)
@@ -128,6 +139,21 @@ func _ready() -> void:
 	info_panel.name = "ActionInfoPanel"
 	add_child(info_panel)
 	info_panel.hide()
+
+func _sync_collector_picker(_cell: Vector2i) -> void:
+	var state: Resource = host.view.get_child(0).state
+	var cells: Array[Vector2i] = state.flag_cells("collector")
+	collector_picker.visible = not cells.is_empty()
+	if not cells.is_empty():
+		collector_picker.select(Board.COLLECTOR_STATES.find(state.get_cell(cells[0]).get("collector_state","working")))
+
+func preview_collector_state(index: int) -> void:
+	if index < 0 or index >= Board.COLLECTOR_STATES.size():
+		return
+	var state: Resource = host.view.get_child(0).state
+	for cell in state.flag_cells("collector"):
+		state.set_cell(cell, {"collector_state": Board.COLLECTOR_STATES[index]})
+	hint.text = "采集器试览：5 完好工作 · 6 受损冒气 · 7 摧毁"
 
 func begin_attack() -> void:
 	if not selected:
@@ -204,6 +230,10 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_5, KEY_6, KEY_7]:
+		preview_collector_state(event.keycode-KEY_5)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4]:
 		var status: String = StatusRow.ORDER[event.keycode-KEY_1]
 		if status in actor_statuses: actor_statuses.erase(status)
@@ -408,7 +438,7 @@ func refresh_moves() -> void:
 			if not Board.inside(next) or distances.has(next) or next == target_cell:
 				continue
 			var data: Dictionary = state.get_cell(next)
-			if data.get("surface","plain") == "pit" or data.get("obstacle", "") == "rock":
+			if data.get("surface","plain") == "pit" or data.get("obstacle", "") == "rock" or data.get("collector",false):
 				continue
 			distances[next] = distances[cell] + 1
 			reachable[next] = distances[next]
