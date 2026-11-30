@@ -1,0 +1,17 @@
+{
+  "frame_count": 24,
+  "fps": 12,
+  "size": [
+    80,
+    96
+  ],
+  "anchor": [
+    39,
+    73
+  ],
+  "frames": "working",
+  "crystal_mask": "crystal-mask",
+  "pipe_shortening": 0.65,
+  "source": "Bernardo de Aquino / CC BY 4.0",
+  "removed_liquid_components": 1
+}

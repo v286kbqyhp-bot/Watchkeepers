@@ -3,6 +3,7 @@
 [resource]
 script = ExtResource("1")
 cells = {
+Vector2i(5, 6): {"collector": true},
 Vector2i(2, 6): {"surface": "pit", "pit_ground": "grass"},
 Vector2i(6, 0): {"obstacle": "rock"},
 Vector2i(2, 0): {"obstacle": "rock"},

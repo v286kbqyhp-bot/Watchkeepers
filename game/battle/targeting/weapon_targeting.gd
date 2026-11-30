@@ -20,6 +20,6 @@ static func selection_cells(weapon: String, origin: Vector2i, state: Resource, o
 				if not Board.inside(cell): break
 				result.append(cell)
 				var data: Dictionary = state.get_cell(cell)
-				if cell in occupied or data.get("surface", "plain") == "stone" or data.get("obstacle", "") == "rock":
+				if cell in occupied or data.get("surface", "plain") == "stone" or data.get("obstacle", "") == "rock" or data.get("collector",false):
 					break
 	return result

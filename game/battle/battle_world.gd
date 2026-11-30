@@ -10,6 +10,8 @@ const GroundCrack = preload("res://battle/terrain/cracks/ground_crack_effect.gd"
 const RockView = preload("res://battle/obstacles/rock_view.gd")
 const PitLayer = preload("res://battle/terrain/pit/pit_layer.gd")
 const Sandstorm = preload("res://battle/terrain/sand/sandstorm_layer.gd")
+const CrystalCollector = preload("res://battle/units/crystal_collector.gd")
+var collectors: Dictionary = {}
 var sandstorm: Node2D
 var pits: Node2D
 var world_objects: Node2D
@@ -107,6 +109,7 @@ func refresh() -> void:
 	else:
 		grass.set_burning_cells(_burning_grass())
 	_sync_rocks()
+	_sync_collectors()
 	deployment.queue_redraw()
 	initialized = true
 
@@ -168,6 +171,22 @@ func _sync_rocks() -> void:
 			rock.position = Board.to_world(Vector2(cell))
 			world_objects.add_child(rock)
 			rocks[cell] = rock
+
+func _sync_collectors() -> void:
+	var wanted: Array[Vector2i] = state.flag_cells("collector")
+	for cell in collectors.keys():
+		if cell not in wanted:
+			world_objects.remove_child(collectors[cell])
+			collectors[cell].queue_free()
+			collectors.erase(cell)
+	for cell in wanted:
+		if not collectors.has(cell):
+			var collector := CrystalCollector.new()
+			collector.name = "CrystalCollector_%d_%d" % [cell.x,cell.y]
+			collector.position = Board.to_world(Vector2(cell))
+			world_objects.add_child(collector)
+			collectors[cell] = collector
+		collectors[cell].set_visual_state(state.get_cell(cell).get("collector_state", "working"))
 
 func trigger_sand_dust(cell: Vector2i) -> bool:
 	if not Board.inside(cell) or state.get_cell(cell).get("surface", "plain") != "sand":

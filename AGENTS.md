@@ -90,3 +90,10 @@ godot --path game --script ../tests/crest_hover_test.gd
 武器选择范围UI验证：godot --path game --script ../tests/battle/weapon_targeting_test.gd，预期 Weapon targeting failures=0。
 
 行动反馈验证：godot --path game --script ../tests/battle/action_feedback_test.gd，预期 Action feedback failures=0。
+
+### 确认后执行（作者 2026-11-29 明确要求）
+作者确认方向或说“继续”“去”后，直接执行当前已授权工作，给出实际结果；不得连续只复述计划或用“下一步会做”结束。若存在真实阻碍，说明已完成部分、具体阻碍及仍缺的内容，不把搜索到参考说成已完成素材或场景。
+
+水晶采集器是本会话明确授权的例外：作者认可选定收集器结构，并要求找贴图或自行制作，先完成工作态；允许在此模型上补贴图、晶体和工作动画并接入原战场审阅。场内先缩至初版 80%，随后再按意见缩至 68%，并缩短上管直段、为罐内晶体增加独立遮罩发光 Shader。该授权不扩展到其他原创素材。工作态验证：`godot --path game --script ../tests/battle/crystal_collector_test.gd`，预期 `Crystal collector failures=0`；真实输入回归需可见窗口，隐藏窗口的鼠标 warp 不可靠。
+
+作者随后明确要求补齐受损/摧毁，并更正受损方向为“管子和玻璃裂开，往外冒气”。允许在同模型上派生裂纹、气流和残骸。三态已由 collector_state 驱动，同一入口底部菜单或 5/6/7 审阅；不据此改 GDD 血量或增加复活规则。原采集器测试已扩展为三态、实际泄气像素和效果清理检查；-- --review 直接打开受损态。
