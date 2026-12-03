@@ -744,12 +744,17 @@ func _upgrade_row(opt: Dictionary) -> void:
 	var text := str(opt.upgraded_desc) if opt.upgraded else str(opt.preview_before) + str(opt.preview_after)
 	if selected:
 		text = str(opt.selected_before) + str(opt.selected_after)
+	var wrap := PanelContainer.new()
+	wrap.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.add_child(button)
 	var content := MarginContainer.new()
+	content.add_theme_constant_override("margin_top", 6)
+	content.add_theme_constant_override("margin_bottom", 6)
 	content.add_theme_constant_override("margin_left", 10)
 	content.add_theme_constant_override("margin_right", 10)
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(content)
-	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	wrap.add_child(content)
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -766,8 +771,8 @@ func _upgrade_row(opt: Dictionary) -> void:
 	var sub := _label(text, 15, MUTED)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(sub)
-	button.custom_minimum_size.y = (70 if _compact else 76) if opt.kind == "rune" else (55 if _compact else 65)
-	side.add_child(button)
+	button.custom_minimum_size.y = 55 if _compact else 65
+	side.add_child(wrap)
 	_rule(side)
 
 func _build_craft(animate: bool) -> void:
@@ -1207,7 +1212,7 @@ func _focus_style() -> StyleBoxFlat:
 	var style := _box(Color.TRANSPARENT)
 	style.draw_center = false
 	style.border_color = BODY
-	style.set_border_width_all(2)
+	style.border_width_bottom = 2
 	return style
 
 func _style_tab(button: Button, selected: bool, list_item := false) -> void:

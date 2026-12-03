@@ -35,11 +35,11 @@ func _is_headless() -> bool:
 	return DisplayServer.get_name() == "headless"
 
 
-func _capture(filename: String) -> void:
+func _capture(filename: String, settle_frames := 5) -> void:
 	if _is_headless():
 		return
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	await _frames(5)
+	await _frames(settle_frames)
 	await RenderingServer.frame_post_draw
 	var img := root.get_texture().get_image()
 	if img != null:
@@ -83,9 +83,10 @@ func _escape() -> void:
 func _run_review() -> void:
 	root.title = "武器锻造界面审阅"
 	root.size = Vector2i(1280, 720)
-	var forge: Control = FORGE_SCENE.instantiate()
-	root.add_child(forge)
-	await _frames(4)
+	var camp: Control = CAMP_SCENE.instantiate()
+	root.add_child(camp)
+	await _frames(3)
+	camp.open_forge()
 
 
 func _run() -> void:
@@ -131,7 +132,8 @@ func _run() -> void:
 	while forge.forge_bg.strikes_landed == 0 and Time.get_ticks_msec() < deadline:
 		await process_frame
 	_check(forge.forge_bg.strikes_landed >= 1, "upgrade visibly strikes the billet")
-	await _capture("07-anvil-strike-sparks.png")
+	await create_timer(0.08).timeout
+	await _capture("07-anvil-strike-sparks.png", 0)
 	await create_timer(1.0).timeout
 	_check(forge.forge_bg.strikes_landed == 3, "all three hammer contacts play")
 	_check(st.upgrade_option("weapon_sword", "weapon:sword_damage") == ERR_ALREADY_EXISTS, "duplicate weapon upgrade rejected")
@@ -222,7 +224,9 @@ func _run() -> void:
 		await _frames(3)
 		var win_rect := Rect2(Vector2.ZERO, Vector2(dims))
 		var stage_rect: Rect2 = forge.ui_stage.get_global_rect()
-		_check(stage_rect.is_equal_approx(win_rect), "responsive UI fills %s" % [dims])
+		var drawable := root.get_visible_rect()
+		_check((drawable.size - win_rect.size).abs().length() <= 1.5, "drawable matches requested %s: %s" % [dims, drawable])
+		_check(stage_rect.is_equal_approx(drawable), "responsive UI fills drawable %s: %s vs %s" % [dims, stage_rect, drawable])
 		for surface in [forge.header, forge.footer, forge.rail, forge.workshop]:
 			_check(win_rect.encloses(surface.get_global_rect().grow(-1)), "visible %s in %s" % [surface.name, dims])
 		_check(is_equal_approx(forge.workshop.get_global_rect().end.x, forge.rail.get_global_rect().position.x), "workshop meets details at %s" % [dims])

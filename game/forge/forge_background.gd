@@ -73,9 +73,9 @@ func _ready() -> void:
 func fit_to_area(area: Vector2) -> void:
 	if not is_node_ready() or area.x < 1.0 or area.y < 1.0:
 		return
-	var zoom := maxf(area.x / float(NATIVE.x), area.y / 350.0)
+	var zoom := clampf(area.y / 350.0, area.x / float(NATIVE.x), area.x / 348.0)
 	stage.size = Vector2i((area / zoom).ceil())
-	world.position = ((Vector2(stage.size - NATIVE)) * Vector2(0.70, 0.46)).round()
+	world.position = ((Vector2(stage.size - NATIVE)) * Vector2(0.84, 0.46)).round()
 	display.scale = Vector2.ONE * zoom
 
 func _surface(key: String, exposure: float, tint: Color, metalness := 0.0) -> ShaderMaterial:
