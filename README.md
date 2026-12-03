@@ -1,44 +1,145 @@
-# 守望题材战棋开发仓库
+# Watchkeepers · 守望者们
 
-使用 Godot 4.7.2 标准版和 GDScript 开发的单人 Game Jam 战棋。玩家率队进入地精领地，保护水晶采集器，回营后缴税、配装并准备下次出征。游戏名待定，`16days` 是仓库名。
+**A single-player, turn-based tactical game about protecting crystal collectors and preparing for the next expedition.**
 
-| 入口 | 用途 |
+**一款以守护水晶采集器、筹备下一次出征为核心的单人回合制战棋游戏。**
+
+[English](#english) · [简体中文](#简体中文)
+
+## English
+
+### About the game
+
+Watchkeepers is an independent Game Jam project built with **Godot 4.7.2 Standard and GDScript**. Lead a small party into goblin territory, protect crystal collectors on an 8×8 battlefield, and bring resources back to camp. Positioning, terrain, weapon choices, and reading enemy intentions are central to the intended experience.
+
+The game combines a pixel-art presentation with a 3D-to-2D character and animation workflow. Its planned expedition loop is:
+
+**Prepare equipment → deploy the party → protect collectors → return with crystal dust → pay taxes and improve equipment → set out again.**
+
+The repository retains its original name, `16days`, and development history. The game is called **Watchkeepers**.
+
+### Design pillars
+
+- **Protect an objective:** decisions revolve around keeping vulnerable collectors alive, rather than only defeating enemies.
+- **Make the board matter:** water, grass, sand, rocks, and pits create different tactical situations.
+- **Build a flexible party:** weapons, crests, and runes shape equipment choices and combat options.
+- **Balance survival and growth:** crystal dust supports upgrades, shopping, and the kingdom's recurring taxes.
+
+These describe the game's direction; the complete loop is still under development.
+
+### Development status
+
+**Early prototype / active development — not a finished release.**
+
+The published gameplay baseline is commit `1c822b9f`. It contains the shared battlefield presentation, terrain effects, movement and weapon-targeting prototypes, crystal collector working/damaged/destroyed visuals, camp expedition validation, economy calculations, shop functionality, rune/crest previews, and dedicated tests.
+
+More recent local development includes a camp scene, a level editor with in-window playtesting, combat resolution, basic goblin planning and attack telegraphs, party deployment, and equipment integration. These changes are being integrated and are **not included in the published baseline described above**. The full encounter progression, wave system, victory/defeat flow, and complete expedition loop remain unfinished.
+
+Target platforms are **Windows PC and macOS**. This is a development target, not a claim that a release has passed complete testing on both platforms.
+
+### Run the published prototype
+
+Install Git, Git LFS, and Godot 4.7.2 Standard, then clone with the large assets:
+
+```sh
+git lfs install
+git clone https://github.com/v286kbqyhp-bot/16days.git
+cd 16days
+git lfs pull
+```
+
+Import `game/project.godot` in Godot, let resource importing finish, and press **F5**. In the published baseline, the main scene is `game/battle/terrain_scene.tscn`, a battlefield prototype. The repository contains large art source files; a ZIP download or an incomplete LFS checkout may not include usable asset contents.
+
+Additional scenes can be opened and run with **F6**, including `game/shop/shop_scene.tscn` and `game/runes/catalog_preview.tscn`.
+
+### Roadmap and planned Devin work
+
+1. Integrate the ongoing camp, deployment, combat, enemy-intent, and level-editor work into a reproducible prototype.
+2. Complete encounter progression, collector outcomes, and the return-to-camp reward/economy loop.
+3. Expand automated regression coverage for combat, terrain interactions, equipment, and save/load boundaries; fix bugs found during playtesting.
+4. Profile rendering and resource loading, validate Windows/macOS behavior, and prepare repeatable builds and releases.
+
+We would like Devin to help with **gameplay implementation, bug fixing and QA, automated testing, performance analysis, and build/release workflows**, following the existing design documents and project conventions. This is a proposed use of Devin, not a claim of program approval or completed Devin work.
+
+### Project navigation and verification
+
+| Location | Purpose |
 | --- | --- |
-| [game/](game/) | 正式 Godot 工程。用编辑器导入 [game/project.godot](game/project.godot) |
-| [tests/](tests/) | 自动测试与专项视觉预览，独立于游戏资源目录 |
-| [docs/design/](docs/design/) | 作者的策划、战斗流程图、开发日志和参考资料。从[游戏设计文档](docs/design/游戏设计文档.md)开始 |
-| [AGENTS.md](AGENTS.md) | 开发约定、测试命令与设计同步方式 |
-| [参赛要求与分工](docs/requirements.md) | 比赛交付及双端协作 |
+| [game/](game/) | Godot project and runtime resources |
+| [tests/](tests/) | Automated checks and visual review scenes |
+| [Design documents](docs/design/) | Game rules, design notes, and references, primarily in Chinese |
+| [Project structure](项目结构.md) | Architecture and entry-point responsibilities |
+| [AGENTS.md](AGENTS.md) | Development conventions and verification commands |
+| [Requirements](docs/requirements.md) | Game Jam requirements and collaboration notes |
+| [Asset credits](docs/art/library/CREDITS.md) | Third-party sources and attribution records |
 
-**AI 开工先读 [项目结构](项目结构.md)。** 当前主入口是统一战场视觉展示；营地配装、出征校验和经济试算模块仍保留，尚未串成完整游戏。调数值可打开[经济配表](game/economy/prototype.tres)，在 Godot Inspector 中查看中文备注。
+Example checks, run from the repository root with `godot` on your PATH:
 
-柜台单独预览可打开 [counter_preview.tscn](game/shop/counter_preview.tscn) 后按 F6。当前展示补上独立背板的正面空柜，按原层组合、最近邻采样与整数倍率显示；[counter_normal_preview.tscn](game/shop/counter_normal_preview.tscn) 单独检查柜体法线的实时移动光效果。背板与法线效果待作者审阅。作者已选择 A 型带盖陈列盒并要求红绒凸起软包，单件原层、法线和 Godot 审阅入口见 [陈列盒样稿](docs/art/shop/display-box-v2/README.md)，尚未采用为正式商店资产。
+```sh
+godot --headless --editor --path game --import
+godot --headless --path game --script ../tests/expedition_test.gd
+godot --headless --path game --script ../tests/economy_test.gd
+godot --headless --path game --script ../tests/crest_maps_test.gd
+```
 
-柜台与盒子的已确认结构基础见 [铰链、锁扣与轻木纹预览](docs/art/shop/counter-material-review-v3/README.md)：上下各四只空盒，按作者要求补齐盒子铰链和前沿锁扣，柜体增加少量顺纹纹理。底色与法线在 Pixelorama 分层保存，由 Godot 计算四档像素照明及接缝光影。2026-11-29，作者认可本版外观，作为后续商店部件的基础。此前组合预览保留为历史对照。
+Rendering and interaction checks require a graphical session; see `AGENTS.md` for their individual commands. Test availability is not a claim that every check was rerun for this documentation update.
 
-商店背景最新独立组合见 [原货架结构与同源木纹 v3](docs/art/shop/background-review-v3/README.md)。打开 [background_review.tscn](game/shop/background_review.tscn) 后按 F6：保留原货架与立柱，中层避让木柱；顶部天花板在最底层，吊灯、火苗、实时光影各自独立。前柜采用同源配色与木纹，背景下移消除缝隙，右侧预留交易按钮区。空格暂停、S 比较投影、1 查看底色、N 查看法线、0 恢复；整体效果待作者视觉确认。
+### Credits and development tools
 
-战场唯一入口为 [terrain_scene.tscn](game/battle/terrain_scene.tscn)，F5 与 F6 使用同一场景。水、沙、草、燃烧和绿色部署格由 [地图数据](game/battle/board/default_board.tres) 驱动。修改格子属性即可更换效果；不再创建专项 world/preview。当前地图仍为视觉验证布局，未接入角色部署及回合玩法。结构与扩展方式见 [项目结构](项目结构.md)，历史专项预览已转为不可运行文本归档。
+The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with code, tests, documentation, and asset integration under the developer's direction. Asset-specific sources, modifications, and AI-origin information are recorded in the art documentation. Third-party assets retain their own licenses; this README does not relicense them.
 
-符文全套预览可打开 [catalog_preview.tscn](game/runes/catalog_preview.tscn) 后按 F6，显示锋锐、价值、逆转、烈焰、牵引五枚宝石符文。各枚的配色与刻印为本轮审阅方案，独立外观场景在 [game/runes/types/](game/runes/types/)。
+## 简体中文
 
-## 双端素材同步
+### 游戏介绍
 
-大型原始素材使用 Git LFS。两端先安装 Git LFS，首次拉取执行 `git lfs install`，再执行 `git pull` 与 `git lfs pull`，避免只拿到指针文件。`.gitattributes` 与原始素材一同提交；普通 Godot 缓存不参与同步。
+《Watchkeepers · 守望者们》是一款独立开发的 Game Jam 战棋项目，使用 **Godot 4.7.2 标准版与 GDScript**。玩家率领小队深入地精领地，在 8×8 棋盘上保护水晶采集器，并将资源带回营地。游戏围绕站位、地形、武器搭配与敌方意图预判展开。
 
-## 开发记录
+视觉采用像素表现，角色与动画使用 3D 制作后转为 2D 的流程。规划中的核心循环为：
 
-2026-11-24，作者提供角色、武器、纹章与出征规则。OpenAI Codex 根据这些规则编写营地模块、测试与工程配置，并运行 Godot 无窗口测试。
-2026-11-25，Codex 按作者确认的经济规则编写配置和测试，整理工程目录并同步策划原稿。
+**准备装备 → 部署队伍 → 守护采集器 → 携带水晶粉尘回营 → 缴税与强化装备 → 再次出征。**
 
-2026-11-29，Codex 按作者要求删除旧森林战场的运行场景、脚本、Shader、专属贴图及对应测试，更新预览入口。旧美术源稿与审阅记录标注为历史资料。
+公开仓库保留原名 `16days` 及开发历史，游戏英文名为 **Watchkeepers**。
 
-2026-11-29，Codex 按作者反馈派生 Quaternius 已选货架与棚布部件，保存 Pixelorama 独立底色／法线层，编写商店组合、实时投影与烛火适配代码。来源、许可、实际检查和 AI 辅助修改范围记录于背景 v2 审阅文档；未接入正式主场景。
+### 核心特色
 
-2026-11-29，作者否定背景 v2 的去柱拉宽与纹理处理后，Codex 按作者截图恢复原货架比例与立柱，使用 Pixelorama 将同源木纹适配至柜体原层，整理独立天花板／吊灯／火苗／实时光影节点并核对实机。记录见背景 v3；旧认可原件保留。
+- **守护目标：** 战术决策围绕保护脆弱的采集器展开，而不只是消灭敌人。
+- **地形参与决策：** 水、草、沙、岩石与地洞形成不同战术条件。
+- **灵活的队伍构筑：** 武器、纹章与符文共同影响配装和战斗选择。
+- **生存与成长取舍：** 水晶粉尘既用于购买、强化，也用于承担王国税收。
 
-2026-11-29，按作者要求先保存并推送 Mac 工作区，再将 Windows 的 `codex/forest-laser-boundary` 目录整理合入 `main`。沿用新的地形／美术／显示／测试分层，保留 Mac 素材库、商店与符文记录，以及已删除旧森林运行样片的状态。大文件改用 Git LFS 同步。
+以上是游戏设计方向，完整循环仍在开发中。
 
-本次合并在 Mac / Godot 4.7.2 / Compatibility 下完成导入和主入口检查；出征、经济、纹章贴图、地形结构与八尺寸边界缩放检查均为零失败。综合预览的沙纹未达到 Windows 留存截图的显示效果；相关沙地 Shader 与 Windows 分支一致，差异原因待核查，未将本轮标为跨平台视觉验收通过。Windows 后续地图结构改动尚待推送后再次合入 `main`。
+### 开发状态
 
-2026-11-29，Codex 基于 main 58645ba，按作者要求将战场整理为单入口、统一格子数据与独立显示组件，移除地形继承链及重复预览，补充 AI 必读结构约定；保留 Mac 素材与缩放修复。
+**早期原型，持续开发中，尚非完整发行版本。**
+
+当前已上传的游戏代码基线为 `1c822b9f`，包含统一战场展示、地形效果、移动与武器选格原型、采集器工作／受损／摧毁三态表现、营地出征校验、经济计算、商店功能、符文／纹章预览及专项测试。
+
+本机后续开发已经推进营地场景、同窗口试玩的关卡编辑器、伤害结算、基础地精规划与攻击预告、开局部署和装备联动。这些内容正在整合，**尚未包含在上述已上传基线中**。完整相遇流程、波次、胜负结算与出征循环仍待完成。
+
+目标平台为 **Windows PC 与 macOS**。这是开发目标，不代表已经完成双平台发行验收。
+
+### 运行已上传原型
+
+安装 Git、Git LFS 和 Godot 4.7.2 标准版，按上方英文部分的克隆命令下载项目并执行 `git lfs pull`。
+
+在 Godot 中导入 `game/project.godot`，等待资源导入完成后按 **F5**。已上传基线的主入口是战场原型 `game/battle/terrain_scene.tscn`。仓库包含较大的美术源文件，直接下载 ZIP 或未完整拉取 LFS 可能拿不到可用的资源内容。
+
+也可打开 `game/shop/shop_scene.tscn` 或 `game/runes/catalog_preview.tscn`，按 **F6** 分别运行商店与符文预览。
+
+### 路线图与 Devin 协作需求
+
+1. 整合正在开发的营地、部署、战斗、敌方预告与关卡编辑器，形成可复现运行的原型。
+2. 补齐相遇进程、采集器结果与回营奖励／经济循环。
+3. 扩充战斗、地形交互、配装和存取边界的自动回归测试，修复试玩问题。
+4. 分析渲染及资源加载性能，验证 Windows／macOS 行为，建立可重复的构建与发布流程。
+
+希望 Devin 在既有策划与工程约定下，协助**玩法实现、缺陷修复与 QA、自动化测试、性能分析和构建发布**。这里描述的是计划中的使用方向，不表示已经获批开发者计划或已有 Devin 完成的成果。
+
+### 文档、验证与来源
+
+开发前先读[项目结构](项目结构.md)、[开发约定](AGENTS.md)与[主策划](docs/design/游戏设计文档.md)。正式工程位于 [game/](game/)，测试位于 [tests/](tests/)，参赛与协作要求见 [docs/requirements.md](docs/requirements.md)。
+
+上方英文部分提供从仓库根目录运行的基础验证命令。真实渲染与输入检查需要图形环境，具体入口见 `AGENTS.md`；列出命令不代表本次文档更新重新执行了全部游戏测试。
+
+项目使用 Godot、Blender 与 Pixelorama。OpenAI Codex 按开发者要求辅助编写代码、测试、文档及接入素材；逐项来源、修改和 AI 来源信息记录于美术文档。第三方素材保留原有许可证，署名见[素材来源与致谢](docs/art/library/CREDITS.md)，本 README 不改变其授权。
