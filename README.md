@@ -16,7 +16,7 @@ The game combines a pixel-art presentation with a 3D-to-2D character and animati
 
 **Prepare equipment → deploy the party → protect collectors → return with crystal dust → pay taxes and improve equipment → set out again.**
 
-The repository retains its original name, `16days`, and development history. The game is called **Watchkeepers**.
+This is the original development repository, renamed from `16days` to **Watchkeepers**, with its development history preserved.
 
 ### Design pillars
 
@@ -43,8 +43,8 @@ Install Git, Git LFS, and Godot 4.7.2 Standard, then clone with the large assets
 
 ```sh
 git lfs install
-git clone https://github.com/v286kbqyhp-bot/16days.git
-cd 16days
+git clone https://github.com/v286kbqyhp-bot/Watchkeepers.git
+cd Watchkeepers
 git lfs pull
 ```
 
@@ -98,7 +98,7 @@ The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with 
 
 **准备装备 → 部署队伍 → 守护采集器 → 携带水晶粉尘回营 → 缴税与强化装备 → 再次出征。**
 
-公开仓库保留原名 `16days` 及开发历史，游戏英文名为 **Watchkeepers**。
+本仓库由原开发仓库 `16days` 更名为 **Watchkeepers**，保留原有开发历史。
 
 ### 核心特色
 
