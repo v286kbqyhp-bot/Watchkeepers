@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "head_at_validation": "8164f10ac8fa3d97b46b88606515da49caa93cf5",
+  "platform": "macOS / Apple M5 / Godot 4.7.2 Compatibility",
+  "tests": {
+    "world-depth": "World depth failures=0",
+    "end_turn_button": "End turn button failures=0",
+    "inline_playtest": "Inline playtest failures=0",
+    "goblin_phase": "Goblin phase failures=0",
+    "enemy_intent_visibility": "Enemy intent visibility failures=0",
+    "shore_wading": "Shore wading failures=0",
+    "staff_effects_push": "Staff effects push failures=0"
+  },
+  "sha256": {
+    "game/battle/presentation/elf_staff_unit.gd": "691283128df0adea4bad3e676911db3ec853fb4c12eb27af2186e43207f7f5b1",
+    "game/battle/battle_world.gd": "c6f2d60584bea65ee2d7dae6c0167b41aed0052830396464277f02be03e6d648",
+    "game/battle/ai/goblin_phase.gd": "0454e2fd55fa56afea8535974848f323838cd1a48f225a7458ff28ad6725e4b6",
+    "game/battle/presentation/attack_interaction.gd": "21e9c55dc458a3bd6cba535e141a386bfd671cd21c1cdaa3fc1583ffe05224da",
+    "tests/battle/world_depth_test.gd": "a90cea2c523d9a6926e926bb82ed71af0aec2e4dc6c04511bbe54e527ef87c00",
+    "tests/battle/end_turn_button_test.gd": "fe3148b0adf5df369486d69f399059aee2fdc1260cae6f60fc7cd667c9b7cce4"
+  },
+  "limitations": [
+    "Windows not tested",
+    "Automated GUI events, not manual mouse acceptance",
+    "No original model or animation changes"
+  ]
+}

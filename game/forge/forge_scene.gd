@@ -704,7 +704,7 @@ func _weapon_heading() -> void:
 	])
 
 func _upgrade_row(opt: Dictionary) -> void:
-	var selected := opt.key == selected_option_key and not opt.upgraded
+	var selected: bool = opt.key == selected_option_key and not opt.upgraded
 	var name_id := "OptRow_" + String(opt.key).replace(":", "_")
 	var button := _tab_button(name_id, "", select_upgrade_option.bind(String(opt.key)))
 	_style_tab(button, selected, true)
@@ -974,3 +974,324 @@ func _layout_shelf_hits() -> void:
 		if mark:
 			mark.position = Vector2(button.size.x * 0.34, button.size.y - 2)
 			mark.size = Vector2(button.size.x * 0.32, 2)
+
+func _build_modal() -> void:
+	modal_backdrop.name = "Confirmation"
+	modal_backdrop.color = Color("#19191b94")
+	modal_backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	ui_stage.add_child(modal_backdrop)
+	modal_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	modal_backdrop.hide()
+	modal_backdrop.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			close_modal()
+			get_viewport().set_input_as_handled()
+	)
+	modal_card.mouse_filter = Control.MOUSE_FILTER_STOP
+	modal_card.add_theme_stylebox_override("panel", _box(SLATE, 24, 20))
+	modal_backdrop.add_child(modal_card)
+	modal_body.add_theme_constant_override("separation", 14)
+	modal_card.add_child(modal_body)
+	modal_card.resized.connect(_center_modal)
+
+func _sync_modal(previous_focus: String) -> void:
+	var newly_opened := active_modal != "" and _built_modal == ""
+	var closed := active_modal == "" and _built_modal != ""
+	if newly_opened:
+		_modal_return_focus = previous_focus
+	_built_modal = active_modal
+	modal_backdrop.visible = active_modal != ""
+	main.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED if active_modal.is_empty() else Control.FOCUS_BEHAVIOR_DISABLED
+	if active_modal == "":
+		if closed:
+			_focus_named(_modal_return_focus)
+		return
+	_clear_children(modal_body)
+	var title := ""
+	var message := ""
+	var detail := ""
+	var accept := ""
+	var cancel := "取消"
+	var confirm_id := ""
+	var enabled := true
+	var confirm := Callable()
+	match active_modal:
+		"buy_coin":
+			var cost := state.coin_price_g()
+			title = "购买强化硬币"
+			message = "1 枚强化硬币  ·  %d g 粉尘" % cost
+			enabled = state.dust_g >= cost
+			detail = "支付后余额  %d g → %d g" % [state.dust_g, state.dust_g - cost] if enabled else "余额 %d g，还差 %d g。" % [state.dust_g, cost - state.dust_g]
+			if state.would_trigger_low_reserve_warning(cost):
+				detail += "\n余额将低于下次税额 %d g 的 %d%%。" % [state.next_tax_g(), state.economy.warning_percent]
+			accept = "支付 %d g" % cost
+			confirm_id = "ModalConfirmBuyCoinButton"
+			confirm = confirm_buy_coin
+		"clear_rune":
+			var rune: Variant = state.get_slot_entry(selected_weapon_id, selected_rune_slot)
+			if rune == null:
+				close_modal()
+				return
+			title = "永久清除%s？" % CATALOG.get_rune(rune.rune_id).name
+			message = "%s  ·  槽位 %d" % [CATALOG.get_weapon_name(selected_weapon_id), selected_rune_slot + 1]
+			detail = "此符文会被销毁。"
+			if int(rune.invested_coins) > 0:
+				detail += "投入的 %d 枚强化硬币也会失去。" % int(rune.invested_coins)
+			cancel = "保留符文"
+			accept = "永久清除"
+			confirm_id = "ModalConfirmClearButton"
+			confirm = confirm_clear_rune_permanently
+		"low_reserve":
+			title = "税收储备提醒"
+			message = "%s  ·  %d g 粉尘" % [_pending_low_reserve_desc, _pending_low_reserve_cost_g]
+			detail = "余额 %d g → %d g，低于下次税额 %d g 的 %d%%。" % [
+				state.dust_g, state.dust_g - _pending_low_reserve_cost_g, state.next_tax_g(), state.economy.warning_percent]
+			accept = "继续支付"
+			confirm_id = "ModalContinuePayButton"
+			confirm = confirm_low_reserve_proceed
+	modal_body.add_child(_label(title, 28, RED if active_modal == "clear_rune" else INK))
+	_rule(modal_body)
+	modal_body.add_child(_label(message, 20, BODY))
+	var detail_text := _label(detail, 17, MUTED)
+	detail_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	modal_body.add_child(detail_text)
+	_space(modal_body, 2)
+	modal_buttons = HBoxContainer.new()
+	modal_buttons.add_theme_constant_override("separation", 12)
+	modal_body.add_child(modal_buttons)
+	var cancel_btn := _action_button("ModalCancelButton", cancel, close_modal, "back")
+	var confirm_btn := _action_button(confirm_id, accept, confirm, "primary" if active_modal == "clear_rune" else "secondary")
+	confirm_btn.set_disabled_state(not enabled)
+	for button in [cancel_btn, confirm_btn]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		modal_buttons.add_child(button)
+	cancel_btn.focus_next = cancel_btn.get_path_to(confirm_btn) if enabled else NodePath(".")
+	cancel_btn.focus_previous = cancel_btn.focus_next
+	confirm_btn.focus_next = confirm_btn.get_path_to(cancel_btn)
+	confirm_btn.focus_previous = confirm_btn.focus_next
+	modal_card.custom_minimum_size.x = minf(450, ui_stage.size.x - 32)
+	modal_card.reset_size()
+	_center_modal()
+	cancel_btn.grab_focus()
+
+func _center_modal() -> void:
+	if modal_card.is_inside_tree() and modal_backdrop.visible:
+		modal_card.position = ((ui_stage.size - modal_card.size) * 0.5).round()
+
+func _focus_named(id: String) -> void:
+	if id == "":
+		return
+	var target := main.find_child(id, true, false) as Control
+	if target != null and target.is_visible_in_tree() and target.focus_mode != Control.FOCUS_NONE:
+		target.grab_focus()
+
+func _section(title: String, trailing := "") -> void:
+	_space(side, 18)
+	_rule(side)
+	_space(side, 12)
+	var row := HBoxContainer.new()
+	side.add_child(row)
+	var heading := _label(title, 22, INK)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(heading)
+	if trailing != "":
+		row.add_child(_label(trailing, 14, MUTED))
+	_space(side, 8)
+
+func _heading(title: String) -> void:
+	side.add_child(_label(title, 36, INK))
+	_space(side, 6)
+
+func _stats(items: Array) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	side.add_child(row)
+	for item in items:
+		row.add_child(_label(item[0], 16, MUTED))
+		row.add_child(_label(str(item[1]), 22, INK))
+		_space(row, 5)
+
+func _value_line(title: String, value: String, color: Color) -> void:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size.y = 34
+	var label := _label(title, 17, BODY)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	row.add_child(_label(value, 19, color))
+	side.add_child(row)
+
+func _paragraph(text: String, color := BODY, font_size := 18) -> void:
+	var label := _label(text, font_size, color)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_constant_override("line_spacing", 3)
+	side.add_child(label)
+
+func _footer_label(text: String) -> void:
+	tabs.add_child(_label(text, 16, MUTED))
+	_space(tabs, 4)
+
+func _space(parent: Container, pixels: float) -> void:
+	var gap := Control.new()
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gap.custom_minimum_size = Vector2(pixels, 0) if parent is HBoxContainer else Vector2(0, pixels)
+	parent.add_child(gap)
+
+func _rule(parent: Container) -> void:
+	var line := ColorRect.new()
+	line.color = LINE
+	line.custom_minimum_size.y = 1
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(line)
+
+func _rune_image(id: String, side_length: float) -> TextureRect:
+	var image := TextureRect.new()
+	image.texture = load("res://forge/art/runes/%s.png" % CATALOG.normalize_rune_id(id))
+	image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.custom_minimum_size = Vector2.ONE * side_length
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return image
+
+func _label(text: String, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", FONT)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+func _box(fill: Color, px := 0, py := 0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.anti_aliasing = false
+	style.content_margin_left = px
+	style.content_margin_right = px
+	style.content_margin_top = py
+	style.content_margin_bottom = py
+	return style
+
+func _focus_style() -> StyleBoxFlat:
+	var style := _box(Color.TRANSPARENT)
+	style.draw_center = false
+	style.border_color = BODY
+	style.set_border_width_all(2)
+	return style
+
+func _style_tab(button: Button, selected: bool, list_item := false) -> void:
+	var normal := _box(SELECTED if selected else Color.TRANSPARENT, 6, 4)
+	if selected and not list_item:
+		normal.border_width_bottom = 2
+		normal.border_color = Color("#d29e83")
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", _box(SELECTED.lightened(0.06) if selected else HOVER, 6, 4))
+	button.add_theme_stylebox_override("pressed", _box(SELECTED, 6, 4))
+	button.add_theme_stylebox_override("disabled", _box(Color.TRANSPARENT, 6, 4))
+	button.add_theme_stylebox_override("focus", _focus_style())
+
+func _tab_button(id: String, text: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.name = id
+	button.text = text
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.custom_minimum_size.y = 36
+	button.add_theme_font_override("font", FONT)
+	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_color_override("font_color", BODY)
+	button.add_theme_color_override("font_hover_color", INK)
+	button.add_theme_color_override("font_pressed_color", INK)
+	button.add_theme_color_override("font_disabled_color", MUTED.darkened(0.22))
+	_style_tab(button, false)
+	button.pressed.connect(action)
+	return button
+
+func _action_button(id: String, caption: String, action: Callable, kind := "primary") -> ShopJuiceButton:
+	var button := NAV_BUTTON.new()
+	button.name = id
+	button.depth_px = 3
+	button.corner_px = 3
+	button.hover_tilt_deg = 0.35
+	button.custom_minimum_size.y = 48 if kind != "back" else 40
+	match kind:
+		"primary":
+			button.set_colors(CLAY, Color("#663831"), INK, Color("#b96f60"))
+		"secondary":
+			button.set_colors(Color("#3b626b"), Color("#294951"), INK, Color("#64838a"))
+		"back":
+			button.set_colors(Color("#39453a"), Color("#283129"), INK, Color("#626d5e"))
+	var label := _label(caption, 20 if kind == "primary" else 17, INK)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.get_content_root().add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	button.pressed.connect(action)
+	return button
+
+func _show_toast(msg: String) -> void:
+	toast_lbl.text = msg
+	toast_timer = 2.6
+	toast.modulate.a = 1
+	toast.show()
+
+func _clear_toast() -> void:
+	toast_timer = 0
+	toast.hide()
+
+func _clear_children(parent: Node) -> void:
+	for child in parent.get_children():
+		parent.remove_child(child)
+		child.queue_free()
+
+func _make_crystal_icon(sz: float, col := Color("#5fe4f7")) -> Control:
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(sz, sz)
+	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var poly := Polygon2D.new()
+	var c := sz * 0.5
+	var r := sz * 0.44
+	poly.polygon = PackedVector2Array([
+		Vector2(c, c - r),
+		Vector2(c + r * 0.72, c - r * 0.15),
+		Vector2(c + r * 0.42, c + r * 0.85),
+		Vector2(c - r * 0.42, c + r * 0.85),
+		Vector2(c - r * 0.72, c - r * 0.15),
+	])
+	poly.color = col
+	holder.add_child(poly)
+	var facet := Polygon2D.new()
+	facet.polygon = PackedVector2Array([
+		Vector2(c, c - r * 0.92),
+		Vector2(c + r * 0.30, c - r * 0.10),
+		Vector2(c, c + r * 0.45),
+		Vector2(c - r * 0.35, c - r * 0.12),
+	])
+	facet.color = Color(0.86, 0.99, 1.0, 0.82)
+	holder.add_child(facet)
+	return holder
+
+
+func _make_coin_icon(sz: float) -> Control:
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(sz, sz)
+	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var outer := Polygon2D.new()
+	var inner := Polygon2D.new()
+	var pts_o := PackedVector2Array()
+	var pts_i := PackedVector2Array()
+	var c := sz * 0.5
+	for i in range(8):
+		var a := TAU * float(i) / 8.0 + PI / 8.0
+		pts_o.append(Vector2(c + cos(a) * sz * 0.43, c + sin(a) * sz * 0.43))
+		pts_i.append(Vector2(c + cos(a) * sz * 0.23, c + sin(a) * sz * 0.23))
+	outer.polygon = pts_o
+	outer.color = Color("#e0a943")
+	inner.polygon = pts_i
+	inner.color = Color("#fff0b3")
+	holder.add_child(outer)
+	holder.add_child(inner)
+	return holder
