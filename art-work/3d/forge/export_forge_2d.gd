@@ -3,11 +3,48 @@ extends SceneTree
 ## 供 game/forge/ 下的 2D 像素法线光照管线（surface.gdshader + PointLight2D 炉火）实时着色，消除 3D 塑料感假光。
 
 const OUT_DIR := "res://forge/art/sprites"
-const EXPORT_SHADER_PATH := "res://../art-work/3d/environments/quaternius-fantasy-props-standard/export_surface_v2.gdshader"
 const QUAT_DIR := "/Users/a488/Documents/ChatGPT/16days/art-library/sources/3d/environments/quaternius-fantasy-props-standard"
 const FIREPIT_PATH := "/Users/a488/Documents/ChatGPT/16days/art-library/sources/3d/environments/polyhaven-stone-fire-pit/stone_fire_pit_1k.gltf"
 const SCRATCH_VILLAGE := "/Users/a488/.gemini/antigravity/brain/dff76379-e2f8-4bf6-ad94-0b04b46b74b3/scratch/forge_bake_src/village"
 const SCRATCH_QUAT := "/Users/a488/.gemini/antigravity/brain/dff76379-e2f8-4bf6-ad94-0b04b46b74b3/scratch/forge_bake_src/quaternius"
+
+const EXPORT_SHADER_CODE := """
+shader_type spatial;
+render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
+
+uniform sampler2D pigment_texture : filter_nearest;
+uniform sampler2D detail_normal : hint_normal, filter_linear;
+uniform bool has_pigment = true;
+uniform bool has_normal = true;
+uniform bool use_vertex_pigment = false;
+uniform vec3 pigment_factor = vec3(1.0);
+uniform float material_luma = 0.5;
+uniform float preserve_contrast = 0.15;
+uniform int export_pass = 0;
+
+vec3 linear_to_display(vec3 value) {
+	return mix(value * 12.92, 1.055 * pow(max(value, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), value));
+}
+
+void fragment() {
+	vec3 sampled = has_pigment ? texture(pigment_texture, UV).rgb : vec3(1.0);
+	float luma = max(dot(sampled, vec3(0.2126, 0.7152, 0.0722)), 0.002);
+	vec3 flat_pig = sampled / luma * material_luma * clamp(luma / max(material_luma, 0.002), 0.88, 1.12);
+	vec3 rich_pig = pow(max(sampled, vec3(0.0)), vec3(0.86)) * 1.08;
+	vec3 pigment = mix(flat_pig, rich_pig, preserve_contrast);
+	if (use_vertex_pigment) pigment *= linear_to_display(COLOR.rgb);
+	pigment *= pigment_factor;
+	vec3 surface = normalize(NORMAL);
+	if (has_normal) {
+		vec3 detail = texture(detail_normal, UV).rgb * 2.0 - 1.0;
+		surface = normalize(TANGENT * detail.x + BINORMAL * detail.y + NORMAL * detail.z);
+	}
+	if (surface.z < 0.0) surface *= -1.0;
+	vec3 result = clamp(pigment, vec3(0.0), vec3(1.0));
+	if (export_pass == 1) result = surface * 0.5 + 0.5;
+	ALBEDO = OUTPUT_IS_SRGB ? result : pow(result, vec3(2.2));
+}
+"""
 
 var viewport: SubViewport
 var world: Node3D
@@ -41,7 +78,8 @@ func _specs() -> Array[Dictionary]:
 		{"id": "Peg_Rack", "src": SCRATCH_QUAT + "/Peg_Rack.gltf", "size": Vector2i(62, 28), "cam_dir": Vector3(0.0, 0.08, 1.0), "rot": Vector3.ZERO, "pad": 1.10},
 		{"id": "Axe_Bronze", "src": SCRATCH_QUAT + "/Axe_Bronze.gltf", "size": Vector2i(54, 54), "cam_dir": Vector3(0.0, 0.06, 1.0), "rot": Vector3(0.0, 0.0, -34.0), "pad": 1.10},
 		{"id": "Scroll_1", "src": QUAT_DIR + "/selected-glTF/Scroll_1.gltf", "size": Vector2i(46, 30), "cam_dir": Vector3(0.0, 0.50, 1.0), "rot": Vector3(0.0, 14.0, 0.0), "pad": 1.10},
-		{"id": "Forge_Hammer", "res": "res://forge/art/models/bruno_anvil_grinder.glb", "node_filter": "Hammer", "size": Vector2i(68, 56), "cam_dir": Vector3(0.0, 0.14, 1.0), "outer_rot": Vector3(0.0, -90.0, 18.0), "inner_rot": Vector3.ZERO, "pad": 1.14},
+		{"id": "Forge_Hammer", "res": "res://forge/art/models/bruno_anvil_grinder.glb", "node_filter": "refHammer", "size": Vector2i(56, 48), "cam_dir": Vector3(0.0, 0.14, 1.0), "outer_rot": Vector3(0.0, -90.0, 20.0), "inner_rot": Vector3.ZERO, "pad": 1.14},
+		{"id": "Hot_Blade", "res": "res://forge/art/models/bruno_anvil_grinder.glb", "node_filter": "refBlade", "size": Vector2i(48, 22), "cam_dir": Vector3(0.0, 0.32, 1.0), "outer_rot": Vector3(0.0, -24.0, 0.0), "inner_rot": Vector3.ZERO, "pad": 1.14},
 
 		# 四把主角武器（统一斜向陈列在工作台上，宽面朝向镜头，高像素清晰度 + 完整法线贴图）
 		{"id": "Weapon_sword", "res": "res://forge/art/models/weapon_sword.glb", "size": Vector2i(224, 118), "cam_dir": Vector3(0.0, 0.04, 1.0), "inner_rot": Vector3(90.0, 0.0, 0.0), "outer_rot": Vector3(0.0, 0.0, 21.0), "pad": 1.08},
@@ -93,6 +131,8 @@ func _material_mean(mesh: Mesh, surface: int, texture: Texture2D, fallback_col: 
 	var image := texture.get_image()
 	if image == null or image.is_empty():
 		return 0.5
+	if image.is_compressed():
+		image.decompress()
 	var arrays := mesh.surface_get_arrays(surface)
 	if arrays[Mesh.ARRAY_TEX_UV] == null:
 		return 0.5
@@ -141,9 +181,9 @@ func _setup_camera(bounds: AABB, cam_dir: Vector3, pad: float) -> void:
 
 
 func _snapshot() -> Image:
-	for _i in 3:
+	for _i in 2:
 		await process_frame
-	await RenderingServer.frame_post_draw
+		RenderingServer.force_draw(false)
 	var img := viewport.get_texture().get_image()
 	img.convert(Image.FORMAT_RGBA8)
 	return img
@@ -235,9 +275,12 @@ func _export_one(spec: Dictionary) -> void:
 			var use_vtx := (std != null and (std.vertex_color_use_as_albedo or std.resource_name.contains("Vertex")))
 			mat.set_shader_parameter("use_vertex_pigment", use_vtx)
 			var factor := Vector3(base_col.r, base_col.g, base_col.b) if has_tex else Vector3(base_col.r, base_col.g, base_col.b)
+			var is_hero_weapon := id.begins_with("Weapon_")
+			mat.set_shader_parameter("preserve_contrast", 0.88 if is_hero_weapon else 0.16)
 			if not has_tex and not use_vtx:
 				# 纯色材质：直接保留原固有色色相与明度
 				mat.set_shader_parameter("material_luma", 1.0)
+				mat.set_shader_parameter("preserve_contrast", 0.0)
 				mat.set_shader_parameter("pigment_factor", factor)
 			else:
 				mat.set_shader_parameter("material_luma", _material_mean(inst.mesh, s, std.albedo_texture if std != null else null, base_col))
@@ -303,7 +346,7 @@ func _export_one(spec: Dictionary) -> void:
 
 func _run() -> void:
 	shader = Shader.new()
-	shader.code = FileAccess.get_file_as_string(ProjectSettings.globalize_path(EXPORT_SHADER_PATH))
+	shader.code = EXPORT_SHADER_CODE
 	viewport = SubViewport.new()
 	viewport.transparent_bg = true
 	viewport.own_world_3d = true

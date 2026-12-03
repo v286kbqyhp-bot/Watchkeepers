@@ -55,6 +55,7 @@ func begin() -> void:
 		button.pressed.connect(func(): select(unit))
 		palette.add_child(button)
 		buttons[unit] = button
+	ui.redeploy_button.reparent(palette)
 	if not units.is_empty(): select(units[0])
 	refresh()
 
@@ -69,13 +70,19 @@ func legal(cell: Vector2i, unit: Node2D) -> bool:
 	# 等轴坐标 x 递增朝右下；x=0..3 是画面左上半边。
 	if not Board.inside(cell) or cell.x >= 4 or not is_instance_valid(unit): return false
 	var occupant: Node2D = interaction.roster.unit_at(cell)
-	if occupant != null and occupant != unit: return false
+	if occupant != null and occupant != unit and occupant not in units: return false
 	var terrain: Dictionary = interaction.host.view.get_child(0).state.get_cell(cell)
 	if terrain.get("collector",false) or terrain.get("obstacle","") == "rock" or terrain.get("surface","") == "stone": return false
 	return terrain.get("surface","") != "pit" or interaction.roster.records[unit].unit_type == "空中"
 
 func place(cell: Vector2i) -> bool:
 	if not active or not legal(cell,selected_unit): return false
+	var displaced: Node2D = interaction.roster.unit_at(cell)
+	if displaced != null and displaced != selected_unit:
+		interaction.roster.records[displaced].deployed = false
+		displaced.hide()
+	else:
+		displaced = null
 	selected_unit.position = Board.to_world(Vector2(cell))
 	selected_unit.snap_to_cell()
 	selected_unit.show()
@@ -84,13 +91,26 @@ func place(cell: Vector2i) -> bool:
 	if selected_unit == interaction.actor:
 		interaction.source_cell = cell
 		interaction.initial_source_cell = cell
-	for unit in units:
-		if not interaction.roster.records[unit].deployed:
-			select(unit)
-			break
+	if displaced != null:
+		select(displaced)
+	else:
+		for unit in units:
+			if not interaction.roster.records[unit].deployed:
+				select(unit)
+				break
 	refresh()
 	interaction.roster.refresh()
 	return true
+
+func reset_placements() -> void:
+	if not active: return
+	interaction.deselect_actor()
+	for unit in units:
+		interaction.roster.records[unit].deployed = false
+		unit.hide()
+	if not units.is_empty(): select(units[0])
+	refresh()
+	interaction.roster.refresh()
 
 func ready_to_finish() -> bool:
 	if not active: return false

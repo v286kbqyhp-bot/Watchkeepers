@@ -18,7 +18,7 @@ func start(attacker: Node2D, aim: Vector2i) -> bool:
 	if busy or not roster.records.has(attacker): return false
 	roster.pull_legacy()
 	var data: Dictionary = roster.records[attacker]
-	if not can_attack(attacker) or interaction.is_deploying(): return false
+	if not can_attack(attacker) or interaction.is_deploying() or interaction.goblin_phase.phase == "round_complete": return false
 	var origin := Board.from_world(attacker.position)
 	var occupied: Array[Vector2i] = []
 	occupied.assign(roster.occupied().keys())
@@ -38,6 +38,10 @@ func start_enemy(attacker: Node2D, direction: Vector2i, distance: int, attack: D
 	var aim := origin+direction*distance
 	if data.kind != "goblin" or GoblinRules.cannot_attack(data,interaction.host.view.get_child(0).state,origin): return false
 	if absi(direction.x)+absi(direction.y) != 1 or distance < attack.min or distance > attack.max or not Board.inside(aim): return false
+	data.movement_locked_after_attack = true
+	data.moves_left = 0
+	data.history.clear()
+	roster.push_legacy(attacker)
 	busy = true
 	pending = {"attacker":attacker,"origin":origin,"aim":aim,"weapon":"","rules":attack.duplicate(true),"power":data.attack_power,"resolved":false}
 	attacker.play_attack(attack.animation,aim,origin,_impact,_finish)

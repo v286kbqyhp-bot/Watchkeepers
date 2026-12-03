@@ -1,0 +1,14 @@
+{
+  "base_commit": "34dbee4f",
+  "platform": "macOS",
+  "engine": "Godot 4.7.2 Compatibility",
+  "tests": {
+    "goblin_phase": "passed",
+    "end_turn_button": "passed",
+    "goblin_priority": "passed",
+    "inline_playtest": "passed",
+    "deployment_opening": "passed",
+    "gm_font": "passed"
+  },
+  "windows_verified": false
+}

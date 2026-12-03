@@ -1,5 +1,7 @@
 # 仓库目的
 
+2026-12-03 回合后续确认：攻击结算后停在 `round_complete`，本回合怪物移动锁保持；底栏“开始下一回合”被点击后，才恢复移动并生成下一轮预告。禁止恢复“结算攻击后自动移动”的旧流程。GM分阶段入口共用 `start_next_round()`；玩家在两轮之间不能操作棋盘。验证复用 `tests/battle/goblin_phase_test.gd`、`end_turn_button_test.gd`；中文补字验证 `godot --path game --script ../tests/battle/gm_font_test.gd`，预期 failures=0，需GPU截图。记录见 `docs/art/battle/enemy-turn-font-20261203/README.md`。
+
 2026-12-03 地精评分后续确认：采集器6、满血玩家5、普通残血玩家6、一血玩家7、多怪可合击致死玩家7（最终分档，不相加）。保持实例ID行动顺序及原同分规则。Planner对先前有效预告和后续可攻击同目标的怪物做四邻站位匹配，避免重复使用同一站位；已足够致死的旧预告不再让额外攻击拿合击奖励，不增加额外过量伤害惩罚。新增 `godot --headless --path game --script ../tests/battle/goblin_priority_test.gd`，预期failures=0。覆盖此前评分未改的历史描述，当前表见 `docs/art/battle/deployment-sand-20261203/地精当前评分表.md`。
 
 2026-12-03 沙尘／开局最新规则：沙地仅被攻击命中时起沙尘，走路、部署、推动落点均不触发；干净沙地允许双方攻击，沙尘格禁攻。出征及编辑器试玩先部署全部玩家，再由敌人移动并预告，最后玩家行动；部署可反复调整，不消耗移动次数。范围为画面左上半边（棋盘x=0～3），石头／石地／采集器及其他单位占位不可部署；光幕在部署期间也显示。第一关只有白袍女，精灵／德鲁伊经相遇入口 `camp_scene.recruit_character` 解锁，未制作相遇剧情；默认顺序白袍女、精灵、德鲁伊。`deployment_controller.gd` 管开局，正式战斗不依赖编辑器。新增验证 `tests/battle/deployment_opening_test.gd`（GPU）、`sand_attack_rules_test.gd`（可headless），预期failures=0。当前评分权重不变，详细盘点见 `docs/art/battle/deployment-sand-20261203/地精当前评分表.md`；覆盖旧“移动到沙地就起尘”和“首次手动结束回合才预告”的历史描述。

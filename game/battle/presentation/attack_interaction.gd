@@ -66,6 +66,7 @@ var skill_targeting := false
 var over_enemy := false
 var attack_button: Button
 var end_turn_button: Button
+var redeploy_button: Button
 var hint: Label
 var panel: PanelContainer
 var lock_clock := 0.0
@@ -154,6 +155,17 @@ func _ready() -> void:
 	hint.text = "点击角色选择"
 	hint.add_theme_font_size_override("font_size",18)
 	row.add_child(hint)
+	redeploy_button = Button.new()
+	redeploy_button.name = "RedeployButton"
+	redeploy_button.text = "重新部署"
+	redeploy_button.custom_minimum_size = Vector2(144,48)
+	redeploy_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	redeploy_button.add_theme_font_size_override("font_size",20)
+	redeploy_button.pressed.connect(func():
+		if is_deploying(): deployment.reset_placements()
+	)
+	redeploy_button.hide()
+	add_child(redeploy_button)
 	end_turn_button = Button.new()
 	end_turn_button.name = "EndTurnButton"
 	end_turn_button.text = "结束回合"
@@ -180,13 +192,18 @@ func _ready() -> void:
 	_update_end_turn_button()
 
 func _update_end_turn_button() -> void:
-	end_turn_button.disabled = not goblin_phase.can_end_turn()
+	redeploy_button.visible = is_deploying()
+	var disabled: bool = not goblin_phase.can_end_turn()
 	end_turn_button.text = "地精行动中…" if goblin_phase.busy or goblin_phase.advancing else "结束回合"
-	end_turn_button.tooltip_text = "先退出编辑模式" if input_suspended else ("首次点击：地精移动并预告攻击" if goblin_phase.phase == "ready" else "结算预告攻击，再移动并预告下一轮")
+	if goblin_phase.phase == "round_complete" and not goblin_phase.advancing:
+		end_turn_button.text = "开始下一回合"
+	end_turn_button.tooltip_text = "先退出编辑模式" if input_suspended else ("开始下一回合：地精移动并预告，然后玩家行动" if goblin_phase.phase in ["ready","round_complete"] else "结算本回合预告攻击；完成后停留，等待开始下一回合")
 	if is_deploying():
 		end_turn_button.text = "完成部署"
-		end_turn_button.disabled = not deployment.ready_to_finish()
+		disabled = not deployment.ready_to_finish()
 		end_turn_button.tooltip_text = "部署全部角色后，地精先行动并预告"
+	# 一帧只写最终状态：临时禁用再启用会清除 BaseButton 尚未松开的按压。
+	end_turn_button.disabled = disabled
 	# 复用底栏右端，编辑器打开时避让右侧面板，关闭后回到屏幕右下角。
 	var right := size.x-24.0
 	for control in blocking_controls:
@@ -199,7 +216,7 @@ func _update_end_turn_button() -> void:
 func begin_attack() -> void:
 	if not selected or not is_instance_valid(actor):
 		return
-	if combat.busy or is_deploying(): return
+	if combat.busy or is_deploying() or goblin_phase.phase == "round_complete": return
 	roster.pull_legacy()
 	if not combat.can_attack(actor):
 		cancel_attack()
@@ -363,6 +380,7 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventMouseButton or event is InputEventKey: get_viewport().set_input_as_handled()
 		return
 	if input_filter.is_valid() and input_filter.call(event): return
+	if goblin_phase.phase == "round_complete": return # 底栏按钮仍交给 GUI；棋盘等待下一轮。
 	if is_deploying():
 		deployment.handle_input(event)
 		return

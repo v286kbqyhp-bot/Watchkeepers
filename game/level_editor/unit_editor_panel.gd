@@ -53,6 +53,11 @@ var scrolls: Array[ScrollContainer] = []
 
 func _ready() -> void:
 	name = "UnitStatsController"
+	# 默认字体只含拉丁字形；显式使用项目中文字库补字，避免系统回退缺字。
+	var ui_font := ThemeDB.fallback_font.duplicate() as FontFile
+	ui_font.fallbacks = [preload("res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf")]
+	theme = Theme.new()
+	theme.default_font = ui_font
 	anchor_left = 1.0
 	anchor_right = 1.0
 	anchor_bottom = 1.0

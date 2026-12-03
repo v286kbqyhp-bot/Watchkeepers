@@ -7,6 +7,7 @@ const DIRECTIONS := [Vector2i.UP,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN]
 
 static func reachable(origin: Vector2i, data: Dictionary, state: Resource, occupants: Dictionary) -> Dictionary:
 	var paths := {origin:[origin]}
+	if data.get("movement_locked_after_attack",false): return paths
 	var frontier: Array[Vector2i] = [origin]
 	while not frontier.is_empty():
 		var cell: Vector2i = frontier.pop_front()

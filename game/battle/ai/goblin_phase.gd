@@ -17,18 +17,33 @@ func can_end_turn() -> bool:
 	if busy or advancing or interaction.combat.busy or interaction.input_suspended: return false
 	for unit in interaction.roster.records:
 		if unit.anim_state == "walk": return false
-	return phase in ["ready", "telegraph"]
+	return phase in ["ready", "telegraph", "round_complete"]
 
 func end_turn() -> void:
 	if not can_end_turn(): return
 	advancing = true
 	interaction.deselect_actor()
 	changed.emit()
-	# 首次没有预告时只生成预告，留给玩家干预机会；之后每次先结算旧预告。
+	# 攻击结算与下一轮移动是两个明确操作，不能同一次点击连续执行。
 	if phase == "telegraph": await resolve_attacks()
-	await plan()
+	else: await start_next_round()
 	advancing = false
 	changed.emit()
+
+func start_next_round() -> void:
+	if busy or interaction.combat.busy or phase not in ["ready", "round_complete"]: return
+	_begin_enemy_turn()
+	phase = "ready"
+	await plan()
+
+func _begin_enemy_turn() -> void:
+	# 只在显式回合边界刷新；攻击后的 plan() 不能清掉本回合移动锁。
+	for unit in _goblins():
+		var data: Dictionary = interaction.roster.records[unit]
+		data.movement_locked_after_attack = false
+		data.moves_left = 1
+		data.history.clear()
+		interaction.roster.push_legacy(unit)
 
 func _process(_delta: float) -> void:
 	if phase == "telegraph": refresh_intents()
@@ -139,7 +154,8 @@ func resolve_attacks() -> void:
 			while interaction.combat.busy: await get_tree().process_frame
 	intentions.clear()
 	busy = false
-	phase = "ready"
+	phase = "round_complete"
+	interaction.hint.text = "本回合已结束 · 点击开始下一回合"
 	refresh_intents()
 	interaction.roster.refresh()
 	changed.emit()

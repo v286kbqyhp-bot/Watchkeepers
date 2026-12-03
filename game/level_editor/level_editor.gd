@@ -55,18 +55,18 @@ func _ready() -> void:
 func _sync_enemy_buttons() -> void:
 	if not is_instance_valid(enemy_plan_button): return
 	var controller = interaction.goblin_phase
-	enemy_plan_button.disabled = controller.busy or controller.advancing or interaction.combat.busy or controller.phase != "ready"
+	enemy_plan_button.disabled = controller.busy or controller.advancing or interaction.combat.busy or controller.phase not in ["ready","round_complete"]
 	enemy_resolve_button.disabled = controller.busy or controller.advancing or interaction.combat.busy or controller.phase != "telegraph"
 
 func _preview_enemies() -> void:
 	editor_panel.set_editing(false)
-	await interaction.goblin_phase.plan()
+	await interaction.goblin_phase.start_next_round()
 	editor_panel.message.text = "第 %d 次试跑：敌方已移动并预告。可操作角色干预，再结算敌方攻击。" % interaction.goblin_phase.round_index
 
 func _resolve_enemies() -> void:
 	editor_panel.set_editing(false)
 	await interaction.goblin_phase.resolve_attacks()
-	editor_panel.message.text = "敌方攻击已结算，可再次点击移动 / 预告。"
+	editor_panel.message.text = "本回合攻击已结算；点击开始下一回合或敌方行动预告，才会重新移动。"
 
 func _file_dialog(mode: FileDialog.FileMode) -> FileDialog:
 	var dialog := FileDialog.new()
