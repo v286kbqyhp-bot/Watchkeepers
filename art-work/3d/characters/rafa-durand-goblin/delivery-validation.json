@@ -1,0 +1,863 @@
+{
+  "sha256": "36530e4e23a9e1878041af64806cb04b4a8c1b961845284698d1d3436e48c55f",
+  "source_body_rest_geometry_error_m": 0.0,
+  "source_cloth_basis_geometry_error_m": 0.0,
+  "body_vertices": 61819,
+  "cloth_vertices": 2027,
+  "bone_length_error_m": 1.2551381788350469e-06,
+  "bone_scale_error": 0,
+  "largest_vertex_steps": [
+    {
+      "frame": 30,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.38614022731781006
+    },
+    {
+      "frame": 29,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.32658424973487854
+    },
+    {
+      "frame": 34,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.29725152254104614
+    },
+    {
+      "frame": 31,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.2937150299549103
+    },
+    {
+      "frame": 35,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.23624306917190552
+    },
+    {
+      "frame": 34,
+      "mesh": "GOBLIN",
+      "max_vertex_motion_m": 0.21468688547611237
+    },
+    {
+      "frame": 28,
+      "mesh": "Goblin original waist cloth - baked motion",
+      "max_vertex_motion_m": 0.20924462378025055
+    },
+    {
+      "frame": 33,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.20854733884334564
+    },
+    {
+      "frame": 28,
+      "mesh": "SWORD",
+      "max_vertex_motion_m": 0.20028653740882874
+    },
+    {
+      "frame": 30,
+      "mesh": "GOBLIN",
+      "max_vertex_motion_m": 0.19521547853946686
+    },
+    {
+      "frame": 27,
+      "mesh": "Goblin original waist cloth - baked motion",
+      "max_vertex_motion_m": 0.1895381212234497
+    },
+    {
+      "frame": 27,
+      "mesh": "GOBLIN",
+      "max_vertex_motion_m": 0.18598417937755585
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "mesh_min_z": {
+        "GOBLIN": -6.556510925292969e-07,
+        "SWORD": 0.7925521731376648,
+        "Goblin original waist cloth - baked motion": 0.39530855417251587
+      }
+    },
+    {
+      "frame": 1,
+      "mesh_min_z": {
+        "GOBLIN": -3.427267074584961e-07,
+        "SWORD": 0.8364407420158386,
+        "Goblin original waist cloth - baked motion": 0.3865753412246704
+      }
+    },
+    {
+      "frame": 2,
+      "mesh_min_z": {
+        "GOBLIN": 6.109476089477539e-07,
+        "SWORD": 0.8419187664985657,
+        "Goblin original waist cloth - baked motion": 0.37699800729751587
+      }
+    },
+    {
+      "frame": 3,
+      "mesh_min_z": {
+        "GOBLIN": 6.854534149169922e-07,
+        "SWORD": 0.8376107811927795,
+        "Goblin original waist cloth - baked motion": 0.3723190426826477
+      }
+    },
+    {
+      "frame": 4,
+      "mesh_min_z": {
+        "GOBLIN": 9.834766387939453e-07,
+        "SWORD": 0.8317689299583435,
+        "Goblin original waist cloth - baked motion": 0.36768072843551636
+      }
+    },
+    {
+      "frame": 5,
+      "mesh_min_z": {
+        "GOBLIN": 9.834766387939453e-07,
+        "SWORD": 0.8262301683425903,
+        "Goblin original waist cloth - baked motion": 0.3616408407688141
+      }
+    },
+    {
+      "frame": 6,
+      "mesh_min_z": {
+        "GOBLIN": 9.5367431640625e-07,
+        "SWORD": 0.820811927318573,
+        "Goblin original waist cloth - baked motion": 0.3492380976676941
+      }
+    },
+    {
+      "frame": 7,
+      "mesh_min_z": {
+        "GOBLIN": 9.387731552124023e-07,
+        "SWORD": 0.815284013748169,
+        "Goblin original waist cloth - baked motion": 0.3333546221256256
+      }
+    },
+    {
+      "frame": 8,
+      "mesh_min_z": {
+        "GOBLIN": 1.0579824447631836e-06,
+        "SWORD": 0.8087608814239502,
+        "Goblin original waist cloth - baked motion": 0.3138878345489502
+      }
+    },
+    {
+      "frame": 9,
+      "mesh_min_z": {
+        "GOBLIN": 8.195638656616211e-07,
+        "SWORD": 0.7935611009597778,
+        "Goblin original waist cloth - baked motion": 0.29689663648605347
+      }
+    },
+    {
+      "frame": 10,
+      "mesh_min_z": {
+        "GOBLIN": 5.811452865600586e-07,
+        "SWORD": 0.7804332971572876,
+        "Goblin original waist cloth - baked motion": 0.291692316532135
+      }
+    },
+    {
+      "frame": 11,
+      "mesh_min_z": {
+        "GOBLIN": 7.450580596923828e-07,
+        "SWORD": 0.7685858607292175,
+        "Goblin original waist cloth - baked motion": 0.2921462655067444
+      }
+    },
+    {
+      "frame": 12,
+      "mesh_min_z": {
+        "GOBLIN": 8.493661880493164e-07,
+        "SWORD": 0.7591810822486877,
+        "Goblin original waist cloth - baked motion": 0.2869530916213989
+      }
+    },
+    {
+      "frame": 13,
+      "mesh_min_z": {
+        "GOBLIN": 9.834766387939453e-07,
+        "SWORD": 0.7522470951080322,
+        "Goblin original waist cloth - baked motion": 0.2810083031654358
+      }
+    },
+    {
+      "frame": 14,
+      "mesh_min_z": {
+        "GOBLIN": 5.364418029785156e-07,
+        "SWORD": 0.7497581839561462,
+        "Goblin original waist cloth - baked motion": 0.2776009440422058
+      }
+    },
+    {
+      "frame": 15,
+      "mesh_min_z": {
+        "GOBLIN": 4.470348358154297e-07,
+        "SWORD": 0.7526965141296387,
+        "Goblin original waist cloth - baked motion": 0.27600353956222534
+      }
+    },
+    {
+      "frame": 16,
+      "mesh_min_z": {
+        "GOBLIN": 7.301568984985352e-07,
+        "SWORD": 0.7498500943183899,
+        "Goblin original waist cloth - baked motion": 0.27625948190689087
+      }
+    },
+    {
+      "frame": 17,
+      "mesh_min_z": {
+        "GOBLIN": 8.195638656616211e-07,
+        "SWORD": 0.7249442338943481,
+        "Goblin original waist cloth - baked motion": 0.2760876417160034
+      }
+    },
+    {
+      "frame": 18,
+      "mesh_min_z": {
+        "GOBLIN": 3.8743019104003906e-07,
+        "SWORD": 0.6967257261276245,
+        "Goblin original waist cloth - baked motion": 0.2751133441925049
+      }
+    },
+    {
+      "frame": 19,
+      "mesh_min_z": {
+        "GOBLIN": 2.8312206268310547e-07,
+        "SWORD": 0.6703770756721497,
+        "Goblin original waist cloth - baked motion": 0.27428293228149414
+      }
+    },
+    {
+      "frame": 20,
+      "mesh_min_z": {
+        "GOBLIN": 2.8312206268310547e-07,
+        "SWORD": 0.6486483216285706,
+        "Goblin original waist cloth - baked motion": 0.27458375692367554
+      }
+    },
+    {
+      "frame": 21,
+      "mesh_min_z": {
+        "GOBLIN": 4.842877388000488e-07,
+        "SWORD": 0.6313751339912415,
+        "Goblin original waist cloth - baked motion": 0.27764374017715454
+      }
+    },
+    {
+      "frame": 22,
+      "mesh_min_z": {
+        "GOBLIN": 3.501772880554199e-07,
+        "SWORD": 0.6144817471504211,
+        "Goblin original waist cloth - baked motion": 0.28574851155281067
+      }
+    },
+    {
+      "frame": 23,
+      "mesh_min_z": {
+        "GOBLIN": 9.015202522277832e-07,
+        "SWORD": 0.6026465892791748,
+        "Goblin original waist cloth - baked motion": 0.3028491735458374
+      }
+    },
+    {
+      "frame": 24,
+      "mesh_min_z": {
+        "GOBLIN": 3.725290298461914e-07,
+        "SWORD": 0.5764224529266357,
+        "Goblin original waist cloth - baked motion": 0.3198574185371399
+      }
+    },
+    {
+      "frame": 25,
+      "mesh_min_z": {
+        "GOBLIN": 3.0547380447387695e-07,
+        "SWORD": 0.5285564661026001,
+        "Goblin original waist cloth - baked motion": 0.2687075734138489
+      }
+    },
+    {
+      "frame": 26,
+      "mesh_min_z": {
+        "GOBLIN": 1.341104507446289e-07,
+        "SWORD": 0.47103965282440186,
+        "Goblin original waist cloth - baked motion": 0.17887026071548462
+      }
+    },
+    {
+      "frame": 27,
+      "mesh_min_z": {
+        "GOBLIN": -0.006019647233188152,
+        "SWORD": 0.4013445973396301,
+        "Goblin original waist cloth - baked motion": 0.054341960698366165
+      }
+    },
+    {
+      "frame": 28,
+      "mesh_min_z": {
+        "GOBLIN": -1.043081283569336e-07,
+        "SWORD": 0.3487439751625061,
+        "Goblin original waist cloth - baked motion": 0.000999942421913147
+      }
+    },
+    {
+      "frame": 29,
+      "mesh_min_z": {
+        "GOBLIN": -0.0044097900390625,
+        "SWORD": 0.41884249448776245,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 30,
+      "mesh_min_z": {
+        "GOBLIN": -0.006700347177684307,
+        "SWORD": 0.49533939361572266,
+        "Goblin original waist cloth - baked motion": 0.0009999768808484077
+      }
+    },
+    {
+      "frame": 31,
+      "mesh_min_z": {
+        "GOBLIN": -0.003953029867261648,
+        "SWORD": 0.5205547213554382,
+        "Goblin original waist cloth - baked motion": 0.0009999970206990838
+      }
+    },
+    {
+      "frame": 32,
+      "mesh_min_z": {
+        "GOBLIN": -0.003938794136047363,
+        "SWORD": 0.5006479620933533,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 33,
+      "mesh_min_z": {
+        "GOBLIN": -0.0036556869745254517,
+        "SWORD": 0.46492934226989746,
+        "Goblin original waist cloth - baked motion": 0.0009999722242355347
+      }
+    },
+    {
+      "frame": 34,
+      "mesh_min_z": {
+        "GOBLIN": -0.003964070230722427,
+        "SWORD": 0.4078446626663208,
+        "Goblin original waist cloth - baked motion": 0.0010000430047512054
+      }
+    },
+    {
+      "frame": 35,
+      "mesh_min_z": {
+        "GOBLIN": -0.004373311996459961,
+        "SWORD": 0.30636221170425415,
+        "Goblin original waist cloth - baked motion": 0.001000046730041504
+      }
+    },
+    {
+      "frame": 36,
+      "mesh_min_z": {
+        "GOBLIN": -0.004772782325744629,
+        "SWORD": 0.20489627122879028,
+        "Goblin original waist cloth - baked motion": 0.001000046730041504
+      }
+    },
+    {
+      "frame": 37,
+      "mesh_min_z": {
+        "GOBLIN": -0.004704475402832031,
+        "SWORD": 0.13476943969726562,
+        "Goblin original waist cloth - baked motion": 0.001000046730041504
+      }
+    },
+    {
+      "frame": 38,
+      "mesh_min_z": {
+        "GOBLIN": -0.004520893096923828,
+        "SWORD": 0.13012051582336426,
+        "Goblin original waist cloth - baked motion": 0.001000046730041504
+      }
+    },
+    {
+      "frame": 39,
+      "mesh_min_z": {
+        "GOBLIN": -0.004395723342895508,
+        "SWORD": 0.14756476879119873,
+        "Goblin original waist cloth - baked motion": 0.001000046730041504
+      }
+    },
+    {
+      "frame": 40,
+      "mesh_min_z": {
+        "GOBLIN": -0.004402756690979004,
+        "SWORD": 0.1527043581008911,
+        "Goblin original waist cloth - baked motion": 0.001000046730041504
+      }
+    },
+    {
+      "frame": 41,
+      "mesh_min_z": {
+        "GOBLIN": -0.0046465396881103516,
+        "SWORD": 0.14556503295898438,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 42,
+      "mesh_min_z": {
+        "GOBLIN": -0.005061626434326172,
+        "SWORD": 0.14280903339385986,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 43,
+      "mesh_min_z": {
+        "GOBLIN": -0.0055359601974487305,
+        "SWORD": 0.1304706335067749,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 44,
+      "mesh_min_z": {
+        "GOBLIN": -0.00558316707611084,
+        "SWORD": 0.1046673059463501,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 45,
+      "mesh_min_z": {
+        "GOBLIN": -0.0055844783782958984,
+        "SWORD": 0.08090996742248535,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 46,
+      "mesh_min_z": {
+        "GOBLIN": -0.005542397499084473,
+        "SWORD": 0.07776367664337158,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 47,
+      "mesh_min_z": {
+        "GOBLIN": -0.005742430686950684,
+        "SWORD": 0.07152867317199707,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 48,
+      "mesh_min_z": {
+        "GOBLIN": -0.007002085447311401,
+        "SWORD": 0.062552809715271,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 49,
+      "mesh_min_z": {
+        "GOBLIN": -0.00957489013671875,
+        "SWORD": 0.056418657302856445,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 50,
+      "mesh_min_z": {
+        "GOBLIN": -0.01056826114654541,
+        "SWORD": 0.052390336990356445,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 51,
+      "mesh_min_z": {
+        "GOBLIN": -0.010538384318351746,
+        "SWORD": 0.04914212226867676,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 52,
+      "mesh_min_z": {
+        "GOBLIN": -0.010644644498825073,
+        "SWORD": 0.047952890396118164,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 53,
+      "mesh_min_z": {
+        "GOBLIN": -0.010767340660095215,
+        "SWORD": 0.04788362979888916,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 54,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824605822563171,
+        "SWORD": 0.047834038734436035,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 55,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824650526046753,
+        "SWORD": 0.04780435562133789,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 56,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824620723724365,
+        "SWORD": 0.04779171943664551,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 57,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824605822563171,
+        "SWORD": 0.047788143157958984,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 58,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824665427207947,
+        "SWORD": 0.04778480529785156,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 59,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04778158664703369,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 60,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824650526046753,
+        "SWORD": 0.047779083251953125,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 61,
+      "mesh_min_z": {
+        "GOBLIN": -0.01082468032836914,
+        "SWORD": 0.047777414321899414,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 62,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824665427207947,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 63,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824605822563171,
+        "SWORD": 0.04777681827545166,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 64,
+      "mesh_min_z": {
+        "GOBLIN": -0.01082468032836914,
+        "SWORD": 0.04777681827545166,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 65,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824665427207947,
+        "SWORD": 0.04777681827545166,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 66,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777681827545166,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 67,
+      "mesh_min_z": {
+        "GOBLIN": -0.01082468032836914,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 68,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824665427207947,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 69,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 70,
+      "mesh_min_z": {
+        "GOBLIN": -0.01082468032836914,
+        "SWORD": 0.04777681827545166,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 71,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824665427207947,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 72,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 73,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 74,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 75,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 76,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 77,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 78,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 79,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 80,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 81,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 82,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 83,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 84,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 85,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 86,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 87,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 88,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 89,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 90,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 91,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 92,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 93,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 94,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 95,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 96,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      }
+    },
+    {
+      "frame": 120,
+      "mesh_min_z": {
+        "GOBLIN": -0.010824635624885559,
+        "SWORD": 0.04777669906616211,
+        "Goblin original waist cloth - baked motion": 0.0009999871253967285
+      },
+      "hold_96_to_120": {
+        "GOBLIN": 0.0,
+        "SWORD": 0.0,
+        "Goblin original waist cloth - baked motion": 0.0
+      }
+    }
+  ],
+  "status": "geometry and playback checks; visual approval separate"
+}

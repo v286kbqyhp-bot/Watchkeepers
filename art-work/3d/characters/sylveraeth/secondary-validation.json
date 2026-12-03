@@ -1,0 +1,45 @@
+{
+  "file": "druid-breath-hair-review.blend",
+  "sha256": "055d341aed18722050c32d1056dcadef49bb0c20a1b32afe8a23bd873ed265b5",
+  "basis_sha256": "17d6ab6646b2a71cdbc01d092878082ffdefb2e40757bccd6609a3fc99277792",
+  "vertices": 1094871,
+  "period_frames": 90,
+  "fps": 30,
+  "simulation": [
+    {
+      "layer": 0,
+      "stiffness": 1.2,
+      "dragForce": 0.3,
+      "length_m": 0.42,
+      "fixed_length_error_m": 5.551115123125783e-17,
+      "warmup_seam_rad": 3.885780586188048e-16,
+      "max_angle_rad": 0.034999999999999996
+    },
+    {
+      "layer": 1,
+      "stiffness": 0.48,
+      "dragForce": 0.18,
+      "length_m": 0.42,
+      "fixed_length_error_m": 1.1102230246251565e-16,
+      "warmup_seam_rad": 8.881784197001252e-16,
+      "max_angle_rad": 0.035
+    }
+  ],
+  "max_hair_displacement_m": 0.02777950778297679,
+  "pinned_scalp_hair_displacement_m": 0.0,
+  "max_hair_edge_length_change_m": 0.0037877526205063496,
+  "max_breath_displacement_m": 0.011732635088264942,
+  "leg_motion_from_secondary": 0,
+  "shape_keys": [
+    "Basis - original sculpt",
+    "Breath - ribs and shoulder lift",
+    "Hair body - X",
+    "Hair body - Y",
+    "Hair body - Z",
+    "Hair tips - X",
+    "Hair tips - Y",
+    "Hair tips - Z"
+  ],
+  "author_approval": "pending",
+  "limitations": "Broad sculpted hair motion, not strand simulation; no cloth simulation"
+}

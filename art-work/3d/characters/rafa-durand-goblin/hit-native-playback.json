@@ -1,0 +1,134 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-hit-review.blend",
+  "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+  "blender_version": "5.3.0",
+  "scene": "Goblin - Chest and head hit review",
+  "fps": 30,
+  "range": [
+    0,
+    179
+  ],
+  "observations": [
+    {
+      "frame": 89,
+      "fps": 30.01634910352909,
+      "playing": true
+    },
+    {
+      "frame": 119,
+      "fps": 30.007005290226793,
+      "playing": true
+    },
+    {
+      "frame": 150,
+      "fps": 30.001861785705273,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "fps": 29.664849977059966,
+      "playing": true
+    },
+    {
+      "frame": 30,
+      "fps": 29.646481288445756,
+      "playing": true
+    },
+    {
+      "frame": 60,
+      "fps": 30.272094099262066,
+      "playing": true
+    },
+    {
+      "frame": 90,
+      "fps": 30.005100445657433,
+      "playing": true
+    },
+    {
+      "frame": 120,
+      "fps": 29.322727156753192,
+      "playing": true
+    },
+    {
+      "frame": 150,
+      "fps": 29.31385077594835,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "fps": 30.014700299743083,
+      "playing": true
+    },
+    {
+      "frame": 30,
+      "fps": 29.99624035879909,
+      "playing": true
+    },
+    {
+      "frame": 61,
+      "fps": 30.00070493571957,
+      "playing": true
+    },
+    {
+      "frame": 91,
+      "fps": 30.007851345375112,
+      "playing": true
+    },
+    {
+      "frame": 121,
+      "fps": 28.179573940382443,
+      "playing": true
+    },
+    {
+      "frame": 151,
+      "fps": 25.712537473384884,
+      "playing": true
+    },
+    {
+      "frame": 1,
+      "fps": 26.47934042302672,
+      "playing": true
+    },
+    {
+      "frame": 31,
+      "fps": 28.10738735846681,
+      "playing": true
+    },
+    {
+      "frame": 62,
+      "fps": 30.28285320507082,
+      "playing": true
+    },
+    {
+      "frame": 92,
+      "fps": 29.99648089371795,
+      "playing": true
+    },
+    {
+      "frame": 122,
+      "fps": 29.66582585264187,
+      "playing": true
+    },
+    {
+      "frame": 152,
+      "fps": 29.65121328673905,
+      "playing": true
+    },
+    {
+      "frame": 2,
+      "fps": 30.20170622040296,
+      "playing": true
+    },
+    {
+      "frame": 32,
+      "fps": 29.998926870990502,
+      "playing": true
+    },
+    {
+      "frame": 62,
+      "fps": 29.996713000638653,
+      "playing": true
+    }
+  ],
+  "status": "pending author visual review"
+}

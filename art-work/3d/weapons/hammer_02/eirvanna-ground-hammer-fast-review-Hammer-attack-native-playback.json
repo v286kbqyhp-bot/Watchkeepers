@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/weapons/hammer_02/eirvanna-ground-hammer-fast-review.blend",
+  "sha256": "814db5f7d626b4c29c8bdc4ba6a043e7037e686aacb9e602ac2fc1bfc15c7eee",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 29.36527404165803
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 91,
+      "playing": true,
+      "observed_fps": 24.14261525734888
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 121,
+      "playing": true,
+      "observed_fps": 24.32463166910896
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 151,
+      "playing": true,
+      "observed_fps": 26.00076055977238
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 1,
+      "playing": true,
+      "observed_fps": 28.784085720709054
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 31,
+      "playing": true,
+      "observed_fps": 29.987833659965965
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 61,
+      "playing": true,
+      "observed_fps": 28.78525805967417
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 91,
+      "playing": true,
+      "observed_fps": 28.775413645598956
+    },
+    {
+      "scene": "eirvanna-ground - Hammer attack",
+      "frame": 121,
+      "playing": true,
+      "observed_fps": 29.996537219546557
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "eirvanna-ground - Hammer attack"
+  ]
+}

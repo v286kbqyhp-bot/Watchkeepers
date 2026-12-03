@@ -1,0 +1,64 @@
+{
+  "geometry_max_difference_from_intake_m": 0.0,
+  "vertex_count": 1094871,
+  "bones": 68,
+  "unweighted_vertex_count": 0,
+  "weight_sum_range": [
+    0.9970085222739726,
+    1.0020000291988254
+  ],
+  "hashes": {
+    "bound-review.blend": "e027150ec50683672e7fe7e2801d29b8755f0c82127e3d6a95527302bb4e36da",
+    "defeat-review.blend": "28b0d7e555dd60b7f443d1c6fbf67451faadf46070abb0e0733ae7462fd185d6"
+  },
+  "pixel_target": [
+    80,
+    80
+  ],
+  "status": "review draft; minor hidden intersections accepted by user; large silhouette distortion checked separately",
+  "finger_motion": "individual finger deformation not fitted",
+  "native_blender": "kept closed per user request",
+  "hover_samples": [
+    {
+      "frame": 0,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 22,
+      "location": [
+        0.0,
+        0.0,
+        0.024984771385788918
+      ]
+    },
+    {
+      "frame": 45,
+      "location": [
+        0.0,
+        0.0,
+        3.0616169246677665e-18
+      ]
+    },
+    {
+      "frame": 67,
+      "location": [
+        0.0,
+        0.0,
+        -0.024984771385788918
+      ]
+    },
+    {
+      "frame": 90,
+      "location": [
+        0.0,
+        0.0,
+        -6.123233849335533e-18
+      ]
+    }
+  ],
+  "hover_loop_endpoint_error_m": 6.123233849335533e-18
+}

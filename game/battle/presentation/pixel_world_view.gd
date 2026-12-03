@@ -5,12 +5,27 @@ const EDGE_PADDING := 2.0
 const BattleWorld = preload("res://battle/battle_world.gd")
 const AttackInteraction = preload("res://battle/presentation/attack_interaction.gd")
 @export var show_attack_interaction := true
-@export var board: Resource = preload("res://battle/board/default_board.tres")
+## 战场镜头缩放；0.9 表示比原视野缩小 10%，显示层仍保持整数像素倍率。
+@export_range(0.5,1.0,0.01) var battle_zoom := 0.9
+@export var level: Resource = preload("res://levels/default_level.tres")
+var board: Resource
+var load_errors := PackedStringArray()
 var view: SubViewport
 var display: TextureRect
 var frame_size := Vector2(384, 216)
 
 func _ready() -> void:
+	load_errors = level.validation_errors() if level != null and level.get_script() == preload("res://levels/level_data.gd") else PackedStringArray(["未指定有效的关卡资源。"])
+	if not load_errors.is_empty():
+		var label := Label.new()
+		label.name = "LevelLoadError"
+		label.text = "关卡加载失败：\n" + "\n".join(load_errors)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(label)
+		set_process(false)
+		return
+	board = level.create_board()
 	clip_contents = true
 	view = SubViewport.new()
 	view.name = "PixelWorld"
@@ -32,7 +47,7 @@ func _ready() -> void:
 	# 只约束独立预览窗口，不改变嵌入式视口的宿主。
 	if get_viewport() is Window:
 		get_window().min_size = Vector2i(frame_size)
-	resized.connect(_fit)
+	if not resized.is_connected(_fit): resized.connect(_fit)
 	_fit()
 	if show_attack_interaction:
 		var interaction := AttackInteraction.new()
@@ -64,7 +79,7 @@ func _fit() -> void:
 	var available := size.max(Vector2.ONE)
 	var factor := maxf(1.0,floorf(minf(available.x/frame_size.x,available.y/frame_size.y)))
 	view.size = Vector2i(ceil(available/factor)).max(Vector2i(2,2))
-	view.canvas_transform = Transform2D(0.0,(Vector2(view.size)*0.5-BOARD_CENTER).floor())
+	view.canvas_transform = Transform2D(0.0,Vector2.ONE*battle_zoom,0.0,(Vector2(view.size)*0.5-BOARD_CENTER*battle_zoom).floor())
 	display.size = Vector2(view.size)*factor
 	display.position = ((size-display.size)*0.5).floor()
 
@@ -75,10 +90,16 @@ func _process(_delta: float) -> void:
 	var point := view.canvas_transform.affine_inverse() * ((get_local_mouse_position()-display.position)/factor)
 	view.get_child(0).hover_at(point)
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
-		var world := view.get_child(0)
-		world.play_ground_crack(world.deployment.hovered)
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_S:
-		var world := view.get_child(0)
-		world.trigger_sand_dust(world.deployment.hovered)
+func apply_party_loadout(party_profiles: Array) -> void:
+	var ui := get_node_or_null("AttackInteraction")
+	if ui != null and ui.roster != null and ui.roster.has_method("apply_party_loadout"):
+		ui.roster.apply_party_loadout(party_profiles)
+		start_deployment()
+
+func start_deployment() -> void:
+	var ui := get_node_or_null("AttackInteraction")
+	if ui == null or is_instance_valid(ui.deployment): return
+	ui.deployment = preload("res://battle/units/deployment_controller.gd").new()
+	ui.deployment.interaction = ui
+	ui.add_child(ui.deployment)
+	ui.deployment.begin()

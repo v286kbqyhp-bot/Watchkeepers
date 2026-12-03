@@ -1,0 +1,528 @@
+{
+  "source_blend": "art-work/3d/characters/elf-silver-armor/elf-wavy-bob-review.blend",
+  "frame_size": [
+    80,
+    80
+  ],
+  "attack": {
+    "frame_count": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 10,
+    "loop_start": 6,
+    "loop_end": 15,
+    "cast_start": 16
+  },
+  "walk": {
+    "frame_count": 12,
+    "cols": 4,
+    "rows": 3,
+    "fps": 12
+  },
+  "views": {
+    "front": {
+      "foot_px": [
+        35.47,
+        61.33
+      ],
+      "walk_foot_px": [
+        35.47,
+        61.33
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "phase": "raise",
+          "gem_px": [
+            27.66,
+            31.71
+          ],
+          "charge": 0.08,
+          "flash": 0.0
+        },
+        {
+          "frame": 1,
+          "phase": "raise",
+          "gem_px": [
+            27.66,
+            31.71
+          ],
+          "charge": 0.156,
+          "flash": 0.0
+        },
+        {
+          "frame": 2,
+          "phase": "raise",
+          "gem_px": [
+            27.95,
+            31.75
+          ],
+          "charge": 0.232,
+          "flash": 0.0
+        },
+        {
+          "frame": 3,
+          "phase": "raise",
+          "gem_px": [
+            43.28,
+            33.86
+          ],
+          "charge": 0.308,
+          "flash": 0.0
+        },
+        {
+          "frame": 4,
+          "phase": "raise",
+          "gem_px": [
+            54.09,
+            35.37
+          ],
+          "charge": 0.384,
+          "flash": 0.0
+        },
+        {
+          "frame": 5,
+          "phase": "raise",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.46,
+          "flash": 0.0
+        },
+        {
+          "frame": 6,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.73,
+          "flash": 0.0
+        },
+        {
+          "frame": 7,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.762,
+          "flash": 0.0
+        },
+        {
+          "frame": 8,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.842,
+          "flash": 0.0
+        },
+        {
+          "frame": 9,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.932,
+          "flash": 0.0
+        },
+        {
+          "frame": 10,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.992,
+          "flash": 0.0
+        },
+        {
+          "frame": 11,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.992,
+          "flash": 0.0
+        },
+        {
+          "frame": 12,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.933,
+          "flash": 0.0
+        },
+        {
+          "frame": 13,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.842,
+          "flash": 0.0
+        },
+        {
+          "frame": 14,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.762,
+          "flash": 0.0
+        },
+        {
+          "frame": 15,
+          "phase": "charge",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 0.73,
+          "flash": 0.0
+        },
+        {
+          "frame": 16,
+          "phase": "cast",
+          "gem_px": [
+            56.96,
+            37.15
+          ],
+          "charge": 1.0,
+          "flash": 0.65
+        },
+        {
+          "frame": 17,
+          "phase": "cast",
+          "gem_px": [
+            53.58,
+            35.14
+          ],
+          "charge": 1.0,
+          "flash": 1.0
+        },
+        {
+          "frame": 18,
+          "phase": "cast",
+          "gem_px": [
+            54.73,
+            35.71
+          ],
+          "charge": 0.72,
+          "flash": 0.48
+        },
+        {
+          "frame": 19,
+          "phase": "recover",
+          "gem_px": [
+            52.28,
+            35.36
+          ],
+          "charge": 0.464,
+          "flash": 0.0
+        },
+        {
+          "frame": 20,
+          "phase": "recover",
+          "gem_px": [
+            38.69,
+            33.33
+          ],
+          "charge": 0.348,
+          "flash": 0.0
+        },
+        {
+          "frame": 21,
+          "phase": "recover",
+          "gem_px": [
+            27.66,
+            31.71
+          ],
+          "charge": 0.232,
+          "flash": 0.0
+        },
+        {
+          "frame": 22,
+          "phase": "recover",
+          "gem_px": [
+            27.66,
+            31.71
+          ],
+          "charge": 0.116,
+          "flash": 0.0
+        },
+        {
+          "frame": 23,
+          "phase": "recover",
+          "gem_px": [
+            27.66,
+            31.71
+          ],
+          "charge": 0.06,
+          "flash": 0.0
+        }
+      ]
+    },
+    "back": {
+      "foot_px": [
+        33.83,
+        66.11
+      ],
+      "walk_foot_px": [
+        33.83,
+        66.11
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "phase": "raise",
+          "gem_px": [
+            46.58,
+            34.29
+          ],
+          "charge": 0.08,
+          "flash": 0.0
+        },
+        {
+          "frame": 1,
+          "phase": "raise",
+          "gem_px": [
+            46.58,
+            34.29
+          ],
+          "charge": 0.156,
+          "flash": 0.0
+        },
+        {
+          "frame": 2,
+          "phase": "raise",
+          "gem_px": [
+            46.65,
+            34.17
+          ],
+          "charge": 0.232,
+          "flash": 0.0
+        },
+        {
+          "frame": 3,
+          "phase": "raise",
+          "gem_px": [
+            50.0,
+            27.92
+          ],
+          "charge": 0.308,
+          "flash": 0.0
+        },
+        {
+          "frame": 4,
+          "phase": "raise",
+          "gem_px": [
+            52.45,
+            23.51
+          ],
+          "charge": 0.384,
+          "flash": 0.0
+        },
+        {
+          "frame": 5,
+          "phase": "raise",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.46,
+          "flash": 0.0
+        },
+        {
+          "frame": 6,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.73,
+          "flash": 0.0
+        },
+        {
+          "frame": 7,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.762,
+          "flash": 0.0
+        },
+        {
+          "frame": 8,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.842,
+          "flash": 0.0
+        },
+        {
+          "frame": 9,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.932,
+          "flash": 0.0
+        },
+        {
+          "frame": 10,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.992,
+          "flash": 0.0
+        },
+        {
+          "frame": 11,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.992,
+          "flash": 0.0
+        },
+        {
+          "frame": 12,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.933,
+          "flash": 0.0
+        },
+        {
+          "frame": 13,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.842,
+          "flash": 0.0
+        },
+        {
+          "frame": 14,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.762,
+          "flash": 0.0
+        },
+        {
+          "frame": 15,
+          "phase": "charge",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 0.73,
+          "flash": 0.0
+        },
+        {
+          "frame": 16,
+          "phase": "cast",
+          "gem_px": [
+            55.31,
+            22.72
+          ],
+          "charge": 1.0,
+          "flash": 0.65
+        },
+        {
+          "frame": 17,
+          "phase": "cast",
+          "gem_px": [
+            51.93,
+            23.74
+          ],
+          "charge": 1.0,
+          "flash": 1.0
+        },
+        {
+          "frame": 18,
+          "phase": "cast",
+          "gem_px": [
+            53.08,
+            23.27
+          ],
+          "charge": 0.72,
+          "flash": 0.48
+        },
+        {
+          "frame": 19,
+          "phase": "recover",
+          "gem_px": [
+            52.53,
+            24.27
+          ],
+          "charge": 0.464,
+          "flash": 0.0
+        },
+        {
+          "frame": 20,
+          "phase": "recover",
+          "gem_px": [
+            49.25,
+            29.78
+          ],
+          "charge": 0.348,
+          "flash": 0.0
+        },
+        {
+          "frame": 21,
+          "phase": "recover",
+          "gem_px": [
+            46.58,
+            34.29
+          ],
+          "charge": 0.232,
+          "flash": 0.0
+        },
+        {
+          "frame": 22,
+          "phase": "recover",
+          "gem_px": [
+            46.58,
+            34.29
+          ],
+          "charge": 0.116,
+          "flash": 0.0
+        },
+        {
+          "frame": 23,
+          "phase": "recover",
+          "gem_px": [
+            46.58,
+            34.29
+          ],
+          "charge": 0.06,
+          "flash": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "download_date": "2026-11-30",
+  "model": "GOBLIN",
+  "author": "rafa durand (@rafadurand)",
+  "source": "https://sketchfab.com/3d-models/goblin-0dba67db8d59445a99ec4891f179cdeb",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "archive_bytes": 266795100,
+  "archive_sha256": "a7da606dfff2580cf4711d67d3976e4b162f30e6cc54ad4d0f890c1b264e2b2d",
+  "zip_crc": "passed",
+  "files": [
+    {
+      "path": "source/GOBLIN rigging_REST_POSE.fbx",
+      "bytes": 4576332
+    },
+    {
+      "path": "textures/LEGS_normal.png",
+      "bytes": 33472894
+    },
+    {
+      "path": "textures/CHEST_AO.png",
+      "bytes": 13477710
+    },
+    {
+      "path": "textures/SWORD_normal.png",
+      "bytes": 20162031
+    },
+    {
+      "path": "textures/SWORD_metalness.png",
+      "bytes": 114187
+    },
+    {
+      "path": "textures/SWORD_roughness.png",
+      "bytes": 12693074
+    },
+    {
+      "path": "textures/CHEST_albedo.png",
+      "bytes": 19713532
+    },
+    {
+      "path": "textures/BODY_AO.png",
+      "bytes": 8562661
+    },
+    {
+      "path": "textures/BODY_normal.png",
+      "bytes": 23363335
+    },
+    {
+      "path": "textures/BODY_roughness.png",
+      "bytes": 6058066
+    },
+    {
+      "path": "textures/LEGS_metalness.png",
+      "bytes": 1908516
+    },
+    {
+      "path": "textures/LEGS_albedo.png",
+      "bytes": 22189234
+    },
+    {
+      "path": "textures/LEGS_AO.png",
+      "bytes": 15586193
+    },
+    {
+      "path": "textures/SWORD_AO.png",
+      "bytes": 9167633
+    },
+    {
+      "path": "textures/SWORD_albedo.png",
+      "bytes": 17295490
+    },
+    {
+      "path": "textures/LEGS_roughness.png",
+      "bytes": 12019760
+    },
+    {
+      "path": "textures/BODY_albedo.png",
+      "bytes": 15016079
+    },
+    {
+      "path": "textures/CHEST_normal.png",
+      "bytes": 25880276
+    },
+    {
+      "path": "textures/CHEST_metalness.png",
+      "bytes": 5535675
+    }
+  ],
+  "original_modified": false,
+  "status": "downloaded; not rigged or animation-tested"
+}

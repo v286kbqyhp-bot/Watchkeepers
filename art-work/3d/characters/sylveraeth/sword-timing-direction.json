@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "user_statement": "挥剑速度一定要快，就是出去的时候先停顿一下，然后快速劈下，然后慢慢收回来",
+  "fps": 30,
+  "reach": [
+    15,
+    31
+  ],
+  "forward_hold": [
+    31,
+    82
+  ],
+  "downslash": [
+    82,
+    87
+  ],
+  "finish_hold": [
+    87,
+    93
+  ],
+  "recovery": [
+    93,
+    145
+  ],
+  "downslash_seconds": 0.16666666666666666,
+  "recovery_seconds": 1.7333333333333334,
+  "blade_orientation": "blade edges remain in vertical cutting plane",
+  "status": "制作与审核中"
+}

@@ -1,0 +1,7 @@
+{
+  "source_sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d",
+  "output_sha256": "f920b7e9c2672037d3524671e2cc133272bc6963470530f8b486b10527a85d6c",
+  "maximum_local_vertex_error_m": 4.470348358154297e-07,
+  "frames_compared": 121,
+  "note": "Only shape key evaluation changes. Geometry, material, transforms and all visible integer frame outputs are unchanged."
+}

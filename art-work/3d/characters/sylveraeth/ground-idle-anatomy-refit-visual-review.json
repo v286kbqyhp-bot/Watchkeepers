@@ -1,0 +1,25 @@
+{
+  "file": "druid-ground-idle-anatomy-refit-fast-review.blend",
+  "sha256": "739ed5da4570d195e3077d8e576d98550ad43d991cea6f20f48e6c9fc84880bd",
+  "status": "not_approved_superseded",
+  "reviewed": [
+    "Six close views of unbaked refit",
+    "Eight isolated anatomy views of unbaked refit",
+    "Two 90-frame continuous views of unbaked refit",
+    "Seven-frame full geometry bake equivalence, maximum error < 0.000001 m",
+    "Six whole-body views rendered from exact final fast file",
+    "Exact final file native Blender playback and screenshot"
+  ],
+  "unbaked_evidence_sha256": "ec65677a0c0f0dc06228552a695935ff44f8581bbf2b77c0d753d0030550b280",
+  "final_geometry_checks": {
+    "frames_checked": 181,
+    "rest_topology_uv_unchanged": true,
+    "minimum_world_z_m": 0.0020001232624053955,
+    "max_feet_drift_m": 0.0,
+    "max_periodic_vertex_error_m": 0,
+    "max_face_rigid_error_m": 2.269675061061391e-06
+  },
+  "limit": "Baked ankle correction is specific to current fixed standing pose; future ground attacks need their own validation. Native preview still drops frames.",
+  "author_feedback": "Ankles too far forward and raised: tiptoe stance; pull ankles backward",
+  "superseded_by": "druid-ground-idle-heel-planted-review.blend"
+}

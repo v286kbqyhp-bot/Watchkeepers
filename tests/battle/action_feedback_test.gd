@@ -30,9 +30,10 @@ func capture(name: String) -> void:
 	root.get_texture().get_image().save_png(path+"/"+name+".png")
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
+	root.grab_focus()
 	ui = scene.get_node("AttackInteraction")
 	await select_actor()
 	var target: Vector2 = ui._screen_point(ui.Board.to_world(Vector2(2,4)))
@@ -70,6 +71,33 @@ func run() -> void:
 	await settle()
 	check(Vector2i(2,4) in ui.attack_cells and Vector2i(3,4) in ui.attack_cells and Vector2i(4,4) in ui.attack_cells and Vector2i(5,4) not in ui.attack_cells,"Bow range includes travel path and stops at enemy")
 	await capture("purple-bow")
+	ui.cancel_attack()
+	await create_timer(.3).timeout
+	# 攻击与技能均收起；中途取消可恢复，隐藏期间不拦截命中。
+	for action in [0, 1]:
+		var center: Vector2 = ui.action_balls[action].get_global_rect().get_center()
+		var full_scale: float = ui.action_balls[action].scale.x
+		await click_at(center)
+		await create_timer(.06).timeout
+		check(ui.action_balls[action].visible and ui.action_balls[action].scale.x < full_scale, "Action shrinks before hiding")
+		check(ui._ball_at(center) == -1 and not ui.info_panel.visible, "Closing actions no longer intercept input or show tooltip")
+		await capture("action-shrinking-%d" % action)
+		await create_timer(.22).timeout
+		check(not ui.action_balls[action].visible and ui.actor_status_row.visible, "Actions disappear while health stays visible")
+		await capture("action-hidden-%d" % action)
+		var escape := InputEventKey.new()
+		escape.keycode = KEY_ESCAPE
+		escape.pressed = true
+		Input.parse_input_event(escape)
+		await create_timer(.3).timeout
+		check(ui.action_balls[action].visible and is_equal_approx(ui.action_balls[action].scale.x, full_scale), "Escape restores action buttons")
+	ui.begin_attack()
+	await create_timer(.06).timeout
+	ui.cancel_attack()
+	await create_timer(.3).timeout
+	check(ui._ball_at(ui.attack_button.get_global_rect().get_center()) == 0, "Interrupted exit restores clickable button")
+	Input.warp_mouse(Vector2(700, 600))
+	await capture("head-ui-selected")
 	print("Action feedback failures=",failures)
 	if "--review" in OS.get_cmdline_user_args() and failures == 0: return
 	quit(failures)

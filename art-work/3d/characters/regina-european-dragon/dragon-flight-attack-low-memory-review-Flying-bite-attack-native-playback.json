@@ -1,0 +1,59 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/regina-european-dragon/dragon-flight-attack-low-memory-review.blend",
+  "sha256": "d521836f267ef0264f387d1988ff7b43e2a412d92f6b9f129c2c97980b2de975",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 48,
+      "playing": true,
+      "observed_fps": 23.763268799466093
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 73,
+      "playing": true,
+      "observed_fps": 24.00383821333557
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 17,
+      "playing": true,
+      "observed_fps": 24.000979965944268
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 41,
+      "playing": true,
+      "observed_fps": 23.60202749536287
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 65,
+      "playing": true,
+      "observed_fps": 23.580273965859092
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 9,
+      "playing": true,
+      "observed_fps": 23.98868384660958
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 33,
+      "playing": true,
+      "observed_fps": 23.580002348795215
+    },
+    {
+      "scene": "02 Dragon - Flying bite attack",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 23.594432056303642
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "02 Dragon - Flying bite attack"
+  ]
+}

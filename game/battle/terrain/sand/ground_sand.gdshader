@@ -3,14 +3,12 @@ render_mode unshaded;
 uniform sampler2D dirt_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D grass_tex : source_color, filter_nearest, repeat_enable;
 uniform sampler2D stone_tex : source_color, filter_nearest, repeat_enable;
-uniform sampler2D blend_breakup : filter_nearest, repeat_enable;
-uniform sampler2D pit_grass_regions : filter_nearest, repeat_disable;
-uniform sampler2D stone_regions : filter_nearest, repeat_disable;
+// 基础 TEXTURE 槽复用原 blend_breakup；RGB 区域图合并三种地形标记。
+uniform sampler2D terrain_regions : filter_nearest, repeat_disable;
 #include "res://battle/terrain/water/water_surface.gdshaderinc"
 uniform sampler2D sand_color : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D sand_height : filter_linear_mipmap, repeat_enable;
-uniform sampler2D sand_normal : filter_linear_mipmap, repeat_enable;
-uniform sampler2D sand_regions : filter_nearest, repeat_disable;
+// 原法线和高度分别置于数组第 0、1 层；不改变素材、UV 或滤波。
+uniform sampler2DArray sand_details : filter_linear_mipmap, repeat_enable;
 uniform bool sand_enabled = true;
 uniform float sand_span = 3.5;
 // 孤立格约 7/8 面积：每边收进 (1-sqrt(7/8))/2 格。
@@ -21,7 +19,7 @@ void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,0.,1.)).xy;}
 float patch(vec2 p,vec2 center,vec2 size){return length((p-center)/size);}
 float sand_cell(vec2 c){
  if(any(lessThan(c,vec2(0.))) || any(greaterThan(c,vec2(7.)))) return 0.;
- return step(.5,texture(sand_regions,(c+vec2(2.5))/12.).r);
+ return step(.5,texture(terrain_regions,(c+vec2(2.5))/12.).r);
 }
 // 水格中心采样只用于邻接判定；岸线细节仍使用原水面距离场。
 float water_cell(vec2 c){
@@ -68,8 +66,8 @@ void fragment(){
  vec2 delta=floor(world_pos)+.5-vec2(320.,80.);
  vec2 cell=vec2(delta.x/24.+delta.y/12.,-delta.x/24.+delta.y/12.)*.5;
  vec2 uv=(cell+.5)/4.;
- float breakup=texture(blend_breakup,uv*.69+vec2(.17,.31)).r;
- float fine=texture(blend_breakup,uv*1.91+vec2(.47,.09)).r;
+ float breakup=texture(TEXTURE,uv*.69+vec2(.17,.31)).r;
+ float fine=texture(TEXTURE,uv*1.91+vec2(.47,.09)).r;
  vec2 warped=cell+vec2(breakup-.5,fine-.5)*.72;
  // 面状泥土斑块，独立分布，没有道路中心线或贯穿条带。
  float soil_shape=min(patch(warped,vec2(1.1,1.4),vec2(2.6,2.0)),
@@ -82,16 +80,16 @@ void fragment(){
  vec3 dirt=texture(dirt_tex,uv).rgb;
  vec3 grass=texture(grass_tex,uv).rgb;
  // 草地内部有相连的深浅色块，不增加高草丛或物件。
- float tone=texture(blend_breakup,uv*.31+vec2(.53,.7)).r;
+ float tone=texture(TEXTURE,uv*.31+vec2(.53,.7)).r;
  grass*=mix(vec3(.91,.95,.87),vec3(1.06,1.035,1.0),tone);
  vec3 terrain=mix(grass,dirt,soil_weight);
  // 地洞保留其原地表种类；草底由同一地面材质绘制，洞层读取实际结果。
- float grass_pit=texture(pit_grass_regions,(floor(cell+.5)+vec2(2.5))/12.).r;
+ float grass_pit=texture(terrain_regions,(floor(cell+.5)+vec2(2.5))/12.).b;
  vec2 grass_local=abs(fract(cell+.5)-.5);
  float grass_blend=1.-smoothstep(.32,.50,max(grass_local.x,grass_local.y));
  terrain=mix(terrain,grass,grass_pit*grass_blend);
  // 稀疏铺砖片区由布局图控制；接缝对齐逻辑格，残边被土草覆盖。
- float slab=texture(stone_regions,(floor(cell+.5)+vec2(2.5))/12.).r;
+ float slab=texture(terrain_regions,(floor(cell+.5)+vec2(2.5))/12.).g;
  vec2 local=fract(cell+.5);
  float rim=min(min(local.x,1.-local.x),min(local.y,1.-local.y));
  float erosion=.012+(1.-slab)*.15+max(0.,fine-.40)*.17;
@@ -103,7 +101,7 @@ void fragment(){
  vec3 land=mix(terrain,stone,stone_weight);
  vec2 sand_uv=(cell+.5)/sand_span;
  float distance_to_edge=sand_edge_distance(cell);
- float height=texture(sand_height,sand_uv).r;
+ float height=texture(sand_details,vec3(sand_uv,1.)).r;
  float margin=sand_margin+(height-.5)*.006+(fine-.5)*.004;
  float coverage=sand_cell(floor(cell+.5))*smoothstep(margin-edge_softness*.5,margin+edge_softness*.5,distance_to_edge);
  float shore_distance=sand_shore_distance(cell);
@@ -111,7 +109,7 @@ void fragment(){
  float shore_fill=(1.-smoothstep(.10,.22,shore_distance))*max(sand_cell(floor(cell+.5)),water_cell(floor(cell+.5)));
  coverage=max(coverage,shore_fill);
  coverage*=sand_enabled ? 1. : 0.;
- vec3 n=normalize(texture(sand_normal,sand_uv).rgb*2.-1.);
+ vec3 n=normalize(texture(sand_details,vec3(sand_uv,0.)).rgb*2.-1.);
  float ripple_light=clamp(.98+n.y*.85+n.x*.25,.68,1.27);
  vec3 sand_base=texture(sand_color,sand_uv).rgb*vec3(1.70,1.60,1.40);
  // 岸边波纹逐渐减弱，湿沙只轻微变色，不叠加原有深色岸边。

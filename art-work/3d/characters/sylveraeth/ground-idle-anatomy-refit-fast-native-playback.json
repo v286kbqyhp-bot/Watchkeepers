@@ -1,0 +1,135 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-idle-anatomy-refit-fast-review.blend",
+  "sha256": "739ed5da4570d195e3077d8e576d98550ad43d991cea6f20f48e6c9fc84880bd",
+  "blender_version": "5.3.0",
+  "scene": "Druid - Ground standing idle",
+  "action": "Druid Ground - planted standing pose",
+  "fps": 30,
+  "range": [
+    0,
+    89
+  ],
+  "observations": [
+    {
+      "frame": 0,
+      "fps": 3.719810993134975,
+      "playing": true
+    },
+    {
+      "frame": 34,
+      "fps": 5.4972449927167855,
+      "playing": true
+    },
+    {
+      "frame": 65,
+      "fps": 6.0124854270239485,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "fps": 4.397847495606276,
+      "playing": true
+    },
+    {
+      "frame": 34,
+      "fps": 4.708939602306335,
+      "playing": true
+    },
+    {
+      "frame": 70,
+      "fps": 6.618666383059164,
+      "playing": true
+    },
+    {
+      "frame": 13,
+      "fps": 7.363657605834489,
+      "playing": true
+    },
+    {
+      "frame": 44,
+      "fps": 6.426297672102293,
+      "playing": true
+    },
+    {
+      "frame": 77,
+      "fps": 5.672449335475853,
+      "playing": true
+    },
+    {
+      "frame": 19,
+      "fps": 6.32440543678173,
+      "playing": true
+    },
+    {
+      "frame": 51,
+      "fps": 6.671497943054639,
+      "playing": true
+    },
+    {
+      "frame": 85,
+      "fps": 7.043379779869341,
+      "playing": true
+    },
+    {
+      "frame": 22,
+      "fps": 7.073363749907074,
+      "playing": true
+    },
+    {
+      "frame": 57,
+      "fps": 5.436366598624358,
+      "playing": true
+    },
+    {
+      "frame": 89,
+      "fps": 5.430274980637826,
+      "playing": true
+    },
+    {
+      "frame": 26,
+      "fps": 6.4465552515703175,
+      "playing": true
+    },
+    {
+      "frame": 58,
+      "fps": 5.892346397367224,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "fps": 5.417481188787364,
+      "playing": true
+    },
+    {
+      "frame": 33,
+      "fps": 5.567942617431517,
+      "playing": true
+    },
+    {
+      "frame": 67,
+      "fps": 5.167400671428034,
+      "playing": true
+    },
+    {
+      "frame": 8,
+      "fps": 5.361866130403423,
+      "playing": true
+    },
+    {
+      "frame": 39,
+      "fps": 6.825519466211233,
+      "playing": true
+    },
+    {
+      "frame": 71,
+      "fps": 7.152460354804883,
+      "playing": true
+    },
+    {
+      "frame": 12,
+      "fps": 7.499691809509625,
+      "playing": true
+    }
+  ],
+  "status": "pending author visual review"
+}

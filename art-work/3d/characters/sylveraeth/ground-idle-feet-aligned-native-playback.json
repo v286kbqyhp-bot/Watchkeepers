@@ -1,0 +1,135 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-idle-feet-aligned-review.blend",
+  "sha256": "898b2a479817bcee7757203858fda71a777d9c332d581c0a629b48c9ab0e3b16",
+  "blender_version": "5.3.0",
+  "scene": "Druid - Ground standing idle",
+  "action": "Druid Ground - planted standing pose",
+  "fps": 30,
+  "range": [
+    0,
+    89
+  ],
+  "observations": [
+    {
+      "frame": 89,
+      "fps": 2.0405001531207665,
+      "playing": true
+    },
+    {
+      "frame": 27,
+      "fps": 3.2728498340365646,
+      "playing": true
+    },
+    {
+      "frame": 60,
+      "fps": 3.4710189163945144,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "fps": 3.1604375379762093,
+      "playing": true
+    },
+    {
+      "frame": 31,
+      "fps": 4.618844990107727,
+      "playing": true
+    },
+    {
+      "frame": 65,
+      "fps": 7.737654552013281,
+      "playing": true
+    },
+    {
+      "frame": 4,
+      "fps": 7.869810187160241,
+      "playing": true
+    },
+    {
+      "frame": 4,
+      "fps": 7.549793590337621,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    },
+    {
+      "frame": 4,
+      "fps": 0,
+      "playing": false
+    }
+  ],
+  "status": "pending author visual review"
+}

@@ -1,0 +1,108 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+  "sha256": "9edf778f2fdc84ddd18aa49c11c259d1e2249af5c20704a9d71b08d0a15bac91",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 61,
+      "playing": true,
+      "observed_fps": 19.178920404664687
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 1,
+      "playing": true,
+      "observed_fps": 16.839997520019125
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 32,
+      "playing": true,
+      "observed_fps": 15.714653590877292
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 63,
+      "playing": true,
+      "observed_fps": 13.220937777041977
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 6,
+      "playing": true,
+      "observed_fps": 11.20215772388691
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 38,
+      "playing": true,
+      "observed_fps": 13.175965188360168
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 68,
+      "playing": true,
+      "observed_fps": 12.38545091749289
+    },
+    {
+      "scene": "01 White robe - Ground hit",
+      "frame": 9,
+      "playing": true,
+      "observed_fps": 12.90508156237554
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 12.568385330745988
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 13.427869126016871
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 13.569819651909265
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 11.755359222478477
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 61,
+      "playing": true,
+      "observed_fps": 11.454117617250729
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 1,
+      "playing": true,
+      "observed_fps": 12.910141581773226
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 33,
+      "playing": true,
+      "observed_fps": 13.222758350499525
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frame": 64,
+      "playing": true,
+      "observed_fps": 13.108554622328798
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "01 White robe - Ground hit",
+    "02 White robe - Hover hit"
+  ]
+}

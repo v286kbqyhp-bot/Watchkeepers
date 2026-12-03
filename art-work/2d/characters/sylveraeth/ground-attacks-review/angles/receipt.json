@@ -1,0 +1,277 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-attacks-review.blend",
+  "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+  "size": 700,
+  "records": [
+    {
+      "scene": "01 Druid - Ground staff",
+      "view": "front",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "view": "back",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "view": "left",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "view": "right",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "view": "front45",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "view": "back45",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground sword",
+      "view": "front",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground sword",
+      "view": "back",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground sword",
+      "view": "left",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground sword",
+      "view": "right",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground sword",
+      "view": "front45",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground sword",
+      "view": "back45",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "03 Druid - Ground bow",
+      "view": "front",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "03 Druid - Ground bow",
+      "view": "back",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "03 Druid - Ground bow",
+      "view": "left",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "03 Druid - Ground bow",
+      "view": "right",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "03 Druid - Ground bow",
+      "view": "front45",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    },
+    {
+      "scene": "03 Druid - Ground bow",
+      "view": "back45",
+      "frames": [
+        0,
+        15,
+        31,
+        65,
+        95,
+        100,
+        111,
+        125,
+        179
+      ]
+    }
+  ]
+}

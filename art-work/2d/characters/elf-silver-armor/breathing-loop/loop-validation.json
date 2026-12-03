@@ -1,0 +1,1060 @@
+{
+  "fps": 30,
+  "period_frames": 63,
+  "duration_seconds": 2.1,
+  "example_cycles": 2,
+  "example_hold_seconds": 4.2,
+  "hold_start": 32,
+  "release_start": 158,
+  "loop_seam_joint_distance": 9.541398640621973e-08,
+  "loop_reuse_joint_distance": 3.5762786865234375e-07,
+  "joint_xyz_range": {
+    "pelvis": [
+      0.0004017781466245651,
+      0.004569262266159058,
+      0.005689442157745361
+    ],
+    "spine_03": [
+      0.004414107650518417,
+      0.010802920907735825,
+      0.0060651302337646484
+    ],
+    "Head": [
+      0.02345927245914936,
+      0.022798798978328705,
+      0.00981295108795166
+    ],
+    "hand_l": [
+      0.009637102484703064,
+      0.006851851940155029,
+      0.020081639289855957
+    ],
+    "hand_r": [
+      0.018626585602760315,
+      0.051740020513534546,
+      0.01274096965789795
+    ]
+  },
+  "full_sequence": [
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 0
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 1
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 2
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 3
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 4
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 5
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 6
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 7
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 8
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 9
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 10
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 11
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 12
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 13
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 14
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 0
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 1
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 2
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 3
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 4
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 5
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 6
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 7
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 8
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 9
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 10
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 11
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 12
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 13
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 14
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 15
+    },
+    {
+      "phase": "reach",
+      "clip": "Spell_Simple_Enter",
+      "source_frame": 16
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 0
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 1
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 2
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 3
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 4
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 5
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 6
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 7
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 8
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 9
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 10
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 11
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 12
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 13
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 14
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 15
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 16
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 17
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 18
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 19
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 20
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 21
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 22
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 23
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 24
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 25
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 26
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 27
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 28
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 29
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 30
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 31
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 32
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 33
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 34
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 35
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 36
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 37
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 38
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 39
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 40
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 41
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 42
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 43
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 44
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 45
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 46
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 47
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 48
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 49
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 50
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 51
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 52
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 53
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 54
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 55
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 56
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 57
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 58
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 59
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 60
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 61
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 62
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 0
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 1
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 2
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 3
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 4
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 5
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 6
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 7
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 8
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 9
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 10
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 11
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 12
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 13
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 14
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 15
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 16
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 17
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 18
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 19
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 20
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 21
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 22
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 23
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 24
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 25
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 26
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 27
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 28
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 29
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 30
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 31
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 32
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 33
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 34
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 35
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 36
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 37
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 38
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 39
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 40
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 41
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 42
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 43
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 44
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 45
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 46
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 47
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 48
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 49
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 50
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 51
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 52
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 53
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 54
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 55
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 56
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 57
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 58
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 59
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 60
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 61
+    },
+    {
+      "phase": "hold",
+      "clip": "Spell_Simple_Idle_Loop",
+      "source_frame": 62
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 0
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 1
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 2
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 3
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 4
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 5
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 6
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 7
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 8
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 9
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 10
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 11
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 12
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 13
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 14
+    },
+    {
+      "phase": "release",
+      "clip": "Spell_Simple_Shoot",
+      "source_frame": 15
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 0
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 1
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 2
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 3
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 4
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 5
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 6
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 7
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 8
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 9
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 10
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 11
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 12
+    },
+    {
+      "phase": "recover",
+      "clip": "Spell_Simple_Exit",
+      "source_frame": 13
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 0
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 1
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 2
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 3
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 4
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 5
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 6
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 7
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 8
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 9
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 10
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 11
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 12
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 13
+    },
+    {
+      "phase": "idle",
+      "clip": "Idle_Loop",
+      "source_frame": 14
+    }
+  ],
+  "files": {
+    "cast-breathing-preview.blend": "14fe5e5333651b5a7e7d170fc8a5d60851dd289e2d6e237d7bba9d71e33e6687",
+    "spell-breathing-loop.blend": "0a76c600b312e0a6e81ccdb2fd927682515822431e2ebb63e9dc17c758bb68f2"
+  },
+  "status": "Timing reviewed separately from unresolved V4 skinning; no FX or Godot integration"
+}

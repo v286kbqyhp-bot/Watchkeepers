@@ -23,7 +23,6 @@
 | --- | --- | --- | --- |
 | [Universal Animation Library Standard](https://quaternius.itch.io/universal-animation-library) | Quaternius；协作动画师 Gonzalo Furnier | CC0 | 免费预览标明 45 动作；120+ 是整套宣传范围，不能算作免费档数量 |
 | [Universal Animation Library 2 Standard](https://quaternius.itch.io/universal-animation-library-2) | Quaternius；协作动画师 Gonzalo Furnier | CC0 | 免费 42 动作，包括剑击、格挡、击退；Source 工程收费 |
-| [KayKit Character Animations Free 1.1](https://kaylousberg.itch.io/kaykit-character-animations) | Kay Lousberg | CC0 | 页面列 161 动作，包含施法/近战/移动；非 KayKit 人物需重定向，原版 .blend 收费；下载事件超时，未取得原包 |
 | [Demon Witch](https://sketchfab.com/3d-models/demon-witch-stylized-game-ready-character-035acf9e15544c969094eec6dbf2f66b) | ZeRealSpone (@SponeTarba) | CC BY 4.0 | 红黑衣、紫色皮肤、露头有角；约 63.1K 三角面，作者称 Rigify 绑定，未明确附动作 |
 | [low poly adventurer](https://sketchfab.com/3d-models/low-poly-adventurer-4374b3f0aff5479fa94cbefb547a8ab0) | MadTrollStudio | CC BY 4.0 | 蓝衣、棕裤、胡须男性；约 22.3K 三角面，作者称附 rig；有设计参考链接待追溯 |
 | [Aliza – Fantasy Hunter](https://sketchfab.com/3d-models/aliza-fantasy-hunter-character-ee207d88e9214808b15948eba01f9cab) | shejashrestha | CC BY 4.0 | 露头、浅发、绿衣深裤；作者称带骨骼与动作，约 283.6K 三角面，动作列表待检查 |
@@ -42,6 +41,10 @@
 ## 武器特效
 
 - [Tiny Magic Glyphs](records/tiny-magic-glyphs.md) · Emcee Flesher。作者认可特效方向，保留为武器附魔特效候选。已按 CC0 1.0 保存原图与许可，待武器实测。
+
+## 精灵独立发型
+
+- [波浪短披发、长直披发与较长马尾](records/elf-hair-search-20261129.md)：已核对三个候选的原图与免费商用页面标注。作者选第一款优先试装，已下载并制作独立 Blender 审阅工程，未正式采用；第二、三款备用。真正的大波浪长发继续待选。
 
 ## 商店背景
 
@@ -66,3 +69,22 @@
 2026-11-29：战场试放 Ghibli/Anime Style Rocks Smart Material，Stylized Station / 原网格 PixelGrapher，CC BY 4.0；仅转四方向像素精灵，外观待验收。[来源、许可及修改记录](records/stylized-station-rock.md)。
 
 水晶采集器：[Elixir Collector - Clash Royale](records/crystal-collector.md)，Bernardo de Aquino，模型 CC BY 4.0。作者认可结构并授权自制贴图与水晶改造，工作动画已接原战场审阅；仍为粉丝模型本地试样，不列入可商用定稿。现已完成三态显示；受损按作者确认表现为管子、玻璃裂开并往外冒气。
+## 射箭骨骼动画替代候选
+
+KayKit Character Animations 已按作者要求淘汰并移出仓库。新候选为 Kevin Iglesias 免费女性射箭、Quaternius UAL2 Source（CC0 完整版）和 Game Dev Hero 弓箭战斗包；价格、支付、预览及许可见 [2026-11-29 核对记录](records/archery-animation-alternatives-20261129.md)。均未正式采用或付款。
+
+## 地精模型（2026-11-30）
+
+- [GOBLIN — rafa durand](records/rafa-durand-goblin.md)：作者选第 ① 款，已下载原始 FBX 包并通过 ZIP 完整性校验。CC BY 4.0，免费商用需署名；免费版不含骨骼，未绑定或接入游戏。
+
+## 开放式营地三渲二 3D 候选（2026-11-30）
+
+- [营地 3D 候选核对记录](records/camp-assets-20261130.md) · [12 项等轴预览联系表](../camp/camp-candidates-contact-sheet-20261130.png)：
+  - `bruno-folio-2025-anvil`（Bruno Simon，MIT）：取自本地 RSM `folio-2025`，提取铁砧、自动砸击锤、烧红刀刃与旋转砂轮及敲击动画公式；未提取外部音频。
+  - `kaykit-medieval-hexagon-1.0` / `kaykit-dungeon-remastered-1.0`（Kay Lousberg，CC0 1.0）：已下载并校验原 ZIP，提取铁匠铺建筑、集市商摊、帐篷、树木、备战桌、火把、回收箱与石柱候选。
+  - `polyhaven-stone-fire-pit` / `polyhaven-namaqualand-cliff-01`（Poly Haven，CC0 1.0）：石砌篝火坑与前景斜向悬崖候选。
+  - 同步提取已有 `quaternius-fantasy-props-standard`（CC0 1.0）的商摊 `Stall_Empty`、带轮商车 `Stall_Cart_Empty`、备战大桌、武器架等。以上均为待挑选候选，未接入 `game/`。
+
+2026-12-02：[营地暗坡与炭黑袍前景](records/camp-foreground-20261202.md)，本轮用户明确授权 Pixelorama 绘制；技术检查通过，营地审阅接入，待作者视觉确认，未提交发布。
+
+2026-12-03：[御前会议像素字体补字](records/comic-pixel-font-20261203.md)，Fusion Pixel Font 12px / TakWolf / OFL 1.1；已下载并仅用于漫画审阅稿缺字补齐，未改正式游戏字体。

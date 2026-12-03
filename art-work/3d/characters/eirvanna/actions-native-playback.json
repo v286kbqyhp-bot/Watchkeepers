@@ -1,0 +1,872 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-review.blend",
+  "sha256": "630274688b60ef2bd0e85d3d7cbf0055b16ef3841a6309dd7bbc910b9ef79c91",
+  "blender_version": "5.3.0",
+  "observations": [
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 18,
+      "playing": true,
+      "fps": 6.254675219304728
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 0,
+      "playing": true,
+      "fps": 6.693186164606664
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 24,
+      "playing": true,
+      "fps": 7.893116224613686
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 6,
+      "playing": true,
+      "fps": 8.965603935625296
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 28,
+      "playing": true,
+      "fps": 7.25164424282929
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 10,
+      "playing": true,
+      "fps": 7.923561176616477
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 34,
+      "playing": true,
+      "fps": 8.011124316929015
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 15,
+      "playing": true,
+      "fps": 9.303090334934652
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 36,
+      "playing": true,
+      "fps": 9.751470190655056
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 18,
+      "playing": true,
+      "fps": 8.418770995029162
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 0,
+      "playing": true,
+      "fps": 7.7183124681620185
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frame": 21,
+      "playing": true,
+      "fps": 7.485845480151566
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 17,
+      "playing": true,
+      "fps": 5.431546250251425
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 39,
+      "playing": true,
+      "fps": 6.0061816755220585
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 61,
+      "playing": true,
+      "fps": 5.400553345732426
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 86,
+      "playing": true,
+      "fps": 6.236035053373652
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 108,
+      "playing": true,
+      "fps": 7.4743659612052165
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 17,
+      "playing": true,
+      "fps": 7.657333291029533
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 40,
+      "playing": true,
+      "fps": 7.422328078692695
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 62,
+      "playing": true,
+      "fps": 8.043587867529519
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 85,
+      "playing": true,
+      "fps": 8.861143663528317
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 109,
+      "playing": true,
+      "fps": 9.642494056928872
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 7,
+      "playing": true,
+      "fps": 9.33467402586591
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frame": 30,
+      "playing": true,
+      "fps": 8.143479282862847
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 14,
+      "playing": true,
+      "fps": 7.737834538296201
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 40,
+      "playing": true,
+      "fps": 8.58959989794715
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 63,
+      "playing": true,
+      "fps": 7.424723219353098
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 87,
+      "playing": true,
+      "fps": 7.186798158156212
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 111,
+      "playing": true,
+      "fps": 5.793587182762025
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 6,
+      "playing": true,
+      "fps": 5.5080491897410955
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 28,
+      "playing": true,
+      "fps": 6.0378586166383315
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 54,
+      "playing": true,
+      "fps": 6.699841460590264
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 82,
+      "playing": true,
+      "fps": 6.090490219732665
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 104,
+      "playing": true,
+      "fps": 5.777417104584117
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 0,
+      "playing": true,
+      "fps": 4.6873382847524985
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 30,
+      "playing": true,
+      "fps": 4.049113268572139
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 70,
+      "playing": true,
+      "fps": 1.1811539023732431
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.5111553694182414
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 54,
+      "playing": true,
+      "fps": 0.5744109128900962
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.7774946909291164
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 60,
+      "playing": true,
+      "fps": 0.48492206557080947
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.8038516552061479
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 44,
+      "playing": true,
+      "fps": 0.7242477965211206
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.4655430991651145
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 53,
+      "playing": true,
+      "fps": 0.5581440001331873
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.5153944123422314
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "playing": true,
+      "fps": 0
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frame": 46,
+      "playing": true,
+      "fps": 0.6580973074292644
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 40,
+      "playing": true,
+      "fps": 1.3605114774929195
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 75,
+      "playing": true,
+      "fps": 1.5674623297876285
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.8777199031233338
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 33,
+      "playing": true,
+      "fps": 0.8840299655269857
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.41349697544982283
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 44,
+      "playing": true,
+      "fps": 0.6687044503083748
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 0,
+      "playing": true,
+      "fps": 0
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 75,
+      "playing": true,
+      "fps": 0.39669759172306107
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.5906832418277229
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 42,
+      "playing": true,
+      "fps": 0.7096473869894507
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.5111419248384954
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frame": 35,
+      "playing": true,
+      "fps": 0.8409045399986744
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 55,
+      "playing": true,
+      "fps": 1.5544913004756262
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 102,
+      "playing": true,
+      "fps": 0.6185552500463309
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 143,
+      "playing": true,
+      "fps": 0.6868413138128387
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 178,
+      "playing": true,
+      "fps": 0.7999168886356534
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 237,
+      "playing": true,
+      "fps": 0.4983722437366454
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 287,
+      "playing": true,
+      "fps": 0.5666214894055215
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 334,
+      "playing": true,
+      "fps": 0.7055604309552509
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.5287477623005987
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 37,
+      "playing": true,
+      "fps": 0.7792918520601546
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 75,
+      "playing": true,
+      "fps": 0.8038730200198436
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 125,
+      "playing": true,
+      "fps": 0.6829716567594554
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frame": 161,
+      "playing": true,
+      "fps": 0.6991483617117985
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 33,
+      "playing": true,
+      "fps": 1.7474929483210309
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 91,
+      "playing": true,
+      "fps": 0.5095601769571008
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 135,
+      "playing": true,
+      "fps": 0.6885812037030021
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 160,
+      "playing": true,
+      "fps": 0.8718955477821436
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.908964738584149
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 57,
+      "playing": true,
+      "fps": 0.5065510666493137
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 100,
+      "playing": true,
+      "fps": 0.6783916869255376
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 152,
+      "playing": true,
+      "fps": 0.6051185007352645
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.7335557770840158
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 42,
+      "playing": true,
+      "fps": 1.2006730574471671
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 88,
+      "playing": true,
+      "fps": 1.0234527465013323
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frame": 119,
+      "playing": true,
+      "fps": 0.7721913061561022
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 50,
+      "playing": true,
+      "fps": 1.3777343630468242
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 84,
+      "playing": true,
+      "fps": 1.3791072237258648
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 107,
+      "playing": true,
+      "fps": 1.075356936927784
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 147,
+      "playing": true,
+      "fps": 1.430475834678824
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 0,
+      "playing": true,
+      "fps": 1.0899902786434892
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 26,
+      "playing": true,
+      "fps": 1.0237483309313709
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 67,
+      "playing": true,
+      "fps": 1.3417253033220653
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 108,
+      "playing": true,
+      "fps": 1.4704004932651442
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 157,
+      "playing": true,
+      "fps": 1.338938240394124
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 0,
+      "playing": true,
+      "fps": 1.2082497884332797
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 44,
+      "playing": true,
+      "fps": 0.8650082692011513
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frame": 72,
+      "playing": true,
+      "fps": 0.8174901056519628
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 23,
+      "playing": true,
+      "fps": 2.1763738836375643
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 54,
+      "playing": true,
+      "fps": 1.7434998728786804
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 80,
+      "playing": true,
+      "fps": 1.8094875863097861
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 104,
+      "playing": true,
+      "fps": 1.122705225598754
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 139,
+      "playing": true,
+      "fps": 1.0628565072934542
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 0,
+      "playing": true,
+      "fps": 1.1218723424824812
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 34,
+      "playing": true,
+      "fps": 1.512873918422458
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 81,
+      "playing": true,
+      "fps": 1.4720330514159725
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 108,
+      "playing": true,
+      "fps": 1.2206375221975165
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 130,
+      "playing": true,
+      "fps": 1.1659133194855782
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 167,
+      "playing": true,
+      "fps": 1.0533646065058697
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frame": 0,
+      "playing": true,
+      "fps": 1.0995584507866372
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 52,
+      "playing": true,
+      "fps": 1.5515664319714961
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 83,
+      "playing": true,
+      "fps": 1.410700622703526
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 112,
+      "playing": true,
+      "fps": 1.0088094069688727
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 141,
+      "playing": true,
+      "fps": 1.0046615317197443
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.4106286785514747
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 38,
+      "playing": true,
+      "fps": 0.7740758636929913
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 87,
+      "playing": true,
+      "fps": 0.6847019928694814
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 170,
+      "playing": true,
+      "fps": 0.34266905674528936
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.5892453733376847
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 38,
+      "playing": true,
+      "fps": 0.6704108554304385
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 97,
+      "playing": true,
+      "fps": 0.5069018380546421
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frame": 130,
+      "playing": true,
+      "fps": 0.9156668538351403
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 39,
+      "playing": true,
+      "fps": 1.6248392701874264
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 81,
+      "playing": true,
+      "fps": 1.4450222544982152
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 126,
+      "playing": true,
+      "fps": 0.6911390558336284
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 173,
+      "playing": true,
+      "fps": 0.6417946805528827
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.4518723896616322
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 44,
+      "playing": true,
+      "fps": 0.6692688584973404
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 87,
+      "playing": true,
+      "fps": 0.6906169357983699
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 129,
+      "playing": true,
+      "fps": 0.7109154565582292
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 167,
+      "playing": true,
+      "fps": 0.7519674877773528
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.8077237507821208
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 65,
+      "playing": true,
+      "fps": 0.4475640986881367
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frame": 101,
+      "playing": true,
+      "fps": 0.9070868655855345
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 42,
+      "playing": true,
+      "fps": 1.5618548709680553
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 70,
+      "playing": true,
+      "fps": 1.6627431705932576
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 127,
+      "playing": true,
+      "fps": 0.7054245012375527
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 156,
+      "playing": true,
+      "fps": 0.7031119367338705
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.7717762454982464
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 27,
+      "playing": true,
+      "fps": 0.790866246179536
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 50,
+      "playing": true,
+      "fps": 1.1890857981157128
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 81,
+      "playing": true,
+      "fps": 1.1123819906487198
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 107,
+      "playing": true,
+      "fps": 1.1160502360722542
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 135,
+      "playing": true,
+      "fps": 1.053618390912607
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 179,
+      "playing": true,
+      "fps": 0.835910885088433
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frame": 0,
+      "playing": true,
+      "fps": 0.8417197703913076
+    }
+  ],
+  "status": "pending author review"
+}

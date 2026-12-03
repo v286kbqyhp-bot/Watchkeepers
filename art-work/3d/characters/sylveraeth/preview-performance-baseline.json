@@ -1,0 +1,13 @@
+{
+  "vertices": 1094871,
+  "polygons": 2005134,
+  "shape_keys": 8,
+  "median_evaluation_ms": 13.908020497183315,
+  "max_evaluation_ms": 22.408541990444064,
+  "modifiers": [
+    [
+      "Shared casting arm - original mesh only",
+      "ARMATURE"
+    ]
+  ]
+}

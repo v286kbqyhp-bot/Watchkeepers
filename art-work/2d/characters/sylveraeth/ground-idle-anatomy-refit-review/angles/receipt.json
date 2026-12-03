@@ -1,0 +1,31 @@
+{
+  "file": "druid-ground-idle-anatomy-refit-review.blend",
+  "sha256": "ec65677a0c0f0dc06228552a695935ff44f8581bbf2b77c0d753d0030550b280",
+  "frames": [
+    [
+      "front",
+      45
+    ],
+    [
+      "back",
+      45
+    ],
+    [
+      "left",
+      45
+    ],
+    [
+      "right",
+      45
+    ],
+    [
+      "front45",
+      45
+    ],
+    [
+      "back45",
+      45
+    ]
+  ],
+  "size": 700
+}

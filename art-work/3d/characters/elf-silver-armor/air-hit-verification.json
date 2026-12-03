@@ -1,0 +1,13 @@
+{
+  "file": "elf-air-hit-review.blend",
+  "sha256": "e1399469292e56dc0c7c07d71a3876eb53d87362b65f1e4a398b45db1fd2d882",
+  "source_sha256": "da2bdcb240fbd068ddf0ed89c1b9c63f83f5ea9f463de485a4b355acb33681e6",
+  "frames": 173,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 4.76837158203125e-07,
+  "hand_weapon_relative_matrix_error": 0.0,
+  "bone_length_error_m": 9.133545745831917e-07,
+  "bone_scale_error": 5.960464477539063e-08,
+  "suspended_leg_rotation_error": 7.450580596923828e-09,
+  "status": "numeric readback; visual review separate"
+}

@@ -1,0 +1,29 @@
+{
+  "deployment_opening": {
+    "passed": true
+  },
+  "sand_attack_rules": {
+    "passed": true
+  },
+  "goblin_planner": {
+    "passed": true
+  },
+  "goblin_phase": {
+    "passed": true
+  },
+  "inline_playtest": {
+    "passed": true
+  },
+  "camp_scene": {
+    "passed": true
+  },
+  "combat_resolution": {
+    "passed": true
+  },
+  "level_pipeline": {
+    "passed": true
+  },
+  "end_turn_button": {
+    "passed": true
+  }
+}

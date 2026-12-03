@@ -1,0 +1,9 @@
+{
+  "base": "hold-cast-v4.blend",
+  "output": "character-rig-v5.blend",
+  "changed_cloth_vertices": 2493,
+  "pants_vertices": 1720,
+  "skirt_weights_transferred_from_trousers": 685,
+  "mesh_geometry_changed": false,
+  "status": "requires walking and casting visual verification"
+}

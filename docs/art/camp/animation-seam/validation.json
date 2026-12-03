@@ -1,0 +1,341 @@
+{
+  "failures": 0,
+  "frames": [
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 0,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 1,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 2,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 3,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 4,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 5,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 6,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 7,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 8,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 9,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 10,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "breathing",
+      "frame": 11,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 0,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 1,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 2,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 3,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 4,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 5,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 6,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 7,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 8,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 9,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 10,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking",
+      "frame": 11,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 0,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 1,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 2,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 3,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 4,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 5,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 6,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 7,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 8,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 9,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 10,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "walking-right",
+      "frame": 11,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 0,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 1,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 2,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 3,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 4,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 5,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 6,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 7,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 8,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 9,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 10,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    },
+    {
+      "affected_rows": [],
+      "animation": "turn-right",
+      "frame": 11,
+      "gpu_min_interior_alpha": 1.0,
+      "interior_transparent_pixels": 0
+    }
+  ]
+}

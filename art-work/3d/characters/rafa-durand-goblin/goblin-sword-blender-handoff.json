@@ -1,0 +1,64 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-sword-review.blend",
+  "sha256": "f77b8bdfc0fc003666e724dad0606f8d77bd31fd69a9d17a20ca5ff68021ede3",
+  "blender_version": "5.3.0",
+  "scene": "Goblin - Sword attack review",
+  "action": "Goblin Sword - calibrated Quaternius attack",
+  "fps": 30,
+  "frames": [
+    0,
+    99
+  ],
+  "cloth": "Original waist panels and weights, preserve-volume Armature; no external cache",
+  "observed": [
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 81,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 31,
+      "playing": true
+    },
+    {
+      "frame": 58,
+      "playing": true
+    },
+    {
+      "frame": 83,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 28,
+      "playing": true
+    },
+    {
+      "frame": 52,
+      "playing": true
+    },
+    {
+      "frame": 80,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 29,
+      "playing": true
+    }
+  ],
+  "status": "internal multi-angle check complete; awaiting author visual review"
+}

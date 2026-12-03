@@ -1,0 +1,337 @@
+{
+  "blend_sha256": "410db9a0b9faedd68caf2a323f246f2301f810a64870823d8774535d55edace6",
+  "blender": "5.3.0",
+  "frames": [
+    {
+      "frame": 0,
+      "boot_min_z": 0.000366270134691149,
+      "projected_bounds": [
+        0.2074890434741974,
+        0.1105562075972557,
+        0.7355141043663025,
+        0.8626236915588379
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 1,
+      "boot_min_z": 0.000366270134691149,
+      "projected_bounds": [
+        0.2074890434741974,
+        0.1105562075972557,
+        0.7361642122268677,
+        0.8626236915588379
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 2,
+      "boot_min_z": 0.000366270134691149,
+      "projected_bounds": [
+        0.2074890434741974,
+        0.1105562075972557,
+        0.7361642122268677,
+        0.8626236915588379
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 3,
+      "boot_min_z": 0.000366270134691149,
+      "projected_bounds": [
+        0.2074890434741974,
+        0.1105562075972557,
+        0.7355141043663025,
+        0.8626236915588379
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 4,
+      "boot_min_z": 0.0003663128591142595,
+      "projected_bounds": [
+        0.20226655900478363,
+        0.1105562299489975,
+        0.7472514510154724,
+        0.862683892250061
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 5,
+      "boot_min_z": 0.00036627970985136926,
+      "projected_bounds": [
+        0.19744640588760376,
+        0.1105562299489975,
+        0.7748309969902039,
+        0.862743616104126
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 6,
+      "boot_min_z": 0.00036629600799642503,
+      "projected_bounds": [
+        0.19307740032672882,
+        0.1105562299489975,
+        0.7853459715843201,
+        0.8628031015396118
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 7,
+      "boot_min_z": 0.00036626990186050534,
+      "projected_bounds": [
+        0.1892051100730896,
+        0.1105562075972557,
+        0.7838838696479797,
+        0.8628621697425842
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 8,
+      "boot_min_z": 0.00036620275932364166,
+      "projected_bounds": [
+        0.18587099015712738,
+        0.11055617779493332,
+        0.7832013964653015,
+        0.862920880317688
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 9,
+      "boot_min_z": 0.0003662923991214484,
+      "projected_bounds": [
+        0.18992403149604797,
+        0.1105562299489975,
+        0.7831156849861145,
+        0.8630940914154053
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 10,
+      "boot_min_z": 0.00036616218858398497,
+      "projected_bounds": [
+        0.18902847170829773,
+        0.11038380116224289,
+        0.7802978157997131,
+        0.8634560108184814
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 11,
+      "boot_min_z": 0.00036606882349587977,
+      "projected_bounds": [
+        0.1776253879070282,
+        0.10985355824232101,
+        0.7832887172698975,
+        0.8638553619384766
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 12,
+      "boot_min_z": 0.00036628858651965857,
+      "projected_bounds": [
+        0.1561114490032196,
+        0.10950030386447906,
+        0.7793921828269958,
+        0.8640925884246826
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 13,
+      "boot_min_z": 0.0003661323862615973,
+      "projected_bounds": [
+        0.14528080821037292,
+        0.10938991606235504,
+        0.7826908826828003,
+        0.8639657497406006
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 14,
+      "boot_min_z": 0.00035537732765078545,
+      "projected_bounds": [
+        0.14474493265151978,
+        0.10903588682413101,
+        0.6867524981498718,
+        0.8628893494606018
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 15,
+      "boot_min_z": 0.0003658008645288646,
+      "projected_bounds": [
+        0.14799979329109192,
+        0.1093851700425148,
+        0.7446420192718506,
+        0.8612934947013855
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 16,
+      "boot_min_z": 0.00036609871312975883,
+      "projected_bounds": [
+        0.15602684020996094,
+        0.10938366502523422,
+        0.7524855136871338,
+        0.8600316643714905
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 17,
+      "boot_min_z": 0.00036615849239751697,
+      "projected_bounds": [
+        0.15891872346401215,
+        0.10938400775194168,
+        0.7467336058616638,
+        0.8611138463020325
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 18,
+      "boot_min_z": 0.0003501024912111461,
+      "projected_bounds": [
+        0.1649322807788849,
+        0.10937799513339996,
+        0.7329810261726379,
+        0.862440824508667
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 19,
+      "boot_min_z": 0.00036622179322876036,
+      "projected_bounds": [
+        0.1807289868593216,
+        0.10941153019666672,
+        0.7112869024276733,
+        0.862920880317688
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 20,
+      "boot_min_z": 0.00036614315467886627,
+      "projected_bounds": [
+        0.19999153912067413,
+        0.11004529893398285,
+        0.6858887076377869,
+        0.8628426790237427
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 21,
+      "boot_min_z": 0.0003661751397885382,
+      "projected_bounds": [
+        0.2022881805896759,
+        0.11055617779493332,
+        0.6923710107803345,
+        0.8627696633338928
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 22,
+      "boot_min_z": 0.00036628873203881085,
+      "projected_bounds": [
+        0.2020176202058792,
+        0.1105562299489975,
+        0.726334810256958,
+        0.8626980185508728
+      ],
+      "camera_clipped": false
+    },
+    {
+      "frame": 23,
+      "boot_min_z": 0.0003663128591142595,
+      "projected_bounds": [
+        0.2074890434741974,
+        0.11055625975131989,
+        0.7355141043663025,
+        0.8626236915588379
+      ],
+      "camera_clipped": false
+    }
+  ],
+  "missing_connected_images": [],
+  "mesh_weights": [
+    {
+      "name": "ArmChest",
+      "vertices": 26314,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Bag",
+      "vertices": 5666,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Belt",
+      "vertices": 6866,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Cloth",
+      "vertices": 6783,
+      "unweighted": 0,
+      "max_sum_error": 7.152557373046875e-06
+    },
+    {
+      "name": "Chest",
+      "vertices": 6485,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Boat",
+      "vertices": 3864,
+      "unweighted": 0,
+      "max_sum_error": 6.973743438720703e-06
+    },
+    {
+      "name": "EyeHair",
+      "vertices": 570,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Eyes",
+      "vertices": 458,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Face",
+      "vertices": 5565,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    },
+    {
+      "name": "Hair",
+      "vertices": 6062,
+      "unweighted": 0,
+      "max_sum_error": 0.0
+    }
+  ],
+  "limitations": [
+    "Original Bag_Roughness.png and Cloth_Opacity.png are absent; scalar defaults are review-only.",
+    "No independent cloth/hair dynamics, Godot integration, gameplay hit events, or Windows verification."
+  ]
+}

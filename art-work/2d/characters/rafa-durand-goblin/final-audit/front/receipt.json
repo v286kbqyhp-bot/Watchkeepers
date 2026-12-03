@@ -1,0 +1,16 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-grounded-review.blend",
+  "sha256": "94f7cd5fd7c7faf0af016de13548c3c545e76f826d4f9c7589be97c7afbe8974",
+  "view": "front",
+  "frames": [
+    0,
+    72
+  ],
+  "every_frame": true,
+  "fps": 30,
+  "camera_target": [
+    0,
+    0.4,
+    0.75
+  ]
+}

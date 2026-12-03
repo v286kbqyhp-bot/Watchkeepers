@@ -1,0 +1,37 @@
+{
+  "file": "druid-ground-idle-review.blend",
+  "sha256": "f2313676b8987789960fd7906cecf1752ee16515c03482339712cd999fe4d3bc",
+  "base": "druid-fall-body-trial.blend",
+  "base_sha256": "f2c7c756eb76f8205692432026a02a5a461c42a26cf9ea13d8b3c8dc0ff4b617",
+  "raw_geometry_sha256": "f1074918a5bd941136f8d516e3afea1b2c605027acf2d44447ef67491c39c398",
+  "pose_action": "Druid Ground - planted standing pose",
+  "secondary_action": "Druid - breathing and spring hair loop",
+  "range": [
+    0,
+    89
+  ],
+  "fps": 30,
+  "foot_targets": {
+    "r": [
+      -0.23000000417232513,
+      -0.1899999976158142,
+      0.08274004608392715
+    ],
+    "l": [
+      0.02500000037252903,
+      -0.20000000298023224,
+      0.0946681872010231
+    ]
+  },
+  "foot_weight_changes": {
+    "r": 658,
+    "l": 737
+  },
+  "foot_vertex_counts": {
+    "r": 375,
+    "l": 672
+  },
+  "hem_corrected_vertices": 421,
+  "max_hem_corrective_m": 0.09172255545854568,
+  "status": "draft pending visual check"
+}

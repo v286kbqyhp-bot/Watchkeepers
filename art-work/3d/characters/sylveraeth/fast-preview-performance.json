@@ -1,0 +1,68 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-floating-attacks-review.blend",
+  "sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "preview_mode": "Solid texture, studio light, shadows/cavity disabled; full original mesh",
+  "geometry_and_animation_changed": false,
+  "observations": [
+    {
+      "elapsed": 4.065608000004431,
+      "frame": 121,
+      "frame_evaluations_per_second": 11.763902180421129,
+      "playing": true
+    },
+    {
+      "elapsed": 5.094587416999275,
+      "frame": 152,
+      "frame_evaluations_per_second": 12.911923269295672,
+      "playing": true
+    },
+    {
+      "elapsed": 6.147724249982275,
+      "frame": 3,
+      "frame_evaluations_per_second": 14.97187159796037,
+      "playing": true
+    },
+    {
+      "elapsed": 7.192611832986586,
+      "frame": 35,
+      "frame_evaluations_per_second": 14.343381072680966,
+      "playing": true
+    },
+    {
+      "elapsed": 8.234369749989128,
+      "frame": 66,
+      "frame_evaluations_per_second": 14.011830852097305,
+      "playing": true
+    },
+    {
+      "elapsed": 9.288560457993299,
+      "frame": 97,
+      "frame_evaluations_per_second": 14.237062712303198,
+      "playing": true
+    },
+    {
+      "elapsed": 10.348933707980905,
+      "frame": 129,
+      "frame_evaluations_per_second": 13.542114940634582,
+      "playing": true
+    },
+    {
+      "elapsed": 11.414598457980901,
+      "frame": 161,
+      "frame_evaluations_per_second": 12.17372600501892,
+      "playing": true
+    },
+    {
+      "elapsed": 12.440023624978494,
+      "frame": 11,
+      "frame_evaluations_per_second": 11.350289246630608,
+      "playing": true
+    },
+    {
+      "elapsed": 13.506009457982145,
+      "frame": 43,
+      "frame_evaluations_per_second": 11.380989489378928,
+      "playing": true
+    }
+  ]
+}

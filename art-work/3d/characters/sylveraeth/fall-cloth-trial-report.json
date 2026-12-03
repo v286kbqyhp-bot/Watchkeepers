@@ -1,0 +1,344 @@
+{
+  "proxy_vertices": 19270,
+  "source_vertices": 165058,
+  "frames": [
+    {
+      "frame": 0,
+      "max_proxy_displacement": 0.0,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 1,
+      "max_proxy_displacement": 0.035562850534915924,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 2,
+      "max_proxy_displacement": 0.08475034683942795,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 3,
+      "max_proxy_displacement": 0.15101633965969086,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 4,
+      "max_proxy_displacement": 0.20606210827827454,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 5,
+      "max_proxy_displacement": 0.23810485005378723,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 6,
+      "max_proxy_displacement": 0.24659030139446259,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 7,
+      "max_proxy_displacement": 0.2473723143339157,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 8,
+      "max_proxy_displacement": 0.24545545876026154,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 9,
+      "max_proxy_displacement": 0.24168717861175537,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 10,
+      "max_proxy_displacement": 0.2382802516222,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 11,
+      "max_proxy_displacement": 0.23734638094902039,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 12,
+      "max_proxy_displacement": 0.2391868382692337,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 13,
+      "max_proxy_displacement": 0.24199619889259338,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 14,
+      "max_proxy_displacement": 0.24482212960720062,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 15,
+      "max_proxy_displacement": 0.24308311939239502,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18400000035762787
+    },
+    {
+      "frame": 16,
+      "max_proxy_displacement": 0.24208080768585205,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.18291810154914856
+    },
+    {
+      "frame": 17,
+      "max_proxy_displacement": 0.2713755667209625,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.1798076629638672
+    },
+    {
+      "frame": 18,
+      "max_proxy_displacement": 0.3682660758495331,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.1748715341091156
+    },
+    {
+      "frame": 19,
+      "max_proxy_displacement": 0.3742603063583374,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.16831254959106445
+    },
+    {
+      "frame": 20,
+      "max_proxy_displacement": 0.3665432929992676,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.16033358871936798
+    },
+    {
+      "frame": 21,
+      "max_proxy_displacement": 0.3722114861011505,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.15113748610019684
+    },
+    {
+      "frame": 22,
+      "max_proxy_displacement": 0.3927212059497833,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.14092712104320526
+    },
+    {
+      "frame": 23,
+      "max_proxy_displacement": 0.409946084022522,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.1299053281545639
+    },
+    {
+      "frame": 24,
+      "max_proxy_displacement": 0.42392560839653015,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.118274986743927
+    },
+    {
+      "frame": 25,
+      "max_proxy_displacement": 0.43530264496803284,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.10623891651630402
+    },
+    {
+      "frame": 26,
+      "max_proxy_displacement": 0.46516507863998413,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.09399999678134918
+    },
+    {
+      "frame": 27,
+      "max_proxy_displacement": 0.5011842846870422,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.08176108449697495
+    },
+    {
+      "frame": 28,
+      "max_proxy_displacement": 0.5337104201316833,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.06972502171993256
+    },
+    {
+      "frame": 29,
+      "max_proxy_displacement": 0.5633667707443237,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.05809466913342476
+    },
+    {
+      "frame": 30,
+      "max_proxy_displacement": 0.5914669036865234,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.0470728762447834
+    },
+    {
+      "frame": 31,
+      "max_proxy_displacement": 0.6186756491661072,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.036862511187791824
+    },
+    {
+      "frame": 32,
+      "max_proxy_displacement": 0.6455565690994263,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.02766641601920128
+    },
+    {
+      "frame": 33,
+      "max_proxy_displacement": 0.6730706691741943,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.019687453284859657
+    },
+    {
+      "frame": 34,
+      "max_proxy_displacement": 0.7018272876739502,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.013128475286066532
+    },
+    {
+      "frame": 35,
+      "max_proxy_displacement": 0.7329536080360413,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.008192336186766624
+    },
+    {
+      "frame": 36,
+      "max_proxy_displacement": 0.7686148881912231,
+      "fine_floor_correction_max_m": 0.0,
+      "minimum_world_z_after": 0.005081892013549805
+    },
+    {
+      "frame": 37,
+      "max_proxy_displacement": 0.8092232346534729,
+      "fine_floor_correction_max_m": 0.018145980313420296,
+      "minimum_world_z_after": 0.00299999862909317
+    },
+    {
+      "frame": 38,
+      "max_proxy_displacement": 0.8529396057128906,
+      "fine_floor_correction_max_m": 0.028189919888973236,
+      "minimum_world_z_after": 0.00299999862909317
+    },
+    {
+      "frame": 39,
+      "max_proxy_displacement": 0.9219908714294434,
+      "fine_floor_correction_max_m": 0.03925926610827446,
+      "minimum_world_z_after": 0.00299999862909317
+    },
+    {
+      "frame": 40,
+      "max_proxy_displacement": 1.0188775062561035,
+      "fine_floor_correction_max_m": 0.056746695190668106,
+      "minimum_world_z_after": 0.00299999862909317
+    },
+    {
+      "frame": 41,
+      "max_proxy_displacement": 1.1801289319992065,
+      "fine_floor_correction_max_m": 0.07728558778762817,
+      "minimum_world_z_after": 0.0015474900137633085
+    },
+    {
+      "frame": 42,
+      "max_proxy_displacement": 1.3064218759536743,
+      "fine_floor_correction_max_m": 0.09836331754922867,
+      "minimum_world_z_after": -0.0007238658145070076
+    },
+    {
+      "frame": 43,
+      "max_proxy_displacement": 1.4315954446792603,
+      "fine_floor_correction_max_m": 0.12476734817028046,
+      "minimum_world_z_after": -0.0021943897008895874
+    },
+    {
+      "frame": 44,
+      "max_proxy_displacement": 1.4824069738388062,
+      "fine_floor_correction_max_m": 0.09521985054016113,
+      "minimum_world_z_after": -0.003867531195282936
+    },
+    {
+      "frame": 45,
+      "max_proxy_displacement": 1.5835645198822021,
+      "fine_floor_correction_max_m": 0.07270640134811401,
+      "minimum_world_z_after": -0.02915487065911293
+    },
+    {
+      "frame": 46,
+      "max_proxy_displacement": 1.7040777206420898,
+      "fine_floor_correction_max_m": 0.15787149965763092,
+      "minimum_world_z_after": -0.12711524963378906
+    },
+    {
+      "frame": 47,
+      "max_proxy_displacement": 1.7929755449295044,
+      "fine_floor_correction_max_m": 0.26659345626831055,
+      "minimum_world_z_after": -0.18687224388122559
+    },
+    {
+      "frame": 48,
+      "max_proxy_displacement": 1.8489487171173096,
+      "fine_floor_correction_max_m": 0.3298608660697937,
+      "minimum_world_z_after": -0.20833426713943481
+    },
+    {
+      "frame": 49,
+      "max_proxy_displacement": 1.9206838607788086,
+      "fine_floor_correction_max_m": 0.3360426127910614,
+      "minimum_world_z_after": -0.21436139941215515
+    },
+    {
+      "frame": 50,
+      "max_proxy_displacement": 1.9664627313613892,
+      "fine_floor_correction_max_m": 0.37697322614624856,
+      "minimum_world_z_after": -0.22260519862174988
+    },
+    {
+      "frame": 51,
+      "max_proxy_displacement": 1.9251071214675903,
+      "fine_floor_correction_max_m": 0.3674863576889038,
+      "minimum_world_z_after": -0.23559510707855225
+    },
+    {
+      "frame": 52,
+      "max_proxy_displacement": 1.91400945186615,
+      "fine_floor_correction_max_m": 0.32114815878455244,
+      "minimum_world_z_after": -0.23331192135810852
+    },
+    {
+      "frame": 53,
+      "max_proxy_displacement": 1.8880709409713745,
+      "fine_floor_correction_max_m": 0.32656484842300415,
+      "minimum_world_z_after": -0.23302361369132996
+    },
+    {
+      "frame": 54,
+      "max_proxy_displacement": 1.8473862409591675,
+      "fine_floor_correction_max_m": 0.32694798707962036,
+      "minimum_world_z_after": -0.2230066955089569
+    },
+    {
+      "frame": 55,
+      "max_proxy_displacement": 1.805510401725769,
+      "fine_floor_correction_max_m": 0.30091160312270754,
+      "minimum_world_z_after": -0.2124997079372406
+    }
+  ],
+  "self_collision": false,
+  "method": "Blender cloth on reduced original; original body and floor collisions; barycentric correction transfer; exact free-detail floor clearance"
+}

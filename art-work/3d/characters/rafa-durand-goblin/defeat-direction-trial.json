@@ -1,0 +1,313 @@
+{
+  "source": "Quaternius UAL1 Death01, CC0",
+  "source_frames": [
+    0,
+    72
+  ],
+  "fps": 30,
+  "review_frames": [
+    0,
+    90
+  ],
+  "bone_length_error_m": 1.7957052593775558e-06,
+  "bone_scale_error": 0.0,
+  "ground_correction": [
+    {
+      "frame": 0,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 1,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 2,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 3,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 4,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 5,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 6,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 7,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 8,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 9,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 10,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 11,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 12,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 13,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 14,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 15,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 16,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 17,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 18,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 19,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 20,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 21,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 22,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 23,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 24,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 25,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 26,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 27,
+      "floor_correction_m": 0.0811111330986023
+    },
+    {
+      "frame": 28,
+      "floor_correction_m": 0.20534682273864746
+    },
+    {
+      "frame": 29,
+      "floor_correction_m": 0.1775953769683838
+    },
+    {
+      "frame": 30,
+      "floor_correction_m": 0.13779354095458984
+    },
+    {
+      "frame": 31,
+      "floor_correction_m": 0.09560620784759521
+    },
+    {
+      "frame": 32,
+      "floor_correction_m": 0.06201481819152832
+    },
+    {
+      "frame": 33,
+      "floor_correction_m": 0.048418402671813965
+    },
+    {
+      "frame": 34,
+      "floor_correction_m": 0.05301541090011597
+    },
+    {
+      "frame": 35,
+      "floor_correction_m": 0.06479793787002563
+    },
+    {
+      "frame": 36,
+      "floor_correction_m": 0.0807371735572815
+    },
+    {
+      "frame": 37,
+      "floor_correction_m": 0.09786522388458252
+    },
+    {
+      "frame": 38,
+      "floor_correction_m": 0.11334848403930664
+    },
+    {
+      "frame": 39,
+      "floor_correction_m": 0.12446391582489014
+    },
+    {
+      "frame": 40,
+      "floor_correction_m": 0.1287069320678711
+    },
+    {
+      "frame": 41,
+      "floor_correction_m": 0.127005934715271
+    },
+    {
+      "frame": 42,
+      "floor_correction_m": 0.12327587604522705
+    },
+    {
+      "frame": 43,
+      "floor_correction_m": 0.11954528093338013
+    },
+    {
+      "frame": 44,
+      "floor_correction_m": 0.1178242564201355
+    },
+    {
+      "frame": 45,
+      "floor_correction_m": 0.11792606115341187
+    },
+    {
+      "frame": 46,
+      "floor_correction_m": 0.1239614486694336
+    },
+    {
+      "frame": 47,
+      "floor_correction_m": 0.12247443199157715
+    },
+    {
+      "frame": 48,
+      "floor_correction_m": 0.12138259410858154
+    },
+    {
+      "frame": 49,
+      "floor_correction_m": 0.11887919902801514
+    },
+    {
+      "frame": 50,
+      "floor_correction_m": 0.11887454986572266
+    },
+    {
+      "frame": 51,
+      "floor_correction_m": 0.11887437105178833
+    },
+    {
+      "frame": 52,
+      "floor_correction_m": 0.1188766360282898
+    },
+    {
+      "frame": 53,
+      "floor_correction_m": 0.11887848377227783
+    },
+    {
+      "frame": 54,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 55,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 56,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 57,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 58,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 59,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 60,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 61,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 62,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 63,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 64,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 65,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 66,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 67,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 68,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 69,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 70,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 71,
+      "floor_correction_m": 0.11887925863265991
+    },
+    {
+      "frame": 72,
+      "floor_correction_m": 0.11887925863265991
+    }
+  ],
+  "missing_original_optional_maps": [],
+  "cloth_state": "bound garment, no defeat cloth bake yet",
+  "retarget_basis": "original source global segment orientations; fitted target lengths and body-only heat weights",
+  "druid_limb_amplitude": 1.0,
+  "status": "pending visual inspection"
+}

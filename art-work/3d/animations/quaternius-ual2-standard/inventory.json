@@ -1,0 +1,369 @@
+[
+  {
+    "path": "art-library/sources/3d/animations/quaternius-ual2-standard/original/Unreal-Godot/UAL2_Standard.glb",
+    "bones": [
+      65
+    ],
+    "animations": [
+      {
+        "name": "A_TPose",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Chest_Open",
+        "duration_seconds": 1.3666666666666667
+      },
+      {
+        "name": "ClimbUp_1m",
+        "duration_seconds": 0.6666666666666666
+      },
+      {
+        "name": "Consume",
+        "duration_seconds": 1.3333333333333333
+      },
+      {
+        "name": "Farm_Harvest",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Farm_PlantSeed",
+        "duration_seconds": 2.7666666666666666
+      },
+      {
+        "name": "Farm_Watering",
+        "duration_seconds": 3.8
+      },
+      {
+        "name": "Hit_Knockback",
+        "duration_seconds": 0.8333333333333334
+      },
+      {
+        "name": "Idle_FoldArms_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Lantern_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_No_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Rail_Call",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Rail_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Shield_Break",
+        "duration_seconds": 1.0666666666666667
+      },
+      {
+        "name": "Idle_Shield_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_TalkingPhone_Loop",
+        "duration_seconds": 2.933333333333333
+      },
+      {
+        "name": "LayToIdle",
+        "duration_seconds": 1.5333333333333334
+      },
+      {
+        "name": "Melee_Hook",
+        "duration_seconds": 0.4666666666666667
+      },
+      {
+        "name": "Melee_Hook_Rec",
+        "duration_seconds": 0.6
+      },
+      {
+        "name": "NinjaJump_Idle_Loop",
+        "duration_seconds": 2
+      },
+      {
+        "name": "NinjaJump_Land",
+        "duration_seconds": 1.2666666666666666
+      },
+      {
+        "name": "NinjaJump_Start",
+        "duration_seconds": 0.9666666666666667
+      },
+      {
+        "name": "OverhandThrow",
+        "duration_seconds": 1.3333333333333333
+      },
+      {
+        "name": "Shield_Dash",
+        "duration_seconds": 1.1
+      },
+      {
+        "name": "Shield_OneShot",
+        "duration_seconds": 0.8333333333333334
+      },
+      {
+        "name": "Slide_Exit",
+        "duration_seconds": 0.5
+      },
+      {
+        "name": "Slide_Loop",
+        "duration_seconds": 2
+      },
+      {
+        "name": "Slide_Start",
+        "duration_seconds": 0.8333333333333334
+      },
+      {
+        "name": "Sword_Block",
+        "duration_seconds": 1.2333333333333334
+      },
+      {
+        "name": "Sword_Dash",
+        "duration_seconds": 1.5666666666666667
+      },
+      {
+        "name": "Sword_Heavy_Combo",
+        "duration_seconds": 4.333333333333333
+      },
+      {
+        "name": "Sword_Regular_A",
+        "duration_seconds": 0.43333333333333335
+      },
+      {
+        "name": "Sword_Regular_A_Rec",
+        "duration_seconds": 0.9666666666666667
+      },
+      {
+        "name": "Sword_Regular_B",
+        "duration_seconds": 0.5333333333333333
+      },
+      {
+        "name": "Sword_Regular_B_Rec",
+        "duration_seconds": 1.0333333333333334
+      },
+      {
+        "name": "Sword_Regular_C",
+        "duration_seconds": 2
+      },
+      {
+        "name": "Sword_Regular_Combo",
+        "duration_seconds": 3
+      },
+      {
+        "name": "TreeChopping_Loop",
+        "duration_seconds": 0.9666666666666667
+      },
+      {
+        "name": "Walk_Carry_Loop",
+        "duration_seconds": 2
+      },
+      {
+        "name": "Yes",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Zombie_Idle_Loop",
+        "duration_seconds": 1.3333333333333333
+      },
+      {
+        "name": "Zombie_Scratch",
+        "duration_seconds": 1.8
+      },
+      {
+        "name": "Zombie_Walk_Fwd_Loop",
+        "duration_seconds": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "path": "art-library/sources/3d/animations/quaternius-ual2-standard/original/Unreal-Godot/UAL2_Standard_RM.glb",
+    "bones": [
+      65
+    ],
+    "animations": [
+      {
+        "name": "A_TPose",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Chest_Open",
+        "duration_seconds": 1.3666666666666667
+      },
+      {
+        "name": "ClimbUp_1m",
+        "duration_seconds": 0.6666666666666666
+      },
+      {
+        "name": "Consume",
+        "duration_seconds": 1.3333333333333333
+      },
+      {
+        "name": "Farm_Harvest",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Farm_PlantSeed",
+        "duration_seconds": 2.7666666666666666
+      },
+      {
+        "name": "Farm_Watering",
+        "duration_seconds": 3.8
+      },
+      {
+        "name": "Hit_Knockback",
+        "duration_seconds": 0.8333333333333334
+      },
+      {
+        "name": "Idle_FoldArms_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Lantern_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_No_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Rail_Call",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Rail_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_Shield_Break",
+        "duration_seconds": 1.0666666666666667
+      },
+      {
+        "name": "Idle_Shield_Loop",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Idle_TalkingPhone_Loop",
+        "duration_seconds": 2.933333333333333
+      },
+      {
+        "name": "LayToIdle",
+        "duration_seconds": 1.5333333333333334
+      },
+      {
+        "name": "Melee_Hook",
+        "duration_seconds": 0.4666666666666667
+      },
+      {
+        "name": "Melee_Hook_Rec",
+        "duration_seconds": 0.6
+      },
+      {
+        "name": "NinjaJump_Idle_Loop",
+        "duration_seconds": 2
+      },
+      {
+        "name": "NinjaJump_Land",
+        "duration_seconds": 1.2666666666666666
+      },
+      {
+        "name": "NinjaJump_Start",
+        "duration_seconds": 0.9666666666666667
+      },
+      {
+        "name": "OverhandThrow",
+        "duration_seconds": 1.3333333333333333
+      },
+      {
+        "name": "Shield_Dash",
+        "duration_seconds": 1.1
+      },
+      {
+        "name": "Shield_OneShot",
+        "duration_seconds": 0.8333333333333334
+      },
+      {
+        "name": "Slide_Exit",
+        "duration_seconds": 0.5
+      },
+      {
+        "name": "Slide_Loop",
+        "duration_seconds": 2
+      },
+      {
+        "name": "Slide_Start",
+        "duration_seconds": 0.8333333333333334
+      },
+      {
+        "name": "Sword_Block",
+        "duration_seconds": 1.2333333333333334
+      },
+      {
+        "name": "Sword_Dash",
+        "duration_seconds": 1.5666666666666667
+      },
+      {
+        "name": "Sword_Heavy_Combo",
+        "duration_seconds": 4.333333333333333
+      },
+      {
+        "name": "Sword_Regular_A",
+        "duration_seconds": 0.43333333333333335
+      },
+      {
+        "name": "Sword_Regular_A_Rec",
+        "duration_seconds": 0.9666666666666667
+      },
+      {
+        "name": "Sword_Regular_B",
+        "duration_seconds": 0.5333333333333333
+      },
+      {
+        "name": "Sword_Regular_B_Rec",
+        "duration_seconds": 1.0333333333333334
+      },
+      {
+        "name": "Sword_Regular_C",
+        "duration_seconds": 2
+      },
+      {
+        "name": "Sword_Regular_Combo",
+        "duration_seconds": 3
+      },
+      {
+        "name": "TreeChopping_Loop",
+        "duration_seconds": 0.9666666666666667
+      },
+      {
+        "name": "Walk_Carry_Loop",
+        "duration_seconds": 2
+      },
+      {
+        "name": "Yes",
+        "duration_seconds": 2.5
+      },
+      {
+        "name": "Zombie_Idle_Loop",
+        "duration_seconds": 1.3333333333333333
+      },
+      {
+        "name": "Zombie_Scratch",
+        "duration_seconds": 1.8
+      },
+      {
+        "name": "Zombie_Walk_Fwd_Loop",
+        "duration_seconds": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "path": "art-library/sources/3d/animations/quaternius-ual2-standard/original/Female Mannequin/Unreal-Godot/Mannequin_F.glb",
+    "bones": [
+      65
+    ],
+    "animations": []
+  }
+]

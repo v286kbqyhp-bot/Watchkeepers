@@ -1,0 +1,2495 @@
+{
+  "sha256": "630274688b60ef2bd0e85d3d7cbf0055b16ef3841a6309dd7bbc910b9ef79c91",
+  "frames": [
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/01/front45-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/01/front45-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/02/front45-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/02/front45-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/03/front45-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/03/front45-045.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/04/front45-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/04/front45-045.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/05/front45-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/05/front45-045.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/06/front45-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/06/front45-045.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/front45-000.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "front45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/front45-080.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "front45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/front45-096.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "front45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/front45-112.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/right-000.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "right",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/right-080.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "right",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/right-096.png"
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "view": "right",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/07/right-112.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/front45-000.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "front45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/front45-080.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "front45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/front45-096.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "front45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/front45-112.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/right-000.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "right",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/right-080.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "right",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/right-096.png"
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "view": "right",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/08/right-112.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/front45-000.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "front45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/front45-080.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "front45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/front45-096.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "front45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/front45-112.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/right-000.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "right",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/right-080.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "right",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/right-096.png"
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "view": "right",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/09/right-112.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front-039.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front45-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front45",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front45-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front45",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front45-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front45",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front45-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "front45",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/front45-039.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/right-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "right",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/right-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "right",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/right-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "right",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/right-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "right",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/right-039.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back-039.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/left-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "left",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/left-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "left",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/left-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "left",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/left-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "left",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/left-039.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back45-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back45",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back45-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back45",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back45-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back45",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back45-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "back45",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/back45-039.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-000.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 1,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-001.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 2,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-002.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-003.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 4,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-004.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 5,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-005.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-006.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 7,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-007.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 8,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-008.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-009.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-010.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 11,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-011.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-012.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 13,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-013.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 14,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-014.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-015.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 16,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-016.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 17,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-017.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-018.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 19,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-019.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-020.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-021.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 22,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-022.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 23,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-023.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-024.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 25,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-025.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 26,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-026.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-027.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 28,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-028.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 29,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-029.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-030.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 31,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-031.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 32,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-032.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-033.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 34,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-034.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 35,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-035.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-036.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 37,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-037.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 38,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-038.png"
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/10/continuous-039.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front-110.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front45-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front45",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front45-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front45",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front45-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front45",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front45-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front45",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front45-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "front45",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/front45-110.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/right-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "right",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/right-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "right",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/right-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "right",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/right-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "right",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/right-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "right",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/right-110.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back-110.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/left-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "left",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/left-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "left",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/left-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "left",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/left-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "left",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/left-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "left",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/left-110.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back45-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back45",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back45-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back45",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back45-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back45",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back45-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back45",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back45-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "back45",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/back45-110.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-000.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 1,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-001.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 2,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-002.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-003.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 4,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-004.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 5,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-005.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-006.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 7,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-007.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 8,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-008.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-009.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-010.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 11,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-011.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-012.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 13,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-013.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 14,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-014.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-015.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 16,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-016.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 17,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-017.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-018.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 19,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-019.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-020.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-021.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 22,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-022.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 23,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-023.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-024.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 25,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-025.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 26,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-026.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-027.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 28,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-028.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 29,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-029.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-030.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 31,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-031.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 32,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-032.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-033.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 34,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-034.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 35,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-035.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-036.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 37,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-037.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 38,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-038.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-039.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 40,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-040.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 41,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-041.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-042.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 43,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-043.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 44,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-044.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-045.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 46,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-046.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 47,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-047.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-048.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 49,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-049.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 50,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-050.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-051.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 52,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-052.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 53,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-053.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-054.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 55,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-055.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 56,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-056.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-057.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 58,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-058.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 59,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-059.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-060.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 61,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-061.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 62,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-062.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-063.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 64,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-064.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 65,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-065.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-066.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 67,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-067.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 68,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-068.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-069.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 70,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-070.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 71,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-071.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-072.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 73,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-073.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 74,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-074.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-075.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 76,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-076.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 77,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-077.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-078.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 79,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-079.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-080.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-081.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 82,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-082.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 83,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-083.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-084.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 85,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-085.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 86,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-086.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-087.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 88,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-088.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 89,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-089.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 90,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-090.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 91,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-091.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 92,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-092.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 93,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-093.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 94,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-094.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 95,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-095.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-096.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 97,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-097.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 98,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-098.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 99,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-099.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 100,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-100.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 101,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-101.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 102,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-102.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 103,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-103.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 104,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-104.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 105,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-105.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 106,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-106.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 107,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-107.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 108,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-108.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 109,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-109.png"
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "view": "continuous",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/11/continuous-110.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front-125.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front45-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front45",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front45-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front45",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front45-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front45",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front45-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front45",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front45-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "front45",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/front45-125.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/right-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "right",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/right-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "right",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/right-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "right",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/right-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "right",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/right-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "right",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/right-125.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back-125.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/left-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "left",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/left-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "left",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/left-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "left",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/left-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "left",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/left-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "left",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/left-125.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back45-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back45",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back45-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back45",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back45-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back45",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back45-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back45",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back45-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "back45",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/back45-125.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-000.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 1,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-001.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 2,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-002.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-003.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 4,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-004.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 5,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-005.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-006.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 7,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-007.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 8,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-008.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-009.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 10,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-010.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 11,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-011.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-012.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 13,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-013.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 14,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-014.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-015.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 16,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-016.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 17,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-017.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-018.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 19,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-019.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 20,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-020.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-021.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 22,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-022.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 23,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-023.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-024.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 25,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-025.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 26,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-026.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-027.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 28,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-028.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 29,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-029.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-030.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 31,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-031.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 32,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-032.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-033.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 34,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-034.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 35,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-035.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-036.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 37,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-037.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 38,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-038.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-039.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 40,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-040.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 41,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-041.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-042.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 43,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-043.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 44,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-044.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-045.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 46,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-046.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 47,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-047.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-048.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 49,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-049.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 50,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-050.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-051.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 52,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-052.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 53,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-053.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-054.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 55,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-055.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 56,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-056.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-057.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 58,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-058.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 59,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-059.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-060.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 61,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-061.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 62,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-062.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-063.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 64,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-064.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 65,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-065.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-066.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 67,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-067.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 68,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-068.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-069.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 70,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-070.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 71,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-071.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-072.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 73,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-073.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 74,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-074.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-075.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 76,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-076.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 77,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-077.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-078.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 79,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-079.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-080.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-081.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 82,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-082.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 83,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-083.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-084.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 85,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-085.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 86,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-086.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-087.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 88,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-088.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 89,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-089.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 90,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-090.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 91,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-091.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 92,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-092.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 93,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-093.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 94,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-094.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 95,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-095.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-096.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 97,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-097.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 98,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-098.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 99,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-099.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 100,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-100.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 101,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-101.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 102,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-102.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 103,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-103.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 104,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-104.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 105,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-105.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 106,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-106.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 107,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-107.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 108,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-108.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 109,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-109.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 110,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-110.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 111,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-111.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-112.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 113,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-113.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 114,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-114.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 115,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-115.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 116,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-116.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 117,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-117.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 118,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-118.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 119,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-119.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 120,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-120.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 121,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-121.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 122,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-122.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 123,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-123.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 124,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-124.png"
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "view": "continuous",
+      "frame": 125,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/final-actions-review/12/continuous-125.png"
+    }
+  ]
+}

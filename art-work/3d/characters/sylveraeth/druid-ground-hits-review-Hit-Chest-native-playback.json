@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-hits-review.blend",
+  "sha256": "fffc29dbdbd2c61ad0616963634bec510f3a54d0e70434f82535f38af1d76d07",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.235074045250723
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 30.003085452236
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 30.007322782910354
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 28.803462649214648
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 28.788622894075676
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 29.996246918030124
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.591807366350167
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.595930906631917
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.996782938650245
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "01 Druid - Ground Hit_Chest"
+  ]
+}

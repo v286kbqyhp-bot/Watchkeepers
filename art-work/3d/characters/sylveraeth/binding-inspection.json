@@ -1,0 +1,27 @@
+{
+  "source": "art-library/sources/3d/characters/sylveraeth/original/source/SYLVERAETH  The Autumn Soulkeeper.glb",
+  "original_bounds": [
+    [
+      -0.7306770086288452,
+      -0.4962790012359619,
+      -0.9524310231208801
+    ],
+    [
+      0.7807109951972961,
+      0.49784401059150696,
+      0.9505850076675415
+    ]
+  ],
+  "normalization_scale": 0.9721410487716927,
+  "objects": [
+    {
+      "name": "Mesh_0",
+      "type": "MESH",
+      "vertices": 1094871,
+      "bones": null,
+      "materials": [
+        "Material_0"
+      ]
+    }
+  ]
+}

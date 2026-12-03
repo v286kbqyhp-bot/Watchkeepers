@@ -1,0 +1,25 @@
+{
+  "file": "druid-reactions-review.blend",
+  "sha256": "aafbf0702d1c36df09858640692a4487663d44c94aa1f86fa82285bfd46938ba",
+  "status": "approved_by_author",
+  "reviewed": [
+    "six-angle key frames, both clips",
+    "front45 and left continuous frames 25-74, both clips",
+    "face neck shoulder cape close-ups"
+  ],
+  "limitations": [
+    "cape uses skinning, not cloth physics",
+    "no new near-death animation; user choice pending"
+  ],
+  "native_playback": "see reactions-native-playback.json",
+  "native_playback_verified": true,
+  "native_median_fps": {
+    "01 Druid - Hit_Chest": 29.99,
+    "02 Druid - Hit_Head": 30.0
+  },
+  "author_approval": {
+    "date": "2026-12-01",
+    "message": "不错，失去倒地",
+    "scope": "胸部与头部受击通过；下一步濒死失去悬浮后倒地"
+  }
+}

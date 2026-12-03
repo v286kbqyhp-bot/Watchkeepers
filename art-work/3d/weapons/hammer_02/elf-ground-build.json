@@ -1,0 +1,20 @@
+{
+  "file": "elf-ground-hammer-low-memory-review.blend",
+  "sha256": "a942f3f14918d2b52ca23ad84c9857244fafa31d1155885d2b491203afc48c4b",
+  "source": "art-work/3d/characters/elf-silver-armor/elf-sword-lower-armor-review.blend",
+  "source_sha256": "58dc9fc942b8584963de74bce5fa9433609aa99f2bf84e385cd7accdd759e94f",
+  "hammer_source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "hammer_source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+  "max_grip_track_error_m": 1.3328003749250113e-07,
+  "body_evaluated_geometry_unchanged_frames": [
+    0,
+    50,
+    100
+  ],
+  "fps": 30,
+  "range": [
+    0,
+    99
+  ],
+  "status": "pending QA and native review"
+}

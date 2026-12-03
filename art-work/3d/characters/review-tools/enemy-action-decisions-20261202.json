@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "archer": {
+    "appearance": "地精使用现有弓箭素材",
+    "status": "已选弓箭，待动作适配"
+  },
+  "flying_melee": {
+    "appearance": "European Dragon — Regina Cachoa，CC BY 4.0",
+    "status": "2026-12-03 作者已通过抬升咆哮攻击；尚未做像素导出与游戏接入",
+    "source": "https://sketchfab.com/3d-models/european-dragon-82f393a2e6c048ad80c171ce3b3a7b87",
+    "review_file": "art-work/3d/characters/regina-european-dragon/dragon-rising-roar-low-memory-review.blend",
+    "review_sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+    "attack": "原地上升、昂头咆哮；咆哮释放时目标受击；取消前冲咬击",
+    "hit_sync_frame": 29,
+    "fps": 24,
+    "approval_file": "art-work/3d/characters/regina-european-dragon/roar-approval.json"
+  },
+  "binding_melee": {
+    "appearance": "施法使目标脚下长出荆棘，未选择扔网",
+    "opening_sequence": [
+      "角色登场",
+      "怪物先行动并完成移动／就位",
+      "立即施法释放荆棘束缚，束缚生效",
+      "展示后续近战攻击预告",
+      "玩家应对",
+      "按后续战斗结算造成近战伤害"
+    ],
+    "critical": "束缚先于攻击预告展示生效，不能放在预告结束或攻击命中后才生效。开场顺序来自作者本轮说明，不自行扩展未确认的回合边界。",
+    "status": "表现与先后次序已确认，施法动作及荆棘素材未制作／选定"
+  },
+  "scope": "仅制作与表现决策记录，不改其他会话维护的主策划或战斗逻辑"
+}

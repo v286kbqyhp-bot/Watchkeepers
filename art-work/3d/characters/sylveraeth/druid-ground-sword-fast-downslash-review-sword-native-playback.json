@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-sword-fast-downslash-review.blend",
+  "sha256": "c567e5ff42f1ad374c38bae766b569ec515238d7fc3df6ca1b3faba6b26342e0",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 12.998478095009322
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 91,
+      "playing": true,
+      "observed_fps": 17.882568727433473
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 124,
+      "playing": true,
+      "observed_fps": 17.31522851692034
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 156,
+      "playing": true,
+      "observed_fps": 13.84293450256076
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 6,
+      "playing": true,
+      "observed_fps": 10.143049454909656
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 37,
+      "playing": true,
+      "observed_fps": 10.962041627328825
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 69,
+      "playing": true,
+      "observed_fps": 9.677624711626539
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 103,
+      "playing": true,
+      "observed_fps": 8.5398051501068
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "frame": 133,
+      "playing": true,
+      "observed_fps": 12.284739585833485
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Druid - Ground sword downslash"
+  ]
+}

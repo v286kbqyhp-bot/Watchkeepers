@@ -1,0 +1,59 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-low-memory-review.blend",
+  "sha256": "41845cd477935a24d242b65a831bba194718e24a9af00a8e8140b5c292fed6bd",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.609496281100242
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.998420518371567
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 119,
+      "playing": true,
+      "observed_fps": 30.10089903123183
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 5,
+      "playing": true,
+      "observed_fps": 29.291910692550324
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 35,
+      "playing": true,
+      "observed_fps": 29.18668712124991
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 65,
+      "playing": true,
+      "observed_fps": 29.9976604824077
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 95,
+      "playing": true,
+      "observed_fps": 29.578632118397262
+    },
+    {
+      "scene": "Goblin - Complete archery",
+      "frame": 125,
+      "playing": true,
+      "observed_fps": 29.589295507504524
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Goblin - Complete archery"
+  ]
+}

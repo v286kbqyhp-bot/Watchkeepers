@@ -1,0 +1,121 @@
+{
+  "failures": [],
+  "layers": [
+    {
+      "bounds": "[P: (0, 0), S: (2732, 2048)]",
+      "index": 0,
+      "name": "背景",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (0, 10), S: (2732, 2038)]",
+      "index": 1,
+      "name": "底框",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1058, 930), S: (1223, 923)]",
+      "index": 2,
+      "name": "已插入图像",
+      "opacity": 0.43921568627451,
+      "visible": false
+    },
+    {
+      "bounds": "[P: (1233, 782), S: (866, 775)]",
+      "index": 3,
+      "name": "图层 11",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1790, 1006), S: (942, 1042)]",
+      "index": 4,
+      "name": "图层 13",
+      "opacity": 0.376470588235294,
+      "visible": false
+    },
+    {
+      "bounds": "[P: (53, 55), S: (1169, 1907)]",
+      "index": 5,
+      "name": "图层 3",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1400, 115), S: (1295, 585)]",
+      "index": 6,
+      "name": "已插入图像",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1515, 801), S: (988, 1233)]",
+      "index": 7,
+      "name": "图层 9",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (720, 509), S: (635, 286)]",
+      "index": 8,
+      "name": "气泡1",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (0, 0), S: (0, 0)]",
+      "index": 9,
+      "name": "图层 12",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1693, 83), S: (324, 236)]",
+      "index": 10,
+      "name": "2",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (2029, 122), S: (316, 225)]",
+      "index": 11,
+      "name": "3",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (2372, 147), S: (293, 387)]",
+      "index": 12,
+      "name": "3",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1485, 1566), S: (521, 299)]",
+      "index": 13,
+      "name": "图层 14",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (113, 119), S: (2494, 1907)]",
+      "index": 14,
+      "name": "文字",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1964, 1261), S: (709, 751)]",
+      "index": 15,
+      "name": "已插入图像",
+      "opacity": 1.0,
+      "visible": true
+    }
+  ],
+  "size": [
+    2732,
+    2048
+  ]
+}

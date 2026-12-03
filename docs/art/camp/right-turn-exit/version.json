@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "absent_seconds": 20,
+  "stay_seconds": 120,
+  "turn_seconds": 1.5,
+  "exit_seconds": 6,
+  "sha256": {
+    "game/camp/foreground_observer.gd": "c8a66d4b687ac1e86be9dadffb5d00a0135280d058bf6d74296eeb0f0cff50cd",
+    "game/camp/camp_scene.tscn": "bc1bf66c718cd64069974d5353a3d23e4f1103d4df4f3d6802c2bf351131fb54",
+    "art-work/2d/environments/camp-foreground/author_foreground.gd": "41aef988190506ae67a93b1a103b0987715c98211ae6ff872f3fd2a97dda672c",
+    "art-work/2d/environments/camp-foreground/observer-turn-right.pxo": "23e7ede91e67bb6e81ab1837b2d34097ae5f064c33ac89e4b3b42e2bbb3d6612",
+    "art-work/2d/environments/camp-foreground/observer-walking-right.pxo": "757c94da32d07e564d4baccaa91fe031079debabf86e7ca137a8e40250bda138",
+    "game/camp/art/foreground/observer-turn-right.png": "55a3e8815851d70bd6ec881ffedb6cfb66ead2641f6d9f7dca9b4c01f961be03",
+    "game/camp/art/foreground/observer-walking-right.png": "0f1685f86aff199031711cebfbf8f0e5f439efc1ac1dbe82cb02ceb461f8bca4"
+  }
+}

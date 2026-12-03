@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-air-sword-downslash-lightweight-review.blend",
+  "sha256": "8e6f5c9100202ca9213f67fddb3a139823c18f3d6d4e9f551ac1a285089b50dc",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 29.372914855950025
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.00443015396375
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 30.01790518846858
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.601062192754814
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 29.596217382691556
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 29.99576462193954
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.594733561982807
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.598698914023647
+    },
+    {
+      "scene": "White robe - Flying sword downslash",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.99982111600886
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "White robe - Flying sword downslash"
+  ]
+}

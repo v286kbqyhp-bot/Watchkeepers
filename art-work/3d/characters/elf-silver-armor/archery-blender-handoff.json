@@ -1,0 +1,34 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-kevin-archery-review.blend",
+  "sha256": "51155c6977d27bc4464a2dabf3eefd580f55eb6b4d7410920c95fec54d335c66",
+  "scene": "01 Elf - Kevin female archery",
+  "action": "Elf Kevin Female - Load Hold Release",
+  "fps": 30,
+  "range": [
+    0,
+    144
+  ],
+  "observed": [
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 44,
+      "playing": true
+    },
+    {
+      "frame": 78,
+      "playing": true
+    },
+    {
+      "frame": 112,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    }
+  ],
+  "status": "inspection draft"
+}

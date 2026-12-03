@@ -1,0 +1,521 @@
+{
+  "source": "UAL1_Standard.glb",
+  "source_fps": 30,
+  "preview_fps": 15,
+  "rig_bones": 65,
+  "retargeted": false,
+  "sequences": {
+    "walk": {
+      "clips": [
+        "Walk_Loop"
+      ],
+      "source_frames": 40,
+      "samples": [
+        {
+          "index": 0,
+          "clip": "Walk_Loop",
+          "source_frame": 0
+        },
+        {
+          "index": 1,
+          "clip": "Walk_Loop",
+          "source_frame": 2
+        },
+        {
+          "index": 2,
+          "clip": "Walk_Loop",
+          "source_frame": 4
+        },
+        {
+          "index": 3,
+          "clip": "Walk_Loop",
+          "source_frame": 6
+        },
+        {
+          "index": 4,
+          "clip": "Walk_Loop",
+          "source_frame": 8
+        },
+        {
+          "index": 5,
+          "clip": "Walk_Loop",
+          "source_frame": 10
+        },
+        {
+          "index": 6,
+          "clip": "Walk_Loop",
+          "source_frame": 12
+        },
+        {
+          "index": 7,
+          "clip": "Walk_Loop",
+          "source_frame": 14
+        },
+        {
+          "index": 8,
+          "clip": "Walk_Loop",
+          "source_frame": 16
+        },
+        {
+          "index": 9,
+          "clip": "Walk_Loop",
+          "source_frame": 18
+        },
+        {
+          "index": 10,
+          "clip": "Walk_Loop",
+          "source_frame": 20
+        },
+        {
+          "index": 11,
+          "clip": "Walk_Loop",
+          "source_frame": 22
+        },
+        {
+          "index": 12,
+          "clip": "Walk_Loop",
+          "source_frame": 24
+        },
+        {
+          "index": 13,
+          "clip": "Walk_Loop",
+          "source_frame": 26
+        },
+        {
+          "index": 14,
+          "clip": "Walk_Loop",
+          "source_frame": 28
+        },
+        {
+          "index": 15,
+          "clip": "Walk_Loop",
+          "source_frame": 30
+        },
+        {
+          "index": 16,
+          "clip": "Walk_Loop",
+          "source_frame": 32
+        },
+        {
+          "index": 17,
+          "clip": "Walk_Loop",
+          "source_frame": 34
+        },
+        {
+          "index": 18,
+          "clip": "Walk_Loop",
+          "source_frame": 36
+        },
+        {
+          "index": 19,
+          "clip": "Walk_Loop",
+          "source_frame": 38
+        }
+      ]
+    },
+    "spell": {
+      "clips": [
+        "Spell_Simple_Enter",
+        "Spell_Simple_Idle_Loop",
+        "Spell_Simple_Shoot",
+        "Spell_Simple_Exit"
+      ],
+      "source_frames": 107,
+      "samples": [
+        {
+          "index": 0,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 0
+        },
+        {
+          "index": 1,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 2
+        },
+        {
+          "index": 2,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 4
+        },
+        {
+          "index": 3,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 6
+        },
+        {
+          "index": 4,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 8
+        },
+        {
+          "index": 5,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 10
+        },
+        {
+          "index": 6,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 12
+        },
+        {
+          "index": 7,
+          "clip": "Spell_Simple_Enter",
+          "source_frame": 14
+        },
+        {
+          "index": 8,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 0
+        },
+        {
+          "index": 9,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 2
+        },
+        {
+          "index": 10,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 4
+        },
+        {
+          "index": 11,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 6
+        },
+        {
+          "index": 12,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 8
+        },
+        {
+          "index": 13,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 10
+        },
+        {
+          "index": 14,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 12
+        },
+        {
+          "index": 15,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 14
+        },
+        {
+          "index": 16,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 16
+        },
+        {
+          "index": 17,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 18
+        },
+        {
+          "index": 18,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 20
+        },
+        {
+          "index": 19,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 22
+        },
+        {
+          "index": 20,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 24
+        },
+        {
+          "index": 21,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 26
+        },
+        {
+          "index": 22,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 28
+        },
+        {
+          "index": 23,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 30
+        },
+        {
+          "index": 24,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 32
+        },
+        {
+          "index": 25,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 34
+        },
+        {
+          "index": 26,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 36
+        },
+        {
+          "index": 27,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 38
+        },
+        {
+          "index": 28,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 40
+        },
+        {
+          "index": 29,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 42
+        },
+        {
+          "index": 30,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 44
+        },
+        {
+          "index": 31,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 46
+        },
+        {
+          "index": 32,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 48
+        },
+        {
+          "index": 33,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 50
+        },
+        {
+          "index": 34,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 52
+        },
+        {
+          "index": 35,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 54
+        },
+        {
+          "index": 36,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 56
+        },
+        {
+          "index": 37,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 58
+        },
+        {
+          "index": 38,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 60
+        },
+        {
+          "index": 39,
+          "clip": "Spell_Simple_Idle_Loop",
+          "source_frame": 62
+        },
+        {
+          "index": 40,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 1
+        },
+        {
+          "index": 41,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 3
+        },
+        {
+          "index": 42,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 5
+        },
+        {
+          "index": 43,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 7
+        },
+        {
+          "index": 44,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 9
+        },
+        {
+          "index": 45,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 11
+        },
+        {
+          "index": 46,
+          "clip": "Spell_Simple_Shoot",
+          "source_frame": 13
+        },
+        {
+          "index": 47,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 0
+        },
+        {
+          "index": 48,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 2
+        },
+        {
+          "index": 49,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 4
+        },
+        {
+          "index": 50,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 6
+        },
+        {
+          "index": 51,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 8
+        },
+        {
+          "index": 52,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 10
+        },
+        {
+          "index": 53,
+          "clip": "Spell_Simple_Exit",
+          "source_frame": 12
+        }
+      ]
+    },
+    "sword": {
+      "clips": [
+        "Sword_Attack"
+      ],
+      "source_frames": 46,
+      "samples": [
+        {
+          "index": 0,
+          "clip": "Sword_Attack",
+          "source_frame": 0
+        },
+        {
+          "index": 1,
+          "clip": "Sword_Attack",
+          "source_frame": 2
+        },
+        {
+          "index": 2,
+          "clip": "Sword_Attack",
+          "source_frame": 4
+        },
+        {
+          "index": 3,
+          "clip": "Sword_Attack",
+          "source_frame": 6
+        },
+        {
+          "index": 4,
+          "clip": "Sword_Attack",
+          "source_frame": 8
+        },
+        {
+          "index": 5,
+          "clip": "Sword_Attack",
+          "source_frame": 10
+        },
+        {
+          "index": 6,
+          "clip": "Sword_Attack",
+          "source_frame": 12
+        },
+        {
+          "index": 7,
+          "clip": "Sword_Attack",
+          "source_frame": 14
+        },
+        {
+          "index": 8,
+          "clip": "Sword_Attack",
+          "source_frame": 16
+        },
+        {
+          "index": 9,
+          "clip": "Sword_Attack",
+          "source_frame": 18
+        },
+        {
+          "index": 10,
+          "clip": "Sword_Attack",
+          "source_frame": 20
+        },
+        {
+          "index": 11,
+          "clip": "Sword_Attack",
+          "source_frame": 22
+        },
+        {
+          "index": 12,
+          "clip": "Sword_Attack",
+          "source_frame": 24
+        },
+        {
+          "index": 13,
+          "clip": "Sword_Attack",
+          "source_frame": 26
+        },
+        {
+          "index": 14,
+          "clip": "Sword_Attack",
+          "source_frame": 28
+        },
+        {
+          "index": 15,
+          "clip": "Sword_Attack",
+          "source_frame": 30
+        },
+        {
+          "index": 16,
+          "clip": "Sword_Attack",
+          "source_frame": 32
+        },
+        {
+          "index": 17,
+          "clip": "Sword_Attack",
+          "source_frame": 34
+        },
+        {
+          "index": 18,
+          "clip": "Sword_Attack",
+          "source_frame": 36
+        },
+        {
+          "index": 19,
+          "clip": "Sword_Attack",
+          "source_frame": 38
+        },
+        {
+          "index": 20,
+          "clip": "Sword_Attack",
+          "source_frame": 40
+        },
+        {
+          "index": 21,
+          "clip": "Sword_Attack",
+          "source_frame": 42
+        },
+        {
+          "index": 22,
+          "clip": "Sword_Attack",
+          "source_frame": 44
+        }
+      ]
+    }
+  }
+}

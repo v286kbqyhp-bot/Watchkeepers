@@ -1,0 +1,169 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://components/layer-04.png" id="t4"]
+
+[ext_resource type="Texture2D" path="res://components/layer-08.png" id="t8"]
+
+[ext_resource type="Texture2D" path="res://components/layer-20.png" id="t20"]
+
+[ext_resource type="Texture2D" path="res://components/layer-21.png" id="t21"]
+
+[ext_resource type="Texture2D" path="res://components/layer-22.png" id="t22"]
+
+[ext_resource type="Texture2D" path="res://components/layer-23.png" id="t23"]
+
+[ext_resource type="Texture2D" path="res://components/layer-24.png" id="t24"]
+
+[ext_resource type="Texture2D" path="res://components/layer-25.png" id="t25"]
+
+[ext_resource type="Texture2D" path="res://components/layer-32.png" id="t32"]
+
+[ext_resource type="Texture2D" path="res://components/layer-40.png" id="t40"]
+
+[node name="Panel04" type="Node2D"]
+
+texture_filter = 1
+
+metadata/panel_id = 4
+
+metadata/authoring_note = "边框 → 背景 → 人物 → 对话框 → 像素文字；只需动画此父节点"
+
+[node name="L04_第4格_独立方正边框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 4
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t4")
+
+[node name="L08_第4格_男爵会议室背景（单独生成）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 8
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t8")
+
+[node name="L20_baron_服装底色" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 20
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t20")
+
+[node name="L21_baron_惨白皮肤" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 21
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t21")
+
+[node name="L22_baron_握拳的手" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 22
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t22")
+
+[node name="L23_baron_嘴内" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 23
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t23")
+
+[node name="L24_baron_嘴内低饱和暗部" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 24
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t24")
+
+[node name="L25_baron_作者原线稿（仅像素整理）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 25
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t25")
+
+[node name="L32_台词7_独立对话框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 32
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t32")
+
+[node name="L40_台词7_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 40
+
+position = Vector2(-513, -192)
+
+texture = ExtResource("t40")

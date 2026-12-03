@@ -1,0 +1,523 @@
+{
+  "failures": 0,
+  "atlases": [
+    {
+      "id": "elf/air_idle",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 26,
+      "total_frames": 26
+    },
+    {
+      "id": "elf/air_idle",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 26,
+      "total_frames": 26
+    },
+    {
+      "id": "elf/air_walk",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 26,
+      "total_frames": 26
+    },
+    {
+      "id": "elf/air_walk",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 26,
+      "total_frames": 26
+    },
+    {
+      "id": "elf/air_sword",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 34,
+      "total_frames": 34
+    },
+    {
+      "id": "elf/air_sword",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 34,
+      "total_frames": 34
+    },
+    {
+      "id": "elf/air_bow",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        108
+      ],
+      "distinct_frames": 49,
+      "total_frames": 49
+    },
+    {
+      "id": "elf/air_bow",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        108
+      ],
+      "distinct_frames": 49,
+      "total_frames": 49
+    },
+    {
+      "id": "elf/air_staff",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 69,
+      "total_frames": 69
+    },
+    {
+      "id": "elf/air_staff",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 69,
+      "total_frames": 69
+    },
+    {
+      "id": "elf/air_hit",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 15,
+      "total_frames": 15
+    },
+    {
+      "id": "elf/air_hit",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 15,
+      "total_frames": 15
+    },
+    {
+      "id": "elf/air_hit_head",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 16,
+      "total_frames": 16
+    },
+    {
+      "id": "elf/air_hit_head",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 16,
+      "total_frames": 16
+    },
+    {
+      "id": "elf/air_defeat",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72,
+        75,
+        78,
+        81,
+        84,
+        87,
+        90,
+        93,
+        96
+      ],
+      "distinct_frames": 33,
+      "total_frames": 33
+    },
+    {
+      "id": "elf/air_defeat",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72,
+        75,
+        78,
+        81,
+        84,
+        87,
+        90,
+        93,
+        96
+      ],
+      "distinct_frames": 33,
+      "total_frames": 33
+    },
+    {
+      "id": "elf/hit_head",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 16,
+      "total_frames": 16
+    },
+    {
+      "id": "elf/hit_head",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 16,
+      "total_frames": 16
+    },
+    {
+      "id": "druid/ground_idle",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 31,
+      "total_frames": 31
+    },
+    {
+      "id": "druid/ground_idle",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 31,
+      "total_frames": 31
+    },
+    {
+      "id": "druid/ground_walk",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 121,
+      "total_frames": 121
+    },
+    {
+      "id": "druid/ground_walk",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 121,
+      "total_frames": 121
+    },
+    {
+      "id": "druid/ground_staff",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 61,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/ground_staff",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 61,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/ground_bow",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 61,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/ground_bow",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        96
+      ],
+      "distinct_frames": 61,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/ground_sword",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 60,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/ground_sword",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        108,
+        111,
+        114
+      ],
+      "distinct_frames": 60,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/air_sword",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 60,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/air_sword",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        108,
+        111,
+        114
+      ],
+      "distinct_frames": 60,
+      "total_frames": 61
+    },
+    {
+      "id": "druid/ground_hit",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 27,
+      "total_frames": 27
+    },
+    {
+      "id": "druid/ground_hit",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 27,
+      "total_frames": 27
+    },
+    {
+      "id": "druid/ground_hit_head",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 27,
+      "total_frames": 27
+    },
+    {
+      "id": "druid/ground_hit_head",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 27,
+      "total_frames": 27
+    },
+    {
+      "id": "druid/ground_defeat",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 32,
+      "total_frames": 41
+    },
+    {
+      "id": "druid/ground_defeat",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        45,
+        48,
+        51,
+        57,
+        60,
+        63
+      ],
+      "distinct_frames": 31,
+      "total_frames": 41
+    },
+    {
+      "id": "druid/air_idle",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 31,
+      "total_frames": 31
+    },
+    {
+      "id": "druid/air_idle",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 31,
+      "total_frames": 31
+    },
+    {
+      "id": "druid/air_hit_head",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [
+        42,
+        44
+      ],
+      "distinct_frames": 27,
+      "total_frames": 27
+    },
+    {
+      "id": "druid/air_hit_head",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 27,
+      "total_frames": 27
+    },
+    {
+      "id": "goblin/idle",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 18,
+      "total_frames": 18
+    },
+    {
+      "id": "goblin/idle",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 18,
+      "total_frames": 18
+    },
+    {
+      "id": "goblin/hit_head",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 10,
+      "total_frames": 13
+    },
+    {
+      "id": "goblin/hit_head",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 10,
+      "total_frames": 13
+    },
+    {
+      "id": "dragon/idle",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 41,
+      "total_frames": 41
+    },
+    {
+      "id": "dragon/idle",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 41,
+      "total_frames": 41
+    },
+    {
+      "id": "dragon/roar",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 41,
+      "total_frames": 41
+    },
+    {
+      "id": "dragon/roar",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 41,
+      "total_frames": 41
+    },
+    {
+      "id": "elf/idle",
+      "view": "front",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 26,
+      "total_frames": 26
+    },
+    {
+      "id": "elf/idle",
+      "view": "back",
+      "outline_pixels": 0,
+      "empty_frames": [],
+      "edge_frames": [],
+      "distinct_frames": 26,
+      "total_frames": 26
+    }
+  ]
+}

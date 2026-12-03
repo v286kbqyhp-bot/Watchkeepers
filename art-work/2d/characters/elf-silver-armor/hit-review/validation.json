@@ -1,0 +1,123 @@
+{
+  "base": "elf-wavy-bob-review.blend",
+  "base_sha256": "4e90cb8849762b1ec1a600873f24e3e7dad7c57eacf7d2b8794753f2cca2a548",
+  "mesh_weight_hashes": {
+    "ArmChest": "e37bab3a0bdefa93bde2a36fd37c7a406426b5d5c58dcf55a904e427963bb55e",
+    "Bag": "0a008bf455a68a4f31c4f1eb6c2be7fb9ac208c32b50d0d9c13b5bf646002d63",
+    "Belt": "f35e2c5d4b86fcf638f3a80ec55b4cecafd6999abc12d9714778bd40f1432afe",
+    "Cloth": "f603b3bc0fecfb93c4a7a4de73aa06bdf0a7437f4cde2531f61ae4dc34cce898",
+    "Chest": "0557df75bac01c9c1f15645131db1394085db6874ebcde6344189b30dff55156",
+    "Boat": "7fbc55f5a98345919fedb738c4d1314b8ab7bf43e737c3e413135fa89e3d772e",
+    "EyeHair": "242ae95eec2ba29c5e92d1cc5a02a928f5782b1e58350f8d2b87b9f1d55b06bc",
+    "Eyes": "d5deaea878e61122accc3240261960c294711170ab77686a779ca760063f88dc",
+    "Face": "081a28c8fec4cfdfe2ef3057a2d399f79fac965d7a2769592156c5b05172139f",
+    "DarkNik Wavy Bob.001": "c492a5701588b60aadb192cdb660e4557ba33d99a6393ee09cc7caf1178bed0b"
+  },
+  "mesh_weights_unchanged": true,
+  "bone_scale_error": 0.0,
+  "bone_length_error_m": 2.333760703576715e-06,
+  "ground_error_m": 0.0,
+  "loop_matrix_seam": 5.364418029785156e-07,
+  "fps": 30,
+  "playback_range": [
+    0,
+    172
+  ],
+  "segments": [
+    {
+      "label": "Idle",
+      "start": 0,
+      "end": 29
+    },
+    {
+      "label": "Blend to chest start",
+      "start": 30,
+      "end": 35
+    },
+    {
+      "label": "CHEST HIT - original 0.33s",
+      "start": 36,
+      "end": 46
+    },
+    {
+      "label": "Recover chest",
+      "start": 47,
+      "end": 58
+    },
+    {
+      "label": "Idle",
+      "start": 59,
+      "end": 103
+    },
+    {
+      "label": "Blend to head start",
+      "start": 104,
+      "end": 109
+    },
+    {
+      "label": "HEAD HIT - original 0.43s",
+      "start": 110,
+      "end": 123
+    },
+    {
+      "label": "Recover head",
+      "start": 124,
+      "end": 135
+    },
+    {
+      "label": "Idle",
+      "start": 136,
+      "end": 165
+    },
+    {
+      "label": "Loop recovery",
+      "start": 166,
+      "end": 173
+    }
+  ],
+  "mesh_deformation": {
+    "ArmChest": {
+      "max_edge_extension_m": 4.2371930223869536e-07,
+      "max_edge_ratio_p99": 1.00056820142581
+    },
+    "Bag": {
+      "max_edge_extension_m": 2.3405183122594125e-07,
+      "max_edge_ratio_p99": 1.0000515311901386
+    },
+    "Belt": {
+      "max_edge_extension_m": 2.3005347941527574e-07,
+      "max_edge_ratio_p99": 1.0000970615473388
+    },
+    "Cloth": {
+      "max_edge_extension_m": 0.09267828777845619,
+      "max_edge_ratio_p99": 3.2078831895305067
+    },
+    "Chest": {
+      "max_edge_extension_m": 2.6215553754205256e-07,
+      "max_edge_ratio_p99": 1.0002858794855343
+    },
+    "Boat": {
+      "max_edge_extension_m": 0.0030702188652502876,
+      "max_edge_ratio_p99": 1.1004469316213816
+    },
+    "EyeHair": {
+      "max_edge_extension_m": 2.369895383894094e-07,
+      "max_edge_ratio_p99": 1.0000770204369607
+    },
+    "Eyes": {
+      "max_edge_extension_m": 2.3613280368192657e-07,
+      "max_edge_ratio_p99": 1.0000793206019343
+    },
+    "Face": {
+      "max_edge_extension_m": 3.1417565068969644e-07,
+      "max_edge_ratio_p99": 1.0000772337847224
+    },
+    "DarkNik Wavy Bob.001": {
+      "max_edge_extension_m": 2.1656999377693553e-07,
+      "max_edge_ratio_p99": 1.0000140382819336
+    }
+  },
+  "status": "pending visual review",
+  "idle_priority": "low; source loop retained as standalone action",
+  "blend_sha256": "da2bdcb240fbd068ddf0ed89c1b9c63f83f5ea9f463de485a4b355acb33681e6"
+}

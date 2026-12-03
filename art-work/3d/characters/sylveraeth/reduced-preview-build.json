@@ -1,0 +1,27 @@
+{
+  "source_file": "druid-floating-attacks-review.blend",
+  "source_sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "file": "druid-reduced-preview.blend",
+  "sha256": "47a5f25ea1296ede9d07844a294482ea5839866c39532d4ca13449eb9ffd6a2c",
+  "original": {
+    "vertices": 1094871,
+    "polygons": 2005134,
+    "shape_action": "Druid - breathing and spring hair loop",
+    "body_action": "Druid common cast - reach hold release return",
+    "uv_layers": [
+      "UVMap"
+    ]
+  },
+  "reduced": {
+    "vertices": 165058,
+    "polygons": 200513,
+    "shape_keys": 8,
+    "uv_layers": [
+      "UVMap"
+    ]
+  },
+  "method": "Apply decimation once to rest mesh, interpolate point attributes containing each original shape-key displacement, restore same key names/action and armature weights. No per-frame decimation.",
+  "original_bytes": 247847335,
+  "reduced_bytes": 86582502,
+  "status": "pending visual and native performance verification"
+}

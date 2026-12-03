@@ -1,0 +1,448 @@
+[
+  {
+    "path": "art-library/sources/3d/animations/quaternius-ual1-standard/original/Unreal-Godot/UAL1_Standard.glb",
+    "bones": [
+      65
+    ],
+    "animations": [
+      {
+        "name": "A_TPose",
+        "duration_seconds": 2.5,
+        "channels": 195
+      },
+      {
+        "name": "Crouch_Fwd_Loop",
+        "duration_seconds": 2,
+        "channels": 195
+      },
+      {
+        "name": "Crouch_Idle_Loop",
+        "duration_seconds": 2.933333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Dance_Loop",
+        "duration_seconds": 1,
+        "channels": 195
+      },
+      {
+        "name": "Death01",
+        "duration_seconds": 2.4,
+        "channels": 195
+      },
+      {
+        "name": "Driving_Loop",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Fixing_Kneeling",
+        "duration_seconds": 5.2,
+        "channels": 195
+      },
+      {
+        "name": "Hit_Chest",
+        "duration_seconds": 0.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Hit_Head",
+        "duration_seconds": 0.43333333333333335,
+        "channels": 195
+      },
+      {
+        "name": "Idle_Loop",
+        "duration_seconds": 2.5,
+        "channels": 195
+      },
+      {
+        "name": "Idle_Talking_Loop",
+        "duration_seconds": 2.933333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Idle_Torch_Loop",
+        "duration_seconds": 1.2666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Interact",
+        "duration_seconds": 2,
+        "channels": 195
+      },
+      {
+        "name": "Jog_Fwd_Loop",
+        "duration_seconds": 0.9333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Jump_Land",
+        "duration_seconds": 1.2666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Jump_Loop",
+        "duration_seconds": 2.5,
+        "channels": 195
+      },
+      {
+        "name": "Jump_Start",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "PickUp_Table",
+        "duration_seconds": 0.8333333333333334,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Aim_Down",
+        "duration_seconds": 0.16666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Aim_Neutral",
+        "duration_seconds": 0.16666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Aim_Up",
+        "duration_seconds": 0.16666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Idle_Loop",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Reload",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Shoot",
+        "duration_seconds": 0.6333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Punch_Cross",
+        "duration_seconds": 1,
+        "channels": 195
+      },
+      {
+        "name": "Punch_Jab",
+        "duration_seconds": 0.8666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Push_Loop",
+        "duration_seconds": 2.6666666666666665,
+        "channels": 195
+      },
+      {
+        "name": "Roll",
+        "duration_seconds": 1.4666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Enter",
+        "duration_seconds": 1.3,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Exit",
+        "duration_seconds": 1.0333333333333334,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Idle_Loop",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Talking_Loop",
+        "duration_seconds": 2.933333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Enter",
+        "duration_seconds": 0.5333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Exit",
+        "duration_seconds": 0.43333333333333335,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Idle_Loop",
+        "duration_seconds": 2.1,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Shoot",
+        "duration_seconds": 0.5,
+        "channels": 195
+      },
+      {
+        "name": "Sprint_Loop",
+        "duration_seconds": 0.6666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Swim_Fwd_Loop",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Swim_Idle_Loop",
+        "duration_seconds": 3.3333333333333335,
+        "channels": 195
+      },
+      {
+        "name": "Sword_Attack",
+        "duration_seconds": 1.5333333333333334,
+        "channels": 195
+      },
+      {
+        "name": "Sword_Idle",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Walk_Formal_Loop",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Walk_Loop",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      }
+    ]
+  },
+  {
+    "path": "art-library/sources/3d/animations/quaternius-ual1-standard/original/Unreal-Godot/UAL1_Standard_RM.glb",
+    "bones": [
+      65
+    ],
+    "animations": [
+      {
+        "name": "A_TPose",
+        "duration_seconds": 2.5,
+        "channels": 195
+      },
+      {
+        "name": "Crouch_Fwd_Loop",
+        "duration_seconds": 2,
+        "channels": 195
+      },
+      {
+        "name": "Crouch_Idle_Loop",
+        "duration_seconds": 2.933333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Dance_Loop",
+        "duration_seconds": 1,
+        "channels": 195
+      },
+      {
+        "name": "Death01",
+        "duration_seconds": 2.4,
+        "channels": 195
+      },
+      {
+        "name": "Driving_Loop",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Fixing_Kneeling",
+        "duration_seconds": 5.2,
+        "channels": 195
+      },
+      {
+        "name": "Hit_Chest",
+        "duration_seconds": 0.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Hit_Head",
+        "duration_seconds": 0.43333333333333335,
+        "channels": 195
+      },
+      {
+        "name": "Idle_Loop",
+        "duration_seconds": 2.5,
+        "channels": 195
+      },
+      {
+        "name": "Idle_Talking_Loop",
+        "duration_seconds": 2.933333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Idle_Torch_Loop",
+        "duration_seconds": 1.2666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Interact",
+        "duration_seconds": 2,
+        "channels": 195
+      },
+      {
+        "name": "Jog_Fwd_Loop",
+        "duration_seconds": 0.9333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Jump_Land",
+        "duration_seconds": 1.2666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Jump_Loop",
+        "duration_seconds": 2.5,
+        "channels": 195
+      },
+      {
+        "name": "Jump_Start",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "PickUp_Table",
+        "duration_seconds": 0.8333333333333334,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Aim_Down",
+        "duration_seconds": 0.16666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Aim_Neutral",
+        "duration_seconds": 0.16666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Aim_Up",
+        "duration_seconds": 0.16666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Idle_Loop",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Reload",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Pistol_Shoot",
+        "duration_seconds": 0.6333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Punch_Cross",
+        "duration_seconds": 1,
+        "channels": 195
+      },
+      {
+        "name": "Punch_Jab",
+        "duration_seconds": 0.8666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Push_Loop",
+        "duration_seconds": 2.6666666666666665,
+        "channels": 195
+      },
+      {
+        "name": "Roll",
+        "duration_seconds": 1.4666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Enter",
+        "duration_seconds": 1.3,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Exit",
+        "duration_seconds": 1.0333333333333334,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Idle_Loop",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Sitting_Talking_Loop",
+        "duration_seconds": 2.933333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Enter",
+        "duration_seconds": 0.5333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Exit",
+        "duration_seconds": 0.43333333333333335,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Idle_Loop",
+        "duration_seconds": 2.1,
+        "channels": 195
+      },
+      {
+        "name": "Spell_Simple_Shoot",
+        "duration_seconds": 0.5,
+        "channels": 195
+      },
+      {
+        "name": "Sprint_Loop",
+        "duration_seconds": 0.6666666666666666,
+        "channels": 195
+      },
+      {
+        "name": "Swim_Fwd_Loop",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Swim_Idle_Loop",
+        "duration_seconds": 3.3333333333333335,
+        "channels": 195
+      },
+      {
+        "name": "Sword_Attack",
+        "duration_seconds": 1.5333333333333334,
+        "channels": 195
+      },
+      {
+        "name": "Sword_Idle",
+        "duration_seconds": 1.6666666666666667,
+        "channels": 195
+      },
+      {
+        "name": "Walk_Formal_Loop",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      },
+      {
+        "name": "Walk_Loop",
+        "duration_seconds": 1.3333333333333333,
+        "channels": 195
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "file": "elf-air-bow-review.blend",
+  "sha256": "27750e32a773cf4b9ba03ab6a3af8158309c57140ad45cd362e3b7fadf75509a",
+  "source_sha256": "f0e17666beeea8f041633e2a20dc343f3136e023a1ab2aba78b1aacdcb0cc605",
+  "frames": 145,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 4.76837158203125e-07,
+  "hand_weapon_relative_matrix_error": 3.3248215913772583e-07,
+  "bone_length_error_m": 1.1876068048422006e-06,
+  "bone_scale_error": 1.1920928955078125e-07,
+  "suspended_leg_rotation_error": 7.450580596923828e-09,
+  "status": "numeric readback; visual review separate"
+}

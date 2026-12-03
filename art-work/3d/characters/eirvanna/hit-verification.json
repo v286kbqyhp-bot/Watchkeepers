@@ -1,0 +1,31 @@
+{
+  "file": "eirvanna-hit-review.blend",
+  "sha256": "9edf778f2fdc84ddd18aa49c11c259d1e2249af5c20704a9d71b08d0a15bac91",
+  "scenes": [
+    {
+      "scene": "01 White robe - Ground hit",
+      "frames": 91,
+      "geometry_weights_uv_unchanged": true,
+      "lower_robe_change_m": 9.98377799987793e-07,
+      "head_rigid_error_m": 7.152557373046875e-07,
+      "bone_length_error_m": 1.0223807492271142e-07,
+      "bone_scale_error": 0.0,
+      "seam_m": 0.0,
+      "max_vertex_step_m": 0.11010899394750595,
+      "max_edge_extension_m": 0.10340498387813568
+    },
+    {
+      "scene": "02 White robe - Hover hit",
+      "frames": 91,
+      "geometry_weights_uv_unchanged": true,
+      "lower_robe_change_m": 9.98377799987793e-07,
+      "head_rigid_error_m": 7.152557373046875e-07,
+      "bone_length_error_m": 1.0223807492271142e-07,
+      "bone_scale_error": 0.0,
+      "seam_m": 0.0,
+      "max_vertex_step_m": 0.11010899394750595,
+      "max_edge_extension_m": 0.10340498387813568
+    }
+  ],
+  "status": "numeric checks only; visual review separate"
+}

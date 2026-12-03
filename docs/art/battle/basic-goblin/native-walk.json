@@ -1,0 +1,46 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-walk-review.blend",
+  "sha256": "3369ce200ec1c0c7ddb6d6f14a98ddfca50f054f3485d70861875c99affd07ff",
+  "action": "Goblin Walk - fitted sword carry loop",
+  "fps": 30,
+  "range": [
+    0,
+    39
+  ],
+  "source_saved": false,
+  "status": "integration review; source unchanged",
+  "samples": [
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 38,
+      "playing": true
+    },
+    {
+      "frame": 33,
+      "playing": true
+    },
+    {
+      "frame": 8,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 34,
+      "playing": true
+    },
+    {
+      "frame": 23,
+      "playing": true
+    }
+  ]
+}

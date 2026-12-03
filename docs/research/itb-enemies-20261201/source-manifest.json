@@ -1,0 +1,175 @@
+{
+  "checked_date": "2026-12-01",
+  "method": "REA 6.4.0 artifact inventory and Mach-O inspection, followed by direct static reading of inventory-verified shipped Lua. No native decompilation or gameplay observation.",
+  "skill_path": "/tmp/16days-rea-review/.agents/skills/reverse-engineer-anything/SKILL.md",
+  "skill_repository_commit": "54a6f08ecb22e1fb6751702f3195735249d07f89",
+  "cli_path": "/Users/a488/.npm/_npx/af752b90495482d7/node_modules/rea-agents/scripts/rea.mjs",
+  "node_path": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
+  "node_version": "v24.22.3",
+  "package_version": "6.4.0",
+  "target": "/Users/a488/Library/Application Support/Steam/steamapps/common/Into the Breach/Into the Breach.app",
+  "app_version": "1.2.93",
+  "rea_evidence_id": "ev_9808284cd7bbea493fe43216e48f8ac72374985e583e09cbca46ecc4d004db36",
+  "manifest": {
+    "manifest_id": "agm_1dec1584c39c31c21095860d14cf8c2b038552b51505dc3c388e9c9a38300e28",
+    "root_artifact_id": "art_d2c9ef3860200d5c07c31e65c09045deec8ffdb6b6c97c6b3a03e6621f5b0859",
+    "root_sha256": "26b4841494d907b0c2350779f2f8c8468c7edcdebb2c203f4f41fa884b609deb",
+    "root_format": "directory",
+    "graph_sha256": "32d9e6322e58353483092c8bcf5933dec6a4b5df5a2de16806942e2828f0f543",
+    "node_count": 696,
+    "occurrence_count": 703,
+    "edge_count": 696
+  },
+  "files": [
+    {
+      "path": "Contents/Info.plist",
+      "sha256": "c6d1038d9d7a46cdd538eb52ffe2bdb4bc097f02f5ed0c247033d27c9102809c",
+      "bytes": 1779,
+      "rea_artifact_id": "art_c0827df641eeaaa0b04efbc8f730e6c539728225b3a0c52d77383dae09d894c0",
+      "rea_occurrence_id": "occ_70245f870b81e7be87653b469c42ef95a22c38ae8afb3deda6117ea25a02e095",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/MacOS/Into the Breach",
+      "sha256": "51491f0dca4c547173f7244fe60a902e108acc98f5343720beba57a6d34e9561",
+      "bytes": 11169632,
+      "rea_artifact_id": "art_da0c5df9e4177e4211d89104a609f5a834ad014b11d1287dabb04b2326b84830",
+      "rea_occurrence_id": "occ_e255bf0885d8c45bbf06580363a7d9550b4ed40b99f139c870b3955575351c66",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/scripts.lua",
+      "sha256": "53632a1abe38638eae14b7a0cc9cee80590a9a90da9d110200d81eb3281b3a60",
+      "bytes": 5641,
+      "rea_artifact_id": "art_5eb3f3df939627e5ec844c4ed004a9cb726ae9470ad24746a90f7599c5c3b925",
+      "rea_occurrence_id": "occ_08eafecf05dcc7b7837a55b4be04a7de97e9c991337fed13354df88e2857f0e8",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/global.lua",
+      "sha256": "96d82d83a1620061e6fd013aa8462883e1f3764d03752757ad77fbbbd04bc9b2",
+      "bytes": 17363,
+      "rea_artifact_id": "art_ee63261d2e1b6b2d0100d0c2c6b59d5343e1568b0f1449333c536ea5fcc7d249",
+      "rea_occurrence_id": "occ_9747e52371a0b2590963cbdc3ae2a3de3f85ec965827f5228beef8655951c389",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/pawns.lua",
+      "sha256": "e999b8d98526c1e36f4746dd65b9d9e7ee3ca0b22029ed391d5b71fda49dc239",
+      "bytes": 27397,
+      "rea_artifact_id": "art_f67df2d39624420f4fbc672dc2940a707d35ce03840278b9ef527c87af4c283d",
+      "rea_occurrence_id": "occ_231f7596af9fe412a64d7ca8f8547dabe5b553a56334887c3ffdfa0aac5ff16d",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/weapons_enemy.lua",
+      "sha256": "5231dd7a2de730f04fa4116c0d99f07ecbb3b25059db3593d54d689c37bd4b7b",
+      "bytes": 22496,
+      "rea_artifact_id": "art_5e99f1d1949eed8b6ecd9632e8fb8d2aa645f2cb2f17c0ef81a07c8edfbbdfd7",
+      "rea_occurrence_id": "occ_0ebd2342e00546d1f833b76e46ac432e849dc52203dcb1d1c9d8546b4db59f7e",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/weapons_base.lua",
+      "sha256": "bdb55457746d08b46e8b62ad7cfc27f0a08bde9fab7397a4780dfe945b5f8f38",
+      "bytes": 21524,
+      "rea_artifact_id": "art_1e7aef23628c613850487a2ba433044bc1cfa736308c478ec0b2a0d832f0aca9",
+      "rea_occurrence_id": "occ_14acfe9ccada8817db074dc2277028619de1fa992134177d326a52bce9c3f97f",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/spawner.lua",
+      "sha256": "03c4004ce21e450a21d1018627380302aea80f8718edf05877834ee9c6a84a2e",
+      "bytes": 2487,
+      "rea_artifact_id": "art_2a2a6bcb1d7b5755afd7292392e2df703937c909067a411014ee8850c60e3a9e",
+      "rea_occurrence_id": "occ_71abca3534f0569c24641d4d040fa9197a7930b5d3fb014548879dff53a5945a",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/spawner_backend.lua",
+      "sha256": "59e8b2946a99d7bf1ade58b2384cbf0cd02eff26d545af2ea2e8c7060370c301",
+      "bytes": 8827,
+      "rea_artifact_id": "art_aedb4356ded79b0b80039622d331fe9be59025e3995327dba1bbad8203946607",
+      "rea_occurrence_id": "occ_0da3fa797c4c116f4893973023dfcd124429d94eb5f8cd56ca8d2122a76ff26f",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/text_tooltips.lua",
+      "sha256": "cd5f3a0e37c0094e0e73d86130a8aacd99882a8e436a46447162bff3da630d00",
+      "bytes": 15904,
+      "rea_artifact_id": "art_278831cb88383a70c4c80f9b7ea97b071ed3a1955bdf22c86b921e886a4a0195",
+      "rea_occurrence_id": "occ_257189027881d141075fab3fe46cae685c28bbd6ac931de651d855b5d70d71a0",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/localization/chinese/Pawns.csv",
+      "sha256": "a21753ac160133cd58cc5700a9f5d19d4be53ad46287f022d44bd51ee4f2bc10",
+      "bytes": 6390,
+      "rea_artifact_id": "art_4ae73ae2f0248316177e25f8d3472d44ae455f8171388b9cdc3a25d927feb5ef",
+      "rea_occurrence_id": "occ_db4a8b2262e6faaeccd71e80bdd42c3ac9e6c38704e8af1e87989a8214bbb89b",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/localization/chinese/Weapons.csv",
+      "sha256": "908195b9687615b7cc9be315734817223442fcda1887fa04367f24cbceecd396",
+      "bytes": 50098,
+      "rea_artifact_id": "art_5ed39408ac8639767613bc19d1208930448a8f052c442ddc966e54d672a79508",
+      "rea_occurrence_id": "occ_f9935f84aab6734f29504034c0a1a711c1d0a69cf3a2572a3eb60de7146bf113",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/advanced/ae_global.lua",
+      "sha256": "1786dbdc4ba7848a8e0cb681a4ebf6feb1d6aceb8d09181023cad5125ca07538",
+      "bytes": 2640,
+      "rea_artifact_id": "art_6bc6cfe5f1902473d7e9dba4c0308d6e37f1a2fef7b2d81487f5668f2e73cfd0",
+      "rea_occurrence_id": "occ_64e2c4bf45d770f3ab99f0507934fd9c5f26eb78d81a99425aa3ed166daa08f8",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/advanced/ae_pawns.lua",
+      "sha256": "e87efe90c0342f26969c14159e6b6c93766aeedcbc3319fb0f418048d129e9f4",
+      "bytes": 18501,
+      "rea_artifact_id": "art_6b975cc49b7d39f2ea754fc94083463a42d181cdec9078b6534cf6ef0b3112c4",
+      "rea_occurrence_id": "occ_22c28840f799c83b401e45861641205e519c3421a6bf45e8c967479786d4c19a",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/advanced/ae_weapons_enemy.lua",
+      "sha256": "db757b1afa790fe3f7576930abd0c7e4cf5d8b9dc7308aa15ce9a9736f224d13",
+      "bytes": 14076,
+      "rea_artifact_id": "art_adb88e54ca50b207af4579f3816cf9e490383371435158c2c3c3a66de29641b7",
+      "rea_occurrence_id": "occ_f58c895c9ecb061178d538f55bfa95b5dbda8b494225773162b1a2ea77393e66",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/advanced/ae_spawner_backend.lua",
+      "sha256": "88570b60c16583f86b00231fa65f99bdde74677171e6b7bf32a1c0685261f586",
+      "bytes": 1604,
+      "rea_artifact_id": "art_a970f16846b1770d855754388297932a40cbdb531f980d859ea539149c8df013",
+      "rea_occurrence_id": "occ_e5620c091d1f50ceee943bf24c8384df426b7289b142c360aa08f9f2773114da",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/localization/Tooltips.csv",
+      "sha256": "1831dd839ca55da5e66d9f6f6b98446914a3d8a4962c6d9b91567b41b6c76272",
+      "bytes": 163965,
+      "rea_artifact_id": "art_d4bf4e3a0315c6c89876f11552d8caf901350b58645d853fe44b20e66f474516",
+      "rea_occurrence_id": "occ_be036acf52f4bbf03e97eec38c6ff40bcc2cb78f95bfc16b15a0bbb461108326",
+      "matches_rea_inventory": true
+    },
+    {
+      "path": "Contents/Resources/scripts/localization/chinese/Tooltips.csv",
+      "sha256": "85ca321dc6db1a2e2b9773a76e9ba653b79f1b2b43b11fbb01bd99424f0e6a7a",
+      "bytes": 18284,
+      "rea_artifact_id": "art_118c94835fdc5f3f75c7c99d8fab893c53e189fe8256e02b7233af569b2c69e4",
+      "rea_occurrence_id": "occ_bdff303c5fa54458378f20d90ebe47011aced27e3c682843c38a41e6bf1e9957",
+      "matches_rea_inventory": true
+    }
+  ],
+  "limitations": [
+    "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics.",
+    "Native provider unavailable in current REA environment. Exact native move selection, tie-breaking, post-push queue retargeting and blocked-spawn lifecycle not proven.",
+    "Package script declarations are not proof of current saved-game AE settings or runtime execution."
+  ],
+  "continuation": "2026-12-01: expand attack/position/special scoring, support Psions and optional ordinary enemy roster; first three archetypes approved as initial implementation scope. Reused unchanged REA inventory; no native runtime verification."
+}

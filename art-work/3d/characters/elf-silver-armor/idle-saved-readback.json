@@ -1,0 +1,26 @@
+{
+  "sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+  "geometry_weights_match_accepted_binding": {
+    "ArmChest": true,
+    "Bag": true,
+    "Belt": true,
+    "Cloth": true,
+    "Chest": true,
+    "Boat": true,
+    "EyeHair": true,
+    "Eyes": true,
+    "Face": true,
+    "DarkNik Wavy Bob.001": true
+  },
+  "repeated_cycle_vertex_error_m": {
+    "0-75": 0.0,
+    "0-150": 0.0,
+    "74-149": 0.0,
+    "76-151": 0.0
+  },
+  "playback_range": [
+    0,
+    74
+  ],
+  "fps": 30
+}

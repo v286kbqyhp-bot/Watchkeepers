@@ -1,0 +1,312 @@
+{
+  "source": "Quaternius UAL1 Death01, CC0",
+  "source_frames": [
+    0,
+    72
+  ],
+  "fps": 30,
+  "review_frames": [
+    0,
+    90
+  ],
+  "bone_length_error_m": 2.182295374408838e-07,
+  "bone_scale_error": 0.0,
+  "ground_correction": [
+    {
+      "frame": 0,
+      "floor_correction_m": 2.5955909421782053e-08
+    },
+    {
+      "frame": 1,
+      "floor_correction_m": 0.03541813790798187
+    },
+    {
+      "frame": 2,
+      "floor_correction_m": 0.03573393449187279
+    },
+    {
+      "frame": 3,
+      "floor_correction_m": 0.05403400957584381
+    },
+    {
+      "frame": 4,
+      "floor_correction_m": 0.08441223204135895
+    },
+    {
+      "frame": 5,
+      "floor_correction_m": 0.11466299742460251
+    },
+    {
+      "frame": 6,
+      "floor_correction_m": 0.1436198651790619
+    },
+    {
+      "frame": 7,
+      "floor_correction_m": 0.17027299106121063
+    },
+    {
+      "frame": 8,
+      "floor_correction_m": 0.1936456263065338
+    },
+    {
+      "frame": 9,
+      "floor_correction_m": 0.2130151391029358
+    },
+    {
+      "frame": 10,
+      "floor_correction_m": 0.22812175750732422
+    },
+    {
+      "frame": 11,
+      "floor_correction_m": 0.23884478211402893
+    },
+    {
+      "frame": 12,
+      "floor_correction_m": 0.24534425139427185
+    },
+    {
+      "frame": 13,
+      "floor_correction_m": 0.24805238842964172
+    },
+    {
+      "frame": 14,
+      "floor_correction_m": 0.24788999557495117
+    },
+    {
+      "frame": 15,
+      "floor_correction_m": 0.24674466252326965
+    },
+    {
+      "frame": 16,
+      "floor_correction_m": 0.24688720703125
+    },
+    {
+      "frame": 17,
+      "floor_correction_m": 0.250539094209671
+    },
+    {
+      "frame": 18,
+      "floor_correction_m": 0.2597346603870392
+    },
+    {
+      "frame": 19,
+      "floor_correction_m": 0.27616211771965027
+    },
+    {
+      "frame": 20,
+      "floor_correction_m": 0.30098846554756165
+    },
+    {
+      "frame": 21,
+      "floor_correction_m": 0.3346584737300873
+    },
+    {
+      "frame": 22,
+      "floor_correction_m": 0.37678247690200806
+    },
+    {
+      "frame": 23,
+      "floor_correction_m": 0.4257669746875763
+    },
+    {
+      "frame": 24,
+      "floor_correction_m": 0.49625641107559204
+    },
+    {
+      "frame": 25,
+      "floor_correction_m": 0.5895693302154541
+    },
+    {
+      "frame": 26,
+      "floor_correction_m": 0.7190490961074829
+    },
+    {
+      "frame": 27,
+      "floor_correction_m": 0.8917760848999023
+    },
+    {
+      "frame": 28,
+      "floor_correction_m": 1.0738730430603027
+    },
+    {
+      "frame": 29,
+      "floor_correction_m": 1.0927259922027588
+    },
+    {
+      "frame": 30,
+      "floor_correction_m": 1.042787790298462
+    },
+    {
+      "frame": 31,
+      "floor_correction_m": 0.9212415814399719
+    },
+    {
+      "frame": 32,
+      "floor_correction_m": 0.7642370462417603
+    },
+    {
+      "frame": 33,
+      "floor_correction_m": 0.6282046437263489
+    },
+    {
+      "frame": 34,
+      "floor_correction_m": 0.532403290271759
+    },
+    {
+      "frame": 35,
+      "floor_correction_m": 0.4686439037322998
+    },
+    {
+      "frame": 36,
+      "floor_correction_m": 0.4480336904525757
+    },
+    {
+      "frame": 37,
+      "floor_correction_m": 0.4713320732116699
+    },
+    {
+      "frame": 38,
+      "floor_correction_m": 0.5071254372596741
+    },
+    {
+      "frame": 39,
+      "floor_correction_m": 0.5531948804855347
+    },
+    {
+      "frame": 40,
+      "floor_correction_m": 0.6022129058837891
+    },
+    {
+      "frame": 41,
+      "floor_correction_m": 0.6219176650047302
+    },
+    {
+      "frame": 42,
+      "floor_correction_m": 0.618318498134613
+    },
+    {
+      "frame": 43,
+      "floor_correction_m": 0.6137279272079468
+    },
+    {
+      "frame": 44,
+      "floor_correction_m": 0.6099814176559448
+    },
+    {
+      "frame": 45,
+      "floor_correction_m": 0.6069146394729614
+    },
+    {
+      "frame": 46,
+      "floor_correction_m": 0.6032767295837402
+    },
+    {
+      "frame": 47,
+      "floor_correction_m": 0.5992268919944763
+    },
+    {
+      "frame": 48,
+      "floor_correction_m": 0.5949163436889648
+    },
+    {
+      "frame": 49,
+      "floor_correction_m": 0.5905020833015442
+    },
+    {
+      "frame": 50,
+      "floor_correction_m": 0.5861925482749939
+    },
+    {
+      "frame": 51,
+      "floor_correction_m": 0.5821384191513062
+    },
+    {
+      "frame": 52,
+      "floor_correction_m": 0.5784777402877808
+    },
+    {
+      "frame": 53,
+      "floor_correction_m": 0.5753584504127502
+    },
+    {
+      "frame": 54,
+      "floor_correction_m": 0.5729296803474426
+    },
+    {
+      "frame": 55,
+      "floor_correction_m": 0.5713517665863037
+    },
+    {
+      "frame": 56,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 57,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 58,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 59,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 60,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 61,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 62,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 63,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 64,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 65,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 66,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 67,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 68,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 69,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 70,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 71,
+      "floor_correction_m": 0.5707909464836121
+    },
+    {
+      "frame": 72,
+      "floor_correction_m": 0.5707909464836121
+    }
+  ],
+  "missing_original_optional_maps": [],
+  "cloth_state": "bound garment, no defeat cloth bake yet",
+  "retarget_basis": "source first authored frame relative to selected model pose; no forced T-pose",
+  "status": "pending visual inspection"
+}

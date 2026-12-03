@@ -1,0 +1,309 @@
+{
+  "method": "source first-pose direction calibration retaining fitted rest roll, then full source deltas",
+  "source": "Quaternius UAL1 Death01",
+  "source_frames": [
+    0,
+    72
+  ],
+  "review_frames": [
+    0,
+    96
+  ],
+  "fps": 30,
+  "body_weight_source": "body-heat-trial.blend",
+  "ground_correction": [
+    {
+      "frame": 0,
+      "body_ground_correction_m": -0.18105237185955048
+    },
+    {
+      "frame": 1,
+      "body_ground_correction_m": -0.18138892948627472
+    },
+    {
+      "frame": 2,
+      "body_ground_correction_m": -0.18128961324691772
+    },
+    {
+      "frame": 3,
+      "body_ground_correction_m": -0.17902855575084686
+    },
+    {
+      "frame": 4,
+      "body_ground_correction_m": -0.17513161897659302
+    },
+    {
+      "frame": 5,
+      "body_ground_correction_m": -0.17147508263587952
+    },
+    {
+      "frame": 6,
+      "body_ground_correction_m": -0.16803275048732758
+    },
+    {
+      "frame": 7,
+      "body_ground_correction_m": -0.1648625135421753
+    },
+    {
+      "frame": 8,
+      "body_ground_correction_m": -0.16187873482704163
+    },
+    {
+      "frame": 9,
+      "body_ground_correction_m": -0.1591176688671112
+    },
+    {
+      "frame": 10,
+      "body_ground_correction_m": -0.15657387673854828
+    },
+    {
+      "frame": 11,
+      "body_ground_correction_m": -0.15424329042434692
+    },
+    {
+      "frame": 12,
+      "body_ground_correction_m": -0.15216891467571259
+    },
+    {
+      "frame": 13,
+      "body_ground_correction_m": -0.15024586021900177
+    },
+    {
+      "frame": 14,
+      "body_ground_correction_m": -0.14863012731075287
+    },
+    {
+      "frame": 15,
+      "body_ground_correction_m": -0.1472340077161789
+    },
+    {
+      "frame": 16,
+      "body_ground_correction_m": -0.14577412605285645
+    },
+    {
+      "frame": 17,
+      "body_ground_correction_m": -0.14397242665290833
+    },
+    {
+      "frame": 18,
+      "body_ground_correction_m": -0.14147339761257172
+    },
+    {
+      "frame": 19,
+      "body_ground_correction_m": -0.13719868659973145
+    },
+    {
+      "frame": 20,
+      "body_ground_correction_m": -0.13131283223628998
+    },
+    {
+      "frame": 21,
+      "body_ground_correction_m": -0.12344587594270706
+    },
+    {
+      "frame": 22,
+      "body_ground_correction_m": -0.1134347915649414
+    },
+    {
+      "frame": 23,
+      "body_ground_correction_m": -0.10106788575649261
+    },
+    {
+      "frame": 24,
+      "body_ground_correction_m": -0.08284404873847961
+    },
+    {
+      "frame": 25,
+      "body_ground_correction_m": -0.0590987354516983
+    },
+    {
+      "frame": 26,
+      "body_ground_correction_m": -0.03167945146560669
+    },
+    {
+      "frame": 27,
+      "body_ground_correction_m": -0.005633533000946045
+    },
+    {
+      "frame": 28,
+      "body_ground_correction_m": 0.040190696716308594
+    },
+    {
+      "frame": 29,
+      "body_ground_correction_m": 0.027233123779296875
+    },
+    {
+      "frame": 30,
+      "body_ground_correction_m": 0.013153672218322754
+    },
+    {
+      "frame": 31,
+      "body_ground_correction_m": 0.0009565353393554688
+    },
+    {
+      "frame": 32,
+      "body_ground_correction_m": -0.00816655158996582
+    },
+    {
+      "frame": 33,
+      "body_ground_correction_m": -0.011876463890075684
+    },
+    {
+      "frame": 34,
+      "body_ground_correction_m": -0.009390115737915039
+    },
+    {
+      "frame": 35,
+      "body_ground_correction_m": -0.0025783777236938477
+    },
+    {
+      "frame": 36,
+      "body_ground_correction_m": 0.0067795515060424805
+    },
+    {
+      "frame": 37,
+      "body_ground_correction_m": 0.017325997352600098
+    },
+    {
+      "frame": 38,
+      "body_ground_correction_m": 0.026966452598571777
+    },
+    {
+      "frame": 39,
+      "body_ground_correction_m": 0.033836960792541504
+    },
+    {
+      "frame": 40,
+      "body_ground_correction_m": 0.03626692295074463
+    },
+    {
+      "frame": 41,
+      "body_ground_correction_m": 0.03393757343292236
+    },
+    {
+      "frame": 42,
+      "body_ground_correction_m": 0.029375195503234863
+    },
+    {
+      "frame": 43,
+      "body_ground_correction_m": 0.025817036628723145
+    },
+    {
+      "frame": 44,
+      "body_ground_correction_m": 0.02480459213256836
+    },
+    {
+      "frame": 45,
+      "body_ground_correction_m": 0.024791955947875977
+    },
+    {
+      "frame": 46,
+      "body_ground_correction_m": 0.024400830268859863
+    },
+    {
+      "frame": 47,
+      "body_ground_correction_m": 0.02379477024078369
+    },
+    {
+      "frame": 48,
+      "body_ground_correction_m": 0.023761510848999023
+    },
+    {
+      "frame": 49,
+      "body_ground_correction_m": 0.024079978466033936
+    },
+    {
+      "frame": 50,
+      "body_ground_correction_m": 0.024332329630851746
+    },
+    {
+      "frame": 51,
+      "body_ground_correction_m": 0.024224281311035156
+    },
+    {
+      "frame": 52,
+      "body_ground_correction_m": 0.024157166481018066
+    },
+    {
+      "frame": 53,
+      "body_ground_correction_m": 0.024078726768493652
+    },
+    {
+      "frame": 54,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 55,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 56,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 57,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 58,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 59,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 60,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 61,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 62,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 63,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 64,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 65,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 66,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 67,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 68,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 69,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 70,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 71,
+      "body_ground_correction_m": 0.024044394493103027
+    },
+    {
+      "frame": 72,
+      "body_ground_correction_m": 0.024044394493103027
+    }
+  ],
+  "status": "pending multi-angle review"
+}

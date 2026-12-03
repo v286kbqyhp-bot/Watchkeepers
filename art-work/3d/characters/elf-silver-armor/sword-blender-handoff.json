@@ -1,0 +1,77 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-sword-attack-review.blend",
+  "sha256": "20604c2169151a73e9b97d4befd862b95581a102ee8e63d102358f0021aa2931",
+  "scene": "Elf - Sword attack review",
+  "fps": 30,
+  "range": [
+    0,
+    99
+  ],
+  "observed": [
+    {
+      "frame": 90,
+      "playing": true
+    },
+    {
+      "frame": 10,
+      "playing": true
+    },
+    {
+      "frame": 30,
+      "playing": true
+    },
+    {
+      "frame": 51,
+      "playing": true
+    },
+    {
+      "frame": 70,
+      "playing": true
+    },
+    {
+      "frame": 90,
+      "playing": true
+    },
+    {
+      "frame": 10,
+      "playing": true
+    },
+    {
+      "frame": 30,
+      "playing": true
+    },
+    {
+      "frame": 49,
+      "playing": true
+    },
+    {
+      "frame": 70,
+      "playing": true
+    },
+    {
+      "frame": 89,
+      "playing": true
+    },
+    {
+      "frame": 9,
+      "playing": true
+    },
+    {
+      "frame": 29,
+      "playing": true
+    },
+    {
+      "frame": 49,
+      "playing": true
+    },
+    {
+      "frame": 69,
+      "playing": true
+    },
+    {
+      "frame": 89,
+      "playing": true
+    }
+  ],
+  "author_approval": "pending"
+}

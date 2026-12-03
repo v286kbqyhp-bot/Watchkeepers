@@ -1,0 +1,97 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-staff-review.blend",
+  "sha256": "7a24298744d28864ec9747f30e8482795268f4fa6ca0bd14451ee6f52f1121d1",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Relaxed sky staff",
+      "view": "front",
+      "frames": [
+        0,
+        15,
+        31,
+        60,
+        158,
+        164,
+        174,
+        190,
+        202
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky staff",
+      "view": "back",
+      "frames": [
+        0,
+        15,
+        31,
+        60,
+        158,
+        164,
+        174,
+        190,
+        202
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky staff",
+      "view": "left",
+      "frames": [
+        0,
+        15,
+        31,
+        60,
+        158,
+        164,
+        174,
+        190,
+        202
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky staff",
+      "view": "right",
+      "frames": [
+        0,
+        15,
+        31,
+        60,
+        158,
+        164,
+        174,
+        190,
+        202
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky staff",
+      "view": "front45",
+      "frames": [
+        0,
+        15,
+        31,
+        60,
+        158,
+        164,
+        174,
+        190,
+        202
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky staff",
+      "view": "back45",
+      "frames": [
+        0,
+        15,
+        31,
+        60,
+        158,
+        164,
+        174,
+        190,
+        202
+      ]
+    }
+  ]
+}

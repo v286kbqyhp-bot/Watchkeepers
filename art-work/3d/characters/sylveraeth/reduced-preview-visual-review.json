@@ -1,0 +1,33 @@
+{
+  "file": "druid-reduced-preview.blend",
+  "sha256": "47a5f25ea1296ede9d07844a294482ea5839866c39532d4ca13449eb9ffd6a2c",
+  "source_sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "status": "internally_checked_pending_author_review",
+  "visual_checks": [
+    "six angles at six action frames",
+    "181 continuous frames",
+    "original/reduced face hand hair close-up comparisons",
+    "native Blender staff sword bow screenshots"
+  ],
+  "findings": "No obvious new silhouette, face, finger or hair-tip distortion at reviewed views. Original arm-adjacent cape skinning stretch remains; this is not cloth simulation. Reduction is lossy and is not claimed identical at arbitrary magnification.",
+  "native_playback": {
+    "01 Druid - Floating staff": {
+      "median_fps": 29.997154486577376,
+      "min_fps": 29.305961160565637,
+      "max_fps": 30.257716185156134
+    },
+    "02 Druid - Floating sword": {
+      "median_fps": 29.99335974970846,
+      "min_fps": 28.990225364083013,
+      "max_fps": 30.25677963801664
+    },
+    "03 Druid - Floating bow": {
+      "median_fps": 29.986032805643994,
+      "min_fps": 29.299864580708462,
+      "max_fps": 30.03039987525287
+    }
+  },
+  "original_preserved": true,
+  "evidence_recovery": "Initial reduced render wrapper reused source staff evidence path. Reduced frames copied to separate reduced-preview directory; all source staff evidence rerendered from unchanged source and receipt hashes verified. Wrapper corrected.",
+  "author_review": "pending"
+}

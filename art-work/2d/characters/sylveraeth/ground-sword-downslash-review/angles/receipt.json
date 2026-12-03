@@ -1,0 +1,103 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-sword-downslash-review.blend",
+  "sha256": "1bc3798516ce38b155c193e01f6050a3ed1095d6d6e5a67f9ee0306622d318f2",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Druid - Ground sword downslash",
+      "view": "front",
+      "frames": [
+        0,
+        31,
+        69,
+        82,
+        88,
+        95,
+        105,
+        125,
+        145,
+        179
+      ]
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "view": "back",
+      "frames": [
+        0,
+        31,
+        69,
+        82,
+        88,
+        95,
+        105,
+        125,
+        145,
+        179
+      ]
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "view": "left",
+      "frames": [
+        0,
+        31,
+        69,
+        82,
+        88,
+        95,
+        105,
+        125,
+        145,
+        179
+      ]
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "view": "right",
+      "frames": [
+        0,
+        31,
+        69,
+        82,
+        88,
+        95,
+        105,
+        125,
+        145,
+        179
+      ]
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "view": "front45",
+      "frames": [
+        0,
+        31,
+        69,
+        82,
+        88,
+        95,
+        105,
+        125,
+        145,
+        179
+      ]
+    },
+    {
+      "scene": "Druid - Ground sword downslash",
+      "view": "back45",
+      "frames": [
+        0,
+        31,
+        69,
+        82,
+        88,
+        95,
+        105,
+        125,
+        145,
+        179
+      ]
+    }
+  ]
+}

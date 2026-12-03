@@ -1,0 +1,400 @@
+{
+  "source_file": "elf-hit-review.blend",
+  "source_sha256": "da2bdcb240fbd068ddf0ed89c1b9c63f83f5ea9f463de485a4b355acb33681e6",
+  "sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+  "action": "Elf Idle - Quaternius breathing loop",
+  "fps": 30,
+  "playback_frames": [
+    0,
+    74
+  ],
+  "seam_reference_frame": 75,
+  "duration_seconds": 2.5,
+  "seam_correction": "last 15 frames cubic position and discrete-velocity match; original source retained",
+  "mesh_weights_and_geometry": "unchanged; existing action extracted",
+  "bone_length_error_m": 9.595779421611716e-07,
+  "bone_scale_error": 0.0,
+  "seam_vertex_error_m": {
+    "ArmChest": 0.0,
+    "Bag": 0.0,
+    "Belt": 0.0,
+    "Cloth": 0.0,
+    "Chest": 0.0,
+    "Boat": 0.0,
+    "EyeHair": 0.0,
+    "Eyes": 0.0,
+    "Face": 0.0,
+    "DarkNik Wavy Bob.001": 0.0
+  },
+  "seam_steps": {
+    "ArmChest": {
+      "last_to_first_m": 0.0019431955226461139,
+      "first_step_m": 0.001943361757875966,
+      "max_step_m": 0.002920801324337632
+    },
+    "Bag": {
+      "last_to_first_m": 0.0010533116880569453,
+      "first_step_m": 0.0010540339334544836,
+      "max_step_m": 0.0015458736079931824
+    },
+    "Belt": {
+      "last_to_first_m": 0.0020550943329010495,
+      "first_step_m": 0.0020549042395843417,
+      "max_step_m": 0.002288155735181677
+    },
+    "Cloth": {
+      "last_to_first_m": 0.0019148012661374973,
+      "first_step_m": 0.0019150523219739787,
+      "max_step_m": 0.004075480340838549
+    },
+    "Chest": {
+      "last_to_first_m": 0.0020583641659209116,
+      "first_step_m": 0.0020586849115428137,
+      "max_step_m": 0.0025462926054031295
+    },
+    "Boat": {
+      "last_to_first_m": 0.00013395936166638714,
+      "first_step_m": 0.00013375882700150996,
+      "max_step_m": 0.002935252617196328
+    },
+    "EyeHair": {
+      "last_to_first_m": 0.002675809482477822,
+      "first_step_m": 0.0026763943543496468,
+      "max_step_m": 0.002958421593982212
+    },
+    "Eyes": {
+      "last_to_first_m": 0.002595294118915512,
+      "first_step_m": 0.002595896633770461,
+      "max_step_m": 0.0028971142288213765
+    },
+    "Face": {
+      "last_to_first_m": 0.0031787813223210283,
+      "first_step_m": 0.0031793594579956367,
+      "max_step_m": 0.003258932166803793
+    },
+    "DarkNik Wavy Bob.001": {
+      "last_to_first_m": 0.0032615888689090625,
+      "first_step_m": 0.0032621251245912287,
+      "max_step_m": 0.0033238796840564053
+    }
+  },
+  "edge_extension_m": {
+    "ArmChest": 4.1912416419496827e-07,
+    "Bag": 2.3043375333570149e-07,
+    "Belt": 2.2577961620293997e-07,
+    "Cloth": 0.0926858463187391,
+    "Chest": 2.6215553754205256e-07,
+    "Boat": 0.0030702188652502876,
+    "EyeHair": 2.1891042919185144e-07,
+    "Eyes": 2.0302210358073662e-07,
+    "Face": 3.1417565068969644e-07,
+    "DarkNik Wavy Bob.001": 2.1938618079489491e-07
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 1,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 2,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 3,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 4,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 5,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 6,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 7,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 8,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 9,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 10,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 11,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 12,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 13,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 14,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 15,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 16,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 17,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 18,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 19,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 20,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 21,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 22,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 23,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 24,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 25,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 26,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 27,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 28,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 29,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 30,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 31,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 32,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 33,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 34,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 35,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 36,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 37,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 38,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 39,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 40,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 41,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 42,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 43,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 44,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 45,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 46,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 47,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 48,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 49,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 50,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 51,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 52,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 53,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 54,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 55,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 56,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 57,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 58,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 59,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 60,
+      "feet_min_z": 0.0
+    },
+    {
+      "frame": 61,
+      "feet_min_z": -4.158990122959949e-06
+    },
+    {
+      "frame": 62,
+      "feet_min_z": -1.4633566024713218e-05
+    },
+    {
+      "frame": 63,
+      "feet_min_z": -2.7398127713240683e-05
+    },
+    {
+      "frame": 64,
+      "feet_min_z": -4.02323275920935e-05
+    },
+    {
+      "frame": 65,
+      "feet_min_z": -5.007517756894231e-05
+    },
+    {
+      "frame": 66,
+      "feet_min_z": -5.459538078866899e-05
+    },
+    {
+      "frame": 67,
+      "feet_min_z": -5.796659388579428e-05
+    },
+    {
+      "frame": 68,
+      "feet_min_z": -6.46981643512845e-05
+    },
+    {
+      "frame": 69,
+      "feet_min_z": -5.533138755708933e-05
+    },
+    {
+      "frame": 70,
+      "feet_min_z": -4.180785617791116e-05
+    },
+    {
+      "frame": 71,
+      "feet_min_z": -2.740893978625536e-05
+    },
+    {
+      "frame": 72,
+      "feet_min_z": -1.429673284292221e-05
+    },
+    {
+      "frame": 73,
+      "feet_min_z": -4.038854967802763e-06
+    },
+    {
+      "frame": 74,
+      "feet_min_z": 3.3783726394176483e-07
+    },
+    {
+      "frame": 75,
+      "feet_min_z": 0.0
+    }
+  ],
+  "status": "technical checks only; pending multi-angle visual inspection"
+}

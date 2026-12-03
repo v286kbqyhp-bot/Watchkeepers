@@ -1,0 +1,16 @@
+{
+  "file": "druid-ground-motion-base.blend",
+  "sha256": "8a91dfafa2854bc49ef81a9d7f86b4a3af1eec650c96faf606fa5cf3c42e5514",
+  "source_sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+  "rest_equivalence_m": 1.1920928955078125e-07,
+  "retained_secondary_keys": [
+    "Breath - ribs and shoulder lift",
+    "Hair body - X",
+    "Hair body - Y",
+    "Hair body - Z",
+    "Hair tips - X",
+    "Hair tips - Y",
+    "Hair tips - Z"
+  ],
+  "status": "derived standing rest; not an animation approval"
+}

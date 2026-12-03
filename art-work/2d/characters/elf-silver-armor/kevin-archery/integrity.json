@@ -1,0 +1,52 @@
+{
+  "unchanged_body_geometry_and_weights": true,
+  "base": {
+    "Cloth": "606ddee66adbf7703bb949e912a66249fb1aed212aa72d0ce0a109fca0e66f73",
+    "Boat": "e9cc984224a060cff79d086c3004ba5d534a0686f33efdbb72acec501548ce7d",
+    "Chest": "a04703bc3ac0567d4d54292f95d00373f28ee1443d421621ade98e76653b28d1",
+    "Face": "f7264f4aaf3db0bb8fb1666875b547644a9b5e89ebd6c0cc6dbc28ade3e5baca"
+  },
+  "current": {
+    "Cloth": "606ddee66adbf7703bb949e912a66249fb1aed212aa72d0ce0a109fca0e66f73",
+    "Boat": "e9cc984224a060cff79d086c3004ba5d534a0686f33efdbb72acec501548ce7d",
+    "Chest": "a04703bc3ac0567d4d54292f95d00373f28ee1443d421621ade98e76653b28d1",
+    "Face": "f7264f4aaf3db0bb8fb1666875b547644a9b5e89ebd6c0cc6dbc28ade3e5baca"
+  },
+  "missing_texture_nodes": [
+    {
+      "object": "Bag",
+      "image": "Bag_Roughness.png",
+      "links": 0
+    },
+    {
+      "object": "Cloth",
+      "image": "Cloth_Opacity.png",
+      "links": 0
+    }
+  ],
+  "blend_sha256": "51155c6977d27bc4464a2dabf3eefd580f55eb6b4d7410920c95fec54d335c66",
+  "status": "native Blender material preview played and observed; awaiting user visual review",
+  "compact_note": "Removed hidden old staff and unused objects; visible character geometry/actions unchanged.",
+  "native_playback": [
+    {
+      "frame": 0,
+      "playing": true
+    },
+    {
+      "frame": 44,
+      "playing": true
+    },
+    {
+      "frame": 78,
+      "playing": true
+    },
+    {
+      "frame": 112,
+      "playing": true
+    },
+    {
+      "frame": 0,
+      "playing": true
+    }
+  ]
+}

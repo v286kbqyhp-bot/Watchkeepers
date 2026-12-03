@@ -1,0 +1,73 @@
+{
+  "file": "art-work/3d/characters/sylveraeth/druid-ground-head-backward-low-memory-review.blend",
+  "sha256": "ab26d0d4f05b609795147209852699c72e130b3de8d26638a4fda42a8a443266",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Druid - Ground Hit_Head backward",
+      "view": "front",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Head backward",
+      "view": "back",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Head backward",
+      "view": "left",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Head backward",
+      "view": "right",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Head backward",
+      "view": "front45",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Head backward",
+      "view": "back45",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    }
+  ]
+}

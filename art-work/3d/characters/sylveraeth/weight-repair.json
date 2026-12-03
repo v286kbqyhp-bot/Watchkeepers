@@ -1,0 +1,8 @@
+{
+  "method": "22 iterations of normalized topological smoothing on source-derived proxy, followed by barycentric skin transfer",
+  "proxy_vertices": 20588,
+  "source_mesh_vertices": 1094871,
+  "geometry_unchanged": true,
+  "reason": "remove hard garment/body weight boundaries exposed by defeat poses",
+  "status": "retesting large motions"
+}

@@ -1,0 +1,39 @@
+{
+  "sha256": "f0e17666beeea8f041633e2a20dc343f3136e023a1ab2aba78b1aacdcb0cc605",
+  "all_character_meshes_and_weights_unchanged": true,
+  "max_bone_length_error_m": 2.682209014892578e-06,
+  "max_bone_scale_error": 1.1920928955078125e-07,
+  "bow_grip_error_m": 3.816559456248789e-07,
+  "draw_hand_arrow_string_error_m": 4.798544105322545e-07,
+  "string_to_mesh_tip_error_m": 3.478711107352004e-07,
+  "string_length_range_m": [
+    1.2727594191242781,
+    1.272760114062046
+  ],
+  "largest_arm_frame_steps": {
+    "upperarm_l": {
+      "frame": 125,
+      "radians": 0.2354956865310669
+    },
+    "lowerarm_l": {
+      "frame": 125,
+      "radians": 0.30176255106925964
+    },
+    "upperarm_r": {
+      "frame": 106,
+      "radians": 0.4404827952384949
+    },
+    "lowerarm_r": {
+      "frame": 106,
+      "radians": 0.2747533957110804
+    }
+  },
+  "loop_seams": {
+    "body": 1.1026859283447266e-06,
+    "bow": 2.384185791015625e-07,
+    "string": 6.556510925292969e-07,
+    "arrow": 3.5762786865234375e-07
+  },
+  "frames_checked": 146,
+  "status": "numeric readback only; requires rendered visual inspection"
+}

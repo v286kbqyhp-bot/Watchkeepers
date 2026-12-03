@@ -1,0 +1,307 @@
+{
+  "sha256": "984be4936fef6bb35f60ae22b3e254321bfbad6ed355aeea9271fef4e1c24986",
+  "scenes": [
+    {
+      "scene": "02 White robe - Ground fall",
+      "min_z": 0.0059999823570251465,
+      "face_rigid_error_m": 1.5495639900109381e-06,
+      "frames": [
+        {
+          "view": "front",
+          "frame": 0
+        },
+        {
+          "view": "front",
+          "frame": 18
+        },
+        {
+          "view": "front",
+          "frame": 36
+        },
+        {
+          "view": "front",
+          "frame": 54
+        },
+        {
+          "view": "front",
+          "frame": 72
+        },
+        {
+          "view": "front",
+          "frame": 110
+        },
+        {
+          "view": "front45",
+          "frame": 0
+        },
+        {
+          "view": "front45",
+          "frame": 18
+        },
+        {
+          "view": "front45",
+          "frame": 36
+        },
+        {
+          "view": "front45",
+          "frame": 54
+        },
+        {
+          "view": "front45",
+          "frame": 72
+        },
+        {
+          "view": "front45",
+          "frame": 110
+        },
+        {
+          "view": "right",
+          "frame": 0
+        },
+        {
+          "view": "right",
+          "frame": 18
+        },
+        {
+          "view": "right",
+          "frame": 36
+        },
+        {
+          "view": "right",
+          "frame": 54
+        },
+        {
+          "view": "right",
+          "frame": 72
+        },
+        {
+          "view": "right",
+          "frame": 110
+        },
+        {
+          "view": "left",
+          "frame": 0
+        },
+        {
+          "view": "left",
+          "frame": 18
+        },
+        {
+          "view": "left",
+          "frame": 36
+        },
+        {
+          "view": "left",
+          "frame": 54
+        },
+        {
+          "view": "left",
+          "frame": 72
+        },
+        {
+          "view": "left",
+          "frame": 110
+        },
+        {
+          "view": "back",
+          "frame": 0
+        },
+        {
+          "view": "back",
+          "frame": 18
+        },
+        {
+          "view": "back",
+          "frame": 36
+        },
+        {
+          "view": "back",
+          "frame": 54
+        },
+        {
+          "view": "back",
+          "frame": 72
+        },
+        {
+          "view": "back",
+          "frame": 110
+        },
+        {
+          "view": "back45",
+          "frame": 0
+        },
+        {
+          "view": "back45",
+          "frame": 18
+        },
+        {
+          "view": "back45",
+          "frame": 36
+        },
+        {
+          "view": "back45",
+          "frame": 54
+        },
+        {
+          "view": "back45",
+          "frame": 72
+        },
+        {
+          "view": "back45",
+          "frame": 110
+        }
+      ]
+    },
+    {
+      "scene": "03 White robe - Lose hover and fall",
+      "min_z": 0.0059999823570251465,
+      "face_rigid_error_m": 2.2649769562121946e-06,
+      "frames": [
+        {
+          "view": "front",
+          "frame": 0
+        },
+        {
+          "view": "front",
+          "frame": 18
+        },
+        {
+          "view": "front",
+          "frame": 36
+        },
+        {
+          "view": "front",
+          "frame": 54
+        },
+        {
+          "view": "front",
+          "frame": 72
+        },
+        {
+          "view": "front",
+          "frame": 125
+        },
+        {
+          "view": "front45",
+          "frame": 0
+        },
+        {
+          "view": "front45",
+          "frame": 18
+        },
+        {
+          "view": "front45",
+          "frame": 36
+        },
+        {
+          "view": "front45",
+          "frame": 54
+        },
+        {
+          "view": "front45",
+          "frame": 72
+        },
+        {
+          "view": "front45",
+          "frame": 125
+        },
+        {
+          "view": "right",
+          "frame": 0
+        },
+        {
+          "view": "right",
+          "frame": 18
+        },
+        {
+          "view": "right",
+          "frame": 36
+        },
+        {
+          "view": "right",
+          "frame": 54
+        },
+        {
+          "view": "right",
+          "frame": 72
+        },
+        {
+          "view": "right",
+          "frame": 125
+        },
+        {
+          "view": "left",
+          "frame": 0
+        },
+        {
+          "view": "left",
+          "frame": 18
+        },
+        {
+          "view": "left",
+          "frame": 36
+        },
+        {
+          "view": "left",
+          "frame": 54
+        },
+        {
+          "view": "left",
+          "frame": 72
+        },
+        {
+          "view": "left",
+          "frame": 125
+        },
+        {
+          "view": "back",
+          "frame": 0
+        },
+        {
+          "view": "back",
+          "frame": 18
+        },
+        {
+          "view": "back",
+          "frame": 36
+        },
+        {
+          "view": "back",
+          "frame": 54
+        },
+        {
+          "view": "back",
+          "frame": 72
+        },
+        {
+          "view": "back",
+          "frame": 125
+        },
+        {
+          "view": "back45",
+          "frame": 0
+        },
+        {
+          "view": "back45",
+          "frame": 18
+        },
+        {
+          "view": "back45",
+          "frame": 36
+        },
+        {
+          "view": "back45",
+          "frame": 54
+        },
+        {
+          "view": "back45",
+          "frame": 72
+        },
+        {
+          "view": "back45",
+          "frame": 125
+        }
+      ]
+    }
+  ]
+}

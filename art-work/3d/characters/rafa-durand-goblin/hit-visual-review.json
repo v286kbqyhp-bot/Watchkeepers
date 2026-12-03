@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-01",
+  "status": "approved_by_author",
+  "file": "goblin-hit-review.blend",
+  "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+  "base": "goblin-sword-structure-fixed-review.blend",
+  "base_sha256": "a2af68bbaeaa30ec7e1e4edb48ca930b4cfa09c12aa1fef15678f1c85390a7e6",
+  "visual_scope": {
+    "six_views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "render_counts": {
+      "angles": 72,
+      "close": 18,
+      "continuous": 186
+    },
+    "continuous_ranges": [
+      [
+        24,
+        68
+      ],
+      [
+        99,
+        146
+      ]
+    ],
+    "continuous_views": [
+      "front45",
+      "left"
+    ],
+    "contact_sheets_viewed": [
+      "angles-sheet-1.jpg",
+      "angles-sheet-2.jpg",
+      "angles-sheet-3.jpg",
+      "close-sheet-1.jpg",
+      "continuous-sheet-1.jpg",
+      "continuous-sheet-2.jpg",
+      "continuous-sheet-3.jpg",
+      "continuous-sheet-4.jpg",
+      "continuous-sheet-5.jpg",
+      "continuous-sheet-6.jpg",
+      "continuous-sheet-7.jpg"
+    ]
+  },
+  "observations": [
+    "No new gross shoulder/chest collapse or detached arm guards seen across checked poses",
+    "Original head and jaw shape retained through reactions",
+    "Original lower-body stance and feet retained",
+    "Chest and head reactions return continuously to ready pose",
+    "Backward recoil verified against side views and positive Y head displacement; negative Y is forward"
+  ],
+  "limitations": [
+    "Original approved waist-cloth overlap visible at rear belt remains",
+    "No added cloth self-collision or physics",
+    "Native review and author approval recorded separately"
+  ],
+  "numeric_report": "hit-verification.json",
+  "native_report": "hit-native-playback.json",
+  "committed": false,
+  "published": false,
+  "direction_correction": {
+    "feedback": "我记得不是向后倒吗？",
+    "cause": "Original source first frame is already recoiled; first-frame reference cancelled backward reaction",
+    "fix": "Use recovered last frame as reference; 6-frame entry then original source recovery",
+    "metrics": {
+      "character_forward": "negative Y",
+      "ready_head_y_m": -0.14571908116340637,
+      "chest_recoil_y_m": 0.10942713916301727,
+      "head_recoil_y_m": 0.060187309980392456,
+      "reference": "source recovered last frame"
+    },
+    "rejected_record": "hit-direction-rejected-review.json"
+  },
+  "native_verified": {
+    "observations": 24,
+    "median_fps": 29.996596947178304,
+    "all_playing": true,
+    "file_sha_matches": true,
+    "screenshots_viewed": [
+      "hit-window-7.png",
+      "hit-window-19.png"
+    ]
+  },
+  "author_feedback": "可可以下一个",
+  "approved_date": "2026-12-01"
+}

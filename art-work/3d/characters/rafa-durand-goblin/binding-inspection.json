@@ -1,0 +1,38 @@
+{
+  "source": "art-library/sources/3d/characters/rafa-durand-goblin/original/source/GOBLIN rigging_REST_POSE.fbx",
+  "original_bounds": [
+    [
+      -0.36936837434768677,
+      -0.1835382580757141,
+      -0.202297642827034
+    ],
+    [
+      0.37048691511154175,
+      0.1805805265903473,
+      1.8407171964645386
+    ]
+  ],
+  "normalization_scale": 0.9055245044825512,
+  "objects": [
+    {
+      "name": "GOBLIN",
+      "type": "MESH",
+      "vertices": 63846,
+      "bones": null,
+      "materials": [
+        "body",
+        "Chest.001",
+        "LEGS clay"
+      ]
+    },
+    {
+      "name": "SWORD",
+      "type": "MESH",
+      "vertices": 1873,
+      "bones": null,
+      "materials": [
+        "body.001"
+      ]
+    }
+  ]
+}

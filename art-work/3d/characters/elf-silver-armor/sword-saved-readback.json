@@ -1,0 +1,23 @@
+{
+  "sha256": "20604c2169151a73e9b97d4befd862b95581a102ee8e63d102358f0021aa2931",
+  "geometry_and_weights_unchanged": {
+    "ArmChest": true,
+    "Bag": true,
+    "Belt": true,
+    "Cloth": true,
+    "Chest": true,
+    "Boat": true,
+    "EyeHair": true,
+    "Eyes": true,
+    "Face": true,
+    "DarkNik Wavy Bob.001": true
+  },
+  "bone_length_error_m": 8.335515509494407e-06,
+  "bone_scale_error": 0.0,
+  "boot_ground_error_m": 0.0,
+  "hand_local_grip_drift_m": 2.5137622954662545e-06,
+  "loop_vertex_seam_m": 7.171183824539185e-07,
+  "blade_centerline_body_hits": [],
+  "frames_checked": 101,
+  "limitation": "Centerline test excludes hands/arms, not proof of zero surface intersections. Combine with multi-angle visual review."
+}

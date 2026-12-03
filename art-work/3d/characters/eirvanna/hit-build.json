@@ -1,0 +1,12 @@
+{
+  "file": "eirvanna-hit-review.blend",
+  "sha256": "9edf778f2fdc84ddd18aa49c11c259d1e2249af5c20704a9d71b08d0a15bac91",
+  "base": "eirvanna-walk-body-trial.blend",
+  "base_sha256": "47d9c326e89e78b72e82ca580eeda548e38e5e4088cc6726de497bda2bbf5a1a",
+  "source_frames": 11,
+  "scenes": [
+    "01 White robe - Ground hit",
+    "02 White robe - Hover hit"
+  ],
+  "status": "pending visual review"
+}

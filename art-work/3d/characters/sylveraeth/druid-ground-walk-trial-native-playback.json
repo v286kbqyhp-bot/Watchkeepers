@@ -1,0 +1,101 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-walk-trial.blend",
+  "sha256": "b1bbf1cb50ba22b417907e5e5954ec849cec16a7637ae8d263a4e2c593b61eb7",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 25.75077488509228
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 30.000514366619644
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 119,
+      "playing": true,
+      "observed_fps": 29.99573320366418
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 27.20659578166177
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 180,
+      "playing": true,
+      "observed_fps": 27.16772007921911
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 210,
+      "playing": true,
+      "observed_fps": 29.996744441174016
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 240,
+      "playing": true,
+      "observed_fps": 28.383919475649297
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 270,
+      "playing": true,
+      "observed_fps": 28.392547791042208
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 300,
+      "playing": true,
+      "observed_fps": 29.99811953940512
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 330,
+      "playing": true,
+      "observed_fps": 30.000216885341928
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 1,
+      "playing": true,
+      "observed_fps": 30.00160708970839
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 31,
+      "playing": true,
+      "observed_fps": 30.00123254663406
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 61,
+      "playing": true,
+      "observed_fps": 30.007853238012835
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 91,
+      "playing": true,
+      "observed_fps": 30.011665014952534
+    },
+    {
+      "scene": "Druid - Ground walk",
+      "frame": 121,
+      "playing": true,
+      "observed_fps": 29.992029318442647
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Druid - Ground walk"
+  ]
+}

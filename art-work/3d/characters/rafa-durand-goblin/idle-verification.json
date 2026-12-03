@@ -1,0 +1,2309 @@
+{
+  "max_periodic_head_error_m": 3.5762786865234375e-07,
+  "head_motion_range_xyz_m": [
+    0.010441884398460388,
+    0.011554941534996033,
+    0.008493423461914062
+  ],
+  "max_vertex_step_m": 0.007896417751908302,
+  "seam_vertex_step_m": 0.005048242397606373,
+  "file": "goblin-idle-review.blend",
+  "sha256": "7ed8bb9c61478d69a8e89c3e62cfa13241913a1215941628b3abf4c350a7e4cd",
+  "source_sha256": "a2af68bbaeaa30ec7e1e4edb48ca930b4cfa09c12aa1fef15678f1c85390a7e6",
+  "geometry_weights_uv_unchanged": {
+    "GOBLIN": true,
+    "Goblin original waist cloth - sword motion": true,
+    "SWORD": true
+  },
+  "ready_pose_error_m": {
+    "GOBLIN": 3.6656856536865234e-06,
+    "Goblin original waist cloth - sword motion": 1.1920928955078125e-07,
+    "SWORD": 9.5367431640625e-07
+  },
+  "head_vertices": 8772,
+  "max_head_rigid_error_m": 7.227063179016113e-07,
+  "max_lower_body_error_m": 3.6656856536865234e-06,
+  "max_bone_scale_error": 0.0,
+  "max_bone_length_error_m": 1.1587157758841116e-06,
+  "floor_min_m": -8.940696716308594e-08,
+  "max_extra_edge_extension_m": 0.0024575814604759216,
+  "loop_seam_error_m": {
+    "GOBLIN": 3.7103891372680664e-06,
+    "Goblin original waist cloth - sword motion": 1.1920928955078125e-07,
+    "SWORD": 9.5367431640625e-07
+  },
+  "frames_checked": 151,
+  "rows": [
+    {
+      "frame": 0,
+      "head_position": [
+        -0.0879959985613823,
+        -0.14571914076805115,
+        1.3026413917541504
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0,
+      "ready_pose_error_m": {
+        "GOBLIN": 3.6656856536865234e-06,
+        "Goblin original waist cloth - sword motion": 1.1920928955078125e-07,
+        "SWORD": 9.5367431640625e-07
+      },
+      "skull_jaw_rigid_error_m": 2.384185791015625e-07,
+      "lower_body_error_m": 3.6656856536865234e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0
+    },
+    {
+      "frame": 1,
+      "head_position": [
+        -0.0892874076962471,
+        -0.14714723825454712,
+        1.301583170890808
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0003430955111980438,
+      "skull_jaw_rigid_error_m": 5.960464477539062e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004065853077918291
+    },
+    {
+      "frame": 2,
+      "head_position": [
+        -0.09050309658050537,
+        -0.14848946034908295,
+        1.3005743026733398
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0006670653820037842,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00430675083771348
+    },
+    {
+      "frame": 3,
+      "head_position": [
+        -0.09157155454158783,
+        -0.1496679037809372,
+        1.2996762990951538
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0009530745446681976,
+      "skull_jaw_rigid_error_m": 2.384185791015625e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004400224424898624
+    },
+    {
+      "frame": 4,
+      "head_position": [
+        -0.09242193400859833,
+        -0.150604709982872,
+        1.298953652381897
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0011813528835773468,
+      "skull_jaw_rigid_error_m": 4.810281097888947e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00422539422288537
+    },
+    {
+      "frame": 5,
+      "head_position": [
+        -0.09298388659954071,
+        -0.15122349560260773,
+        1.2984728813171387
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013327710330486298,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005076608154922724
+    },
+    {
+      "frame": 6,
+      "head_position": [
+        -0.09318714588880539,
+        -0.1514468640089035,
+        1.2982985973358154
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013874657452106476,
+      "skull_jaw_rigid_error_m": 1.9650906324386597e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006405955646187067
+    },
+    {
+      "frame": 7,
+      "head_position": [
+        -0.09301329404115677,
+        -0.15125522017478943,
+        1.2984472513198853
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013405382633209229,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007172204088419676
+    },
+    {
+      "frame": 8,
+      "head_position": [
+        -0.09252903610467911,
+        -0.1507226675748825,
+        1.2988626956939697
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0014118403196334839,
+      "skull_jaw_rigid_error_m": 4.246830940246582e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007690128870308399
+    },
+    {
+      "frame": 9,
+      "head_position": [
+        -0.09178987890481949,
+        -0.14990834891796112,
+        1.2994916439056396
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015309518203139305,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007895218208432198
+    },
+    {
+      "frame": 10,
+      "head_position": [
+        -0.09085073322057724,
+        -0.14887334406375885,
+        1.3002830743789673
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015909140929579735,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007785283960402012
+    },
+    {
+      "frame": 11,
+      "head_position": [
+        -0.08976783603429794,
+        -0.14767810702323914,
+        1.301185965538025
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0016119908541440964,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007355780340731144
+    },
+    {
+      "frame": 12,
+      "head_position": [
+        -0.088596872985363,
+        -0.1463840752840042,
+        1.3021509647369385
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001580643467605114,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006486108992248774
+    },
+    {
+      "frame": 13,
+      "head_position": [
+        -0.08739413321018219,
+        -0.14505307376384735,
+        1.303128719329834
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015031639486551285,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004988579079508781
+    },
+    {
+      "frame": 14,
+      "head_position": [
+        -0.08621703833341599,
+        -0.1437489241361618,
+        1.3040745258331299
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015120282769203186,
+      "skull_jaw_rigid_error_m": 2.4586915969848633e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.003935744520276785
+    },
+    {
+      "frame": 15,
+      "head_position": [
+        -0.08512328565120697,
+        -0.1425352543592453,
+        1.3049417734146118
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015758872032165527,
+      "skull_jaw_rigid_error_m": 5.997717380523682e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004110107664018869
+    },
+    {
+      "frame": 16,
+      "head_position": [
+        -0.08417051285505295,
+        -0.14147715270519257,
+        1.305688500404358
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0017184466123580933,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00407642126083374
+    },
+    {
+      "frame": 17,
+      "head_position": [
+        -0.08341749757528305,
+        -0.14063994586467743,
+        1.3062738180160522
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0018545538187026978,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005427397787570953
+    },
+    {
+      "frame": 18,
+      "head_position": [
+        -0.08292293548583984,
+        -0.14008989930152893,
+        1.306654930114746
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0019819363951683044,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006782293785363436
+    },
+    {
+      "frame": 19,
+      "head_position": [
+        -0.082745261490345,
+        -0.13989204168319702,
+        1.30679190158844
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0020987465977668762,
+      "skull_jaw_rigid_error_m": 2.868473529815674e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007488613482564688
+    },
+    {
+      "frame": 20,
+      "head_position": [
+        -0.08295300602912903,
+        -0.14012277126312256,
+        1.306632161140442
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022024139761924744,
+      "skull_jaw_rigid_error_m": 1.6391277313232422e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007498959545046091
+    },
+    {
+      "frame": 21,
+      "head_position": [
+        -0.08352681994438171,
+        -0.14076115190982819,
+        1.3061891794204712
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022908449172973633,
+      "skull_jaw_rigid_error_m": 3.618188202381134e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007201389875262976
+    },
+    {
+      "frame": 22,
+      "head_position": [
+        -0.08439227938652039,
+        -0.14172358810901642,
+        1.3055155277252197
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0023626312613487244,
+      "skull_jaw_rigid_error_m": 2.682209014892578e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00681880721822381
+    },
+    {
+      "frame": 23,
+      "head_position": [
+        -0.08547507971525192,
+        -0.14292576909065247,
+        1.3046636581420898
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024157315492630005,
+      "skull_jaw_rigid_error_m": 2.4260953068733215e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006336885504424572
+    },
+    {
+      "frame": 24,
+      "head_position": [
+        -0.08670080453157425,
+        -0.14428500831127167,
+        1.303687572479248
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024480074644088745,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005743006244301796
+    },
+    {
+      "frame": 25,
+      "head_position": [
+        -0.08799591660499573,
+        -0.14571914076805115,
+        1.3026412725448608
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024575814604759216,
+      "skull_jaw_rigid_error_m": 2.9709190130233765e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00504818232730031
+    },
+    {
+      "frame": 26,
+      "head_position": [
+        -0.0892874076962471,
+        -0.14714711904525757,
+        1.3015832901000977
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.002443261444568634,
+      "skull_jaw_rigid_error_m": 2.2351741790771484e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004065205343067646
+    },
+    {
+      "frame": 27,
+      "head_position": [
+        -0.09050293266773224,
+        -0.14848966896533966,
+        1.3005741834640503
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.002406582236289978,
+      "skull_jaw_rigid_error_m": 2.5704503059387207e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004307249560952187
+    },
+    {
+      "frame": 28,
+      "head_position": [
+        -0.09157145768404007,
+        -0.1496678739786148,
+        1.2996762990951538
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0023495927453041077,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004399638157337904
+    },
+    {
+      "frame": 29,
+      "head_position": [
+        -0.09242196381092072,
+        -0.150604709982872,
+        1.2989540100097656
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022746697068214417,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00422537699341774
+    },
+    {
+      "frame": 30,
+      "head_position": [
+        -0.09298394620418549,
+        -0.1512233465909958,
+        1.2984727621078491
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0021835044026374817,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005076935049146414
+    },
+    {
+      "frame": 31,
+      "head_position": [
+        -0.09318699687719345,
+        -0.15144678950309753,
+        1.2982984781265259
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.002078995108604431,
+      "skull_jaw_rigid_error_m": 1.4156103134155273e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006406351458281279
+    },
+    {
+      "frame": 32,
+      "head_position": [
+        -0.09301333874464035,
+        -0.1512555480003357,
+        1.2984482049942017
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0019629299640655518,
+      "skull_jaw_rigid_error_m": 3.427267074584961e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007172390352934599
+    },
+    {
+      "frame": 33,
+      "head_position": [
+        -0.09252890944480896,
+        -0.15072254836559296,
+        1.298862338066101
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0018371343612670898,
+      "skull_jaw_rigid_error_m": 5.960464477539062e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007688842713832855
+    },
+    {
+      "frame": 34,
+      "head_position": [
+        -0.09178978949785233,
+        -0.14990833401679993,
+        1.2994914054870605
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0017037317156791687,
+      "skull_jaw_rigid_error_m": 7.227063179016113e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007896417751908302
+    },
+    {
+      "frame": 35,
+      "head_position": [
+        -0.09085074812173843,
+        -0.14887337386608124,
+        1.30028235912323
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015910537913441658,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007784908637404442
+    },
+    {
+      "frame": 36,
+      "head_position": [
+        -0.08976785838603973,
+        -0.147677943110466,
+        1.301185965538025
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001611931249499321,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007354813627898693
+    },
+    {
+      "frame": 37,
+      "head_position": [
+        -0.08859686553478241,
+        -0.14638404548168182,
+        1.3021509647369385
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015806499868631363,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006486345082521439
+    },
+    {
+      "frame": 38,
+      "head_position": [
+        -0.08739421516656876,
+        -0.14505326747894287,
+        1.303128719329834
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015033185482025146,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004990237765014172
+    },
+    {
+      "frame": 39,
+      "head_position": [
+        -0.08621715009212494,
+        -0.14374904334545135,
+        1.3040739297866821
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001511869952082634,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.003935427870601416
+    },
+    {
+      "frame": 40,
+      "head_position": [
+        -0.08512308448553085,
+        -0.14253495633602142,
+        1.3049414157867432
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015492886304855347,
+      "skull_jaw_rigid_error_m": 2.4260953068733215e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004110543057322502
+    },
+    {
+      "frame": 41,
+      "head_position": [
+        -0.08417049795389175,
+        -0.14147712290287018,
+        1.305688500404358
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015171915292739868,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.0040768845938146114
+    },
+    {
+      "frame": 42,
+      "head_position": [
+        -0.08341764658689499,
+        -0.14063988626003265,
+        1.3062736988067627
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0014286022633314133,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005426368676126003
+    },
+    {
+      "frame": 43,
+      "head_position": [
+        -0.08292295783758163,
+        -0.14008958637714386,
+        1.306654930114746
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0012943819165229797,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006783351302146912
+    },
+    {
+      "frame": 44,
+      "head_position": [
+        -0.08274529129266739,
+        -0.13989192247390747,
+        1.30679190158844
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0011260658502578735,
+      "skull_jaw_rigid_error_m": 3.045424818992615e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007488328497856855
+    },
+    {
+      "frame": 45,
+      "head_position": [
+        -0.08295299857854843,
+        -0.14012284576892853,
+        1.306632161140442
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0009349808096885681,
+      "skull_jaw_rigid_error_m": 2.682209014892578e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007498516701161861
+    },
+    {
+      "frame": 46,
+      "head_position": [
+        -0.08352676779031754,
+        -0.14076144993305206,
+        1.3061894178390503
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0007318668067455292,
+      "skull_jaw_rigid_error_m": 1.6391277313232422e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007202060427516699
+    },
+    {
+      "frame": 47,
+      "head_position": [
+        -0.08439226448535919,
+        -0.1417236477136612,
+        1.3055155277252197
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0005274759605526924,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006817683111876249
+    },
+    {
+      "frame": 48,
+      "head_position": [
+        -0.08547507971525192,
+        -0.14292575418949127,
+        1.3046636581420898
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.00033126212656497955,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006337608676403761
+    },
+    {
+      "frame": 49,
+      "head_position": [
+        -0.0867009311914444,
+        -0.144285187125206,
+        1.303687334060669
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.00016179494559764862,
+      "skull_jaw_rigid_error_m": 3.157183527946472e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005742777604609728
+    },
+    {
+      "frame": 50,
+      "head_position": [
+        -0.08799601346254349,
+        -0.14571906626224518,
+        1.302641749382019
+      ],
+      "body_floor_min_m": 2.682209014892578e-07,
+      "max_extra_edge_extension_m": 7.683411240577698e-07,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 4.76837158203125e-07,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1441892829866518e-06,
+      "max_step_m": 0.005048242397606373
+    },
+    {
+      "frame": 51,
+      "head_position": [
+        -0.0892874076962471,
+        -0.14714723825454712,
+        1.301583170890808
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0003430955111980438,
+      "skull_jaw_rigid_error_m": 5.960464477539062e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004065555986016989
+    },
+    {
+      "frame": 52,
+      "head_position": [
+        -0.09050309658050537,
+        -0.14848946034908295,
+        1.3005743026733398
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0006670653820037842,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00430675083771348
+    },
+    {
+      "frame": 53,
+      "head_position": [
+        -0.09157155454158783,
+        -0.1496679037809372,
+        1.2996762990951538
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0009530745446681976,
+      "skull_jaw_rigid_error_m": 2.384185791015625e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004400224424898624
+    },
+    {
+      "frame": 54,
+      "head_position": [
+        -0.09242193400859833,
+        -0.150604709982872,
+        1.298953652381897
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0011813528835773468,
+      "skull_jaw_rigid_error_m": 4.810281097888947e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00422539422288537
+    },
+    {
+      "frame": 55,
+      "head_position": [
+        -0.09298388659954071,
+        -0.15122349560260773,
+        1.2984728813171387
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013327710330486298,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005076608154922724
+    },
+    {
+      "frame": 56,
+      "head_position": [
+        -0.09318714588880539,
+        -0.1514468640089035,
+        1.2982985973358154
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013874657452106476,
+      "skull_jaw_rigid_error_m": 1.9650906324386597e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006405955646187067
+    },
+    {
+      "frame": 57,
+      "head_position": [
+        -0.09301329404115677,
+        -0.15125522017478943,
+        1.2984472513198853
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013405382633209229,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007172204088419676
+    },
+    {
+      "frame": 58,
+      "head_position": [
+        -0.09252903610467911,
+        -0.1507226675748825,
+        1.2988626956939697
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0014118403196334839,
+      "skull_jaw_rigid_error_m": 4.246830940246582e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007690128870308399
+    },
+    {
+      "frame": 59,
+      "head_position": [
+        -0.09178987890481949,
+        -0.14990834891796112,
+        1.2994916439056396
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015309518203139305,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007895218208432198
+    },
+    {
+      "frame": 60,
+      "head_position": [
+        -0.09085073322057724,
+        -0.14887334406375885,
+        1.3002830743789673
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015909140929579735,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007785283960402012
+    },
+    {
+      "frame": 61,
+      "head_position": [
+        -0.08976783603429794,
+        -0.14767810702323914,
+        1.301185965538025
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0016119908541440964,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007355780340731144
+    },
+    {
+      "frame": 62,
+      "head_position": [
+        -0.088596872985363,
+        -0.1463840752840042,
+        1.3021509647369385
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001580643467605114,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006486108992248774
+    },
+    {
+      "frame": 63,
+      "head_position": [
+        -0.08739413321018219,
+        -0.14505307376384735,
+        1.303128719329834
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015031639486551285,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004988579079508781
+    },
+    {
+      "frame": 64,
+      "head_position": [
+        -0.08621703833341599,
+        -0.1437489241361618,
+        1.3040745258331299
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015120282769203186,
+      "skull_jaw_rigid_error_m": 2.4586915969848633e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.003935744520276785
+    },
+    {
+      "frame": 65,
+      "head_position": [
+        -0.08512328565120697,
+        -0.1425352543592453,
+        1.3049417734146118
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015758872032165527,
+      "skull_jaw_rigid_error_m": 5.997717380523682e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004110107664018869
+    },
+    {
+      "frame": 66,
+      "head_position": [
+        -0.08417051285505295,
+        -0.14147715270519257,
+        1.305688500404358
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0017184466123580933,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00407642126083374
+    },
+    {
+      "frame": 67,
+      "head_position": [
+        -0.08341749757528305,
+        -0.14063994586467743,
+        1.3062738180160522
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0018545538187026978,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005427397787570953
+    },
+    {
+      "frame": 68,
+      "head_position": [
+        -0.08292293548583984,
+        -0.14008989930152893,
+        1.306654930114746
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0019819363951683044,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006782293785363436
+    },
+    {
+      "frame": 69,
+      "head_position": [
+        -0.082745261490345,
+        -0.13989204168319702,
+        1.30679190158844
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0020987465977668762,
+      "skull_jaw_rigid_error_m": 2.868473529815674e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007488613482564688
+    },
+    {
+      "frame": 70,
+      "head_position": [
+        -0.08295300602912903,
+        -0.14012277126312256,
+        1.306632161140442
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022024139761924744,
+      "skull_jaw_rigid_error_m": 1.6391277313232422e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007498959545046091
+    },
+    {
+      "frame": 71,
+      "head_position": [
+        -0.08352681994438171,
+        -0.14076115190982819,
+        1.3061891794204712
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022908449172973633,
+      "skull_jaw_rigid_error_m": 3.618188202381134e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007201389875262976
+    },
+    {
+      "frame": 72,
+      "head_position": [
+        -0.08439227938652039,
+        -0.14172358810901642,
+        1.3055155277252197
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0023626312613487244,
+      "skull_jaw_rigid_error_m": 2.682209014892578e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00681880721822381
+    },
+    {
+      "frame": 73,
+      "head_position": [
+        -0.08547507971525192,
+        -0.14292576909065247,
+        1.3046636581420898
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024157315492630005,
+      "skull_jaw_rigid_error_m": 2.4260953068733215e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006336885504424572
+    },
+    {
+      "frame": 74,
+      "head_position": [
+        -0.08670080453157425,
+        -0.14428500831127167,
+        1.303687572479248
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024480074644088745,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005743006244301796
+    },
+    {
+      "frame": 75,
+      "head_position": [
+        -0.08799591660499573,
+        -0.14571914076805115,
+        1.3026412725448608
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024575814604759216,
+      "skull_jaw_rigid_error_m": 2.9709190130233765e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00504818232730031
+    },
+    {
+      "frame": 76,
+      "head_position": [
+        -0.0892874076962471,
+        -0.14714711904525757,
+        1.3015832901000977
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.002443261444568634,
+      "skull_jaw_rigid_error_m": 2.2351741790771484e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004065205343067646
+    },
+    {
+      "frame": 77,
+      "head_position": [
+        -0.09050293266773224,
+        -0.14848966896533966,
+        1.3005741834640503
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.002406582236289978,
+      "skull_jaw_rigid_error_m": 2.5704503059387207e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004307249560952187
+    },
+    {
+      "frame": 78,
+      "head_position": [
+        -0.09157145768404007,
+        -0.1496678739786148,
+        1.2996762990951538
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0023495927453041077,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004399638157337904
+    },
+    {
+      "frame": 79,
+      "head_position": [
+        -0.09242196381092072,
+        -0.150604709982872,
+        1.2989540100097656
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022746697068214417,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00422537699341774
+    },
+    {
+      "frame": 80,
+      "head_position": [
+        -0.09298394620418549,
+        -0.1512233465909958,
+        1.2984727621078491
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0021835044026374817,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005076935049146414
+    },
+    {
+      "frame": 81,
+      "head_position": [
+        -0.09318699687719345,
+        -0.15144678950309753,
+        1.2982984781265259
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.002078995108604431,
+      "skull_jaw_rigid_error_m": 1.4156103134155273e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006406351458281279
+    },
+    {
+      "frame": 82,
+      "head_position": [
+        -0.09301333874464035,
+        -0.1512555480003357,
+        1.2984482049942017
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0019629299640655518,
+      "skull_jaw_rigid_error_m": 3.427267074584961e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007172390352934599
+    },
+    {
+      "frame": 83,
+      "head_position": [
+        -0.09252890944480896,
+        -0.15072254836559296,
+        1.298862338066101
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0018371343612670898,
+      "skull_jaw_rigid_error_m": 5.960464477539062e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007688842713832855
+    },
+    {
+      "frame": 84,
+      "head_position": [
+        -0.09178978949785233,
+        -0.14990833401679993,
+        1.2994914054870605
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0017037317156791687,
+      "skull_jaw_rigid_error_m": 7.227063179016113e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007896417751908302
+    },
+    {
+      "frame": 85,
+      "head_position": [
+        -0.09085074812173843,
+        -0.14887337386608124,
+        1.30028235912323
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015910537913441658,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007784908637404442
+    },
+    {
+      "frame": 86,
+      "head_position": [
+        -0.08976785838603973,
+        -0.147677943110466,
+        1.301185965538025
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001611931249499321,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007354813627898693
+    },
+    {
+      "frame": 87,
+      "head_position": [
+        -0.08859686553478241,
+        -0.14638404548168182,
+        1.3021509647369385
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015806499868631363,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006486345082521439
+    },
+    {
+      "frame": 88,
+      "head_position": [
+        -0.08739421516656876,
+        -0.14505326747894287,
+        1.303128719329834
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015033185482025146,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004990237765014172
+    },
+    {
+      "frame": 89,
+      "head_position": [
+        -0.08621715009212494,
+        -0.14374904334545135,
+        1.3040739297866821
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001511869952082634,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.003935427870601416
+    },
+    {
+      "frame": 90,
+      "head_position": [
+        -0.08512308448553085,
+        -0.14253495633602142,
+        1.3049414157867432
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015492886304855347,
+      "skull_jaw_rigid_error_m": 2.4260953068733215e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004110543057322502
+    },
+    {
+      "frame": 91,
+      "head_position": [
+        -0.08417049795389175,
+        -0.14147712290287018,
+        1.305688500404358
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015171915292739868,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.0040768845938146114
+    },
+    {
+      "frame": 92,
+      "head_position": [
+        -0.08341764658689499,
+        -0.14063988626003265,
+        1.3062736988067627
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0014286022633314133,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005426368676126003
+    },
+    {
+      "frame": 93,
+      "head_position": [
+        -0.08292295783758163,
+        -0.14008958637714386,
+        1.306654930114746
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0012943819165229797,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006783351302146912
+    },
+    {
+      "frame": 94,
+      "head_position": [
+        -0.08274529129266739,
+        -0.13989192247390747,
+        1.30679190158844
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0011260658502578735,
+      "skull_jaw_rigid_error_m": 3.045424818992615e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007488328497856855
+    },
+    {
+      "frame": 95,
+      "head_position": [
+        -0.08295299857854843,
+        -0.14012284576892853,
+        1.306632161140442
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0009349808096885681,
+      "skull_jaw_rigid_error_m": 2.682209014892578e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007498516701161861
+    },
+    {
+      "frame": 96,
+      "head_position": [
+        -0.08352676779031754,
+        -0.14076144993305206,
+        1.3061894178390503
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0007318668067455292,
+      "skull_jaw_rigid_error_m": 1.6391277313232422e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007202060427516699
+    },
+    {
+      "frame": 97,
+      "head_position": [
+        -0.08439226448535919,
+        -0.1417236477136612,
+        1.3055155277252197
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0005274759605526924,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006817683111876249
+    },
+    {
+      "frame": 98,
+      "head_position": [
+        -0.08547507971525192,
+        -0.14292575418949127,
+        1.3046636581420898
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.00033126212656497955,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006337608676403761
+    },
+    {
+      "frame": 99,
+      "head_position": [
+        -0.0867009311914444,
+        -0.144285187125206,
+        1.303687334060669
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.00016179494559764862,
+      "skull_jaw_rigid_error_m": 3.157183527946472e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005742777604609728
+    },
+    {
+      "frame": 100,
+      "head_position": [
+        -0.08799601346254349,
+        -0.14571906626224518,
+        1.302641749382019
+      ],
+      "body_floor_min_m": 2.682209014892578e-07,
+      "max_extra_edge_extension_m": 7.683411240577698e-07,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 4.76837158203125e-07,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1441892829866518e-06,
+      "max_step_m": 0.005048242397606373
+    },
+    {
+      "frame": 101,
+      "head_position": [
+        -0.0892874076962471,
+        -0.14714723825454712,
+        1.301583170890808
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0003430955111980438,
+      "skull_jaw_rigid_error_m": 5.960464477539062e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004065555986016989
+    },
+    {
+      "frame": 102,
+      "head_position": [
+        -0.09050309658050537,
+        -0.14848946034908295,
+        1.3005743026733398
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0006670653820037842,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00430675083771348
+    },
+    {
+      "frame": 103,
+      "head_position": [
+        -0.09157155454158783,
+        -0.1496679037809372,
+        1.2996762990951538
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0009530745446681976,
+      "skull_jaw_rigid_error_m": 2.384185791015625e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004400224424898624
+    },
+    {
+      "frame": 104,
+      "head_position": [
+        -0.09242193400859833,
+        -0.150604709982872,
+        1.298953652381897
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0011813528835773468,
+      "skull_jaw_rigid_error_m": 4.810281097888947e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00422539422288537
+    },
+    {
+      "frame": 105,
+      "head_position": [
+        -0.09298388659954071,
+        -0.15122349560260773,
+        1.2984728813171387
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013327710330486298,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005076608154922724
+    },
+    {
+      "frame": 106,
+      "head_position": [
+        -0.09318714588880539,
+        -0.1514468640089035,
+        1.2982985973358154
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013874657452106476,
+      "skull_jaw_rigid_error_m": 1.9650906324386597e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006405955646187067
+    },
+    {
+      "frame": 107,
+      "head_position": [
+        -0.09301329404115677,
+        -0.15125522017478943,
+        1.2984472513198853
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0013405382633209229,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007172204088419676
+    },
+    {
+      "frame": 108,
+      "head_position": [
+        -0.09252903610467911,
+        -0.1507226675748825,
+        1.2988626956939697
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0014118403196334839,
+      "skull_jaw_rigid_error_m": 4.246830940246582e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007690128870308399
+    },
+    {
+      "frame": 109,
+      "head_position": [
+        -0.09178987890481949,
+        -0.14990834891796112,
+        1.2994916439056396
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015309518203139305,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007895218208432198
+    },
+    {
+      "frame": 110,
+      "head_position": [
+        -0.09085073322057724,
+        -0.14887334406375885,
+        1.3002830743789673
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015909140929579735,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007785283960402012
+    },
+    {
+      "frame": 111,
+      "head_position": [
+        -0.08976783603429794,
+        -0.14767810702323914,
+        1.301185965538025
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0016119908541440964,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007355780340731144
+    },
+    {
+      "frame": 112,
+      "head_position": [
+        -0.088596872985363,
+        -0.1463840752840042,
+        1.3021509647369385
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001580643467605114,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006486108992248774
+    },
+    {
+      "frame": 113,
+      "head_position": [
+        -0.08739413321018219,
+        -0.14505307376384735,
+        1.303128719329834
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015031639486551285,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004988579079508781
+    },
+    {
+      "frame": 114,
+      "head_position": [
+        -0.08621703833341599,
+        -0.1437489241361618,
+        1.3040745258331299
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015120282769203186,
+      "skull_jaw_rigid_error_m": 2.4586915969848633e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.003935744520276785
+    },
+    {
+      "frame": 115,
+      "head_position": [
+        -0.08512328565120697,
+        -0.1425352543592453,
+        1.3049417734146118
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015758872032165527,
+      "skull_jaw_rigid_error_m": 5.997717380523682e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004110107664018869
+    },
+    {
+      "frame": 116,
+      "head_position": [
+        -0.08417051285505295,
+        -0.14147715270519257,
+        1.305688500404358
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0017184466123580933,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00407642126083374
+    },
+    {
+      "frame": 117,
+      "head_position": [
+        -0.08341749757528305,
+        -0.14063994586467743,
+        1.3062738180160522
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0018545538187026978,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005427397787570953
+    },
+    {
+      "frame": 118,
+      "head_position": [
+        -0.08292293548583984,
+        -0.14008989930152893,
+        1.306654930114746
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0019819363951683044,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006782293785363436
+    },
+    {
+      "frame": 119,
+      "head_position": [
+        -0.082745261490345,
+        -0.13989204168319702,
+        1.30679190158844
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0020987465977668762,
+      "skull_jaw_rigid_error_m": 2.868473529815674e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007488613482564688
+    },
+    {
+      "frame": 120,
+      "head_position": [
+        -0.08295300602912903,
+        -0.14012277126312256,
+        1.306632161140442
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022024139761924744,
+      "skull_jaw_rigid_error_m": 1.6391277313232422e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007498959545046091
+    },
+    {
+      "frame": 121,
+      "head_position": [
+        -0.08352681994438171,
+        -0.14076115190982819,
+        1.3061891794204712
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022908449172973633,
+      "skull_jaw_rigid_error_m": 3.618188202381134e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007201389875262976
+    },
+    {
+      "frame": 122,
+      "head_position": [
+        -0.08439227938652039,
+        -0.14172358810901642,
+        1.3055155277252197
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0023626312613487244,
+      "skull_jaw_rigid_error_m": 2.682209014892578e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00681880721822381
+    },
+    {
+      "frame": 123,
+      "head_position": [
+        -0.08547507971525192,
+        -0.14292576909065247,
+        1.3046636581420898
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024157315492630005,
+      "skull_jaw_rigid_error_m": 2.4260953068733215e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006336885504424572
+    },
+    {
+      "frame": 124,
+      "head_position": [
+        -0.08670080453157425,
+        -0.14428500831127167,
+        1.303687572479248
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024480074644088745,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005743006244301796
+    },
+    {
+      "frame": 125,
+      "head_position": [
+        -0.08799591660499573,
+        -0.14571914076805115,
+        1.3026412725448608
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0024575814604759216,
+      "skull_jaw_rigid_error_m": 2.9709190130233765e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00504818232730031
+    },
+    {
+      "frame": 126,
+      "head_position": [
+        -0.0892874076962471,
+        -0.14714711904525757,
+        1.3015832901000977
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.002443261444568634,
+      "skull_jaw_rigid_error_m": 2.2351741790771484e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004065205343067646
+    },
+    {
+      "frame": 127,
+      "head_position": [
+        -0.09050293266773224,
+        -0.14848966896533966,
+        1.3005741834640503
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.002406582236289978,
+      "skull_jaw_rigid_error_m": 2.5704503059387207e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004307249560952187
+    },
+    {
+      "frame": 128,
+      "head_position": [
+        -0.09157145768404007,
+        -0.1496678739786148,
+        1.2996762990951538
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0023495927453041077,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004399638157337904
+    },
+    {
+      "frame": 129,
+      "head_position": [
+        -0.09242196381092072,
+        -0.150604709982872,
+        1.2989540100097656
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0022746697068214417,
+      "skull_jaw_rigid_error_m": 2.5331974029541016e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.00422537699341774
+    },
+    {
+      "frame": 130,
+      "head_position": [
+        -0.09298394620418549,
+        -0.1512233465909958,
+        1.2984727621078491
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0021835044026374817,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005076935049146414
+    },
+    {
+      "frame": 131,
+      "head_position": [
+        -0.09318699687719345,
+        -0.15144678950309753,
+        1.2982984781265259
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.002078995108604431,
+      "skull_jaw_rigid_error_m": 1.4156103134155273e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006406351458281279
+    },
+    {
+      "frame": 132,
+      "head_position": [
+        -0.09301333874464035,
+        -0.1512555480003357,
+        1.2984482049942017
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0019629299640655518,
+      "skull_jaw_rigid_error_m": 3.427267074584961e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007172390352934599
+    },
+    {
+      "frame": 133,
+      "head_position": [
+        -0.09252890944480896,
+        -0.15072254836559296,
+        1.298862338066101
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0018371343612670898,
+      "skull_jaw_rigid_error_m": 5.960464477539062e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007688842713832855
+    },
+    {
+      "frame": 134,
+      "head_position": [
+        -0.09178978949785233,
+        -0.14990833401679993,
+        1.2994914054870605
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0017037317156791687,
+      "skull_jaw_rigid_error_m": 7.227063179016113e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007896417751908302
+    },
+    {
+      "frame": 135,
+      "head_position": [
+        -0.09085074812173843,
+        -0.14887337386608124,
+        1.30028235912323
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015910537913441658,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007784908637404442
+    },
+    {
+      "frame": 136,
+      "head_position": [
+        -0.08976785838603973,
+        -0.147677943110466,
+        1.301185965538025
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001611931249499321,
+      "skull_jaw_rigid_error_m": 3.6135315895080566e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007354813627898693
+    },
+    {
+      "frame": 137,
+      "head_position": [
+        -0.08859686553478241,
+        -0.14638404548168182,
+        1.3021509647369385
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0015806499868631363,
+      "skull_jaw_rigid_error_m": 2.905726432800293e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006486345082521439
+    },
+    {
+      "frame": 138,
+      "head_position": [
+        -0.08739421516656876,
+        -0.14505326747894287,
+        1.303128719329834
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015033185482025146,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004990237765014172
+    },
+    {
+      "frame": 139,
+      "head_position": [
+        -0.08621715009212494,
+        -0.14374904334545135,
+        1.3040739297866821
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.001511869952082634,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.003935427870601416
+    },
+    {
+      "frame": 140,
+      "head_position": [
+        -0.08512308448553085,
+        -0.14253495633602142,
+        1.3049414157867432
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015492886304855347,
+      "skull_jaw_rigid_error_m": 2.4260953068733215e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.004110543057322502
+    },
+    {
+      "frame": 141,
+      "head_position": [
+        -0.08417049795389175,
+        -0.14147712290287018,
+        1.305688500404358
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0015171915292739868,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.0040768845938146114
+    },
+    {
+      "frame": 142,
+      "head_position": [
+        -0.08341764658689499,
+        -0.14063988626003265,
+        1.3062736988067627
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0014286022633314133,
+      "skull_jaw_rigid_error_m": 3.5762786865234375e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005426368676126003
+    },
+    {
+      "frame": 143,
+      "head_position": [
+        -0.08292295783758163,
+        -0.14008958637714386,
+        1.306654930114746
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0012943819165229797,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006783351302146912
+    },
+    {
+      "frame": 144,
+      "head_position": [
+        -0.08274529129266739,
+        -0.13989192247390747,
+        1.30679190158844
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0011260658502578735,
+      "skull_jaw_rigid_error_m": 3.045424818992615e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007488328497856855
+    },
+    {
+      "frame": 145,
+      "head_position": [
+        -0.08295299857854843,
+        -0.14012284576892853,
+        1.306632161140442
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.0009349808096885681,
+      "skull_jaw_rigid_error_m": 2.682209014892578e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007498516701161861
+    },
+    {
+      "frame": 146,
+      "head_position": [
+        -0.08352676779031754,
+        -0.14076144993305206,
+        1.3061894178390503
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0007318668067455292,
+      "skull_jaw_rigid_error_m": 1.6391277313232422e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.007202060427516699
+    },
+    {
+      "frame": 147,
+      "head_position": [
+        -0.08439226448535919,
+        -0.1417236477136612,
+        1.3055155277252197
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.0005274759605526924,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 3.606081008911133e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006817683111876249
+    },
+    {
+      "frame": 148,
+      "head_position": [
+        -0.08547507971525192,
+        -0.14292575418949127,
+        1.3046636581420898
+      ],
+      "body_floor_min_m": -5.960464477539063e-08,
+      "max_extra_edge_extension_m": 0.00033126212656497955,
+      "skull_jaw_rigid_error_m": 4.76837158203125e-07,
+      "lower_body_error_m": 3.427267074584961e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.006337608676403761
+    },
+    {
+      "frame": 149,
+      "head_position": [
+        -0.0867009311914444,
+        -0.144285187125206,
+        1.303687334060669
+      ],
+      "body_floor_min_m": -8.940696716308594e-08,
+      "max_extra_edge_extension_m": 0.00016179494559764862,
+      "skull_jaw_rigid_error_m": 3.157183527946472e-07,
+      "lower_body_error_m": 3.56137752532959e-06,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1587157758841116e-06,
+      "max_step_m": 0.005742777604609728
+    },
+    {
+      "frame": 150,
+      "head_position": [
+        -0.08799601346254349,
+        -0.14571906626224518,
+        1.302641749382019
+      ],
+      "body_floor_min_m": 2.682209014892578e-07,
+      "max_extra_edge_extension_m": 7.683411240577698e-07,
+      "skull_jaw_rigid_error_m": 2.421438694000244e-07,
+      "lower_body_error_m": 4.76837158203125e-07,
+      "bone_scale_error": 0.0,
+      "bone_length_error_m": 1.1441892829866518e-06,
+      "max_step_m": 0.005048242397606373
+    }
+  ],
+  "status": "technical checks; author visual review required"
+}

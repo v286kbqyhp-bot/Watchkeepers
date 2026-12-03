@@ -1,0 +1,30 @@
+{
+  "file": "dragon-hit-low-memory-review.blend",
+  "sha256": "b747aa9d79d593a7df65a0517b348d274663948c8bd352be97b9165f35bcfc90",
+  "meshes": [
+    {
+      "mesh": "Teeth Top",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Teeth Bottom",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Eye Right",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Eye Left",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Dragon",
+      "original_geometry_and_weights_identical": true
+    }
+  ],
+  "max_scale_error": 9.715557098388672e-06,
+  "held_pose_error": 0.0,
+  "minimum_held_pose_world_z": null,
+  "status": "technical checks passed; author visual review pending"
+}

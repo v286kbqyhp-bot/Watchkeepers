@@ -1,0 +1,213 @@
+{
+  "transition_step_radians": {
+    "25": {
+      "pelvis": 0.0,
+      "thigh_l": 0.005609926301985979,
+      "thigh_r": 0.015394454821944237,
+      "upperarm_l": 0.0029296877328306437,
+      "upperarm_r": 0.02083088457584381,
+      "hand_r": 0.0
+    },
+    "65": {
+      "pelvis": 0.0,
+      "thigh_l": 0.0023920799139887094,
+      "thigh_r": 0.0064408746547997,
+      "upperarm_l": 0.0,
+      "upperarm_r": 0.004143204540014267,
+      "hand_r": 0.0
+    },
+    "105": {
+      "pelvis": 0.0,
+      "thigh_l": 0.005121138412505388,
+      "thigh_r": 0.009618034586310387,
+      "upperarm_l": 0.0029296877328306437,
+      "upperarm_r": 0.024686142802238464,
+      "hand_r": 0.0
+    },
+    "129": {
+      "pelvis": 0.010101651772856712,
+      "thigh_l": 0.011637101881206036,
+      "thigh_r": 0.04237167909741402,
+      "upperarm_l": 0.024744024500250816,
+      "upperarm_r": 0.023089172318577766,
+      "hand_r": 0.013354316353797913
+    }
+  },
+  "loop_max_bone_rotation_radians": 0.0,
+  "source_actions": {
+    "Load": {
+      "frames": [
+        1.0,
+        21.83333396911621
+      ],
+      "import_fps": 25.0,
+      "resampled_30fps_frames": 25
+    },
+    "Hold": {
+      "frames": [
+        1.0,
+        34.33333206176758
+      ],
+      "import_fps": 25.0,
+      "resampled_30fps_frames": 40
+    },
+    "Release": {
+      "frames": [
+        1.0,
+        21.0
+      ],
+      "import_fps": 25.0,
+      "resampled_30fps_frames": 24
+    }
+  },
+  "timeline": [
+    {
+      "clip": "Load",
+      "start": 0,
+      "end": 25
+    },
+    {
+      "clip": "Hold",
+      "start": 25,
+      "end": 65
+    },
+    {
+      "clip": "Hold",
+      "start": 65,
+      "end": 105
+    },
+    {
+      "clip": "Release",
+      "start": 105,
+      "end": 129
+    },
+    {
+      "clip": "Recovery - adapted blend",
+      "start": 129,
+      "end": 145
+    }
+  ],
+  "frames": 146,
+  "fps": 30,
+  "bone_scale_error": 0.0,
+  "bone_length_error_m": 2.6684117961917053e-06,
+  "meshes": {
+    "ArmChest": {
+      "max_edge_extension": 3.7350683820651376e-07,
+      "max_edge_ratio_p99": 1.0005963537321807
+    },
+    "Bag": {
+      "max_edge_extension": 2.1852293163003578e-07,
+      "max_edge_ratio_p99": 1.0000521169552712
+    },
+    "Belt": {
+      "max_edge_extension": 2.181771794288606e-07,
+      "max_edge_ratio_p99": 1.0000950348672097
+    },
+    "Cloth": {
+      "max_edge_extension": 0.13049500846186984,
+      "max_edge_ratio_p99": 3.21064943158837
+    },
+    "Chest": {
+      "max_edge_extension": 2.1831329869229088e-07,
+      "max_edge_ratio_p99": 1.000285136141453
+    },
+    "Boat": {
+      "max_edge_extension": 0.004967548142537616,
+      "max_edge_ratio_p99": 1.160748922967288
+    },
+    "EyeHair": {
+      "max_edge_extension": 2.3753702134855087e-07,
+      "max_edge_ratio_p99": 1.0000713563122807
+    },
+    "Eyes": {
+      "max_edge_extension": 2.0294353419471334e-07,
+      "max_edge_ratio_p99": 1.000083654793494
+    },
+    "Face": {
+      "max_edge_extension": 3.113571251517344e-07,
+      "max_edge_ratio_p99": 1.0000682228261584
+    },
+    "DarkNik Wavy Bob.001": {
+      "max_edge_extension": 2.1282520531323845e-07,
+      "max_edge_ratio_p99": 1.0000137685721386
+    }
+  },
+  "mapping": {
+    "pelvis": "B-hips",
+    "spine_01": "B-spine",
+    "spine_03": "B-chest",
+    "neck_01": "B-neck",
+    "Head": "B-head",
+    "root": "B-root",
+    "clavicle_l": "B-shoulder.L",
+    "upperarm_l": "B-upperArm.L",
+    "lowerarm_l": "B-forearm.L",
+    "hand_l": "B-hand.L",
+    "thigh_l": "B-thigh.L",
+    "calf_l": "B-shin.L",
+    "foot_l": "B-foot.L",
+    "ball_l": "B-toe.L",
+    "index_01_l": "B-indexFinger01.L",
+    "index_02_l": "B-indexFinger02.L",
+    "index_03_l": "B-indexFinger03.L",
+    "middle_01_l": "B-middleFinger01.L",
+    "middle_02_l": "B-middleFinger02.L",
+    "middle_03_l": "B-middleFinger03.L",
+    "ring_01_l": "B-ringFinger01.L",
+    "ring_02_l": "B-ringFinger02.L",
+    "ring_03_l": "B-ringFinger03.L",
+    "pinky_01_l": "B-pinky01.L",
+    "pinky_02_l": "B-pinky02.L",
+    "pinky_03_l": "B-pinky03.L",
+    "thumb_01_l": "B-thumb01.L",
+    "thumb_02_l": "B-thumb02.L",
+    "thumb_03_l": "B-thumb03.L",
+    "clavicle_r": "B-shoulder.R",
+    "upperarm_r": "B-upperArm.R",
+    "lowerarm_r": "B-forearm.R",
+    "hand_r": "B-hand.R",
+    "thigh_r": "B-thigh.R",
+    "calf_r": "B-shin.R",
+    "foot_r": "B-foot.R",
+    "ball_r": "B-toe.R",
+    "index_01_r": "B-indexFinger01.R",
+    "index_02_r": "B-indexFinger02.R",
+    "index_03_r": "B-indexFinger03.R",
+    "middle_01_r": "B-middleFinger01.R",
+    "middle_02_r": "B-middleFinger02.R",
+    "middle_03_r": "B-middleFinger03.R",
+    "ring_01_r": "B-ringFinger01.R",
+    "ring_02_r": "B-ringFinger02.R",
+    "ring_03_r": "B-ringFinger03.R",
+    "pinky_01_r": "B-pinky01.R",
+    "pinky_02_r": "B-pinky02.R",
+    "pinky_03_r": "B-pinky03.R",
+    "thumb_01_r": "B-thumb01.R",
+    "thumb_02_r": "B-thumb02.R",
+    "thumb_03_r": "B-thumb03.R"
+  },
+  "status": "pending visual inspection; licensed source bow included for grip review",
+  "missing_image_datablocks": [
+    {
+      "name": "Bag_Roughness.png",
+      "path": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "users": 1
+    },
+    {
+      "name": "Bag_Roughness.png.001",
+      "path": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "users": 1
+    },
+    {
+      "name": "Cloth_Opacity.png",
+      "path": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "users": 1
+    },
+    {
+      "name": "Cloth_Opacity.png.001",
+      "path": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "users": 1
+    }
+  ]
+}

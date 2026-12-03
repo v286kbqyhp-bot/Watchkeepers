@@ -1,0 +1,23 @@
+{
+  "body_pose_sample_max_error": 0.0,
+  "missing_hair_images": [],
+  "sample_frames": {
+    "02 Staff attack": [
+      0,
+      31,
+      80,
+      158,
+      164,
+      184,
+      202
+    ],
+    "01 Walk - shorter landing": [
+      0,
+      10,
+      20,
+      30,
+      39
+    ]
+  },
+  "scope": "Existing body actions unchanged; visual hair clearance still reviewed from renders and Blender."
+}

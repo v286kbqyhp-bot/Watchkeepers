@@ -1,0 +1,85 @@
+{
+  "source_saved": false,
+  "clips": [
+    {
+      "id": "eirvanna/sword",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-ground-sword-downslash-lightweight-review.blend",
+      "sha256": "5b52707971d5aca003128743a136e987f026a436fcaf5fd74884c3ed34852f34",
+      "scene": "White robe - Ground sword downslash",
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "actions": [
+        "EIRVANNA - 3 second breathing",
+        "White robe sword - vertical ready forward downslash 45 degree finish"
+      ],
+      "samples": [
+        {
+          "frame": 58,
+          "playing": true
+        },
+        {
+          "frame": 90,
+          "playing": true
+        },
+        {
+          "frame": 124,
+          "playing": true
+        },
+        {
+          "frame": 154,
+          "playing": true
+        },
+        {
+          "frame": 6,
+          "playing": true
+        },
+        {
+          "frame": 36,
+          "playing": true
+        },
+        {
+          "frame": 67,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "eirvanna/air_sword",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-air-sword-downslash-lightweight-review.blend",
+      "sha256": "8e6f5c9100202ca9213f67fddb3a139823c18f3d6d4e9f551ac1a285089b50dc",
+      "scene": "White robe - Flying sword downslash",
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "actions": [
+        "EIRVANNA - 3 second breathing",
+        "EIRVANNA hover - shared idle and travel",
+        "White robe sword - vertical ready forward downslash 45 degree finish"
+      ],
+      "samples": [
+        {
+          "frame": 31,
+          "playing": true
+        },
+        {
+          "frame": 61,
+          "playing": true
+        },
+        {
+          "frame": 91,
+          "playing": true
+        },
+        {
+          "frame": 123,
+          "playing": true
+        }
+      ]
+    }
+  ],
+  "handoff": null
+}

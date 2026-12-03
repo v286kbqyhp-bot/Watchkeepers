@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-bow-review.blend",
+  "sha256": "efa5c0fcdb11d965dc16e981e2946243b8942285bb78b62e09fbdbbc9cfe643b",
+  "source": "elf-air-bow-review.blend",
+  "source_sha256": "27750e32a773cf4b9ba03ab6a3af8158309c57140ad45cd362e3b7fadf75509a",
+  "approved_hover_sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "range": [
+    0,
+    144
+  ],
+  "extra_hover_lift_m": 0,
+  "pre_lift_min_boot_m": 0.0958440825343132,
+  "fall_original_from_frame": null,
+  "status": "pending numeric and visual checks"
+}

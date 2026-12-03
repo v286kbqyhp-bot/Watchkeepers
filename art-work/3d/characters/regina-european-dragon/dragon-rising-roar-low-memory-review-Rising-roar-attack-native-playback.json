@@ -1,0 +1,59 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/regina-european-dragon/dragon-rising-roar-low-memory-review.blend",
+  "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 48,
+      "playing": true,
+      "observed_fps": 23.781574832813103
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 72,
+      "playing": true,
+      "observed_fps": 23.999568821242825
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 16,
+      "playing": true,
+      "observed_fps": 23.98441054295955
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 41,
+      "playing": true,
+      "observed_fps": 23.205010351607953
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 65,
+      "playing": true,
+      "observed_fps": 23.181662501948338
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 9,
+      "playing": true,
+      "observed_fps": 23.99990562714998
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 33,
+      "playing": true,
+      "observed_fps": 23.510725983225292
+    },
+    {
+      "scene": "02 Dragon - Rising roar attack",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 23.535814489325602
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "02 Dragon - Rising roar attack"
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "receipt": "art-work/2d/characters/eirvanna/hit-review/angles/receipt.json",
+    "current": true,
+    "images": 108
+  },
+  {
+    "receipt": "art-work/2d/characters/eirvanna/hit-review/continuous/receipt.json",
+    "current": true,
+    "images": 552
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-staff-review/angles/receipt.json",
+    "current": true,
+    "images": 54
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-staff-review/continuous/receipt.json",
+    "current": true,
+    "images": 1218
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-sword-review/angles/receipt.json",
+    "current": true,
+    "images": 54
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-sword-review/continuous/receipt.json",
+    "current": true,
+    "images": 600
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/hover-idle-move-review/angles/receipt.json",
+    "current": true,
+    "images": 108
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/hover-idle-move-review/continuous/receipt.json",
+    "current": true,
+    "images": 906
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-fall-review/angles/receipt.json",
+    "current": true,
+    "images": 54
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-fall-review/continuous/receipt.json",
+    "current": true,
+    "images": 582
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-hit-review/angles/receipt.json",
+    "current": true,
+    "images": 54
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-hit-review/continuous/receipt.json",
+    "current": true,
+    "images": 1038
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-bow-review/angles/receipt.json",
+    "current": true,
+    "images": 48
+  },
+  {
+    "receipt": "art-work/2d/characters/elf-silver-armor/air-bow-review/continuous/receipt.json",
+    "current": true,
+    "images": 870
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-fall-review/angles/receipt.json",
+    "current": true,
+    "images": 54
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-fall-review/continuous/receipt.json",
+    "current": true,
+    "images": 492
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-walk-trial/angles/receipt.json",
+    "current": true,
+    "images": 54
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-walk-trial/continuous/receipt.json",
+    "current": true,
+    "images": 240
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-hits-review/angles/receipt.json",
+    "current": true,
+    "images": 108
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-hits-review/continuous/receipt.json",
+    "current": true,
+    "images": 732
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-attacks-review/angles/receipt.json",
+    "current": true,
+    "images": 162
+  },
+  {
+    "receipt": "art-work/2d/characters/sylveraeth/ground-attacks-review/continuous/receipt.json",
+    "current": true,
+    "images": 2268
+  }
+]

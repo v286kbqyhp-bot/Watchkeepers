@@ -1,0 +1,17 @@
+{
+  "combat_resolution": {
+    "passed": true
+  },
+  "inline_playtest": {
+    "passed": true
+  },
+  "eirvanna_integration": {
+    "passed": true
+  },
+  "staff_push_regression": {
+    "passed": true
+  },
+  "character_action_coverage": {
+    "passed": true
+  }
+}

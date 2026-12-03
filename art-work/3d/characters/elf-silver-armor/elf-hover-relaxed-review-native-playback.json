@@ -1,0 +1,108 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-hover-relaxed-review.blend",
+  "sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 61,
+      "playing": true,
+      "observed_fps": 4.166998965539481
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 17,
+      "playing": true,
+      "observed_fps": 11.91018263282717
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 47,
+      "playing": true,
+      "observed_fps": 10.57334469959311
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 4,
+      "playing": true,
+      "observed_fps": 8.002540806675412
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 36,
+      "playing": true,
+      "observed_fps": 8.807668837206052
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 67,
+      "playing": true,
+      "observed_fps": 10.540865311607408
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 19,
+      "playing": true,
+      "observed_fps": 9.508489795462955
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 51,
+      "playing": true,
+      "observed_fps": 10.276920704957481
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 9.196140263611895
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 10.001478968611908
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 13,
+      "playing": true,
+      "observed_fps": 10.680824330471191
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 44,
+      "playing": true,
+      "observed_fps": 9.768226939049736
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 74,
+      "playing": true,
+      "observed_fps": 10.134459447566151
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 11.065835486589668
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 7.29590799383747
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 13,
+      "playing": true,
+      "observed_fps": 8.13031265113397
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "01 Elf - Relaxed hover idle",
+    "02 Elf - Relaxed flight move"
+  ]
+}

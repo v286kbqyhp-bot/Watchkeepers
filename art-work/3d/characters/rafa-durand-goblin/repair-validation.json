@@ -1,0 +1,670 @@
+{
+  "sha256": "94f7cd5fd7c7faf0af016de13548c3c545e76f826d4f9c7589be97c7afbe8974",
+  "geometry_rest_max_difference_m": 0.0,
+  "unweighted_vertices": 0,
+  "bone_length_error_m": 1.2551381788350469e-06,
+  "bone_scale_error": 0,
+  "hold_72_to_96_error_m": 0.0,
+  "largest_joint_steps": [
+    {
+      "frame": 29,
+      "bone": "calf_r",
+      "angle_degrees": 29.06572657901669
+    },
+    {
+      "frame": 30,
+      "bone": "upperarm_l",
+      "angle_degrees": 26.382602876793072
+    },
+    {
+      "frame": 36,
+      "bone": "Head",
+      "angle_degrees": 25.884704284413946
+    },
+    {
+      "frame": 29,
+      "bone": "thigh_r",
+      "angle_degrees": 24.601945239414068
+    },
+    {
+      "frame": 31,
+      "bone": "upperarm_l",
+      "angle_degrees": 23.742548639928263
+    },
+    {
+      "frame": 29,
+      "bone": "upperarm_l",
+      "angle_degrees": 22.128718373026818
+    },
+    {
+      "frame": 2,
+      "bone": "Head",
+      "angle_degrees": 20.380601464401046
+    },
+    {
+      "frame": 35,
+      "bone": "Head",
+      "angle_degrees": 19.80420863053284
+    },
+    {
+      "frame": 32,
+      "bone": "upperarm_l",
+      "angle_degrees": 18.796036850545818
+    },
+    {
+      "frame": 27,
+      "bone": "calf_l",
+      "angle_degrees": 18.683605106618238
+    },
+    {
+      "frame": 36,
+      "bone": "upperarm_r",
+      "angle_degrees": 18.127074462856427
+    },
+    {
+      "frame": 35,
+      "bone": "upperarm_r",
+      "angle_degrees": 17.461549367866848
+    },
+    {
+      "frame": 26,
+      "bone": "calf_l",
+      "angle_degrees": 17.447774583858227
+    },
+    {
+      "frame": 34,
+      "bone": "upperarm_r",
+      "angle_degrees": 17.129945391210022
+    },
+    {
+      "frame": 30,
+      "bone": "upperarm_r",
+      "angle_degrees": 16.660212791420737
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "skin_min_z": -6.556510925292969e-07,
+      "all_body_parts_min_z": -6.556510925292969e-07,
+      "finite": true
+    },
+    {
+      "frame": 1,
+      "skin_min_z": -3.427267074584961e-07,
+      "all_body_parts_min_z": -3.427267074584961e-07,
+      "finite": true
+    },
+    {
+      "frame": 2,
+      "skin_min_z": 6.109476089477539e-07,
+      "all_body_parts_min_z": 6.109476089477539e-07,
+      "finite": true
+    },
+    {
+      "frame": 3,
+      "skin_min_z": 6.854534149169922e-07,
+      "all_body_parts_min_z": 6.854534149169922e-07,
+      "finite": true
+    },
+    {
+      "frame": 4,
+      "skin_min_z": 9.834766387939453e-07,
+      "all_body_parts_min_z": 9.834766387939453e-07,
+      "finite": true
+    },
+    {
+      "frame": 5,
+      "skin_min_z": 9.834766387939453e-07,
+      "all_body_parts_min_z": 9.834766387939453e-07,
+      "finite": true
+    },
+    {
+      "frame": 6,
+      "skin_min_z": 9.5367431640625e-07,
+      "all_body_parts_min_z": 9.5367431640625e-07,
+      "finite": true
+    },
+    {
+      "frame": 7,
+      "skin_min_z": 9.387731552124023e-07,
+      "all_body_parts_min_z": 9.387731552124023e-07,
+      "finite": true
+    },
+    {
+      "frame": 8,
+      "skin_min_z": 1.0579824447631836e-06,
+      "all_body_parts_min_z": 1.0579824447631836e-06,
+      "finite": true
+    },
+    {
+      "frame": 9,
+      "skin_min_z": 8.195638656616211e-07,
+      "all_body_parts_min_z": 8.195638656616211e-07,
+      "finite": true
+    },
+    {
+      "frame": 10,
+      "skin_min_z": 5.811452865600586e-07,
+      "all_body_parts_min_z": 5.811452865600586e-07,
+      "finite": true
+    },
+    {
+      "frame": 11,
+      "skin_min_z": 7.450580596923828e-07,
+      "all_body_parts_min_z": 7.450580596923828e-07,
+      "finite": true
+    },
+    {
+      "frame": 12,
+      "skin_min_z": 8.493661880493164e-07,
+      "all_body_parts_min_z": 8.493661880493164e-07,
+      "finite": true
+    },
+    {
+      "frame": 13,
+      "skin_min_z": 9.834766387939453e-07,
+      "all_body_parts_min_z": 9.834766387939453e-07,
+      "finite": true
+    },
+    {
+      "frame": 14,
+      "skin_min_z": 5.364418029785156e-07,
+      "all_body_parts_min_z": 5.364418029785156e-07,
+      "finite": true
+    },
+    {
+      "frame": 15,
+      "skin_min_z": 4.470348358154297e-07,
+      "all_body_parts_min_z": 4.470348358154297e-07,
+      "finite": true
+    },
+    {
+      "frame": 16,
+      "skin_min_z": 7.301568984985352e-07,
+      "all_body_parts_min_z": 7.301568984985352e-07,
+      "finite": true
+    },
+    {
+      "frame": 17,
+      "skin_min_z": 8.195638656616211e-07,
+      "all_body_parts_min_z": 8.195638656616211e-07,
+      "finite": true
+    },
+    {
+      "frame": 18,
+      "skin_min_z": 3.8743019104003906e-07,
+      "all_body_parts_min_z": 3.8743019104003906e-07,
+      "finite": true
+    },
+    {
+      "frame": 19,
+      "skin_min_z": 2.8312206268310547e-07,
+      "all_body_parts_min_z": 2.8312206268310547e-07,
+      "finite": true
+    },
+    {
+      "frame": 20,
+      "skin_min_z": 2.8312206268310547e-07,
+      "all_body_parts_min_z": 2.8312206268310547e-07,
+      "finite": true
+    },
+    {
+      "frame": 21,
+      "skin_min_z": 4.842877388000488e-07,
+      "all_body_parts_min_z": 4.842877388000488e-07,
+      "finite": true
+    },
+    {
+      "frame": 22,
+      "skin_min_z": 3.501772880554199e-07,
+      "all_body_parts_min_z": 3.501772880554199e-07,
+      "finite": true
+    },
+    {
+      "frame": 23,
+      "skin_min_z": 9.015202522277832e-07,
+      "all_body_parts_min_z": 9.015202522277832e-07,
+      "finite": true
+    },
+    {
+      "frame": 24,
+      "skin_min_z": 3.725290298461914e-07,
+      "all_body_parts_min_z": 3.725290298461914e-07,
+      "finite": true
+    },
+    {
+      "frame": 25,
+      "skin_min_z": 3.0547380447387695e-07,
+      "all_body_parts_min_z": 3.0547380447387695e-07,
+      "finite": true
+    },
+    {
+      "frame": 26,
+      "skin_min_z": 1.341104507446289e-07,
+      "all_body_parts_min_z": -0.022128701210021973,
+      "finite": true
+    },
+    {
+      "frame": 27,
+      "skin_min_z": -0.0034965379163622856,
+      "all_body_parts_min_z": -0.08812487870454788,
+      "finite": true
+    },
+    {
+      "frame": 28,
+      "skin_min_z": -1.043081283569336e-07,
+      "all_body_parts_min_z": -0.15636824071407318,
+      "finite": true
+    },
+    {
+      "frame": 29,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.13983601331710815,
+      "finite": true
+    },
+    {
+      "frame": 30,
+      "skin_min_z": 4.936009645462036e-08,
+      "all_body_parts_min_z": -0.11257750540971756,
+      "finite": true
+    },
+    {
+      "frame": 31,
+      "skin_min_z": 6.949994713068008e-08,
+      "all_body_parts_min_z": -0.08184193819761276,
+      "finite": true
+    },
+    {
+      "frame": 32,
+      "skin_min_z": -1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.05694061517715454,
+      "finite": true
+    },
+    {
+      "frame": 33,
+      "skin_min_z": 2.2351741790771484e-07,
+      "all_body_parts_min_z": -0.0469486266374588,
+      "finite": true
+    },
+    {
+      "frame": 34,
+      "skin_min_z": 2.3469328880310059e-07,
+      "all_body_parts_min_z": -0.04912448301911354,
+      "finite": true
+    },
+    {
+      "frame": 35,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.054266273975372314,
+      "finite": true
+    },
+    {
+      "frame": 36,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.06109577417373657,
+      "finite": true
+    },
+    {
+      "frame": 37,
+      "skin_min_z": -1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.06797075271606445,
+      "finite": true
+    },
+    {
+      "frame": 38,
+      "skin_min_z": 1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.07409405708312988,
+      "finite": true
+    },
+    {
+      "frame": 39,
+      "skin_min_z": 2.384185791015625e-07,
+      "all_body_parts_min_z": -0.07851696014404297,
+      "finite": true
+    },
+    {
+      "frame": 40,
+      "skin_min_z": 1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.08027899265289307,
+      "finite": true
+    },
+    {
+      "frame": 41,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08056503534317017,
+      "finite": true
+    },
+    {
+      "frame": 42,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08094900846481323,
+      "finite": true
+    },
+    {
+      "frame": 43,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08033084869384766,
+      "finite": true
+    },
+    {
+      "frame": 44,
+      "skin_min_z": -3.5762786865234375e-07,
+      "all_body_parts_min_z": -0.07930266857147217,
+      "finite": true
+    },
+    {
+      "frame": 45,
+      "skin_min_z": -2.384185791015625e-07,
+      "all_body_parts_min_z": -0.07944774627685547,
+      "finite": true
+    },
+    {
+      "frame": 46,
+      "skin_min_z": -1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.08039188385009766,
+      "finite": true
+    },
+    {
+      "frame": 47,
+      "skin_min_z": -1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.0817306637763977,
+      "finite": true
+    },
+    {
+      "frame": 48,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08248531818389893,
+      "finite": true
+    },
+    {
+      "frame": 49,
+      "skin_min_z": -4.291534423828125e-06,
+      "all_body_parts_min_z": -0.08264267444610596,
+      "finite": true
+    },
+    {
+      "frame": 50,
+      "skin_min_z": -0.0001017451286315918,
+      "all_body_parts_min_z": -0.0826374888420105,
+      "finite": true
+    },
+    {
+      "frame": 51,
+      "skin_min_z": 1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.08264327049255371,
+      "finite": true
+    },
+    {
+      "frame": 52,
+      "skin_min_z": -1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.08265674114227295,
+      "finite": true
+    },
+    {
+      "frame": 53,
+      "skin_min_z": -1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.0826718807220459,
+      "finite": true
+    },
+    {
+      "frame": 54,
+      "skin_min_z": 1.1920928955078125e-07,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 55,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 56,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 57,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 58,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 59,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 60,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 61,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 62,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 63,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 64,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 65,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 66,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 67,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 68,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 69,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 70,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 71,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 72,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 73,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 74,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 75,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 76,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 77,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 78,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 79,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 80,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 81,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 82,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 83,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 84,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 85,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 86,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 87,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 88,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 89,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 90,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 91,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 92,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 93,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 94,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 95,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    },
+    {
+      "frame": 96,
+      "skin_min_z": 0.0,
+      "all_body_parts_min_z": -0.08267390727996826,
+      "finite": true
+    }
+  ],
+  "status": "numerical checks only; visual audit is separate"
+}

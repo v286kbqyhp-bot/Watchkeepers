@@ -1,0 +1,20 @@
+{
+  "file": "eirvanna-air-hammer-low-memory-review.blend",
+  "sha256": "376f5b4c161880bf4e5a304ebac14c0480a131e6b42702d0e5160e06defb5aa3",
+  "source": "art-work/3d/characters/eirvanna/eirvanna-air-sword-fast-downslash-review.blend",
+  "source_sha256": "1b84b561c746ab32b0d015127039b5c69658b43ae3fa4158123e24c91f3a1f76",
+  "hammer_source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "hammer_source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+  "max_grip_track_error_m": 1.6924465733171325e-07,
+  "body_evaluated_geometry_unchanged_frames": [
+    0,
+    90,
+    180
+  ],
+  "fps": 30,
+  "range": [
+    0,
+    179
+  ],
+  "status": "pending QA and native review"
+}

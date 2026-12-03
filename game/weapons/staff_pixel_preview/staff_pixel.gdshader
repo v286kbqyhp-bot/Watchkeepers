@@ -27,9 +27,38 @@ uniform vec3 gem_hot : source_color = vec3(0.99, 0.94, 1.00);
 uniform vec3 bounce_color : source_color = vec3(0.68, 0.36, 1.00);
 uniform float wood_bounce_strength : hint_range(0.0, 1.5) = 0.62;
 
-// 精灵图集网格规格（用于把扫光锁定到单帧像素坐标）
+// 精灵图集网格规格（用于把扫光与水线锁定到单帧像素坐标）
 uniform vec2 sheet_grid = vec2(6.0, 4.0);
 uniform vec2 frame_pixels = vec2(128.0, 128.0);
+// 烘焙外轮廓深色描边不透明度（0.0 隐藏描边，1.0 保留原始 1px 深色描边 RGB(26,20,36)）
+uniform float outline_opacity : hint_range(0.0, 1.0) = 1.0;
+
+// 涉水浸没参数（适配 unit_wading.gdshader 水线白带与小腿水下遮挡，默认 0 不影响非战场预览）
+uniform float water_immersion : hint_range(0.0, 1.0) = 0.0;
+uniform float water_calf_depth : hint_range(0.0, 16.0) = 5.5;
+uniform float water_foot_y = 61.0;
+// 战场绑定实际水域；独立法杖预览默认不使用地图遮罩。
+uniform sampler2D water_field : filter_nearest, repeat_disable;
+uniform bool water_field_enabled = false;
+varying vec2 world_pos;
+varying vec4 instance_tint;
+uniform vec4 preview_tint : source_color = vec4(1.0, 1.0, 1.0, 0.0);
+
+void vertex() {
+	instance_tint = COLOR;
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+float water_at_world(vec2 wp) {
+	if (!water_field_enabled) { return 1.0; }
+	vec2 pixel = floor(wp) + 0.5;
+	vec2 field_uv = (pixel - vec2(128.0, 68.0)) / vec2(384.0, 192.0);
+	if (any(lessThan(field_uv, vec2(0.0))) || any(greaterThanEqual(field_uv, vec2(1.0)))) {
+		return 0.0;
+	}
+	vec3 field = texture(water_field, field_uv).rgb;
+	return step(0.5, field.r) * smoothstep(0.0, 2.5, field.g * 24.0);
+}
 
 vec3 sample_gem_ramp(float v) {
 	float q = clamp(v, 0.0, 1.0);
@@ -49,20 +78,41 @@ void fragment() {
 	if (base.a < 0.05) {
 		discard;
 	}
+	bool is_outline = all(lessThan(abs(base.rgb - vec3(26.0, 20.0, 36.0) / 255.0), vec3(0.015)));
+	if (is_outline && outline_opacity <= 0.01) {
+		discard;
+	}
 
-	if (fx_enabled < 0.5) {
-		COLOR = base;
-	} else {
+	// 单帧内像素坐标（用于涉水裁切与切面扫光）
+	vec2 local_uv = fract(UV * sheet_grid);
+	vec2 px = floor(local_uv * frame_pixels);
+
+	// 涉水小腿水下遮挡与水线白沫带：按该腿柱入水交界点采样水域，避免斜岸处脚尖穿过岸线冒出断节。
+	float water_foam = 0.0;
+	if (water_immersion > 0.01) {
+		float rel_y = px.y - water_foot_y;
+		float base_waterline = -water_calf_depth * water_immersion;
+		vec2 entry_world = world_pos - vec2(0.0, max(0.0, rel_y - base_waterline));
+		float local_water = max(water_at_world(world_pos), water_at_world(entry_world));
+		if (local_water > 0.05) {
+			float eff_immersion = water_immersion * local_water;
+			float waterline = -water_calf_depth * eff_immersion;
+			if (rel_y > waterline) {
+				discard;
+			} else if (abs(rel_y - waterline) < 1.05) {
+				water_foam = eff_immersion;
+			}
+		}
+	}
+
+	vec4 out_col = base;
+	if (fx_enabled >= 0.5) {
 		vec4 data = texture(data_tex, UV);
 		float is_gem = step(0.5, data.r);
 
 		if (is_gem > 0.5) {
 			float facet = data.g;
 			float hot = data.b;
-
-			// 单帧内的像素坐标，用于像素对齐的斜向切面扫光
-			vec2 local_uv = fract(UV * sheet_grid);
-			vec2 px = floor(local_uv * frame_pixels);
 
 			// 扫光按切面 facet 错开相位，让不同切面依次捕捉晶芒
 			float sweep_pos = mod(time_sec * 1.45 + facet * 0.55, 1.8) - 0.4;
@@ -86,21 +136,28 @@ void fragment() {
 			float sparkle = step(0.80, hot) * (charge * 0.32 + flash * 0.62);
 			col = mix(col, vec3(1.0, 0.97, 1.0), clamp(sparkle, 0.0, 0.85));
 
-			COLOR = vec4(col, base.a);
+			out_col = vec4(col, base.a);
 		} else {
 			// 木质与描边区域：按枯根距宝石内侧权重叠加像素化紫光反射
 			float bounce = data.a;
-			// 过滤描边（描边很暗且 data.a 极低）
 			float is_wood = step(0.03, bounce);
 			float light_drive = 0.22 + charge * 0.68 + flash * 0.55;
 			float rim = clamp(bounce * light_drive * wood_bounce_strength, 0.0, 0.72) * is_wood;
-			// 将反光量化为 4 档像素色阶，保持像素风统一
 			rim = floor(rim * 5.0) / 5.0;
 
-			// 使用柔和的提亮混合，避免把枯木洗成纯紫
 			vec3 lit_wood = mix(base.rgb, max(base.rgb, bounce_color), rim * 0.68)
 				+ bounce_color * rim * 0.24;
-			COLOR = vec4(clamp(lit_wood, 0.0, 1.0), base.a);
+			out_col = vec4(clamp(lit_wood, 0.0, 1.0), base.a);
 		}
 	}
+
+	if (water_foam > 0.01) {
+		out_col.rgb = mix(out_col.rgb, vec3(0.88, 0.97, 0.94), water_foam * 0.92);
+	}
+	float luminance = dot(out_col.rgb, vec3(0.299, 0.587, 0.114));
+	out_col.rgb = mix(out_col.rgb, preview_tint.rgb * (0.45 + luminance * 0.55), preview_tint.a);
+	if (is_outline) {
+		out_col.a *= outline_opacity;
+	}
+	COLOR = out_col * instance_tint;
 }

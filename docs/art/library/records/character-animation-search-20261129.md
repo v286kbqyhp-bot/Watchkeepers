@@ -1,5 +1,7 @@
 # 角色与骨骼动作第二轮检索
 
+> 2026-11-29 最新决定：作者要求删除 KayKit Character Animations。原包与 inventory 已移出仓库，以下 KayKit 内容只保留历史记录，不继续推荐或用于适配。当前精灵的 Quaternius 动作保留。
+
 后续审阅：作者要求动作库先保留（未逐项审阅动作），否定本轮人物外观，要求继续多找。下列人物仅保留历史记录，不作为已认可或优先推荐的角色。后续候选见 [第三轮记录](character-visual-search-20261129.md)。
 
 核对日期：2026-11-29。按作者本轮语境将“国动画”理解为骨骼动画。目标仍是现成 3D 角色转 2D、露头，动作和人物可以分别取得；不自行决定最终角色组合。
@@ -7,6 +9,8 @@
 本记录是网页筛选结果，骨骼、动作、材质等技术描述均来自作者页面，不是原包实测。所有候选均未适配、未正式采用；没有生成新素材，没有修改游戏资源。
 
 ## 动作库
+
+2026-11-29 原包补充核对：KayKit Free 1.1 已完整下载、CRC 校验并入库，见 [本地核对记录](kaykit-character-animations-1.1.md)。下文网页下载超时是历史状态。后续 Quaternius 两套 Standard 原包也已完整下载并通过 CRC/SHA-256 核对，见 [原包核对](quaternius-animation-originals-20261129.md)。
 
 ### Quaternius Universal Animation Library Standard
 

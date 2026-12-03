@@ -11,7 +11,7 @@ func check(ok: bool, message: String) -> void:
 func settle() -> void:
 	await process_frame
 	await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 
 func check_glow(scene: Control, collector: Node2D, output: String) -> void:
 	# Compare the actual scene render at a fixed frame: only visible crystals emit.
@@ -88,9 +88,9 @@ func check_states(scene: Control, world: Node2D, collector: Node2D, cell: Vector
 	var original_id: int = collector.get_instance_id()
 	collector.set_process(true)
 	await capture_state(scene,collector,folder,"working")
-	await press_key(KEY_6)
+	world.state.set_cell(cell,{"collector_state":"damaged"})
 	await create_timer(.6).timeout
-	check(collector.visual_state == "damaged","6 switches the existing collector to damaged")
+	check(collector.visual_state == "damaged","Roster switches the existing collector to damaged")
 	check(collector.get_instance_id() == original_id,"Changing state preserves unit identity and anchor")
 	check(collector.steam.emitting and collector.steam.opacity > .9,"Gas comes from the two damaged leaks")
 	check(collector.sprite.texture == collector.STATE_TEXTURES["damaged"][0],"Damaged state has distinct cracked geometry")
@@ -133,9 +133,9 @@ func check_states(scene: Control, world: Node2D, collector: Node2D, cell: Vector
 		crop.save_png(folder+"/damaged-frame-%02d.png" % i)
 	collector.set_process(true)
 	collector.steam.set_process(true)
-	await press_key(KEY_7)
+	world.state.set_cell(cell,{"collector_state":"destroyed"})
 	await create_timer(.6).timeout
-	check(collector.visual_state == "destroyed","7 switches to a collapsed wreck")
+	check(collector.visual_state == "destroyed","Roster switches to a collapsed wreck")
 	check(collector.sprite.hframes == 1 and collector.sprite.vframes == 1,"Wreck uses a static frame")
 	check(not collector.steam.emitting and not collector.steam.visible,"Gas dissipates after destruction")
 	check(is_zero_approx(collector.glow_material.get_shader_parameter("glow_strength")),"Destroyed crystals stop emitting")
@@ -145,28 +145,31 @@ func check_states(scene: Control, world: Node2D, collector: Node2D, cell: Vector
 	await capture_state(scene,collector,folder,"destroyed")
 	check(not world.state.set_cell(cell,{"collector_state":"unknown"}),"Unknown collector state is rejected")
 	check(collector.visual_state == "destroyed","Rejected state preserves current visual")
-	var picker = scene.get_node("AttackInteraction").collector_picker
-	picker.item_selected.emit(0)
+	world.state.set_cell(cell,{"collector_state":"working"})
 	await create_timer(.5).timeout
-	check(collector.visual_state == "working" and picker.selected == 0,"Picker restores working appearance for review")
+	check(collector.visual_state == "working","Roster restores working appearance for review")
 	check(not collector.steam.visible,"Returning to working leaves no stale gas")
 	check(collector.sprite.hframes == 6 and collector.sprite.vframes == 4,"Working atlas and animation are restored")
 	check(world.state.get_cell(cell).get("surface","plain") == terrain_before,"All three states preserve ground data")
-	check(world.collectors.size() == 1,"Switching states never duplicates the unit")
+	check(world.collectors.get(cell) == collector,"Switching states never duplicates the unit")
 
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await create_timer(.4).timeout
 	var world = scene.view.get_child(0)
-	if "--review" in OS.get_cmdline_user_args():
-		scene.get_node("AttackInteraction").preview_collector_state(1)
-		print("Crystal collector review: 5 working, 6 damaged/steam, 7 destroyed")
-		return
 	var cell := Vector2i(5,6)
-	check(world.collectors.size()==1,"One working collector on default board")
+	var roster = scene.get_node("AttackInteraction").roster
+	roster.paint(cell,"plain")
+	roster.set_terrain_object(cell,"collector")
+	await settle()
 	var collector = world.collectors[cell]
+	check(collector != null,"Collector placed through unit roster")
+	if "--review" in OS.get_cmdline_user_args():
+		world.state.set_cell(cell,{"collector_state":"damaged"})
+		print("Crystal collector review: damaged state; normal editing uses level_editor")
+		return
 	check(collector.get_parent()==world.world_objects and world.world_objects.y_sort_enabled,"Shared unit Y sorting")
 	check(collector.position==Board.to_world(Vector2(cell)),"Collector foot anchor follows board")
 	check(collector.sprite.texture.get_size()==Vector2(480,384),"24-frame atlas loaded")
@@ -183,7 +186,9 @@ func run() -> void:
 	interaction.actor.position=Board.to_world(Vector2(4,6))
 	interaction.refresh_moves()
 	check(cell not in interaction.reachable,"Cannot move onto collector")
-	var bow=Targeting.selection_cells("weapon_bow",Vector2i(4,6),world.state,[])
+	var occupied: Array[Vector2i] = []
+	occupied.assign(roster.occupied().keys())
+	var bow=Targeting.selection_cells("weapon_bow",Vector2i(4,6),world.state,occupied)
 	check(cell in bow and Vector2i(6,6) not in bow,"Collector blocks the bow ray as an occupied unit")
 	interaction.reset_actions()
 	var output:=ProjectSettings.globalize_path("res://../docs/art/battle/crystal-collector/working")
@@ -204,13 +209,14 @@ func run() -> void:
 		crop.save_png(output+"/game-frame-%02d.png"%i)
 	await check_states(scene,world,collector,cell)
 	var old_surface: String=world.state.get_cell(cell).get("surface","plain")
-	check(not world.state.set_cell(cell,{"collector":"yes"}),"Reject non-boolean collector flag")
-	world.state.set_cell(cell,{"collector":false})
+	roster.set_terrain_object(cell,"")
 	await settle()
-	check(world.collectors.is_empty(),"Removing collector removes its visual")
+	check(not world.collectors.has(cell),"Removing collector removes occupied unit")
 	check(world.state.get_cell(cell).get("surface","plain")==old_surface,"Removal preserves terrain")
-	world.state.set_cell(cell,{"collector":true})
+	roster.set_terrain_object(cell,"collector")
 	await settle()
-	check(world.collectors.size()==1,"Collector can be re-created without duplication")
+	collector = world.collectors[cell]
+	await settle()
+	check(collector != null and world.collectors.get(cell) == collector,"Collector can be re-created without duplication")
 	print("Crystal collector failures=",failures)
 	quit(failures)

@@ -1,0 +1,289 @@
+[
+  {
+    "index": 0,
+    "name": "纸面与格间留白",
+    "panel": 0,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/00.png",
+    "resource": "res://components/layer-00.png"
+  },
+  {
+    "index": 1,
+    "name": "第1格／独立方正边框",
+    "panel": 1,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/22.png",
+    "resource": "res://components/layer-01.png"
+  },
+  {
+    "index": 2,
+    "name": "第2格／独立方正边框",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/23.png",
+    "resource": "res://components/layer-02.png"
+  },
+  {
+    "index": 3,
+    "name": "第3格／独立方正边框",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/24.png",
+    "resource": "res://components/layer-03.png"
+  },
+  {
+    "index": 4,
+    "name": "第4格／独立方正边框",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/25.png",
+    "resource": "res://components/layer-04.png"
+  },
+  {
+    "index": 5,
+    "name": "第1格／王都背景（认可生成背景）",
+    "panel": 1,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/01.png",
+    "resource": "res://components/layer-05.png"
+  },
+  {
+    "index": 6,
+    "name": "第2格／会议全景（认可生成背景）",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/02.png",
+    "resource": "res://components/layer-06.png"
+  },
+  {
+    "index": 7,
+    "name": "第3格／国王会议室背景（单独生成）",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/03.png",
+    "resource": "res://components/layer-07.png"
+  },
+  {
+    "index": 8,
+    "name": "第4格／男爵会议室背景（单独生成）",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/04.png",
+    "resource": "res://components/layer-08.png"
+  },
+  {
+    "index": 9,
+    "name": "king／服装底色",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/05.png",
+    "resource": "res://components/layer-09.png"
+  },
+  {
+    "index": 10,
+    "name": "king／头发",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/06.png",
+    "resource": "res://components/layer-10.png"
+  },
+  {
+    "index": 11,
+    "name": "king／面部与颈部",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/07.png",
+    "resource": "res://components/layer-11.png"
+  },
+  {
+    "index": 12,
+    "name": "king／白衬衫",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/08.png",
+    "resource": "res://components/layer-12.png"
+  },
+  {
+    "index": 13,
+    "name": "king／背心",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/09.png",
+    "resource": "res://components/layer-13.png"
+  },
+  {
+    "index": 14,
+    "name": "king／手",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/10.png",
+    "resource": "res://components/layer-14.png"
+  },
+  {
+    "index": 15,
+    "name": "king／袖口",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/11.png",
+    "resource": "res://components/layer-15.png"
+  },
+  {
+    "index": 16,
+    "name": "king／胡须",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/12.png",
+    "resource": "res://components/layer-16.png"
+  },
+  {
+    "index": 17,
+    "name": "king／头环",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/13.png",
+    "resource": "res://components/layer-17.png"
+  },
+  {
+    "index": 18,
+    "name": "king／手中原道具",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/14.png",
+    "resource": "res://components/layer-18.png"
+  },
+  {
+    "index": 19,
+    "name": "king／作者原线稿（仅像素整理）",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/15.png",
+    "resource": "res://components/layer-19.png"
+  },
+  {
+    "index": 20,
+    "name": "baron／服装底色",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/16.png",
+    "resource": "res://components/layer-20.png"
+  },
+  {
+    "index": 21,
+    "name": "baron／惨白皮肤",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/17.png",
+    "resource": "res://components/layer-21.png"
+  },
+  {
+    "index": 22,
+    "name": "baron／握拳的手",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/18.png",
+    "resource": "res://components/layer-22.png"
+  },
+  {
+    "index": 23,
+    "name": "baron／嘴内",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/19.png",
+    "resource": "res://components/layer-23.png"
+  },
+  {
+    "index": 24,
+    "name": "baron／嘴内低饱和暗部",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/20.png",
+    "resource": "res://components/layer-24.png"
+  },
+  {
+    "index": 25,
+    "name": "baron／作者原线稿（仅像素整理）",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/21.png",
+    "resource": "res://components/layer-25.png"
+  },
+  {
+    "index": 26,
+    "name": "王都时间地点／底框",
+    "panel": 1,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/26.png",
+    "resource": "res://components/layer-26.png"
+  },
+  {
+    "index": 27,
+    "name": "台词1／独立对话框",
+    "panel": 1,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/28.png",
+    "resource": "res://components/layer-27.png"
+  },
+  {
+    "index": 28,
+    "name": "台词2／独立对话框",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/30.png",
+    "resource": "res://components/layer-28.png"
+  },
+  {
+    "index": 29,
+    "name": "台词3／独立对话框",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/32.png",
+    "resource": "res://components/layer-29.png"
+  },
+  {
+    "index": 30,
+    "name": "水晶说明／独立底框",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/34.png",
+    "resource": "res://components/layer-30.png"
+  },
+  {
+    "index": 31,
+    "name": "台词6／独立对话框",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/37.png",
+    "resource": "res://components/layer-31.png"
+  },
+  {
+    "index": 32,
+    "name": "台词7／独立对话框",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/39.png",
+    "resource": "res://components/layer-32.png"
+  },
+  {
+    "index": 33,
+    "name": "插图4／已选青蓝水晶（独立）",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/35.png",
+    "resource": "res://components/layer-33.png"
+  },
+  {
+    "index": 34,
+    "name": "王都时间地点／像素文字",
+    "panel": 1,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/27.png",
+    "resource": "res://components/layer-34.png"
+  },
+  {
+    "index": 35,
+    "name": "台词1／像素文字",
+    "panel": 1,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/29.png",
+    "resource": "res://components/layer-35.png"
+  },
+  {
+    "index": 36,
+    "name": "台词2／像素文字",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/31.png",
+    "resource": "res://components/layer-36.png"
+  },
+  {
+    "index": 37,
+    "name": "台词3／像素文字",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/33.png",
+    "resource": "res://components/layer-37.png"
+  },
+  {
+    "index": 38,
+    "name": "说明5／像素文字",
+    "panel": 2,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/36.png",
+    "resource": "res://components/layer-38.png"
+  },
+  {
+    "index": 39,
+    "name": "台词6／像素文字",
+    "panel": 3,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/38.png",
+    "resource": "res://components/layer-39.png"
+  },
+  {
+    "index": 40,
+    "name": "台词7／像素文字",
+    "panel": 4,
+    "png": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/layers/40.png",
+    "resource": "res://components/layer-40.png"
+  }
+]

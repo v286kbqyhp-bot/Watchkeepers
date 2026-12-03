@@ -1,0 +1,49 @@
+{
+  "file": "druid-ground-idle-heel-planted-review.blend",
+  "sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+  "status": "pending_author_visual_review",
+  "changes": [
+    "Ankle and heel shifted backward up to 0.03 m",
+    "Shared placement lowered 0.03 m; forefoot compensated to preserve ground contact",
+    "Low cape hem compensated to avoid new ground penetration"
+  ],
+  "reviewed": [
+    "Six close views and six whole-body views",
+    "Two complete 90-frame rendered sequences",
+    "Exact file native Blender playback and screenshot"
+  ],
+  "verification": {
+    "frames_checked": 181,
+    "rest_topology_uv_unchanged": true,
+    "minimum_world_z_m": 0.0019999612122774124,
+    "max_feet_drift_m": 0.0,
+    "max_periodic_vertex_error_m": 0,
+    "actual_foot_support": {
+      "r": {
+        "heel_z_m": 0.005037905648350716,
+        "ball_z_m": 0.005035681650042534,
+        "height_difference_m": 2.2239983081817627e-06,
+        "forefoot_side_roll_degrees": 0.1229705388947204
+      },
+      "l": {
+        "heel_z_m": 0.0031807441264390945,
+        "ball_z_m": 0.003044040873646736,
+        "height_difference_m": 0.0001367032527923584,
+        "forefoot_side_roll_degrees": 0.037078600184334114
+      }
+    }
+  },
+  "native_playback": {
+    "all_playing": true,
+    "median_fps": 6.995386928596474,
+    "range_fps": [
+      3.355484564703203,
+      8.308759708354307
+    ]
+  },
+  "limits": [
+    "Pose-specific standing correction; other ground actions need separate adaptation",
+    "Native playback still drops frames",
+    "Not author-approved or integrated into game"
+  ]
+}

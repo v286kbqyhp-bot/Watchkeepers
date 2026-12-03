@@ -1,0 +1,20 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/weapons/hammer_02/elf-air-hammer-low-memory-review.blend",
+  "sha256": "d1b913b01022778e346deb8f95c5cf89991a0125abe2805f4e2543c12f480682",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Elf-air - Hammer attack",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 25.78144904482819
+    },
+    {
+      "scene": "Elf-air - Hammer attack",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 24.210269004378603
+    }
+  ],
+  "status": "pending author review"
+}

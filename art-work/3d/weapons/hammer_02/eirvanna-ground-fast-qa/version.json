@@ -1,0 +1,14 @@
+{
+  "source": "eirvanna-ground-hammer-low-memory-review.blend",
+  "source_sha256": "2551b42ae7e1b5ec9622d0b19dfd4dfdea1740c583635864f6fcbccc8ac2ba56",
+  "file": "eirvanna-ground-hammer-fast-review.blend",
+  "sha256": "814db5f7d626b4c29c8bdc4ba6a043e7037e686aacb9e602ac2fc1bfc15c7eee",
+  "original_vertices": 1056865,
+  "review_vertices": 182140,
+  "review_triangles": 233936,
+  "breathing_action": "EIRVANNA - 3 second breathing",
+  "nearest_breath_delta_transfer_max_rest_distance": 0.010496302507817745,
+  "weapon_animation": "unchanged",
+  "source_file": "untouched",
+  "status": "pending visual and native check"
+}

@@ -1,0 +1,14 @@
+{
+  "source": "eirvanna-ground-sword-fast-downslash-review.blend",
+  "source_sha256": "0583b76ad2ba35d5ba2753e68f922328662f51373d66c9bc6b406d0f883ed42b",
+  "file": "eirvanna-ground-sword-downslash-lightweight-review.blend",
+  "sha256": "5b52707971d5aca003128743a136e987f026a436fcaf5fd74884c3ed34852f34",
+  "original_vertices": 1056865,
+  "review_vertices": 182140,
+  "review_triangles": 233936,
+  "breathing_action": "EIRVANNA - 3 second breathing",
+  "nearest_breath_delta_transfer_max_rest_distance": 0.010496302507817745,
+  "weapon_animation": "unchanged",
+  "source_file": "untouched",
+  "status": "pending visual and native check"
+}

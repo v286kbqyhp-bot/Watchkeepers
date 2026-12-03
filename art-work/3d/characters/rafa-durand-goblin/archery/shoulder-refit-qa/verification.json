@@ -1,0 +1,19 @@
+{
+  "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+  "frames": [
+    0,
+    12,
+    25,
+    70,
+    105,
+    110,
+    128,
+    144
+  ],
+  "original_vertex_coords_max_difference": 0.0,
+  "lower_body_evaluated_max_difference_m": 7.152557373046875e-07,
+  "bow_grip_error_m": 0.0,
+  "draw_string_contact_error_m": 1.2377834115800373e-07,
+  "visual": "six views at 0/25/70/105/110/144 and back-side continuous samples every 3 frames; native author review pending",
+  "limitations": "necklace/neck contact retained as a minor close-up intersection; no game export"
+}

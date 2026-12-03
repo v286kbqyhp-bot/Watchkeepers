@@ -3,7 +3,7 @@ const Board = preload("res://battle/board/board_state.gd")
 func _initialize() -> void:
 	call_deferred("run")
 func run() -> void:
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	scene.show_attack_interaction = false
 	root.add_child(scene)
 	await create_timer(.3).timeout

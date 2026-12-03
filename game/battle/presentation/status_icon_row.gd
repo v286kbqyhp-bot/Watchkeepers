@@ -36,6 +36,19 @@ func health_rect() -> Rect2:
 	return Rect2(Vector2(-HEALTH_WIDTH*.5,-3),Vector2(HEALTH_WIDTH,6))
 func icon_center(index: int) -> Vector2:
 	return Vector2(HEALTH_WIDTH*.5+HEALTH_GAP+ICON_SIZE*.5+index*SPACING,0)
+# 使用本地坐标，最近图标优先处理相邻图标2像素重叠区；血条不是状态命中区。
+func status_at(point: Vector2) -> String:
+	var closest := -1
+	var distance := INF
+	for i in range(statuses.size()):
+		var center := icon_center(i)
+		if Rect2(center-Vector2.ONE*ICON_SIZE*.5,Vector2.ONE*ICON_SIZE).has_point(point):
+			var d := point.distance_squared_to(center)
+			if d <= distance:
+				distance = d
+				closest = i
+	return statuses[closest] if closest >= 0 else ""
+
 func _draw() -> void:
 	var bar := health_rect()
 	draw_rect(bar,Color(.09,.10,.12,.95))

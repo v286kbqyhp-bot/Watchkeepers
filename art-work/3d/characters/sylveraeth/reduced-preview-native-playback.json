@@ -1,0 +1,260 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-reduced-preview.blend",
+  "sha256": "47a5f25ea1296ede9d07844a294482ea5839866c39532d4ca13449eb9ffd6a2c",
+  "observations": [
+    {
+      "elapsed": 3.000328999973135,
+      "scene": "01 Druid - Floating staff",
+      "frame": 89,
+      "evaluated_frames_per_second": 29.74906238119411,
+      "playing": true
+    },
+    {
+      "elapsed": 4.003756124991924,
+      "scene": "01 Druid - Floating staff",
+      "frame": 120,
+      "evaluated_frames_per_second": 29.994859592159006,
+      "playing": true
+    },
+    {
+      "elapsed": 5.004549916979158,
+      "scene": "01 Druid - Floating staff",
+      "frame": 150,
+      "evaluated_frames_per_second": 30.011889682065313,
+      "playing": true
+    },
+    {
+      "elapsed": 6.015908666973701,
+      "scene": "01 Druid - Floating staff",
+      "frame": 0,
+      "evaluated_frames_per_second": 30.01652088384572,
+      "playing": true
+    },
+    {
+      "elapsed": 7.017279416992096,
+      "scene": "01 Druid - Floating staff",
+      "frame": 30,
+      "evaluated_frames_per_second": 29.982796103994506,
+      "playing": true
+    },
+    {
+      "elapsed": 8.018542124977103,
+      "scene": "01 Druid - Floating staff",
+      "frame": 60,
+      "evaluated_frames_per_second": 29.990178641004626,
+      "playing": true
+    },
+    {
+      "elapsed": 9.02251429198077,
+      "scene": "01 Druid - Floating staff",
+      "frame": 90,
+      "evaluated_frames_per_second": 30.029246039439148,
+      "playing": true
+    },
+    {
+      "elapsed": 10.027424708998296,
+      "scene": "01 Druid - Floating staff",
+      "frame": 120,
+      "evaluated_frames_per_second": 29.33914090945025,
+      "playing": true
+    },
+    {
+      "elapsed": 11.029822624986991,
+      "scene": "01 Druid - Floating staff",
+      "frame": 150,
+      "evaluated_frames_per_second": 29.305961160565637,
+      "playing": true
+    },
+    {
+      "elapsed": 12.033601249975618,
+      "scene": "01 Druid - Floating staff",
+      "frame": 0,
+      "evaluated_frames_per_second": 30.257716185156134,
+      "playing": true
+    },
+    {
+      "elapsed": 13.03361779198167,
+      "scene": "01 Druid - Floating staff",
+      "frame": 30,
+      "evaluated_frames_per_second": 29.997154486577376,
+      "playing": true
+    },
+    {
+      "elapsed": 14.033720416977303,
+      "scene": "01 Druid - Floating staff",
+      "frame": 60,
+      "evaluated_frames_per_second": 29.99887461418377,
+      "playing": true
+    },
+    {
+      "elapsed": 15.039136708976002,
+      "scene": "02 Druid - Floating sword",
+      "frame": 29,
+      "evaluated_frames_per_second": 30.880695574651508,
+      "playing": true
+    },
+    {
+      "elapsed": 16.04368937498657,
+      "scene": "02 Druid - Floating sword",
+      "frame": 59,
+      "evaluated_frames_per_second": 30.378793172321554,
+      "playing": true
+    },
+    {
+      "elapsed": 17.04393791698385,
+      "scene": "02 Druid - Floating sword",
+      "frame": 89,
+      "evaluated_frames_per_second": 29.28521339862127,
+      "playing": true
+    },
+    {
+      "elapsed": 18.044202458986547,
+      "scene": "02 Druid - Floating sword",
+      "frame": 119,
+      "evaluated_frames_per_second": 28.990225364083013,
+      "playing": true
+    },
+    {
+      "elapsed": 19.046916374994908,
+      "scene": "02 Druid - Floating sword",
+      "frame": 150,
+      "evaluated_frames_per_second": 29.015853537214973,
+      "playing": true
+    },
+    {
+      "elapsed": 20.061591874982696,
+      "scene": "02 Druid - Floating sword",
+      "frame": 0,
+      "evaluated_frames_per_second": 29.99335974970846,
+      "playing": true
+    },
+    {
+      "elapsed": 21.066897499986226,
+      "scene": "02 Druid - Floating sword",
+      "frame": 30,
+      "evaluated_frames_per_second": 29.998817736397864,
+      "playing": true
+    },
+    {
+      "elapsed": 22.071980708977208,
+      "scene": "02 Druid - Floating sword",
+      "frame": 60,
+      "evaluated_frames_per_second": 29.31195533748545,
+      "playing": true
+    },
+    {
+      "elapsed": 23.07518116699066,
+      "scene": "02 Druid - Floating sword",
+      "frame": 90,
+      "evaluated_frames_per_second": 29.31885435657495,
+      "playing": true
+    },
+    {
+      "elapsed": 24.077480916981585,
+      "scene": "02 Druid - Floating sword",
+      "frame": 120,
+      "evaluated_frames_per_second": 30.25677963801664,
+      "playing": true
+    },
+    {
+      "elapsed": 25.08113224999397,
+      "scene": "02 Druid - Floating sword",
+      "frame": 151,
+      "evaluated_frames_per_second": 30.00204096870107,
+      "playing": true
+    },
+    {
+      "elapsed": 26.094836708973162,
+      "scene": "02 Druid - Floating sword",
+      "frame": 1,
+      "evaluated_frames_per_second": 30.01416314410431,
+      "playing": true
+    },
+    {
+      "elapsed": 27.09947120898869,
+      "scene": "03 Druid - Floating bow",
+      "frame": 29,
+      "evaluated_frames_per_second": 30.824489594707785,
+      "playing": true
+    },
+    {
+      "elapsed": 28.104375249997247,
+      "scene": "03 Druid - Floating bow",
+      "frame": 59,
+      "evaluated_frames_per_second": 30.429908035370882,
+      "playing": true
+    },
+    {
+      "elapsed": 29.104628791974392,
+      "scene": "03 Druid - Floating bow",
+      "frame": 89,
+      "evaluated_frames_per_second": 29.974639067574394,
+      "playing": true
+    },
+    {
+      "elapsed": 30.104999416973442,
+      "scene": "03 Druid - Floating bow",
+      "frame": 119,
+      "evaluated_frames_per_second": 30.017418956587523,
+      "playing": true
+    },
+    {
+      "elapsed": 31.108707499981392,
+      "scene": "03 Druid - Floating bow",
+      "frame": 150,
+      "evaluated_frames_per_second": 29.984696016605113,
+      "playing": true
+    },
+    {
+      "elapsed": 32.10883145898697,
+      "scene": "03 Druid - Floating bow",
+      "frame": 0,
+      "evaluated_frames_per_second": 30.018111757839687,
+      "playing": true
+    },
+    {
+      "elapsed": 33.10906224997598,
+      "scene": "03 Druid - Floating bow",
+      "frame": 30,
+      "evaluated_frames_per_second": 30.01008505903898,
+      "playing": true
+    },
+    {
+      "elapsed": 34.12131991700153,
+      "scene": "03 Druid - Floating bow",
+      "frame": 60,
+      "evaluated_frames_per_second": 29.325724082510582,
+      "playing": true
+    },
+    {
+      "elapsed": 35.12410141699365,
+      "scene": "03 Druid - Floating bow",
+      "frame": 90,
+      "evaluated_frames_per_second": 29.299864580708462,
+      "playing": true
+    },
+    {
+      "elapsed": 36.129416624986334,
+      "scene": "03 Druid - Floating bow",
+      "frame": 120,
+      "evaluated_frames_per_second": 29.986032805643994,
+      "playing": true
+    },
+    {
+      "elapsed": 37.134881583973765,
+      "scene": "03 Druid - Floating bow",
+      "frame": 150,
+      "evaluated_frames_per_second": 30.03039987525287,
+      "playing": true
+    },
+    {
+      "elapsed": 38.13650670897914,
+      "scene": "03 Druid - Floating bow",
+      "frame": 0,
+      "evaluated_frames_per_second": 29.975927471056696,
+      "playing": true
+    }
+  ],
+  "preview_mode": "Reduced mesh, textured Solid viewport, no realtime material compilation",
+  "author_review": "pending"
+}

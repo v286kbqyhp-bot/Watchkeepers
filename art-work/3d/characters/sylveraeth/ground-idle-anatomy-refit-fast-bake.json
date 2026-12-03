@@ -1,0 +1,18 @@
+{
+  "source": "druid-ground-idle-anatomy-refit-review.blend",
+  "source_sha256": "ec65677a0c0f0dc06228552a695935ff44f8581bbf2b77c0d753d0030550b280",
+  "file": "druid-ground-idle-anatomy-refit-fast-review.blend",
+  "sha256": "739ed5da4570d195e3077d8e576d98550ad43d991cea6f20f48e6c9fc84880bd",
+  "corrected_vertices": 275,
+  "maximum_source_offset_m": 0.01355517611483344,
+  "sampled_equivalence_errors_m": {
+    "0": 9.795459163797204e-07,
+    "15": 9.795459163797204e-07,
+    "30": 9.795459163797204e-07,
+    "45": 9.795459163797204e-07,
+    "60": 9.795459163797204e-07,
+    "75": 9.795459163797204e-07,
+    "89": 9.795459163797204e-07
+  },
+  "status": "same current standing pose geometry; pose-specific corrective bake"
+}

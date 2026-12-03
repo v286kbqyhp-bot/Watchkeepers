@@ -1,0 +1,97 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-air-fall-review.blend",
+  "sha256": "d7187b7a0f41baf988d2eeaf69245e1697c6a91d71cd9c8f11b80d7e3e506bd9",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Sky fall",
+      "view": "front",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Sky fall",
+      "view": "back",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Sky fall",
+      "view": "left",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Sky fall",
+      "view": "right",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Sky fall",
+      "view": "front45",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Sky fall",
+      "view": "back45",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        96
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-hit-review.blend",
+  "sha256": "71af605cd212367533263b88e9539d85fe19f211d4df00797fb25b79842bcf01",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Relaxed sky hit",
+      "view": "front",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky hit",
+      "view": "back",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky hit",
+      "view": "left",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky hit",
+      "view": "right",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky hit",
+      "view": "front45",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky hit",
+      "view": "back45",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    }
+  ]
+}

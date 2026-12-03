@@ -1,0 +1,122 @@
+{
+  "deleted_files": 30850,
+  "deleted_bytes": 16589068709,
+  "tracked_deletions": 487,
+  "groups": {
+    "Blender 自动备份（同名主工程保留）": {
+      "files": 63,
+      "bytes": 9689417464
+    },
+    "审阅截图、逐帧渲染或联系表": {
+      "files": 30787,
+      "bytes": 6899651245
+    }
+  },
+  "protected": [
+    {
+      "path": "art-work/2d/characters/camp-eyelevel-bake/camp_elf_idle_eyelevel.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/camp-eyelevel-bake/camp_elf_sword_eyelevel.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/camp-eyelevel-bake/camp_druid_idle_eyelevel.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/camp-eyelevel-bake/camp_eirvanna_eyelevel.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_staff_back_albedo.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_walk_albedo.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_staff_back_data.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_staff_data.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_walk_back_albedo.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_staff_front_albedo.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_walk_front_albedo.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_staff_albedo.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/2d/characters/elf-silver-armor/battle-preview/elf_staff_front_data.png",
+      "reason": "成品图集或 Blender 图片依赖"
+    },
+    {
+      "path": "art-work/3d/characters/eirvanna/eirvanna-actions-review.blend1",
+      "reason": "verify_volume_package.py 验证旧版几何的基准输入"
+    },
+    {
+      "path": "art-work/3d/characters/rafa-durand-goblin/bound-review.blend1",
+      "reason": "原始绑定恢复脚本 fix_goblin_parts.py 直接读取"
+    }
+  ],
+  "skipped": [],
+  "game_file_count": 1076,
+  "game_changes": [],
+  "protected_source_files": 3045,
+  "protected_source_missing": [],
+  "concurrently_changed_source_files": [],
+  "manifest": "/Users/a488/.codex/visualizations/2026/12/03/01a23a55-9a5d-78d2-9393-ff8f87b972d5/16days-cleanup/deleted-files.csv",
+  "limitations": [
+    "旧审阅图片已按用户要求删除；原记录中的图片链接可能失效，日志、工程和脚本保留，不能再声称配图现存。",
+    "未压缩或删除其他 .blend 正式工程/迭代稿",
+    "文件逻辑体积不等于 APFS 快照去重后的实际可用空间变化"
+  ],
+  "remaining_untracked": {
+    "files": 2314,
+    "bytes": 33987612288,
+    "groups": {
+      "art-library": {
+        "files": 556,
+        "bytes": 3742590156
+      },
+      "art-work": {
+        "files": 1145,
+        "bytes": 30225953983
+      },
+      "docs": {
+        "files": 182,
+        "bytes": 7277852
+      },
+      "game": {
+        "files": 392,
+        "bytes": 11572811
+      },
+      "tests": {
+        "files": 39,
+        "bytes": 217486
+      }
+    }
+  },
+  "combat_export_sources": {
+    "count": 26,
+    "missing": []
+  },
+  "date": "2026-12-03",
+  "base_commit": "1c822b9f651fea1bdcbd99ce21ca66bedc40f3f7",
+  "committed_or_pushed": false
+}

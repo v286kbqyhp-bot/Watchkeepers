@@ -1,0 +1,32 @@
+{
+  "file": "druid-reactions-review.blend",
+  "sha256": "aafbf0702d1c36df09858640692a4487663d44c94aa1f86fa82285bfd46938ba",
+  "scene": "01 Druid - Hit_Chest",
+  "frames": [
+    [
+      "front45",
+      0
+    ],
+    [
+      "front45",
+      40
+    ],
+    [
+      "left",
+      0
+    ],
+    [
+      "left",
+      40
+    ],
+    [
+      "back",
+      0
+    ],
+    [
+      "back",
+      40
+    ]
+  ],
+  "size": 800
+}

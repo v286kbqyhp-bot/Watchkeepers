@@ -1,0 +1,136 @@
+{
+  "head_scale": 1.1,
+  "head_translation": [
+    0,
+    0,
+    1.552
+  ],
+  "armor_scale": 2,
+  "material_repairs": [
+    {
+      "image": "ArmChest_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/ArmChest_Base_color.png"
+    },
+    {
+      "image": "ArmChest_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/ArmChest_Metallic.png"
+    },
+    {
+      "image": "ArmChest_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/ArmChest_Normal_DirectX.png"
+    },
+    {
+      "image": "ArmChest_Roughness.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/ArmChest_Roughness.png"
+    },
+    {
+      "image": "Bag_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Bag_Base_color.png"
+    },
+    {
+      "image": "Bag_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Bag_Metallic.png"
+    },
+    {
+      "image": "Bag_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Bag_Normal_DirectX.png"
+    },
+    {
+      "image": "Belt_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Belt_Base_color.png"
+    },
+    {
+      "image": "Belt_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Belt_Metallic.png"
+    },
+    {
+      "image": "Belt_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Belt_Normal_DirectX.png"
+    },
+    {
+      "image": "Belt_Roughness.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Belt_Roughness.png"
+    },
+    {
+      "image": "Boat_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Boat_Base_color.png"
+    },
+    {
+      "image": "Boat_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Boat_Metallic.png"
+    },
+    {
+      "image": "Boat_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Boat_Normal_DirectX.png"
+    },
+    {
+      "image": "Boat_Roughness.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Boat_Roughness.png"
+    },
+    {
+      "image": "Chest2_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest2_Base_color.png"
+    },
+    {
+      "image": "Chest2_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest2_Metallic.png"
+    },
+    {
+      "image": "Chest2_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest2_Normal_DirectX.png"
+    },
+    {
+      "image": "Chest2_Roughness.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest2_Roughness.png"
+    },
+    {
+      "image": "Chest_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest_Base_color.png"
+    },
+    {
+      "image": "Chest_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest_Metallic.png"
+    },
+    {
+      "image": "Chest_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest_Normal_DirectX.png"
+    },
+    {
+      "image": "Chest_Roughness.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Chest_Roughness.png"
+    },
+    {
+      "image": "Cloth_Base_color.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Cloth_Base_color.png"
+    },
+    {
+      "image": "Cloth_Metallic.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Cloth_Metallic.png"
+    },
+    {
+      "image": "Cloth_Normal_DirectX.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Cloth_Normal_DirectX.png"
+    },
+    {
+      "image": "Cloth_Roughness.png",
+      "source": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/textures/Cloth_Roughness.png"
+    },
+    {
+      "image": "Eyes",
+      "source": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/Eyes.jpg"
+    },
+    {
+      "image": "FullBake",
+      "source": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/Face.jpg"
+    },
+    {
+      "image": "Hair",
+      "source": "art-library/sources/3d/characters/scol3d-female-elf-head/original/textures/Hair.jpg"
+    },
+    {
+      "missing": "Cloth_Opacity.png",
+      "preview_only": "opaque; no geometry removed; requires review"
+    }
+  ],
+  "status": "assembly_review_unrigged"
+}

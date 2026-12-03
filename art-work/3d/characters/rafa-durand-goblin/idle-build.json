@@ -1,0 +1,20 @@
+{
+  "file": "goblin-idle-review.blend",
+  "sha256": "7ed8bb9c61478d69a8e89c3e62cfa13241913a1215941628b3abf4c350a7e4cd",
+  "base": "goblin-sword-structure-fixed-review.blend",
+  "base_sha256": "a2af68bbaeaa30ec7e1e4edb48ca930b4cfa09c12aa1fef15678f1c85390a7e6",
+  "geometry_weights_uv_signatures": {
+    "GOBLIN": "b05d65afd3e6655474ebe4e94fc61ab4c622c2e700d84a31b30692690d1ca5d3",
+    "Goblin original waist cloth - sword motion": "6fb56e1d87b370c14d9a6f1665d92d87b56687dc92dca9d9b7b85df0a975c151",
+    "SWORD": "9c95e5643eeb608efc193583ed1d52058018dd56754ac689c3c000e6ed32893f"
+  },
+  "source_action": "Sword_Idle",
+  "source_frames": 51,
+  "action": "Goblin Sword Idle - breathing loop",
+  "timeline": [
+    0,
+    49
+  ],
+  "fps": 30,
+  "status": "draft pending visual review"
+}

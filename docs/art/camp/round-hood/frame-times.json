@@ -1,0 +1,230 @@
+{
+  "engine": "Godot 4.7.2 Compatibility",
+  "device": "Apple M5, macOS",
+  "git_base": "1c822b9f; working tree",
+  "method": "Time.get_ticks_usec() between SceneTree process_frame callbacks. Visible camp window, vsync enabled, 25 warm-up frames then 150 samples per phase, with no screenshot, fixed-fps setting or movie writer. Independent runs.",
+  "turn_seconds": 1.5,
+  "stride_seconds": 2.0,
+  "old_atlas_frames": {
+    "turn": 12,
+    "exit_walk": 12
+  },
+  "new_atlas_frames": {
+    "turn": 45,
+    "exit_walk": 60
+  },
+  "runs": {
+    "before": [
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "rest",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.332,
+          "max": 15.038,
+          "median": 6.87,
+          "p95": 13.75,
+          "p99": 14.154
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "turn",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.333,
+          "max": 15.093,
+          "median": 6.798,
+          "p95": 13.305,
+          "p99": 14.313
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "walk",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.333,
+          "max": 14.519,
+          "median": 6.807,
+          "p95": 13.144,
+          "p99": 14.311
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "absent",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.313,
+          "max": 15.286,
+          "median": 6.765,
+          "p95": 13.624,
+          "p99": 14.855
+        },
+        "calls": 147.0
+      },
+      {
+        "size": "(2724.0, 1532.0)",
+        "phase": "rest",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 15.491,
+          "max": 28.75,
+          "median": 14.953,
+          "p95": 24.37,
+          "p99": 27.906
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(2725.0, 1533.0)",
+        "phase": "turn",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 10.865,
+          "max": 19.27,
+          "median": 10.206,
+          "p95": 14.509,
+          "p99": 18.937
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(2725.0, 1533.0)",
+        "phase": "walk",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 12.069,
+          "max": 19.539,
+          "median": 11.402,
+          "p95": 16.147,
+          "p99": 19.283
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(2725.0, 1533.0)",
+        "phase": "absent",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 10.926,
+          "max": 22.701,
+          "median": 10.16,
+          "p95": 14.725,
+          "p99": 19.333
+        },
+        "calls": 147.0
+      }
+    ],
+    "after": [
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "rest",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.344,
+          "max": 12.408,
+          "median": 9.248,
+          "p95": 11.981,
+          "p99": 12.184
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "turn",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.331,
+          "max": 11.838,
+          "median": 8.891,
+          "p95": 10.882,
+          "p99": 11.633
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "walk",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.329,
+          "max": 11.849,
+          "median": 8.859,
+          "p95": 11.043,
+          "p99": 11.785
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(1280.0, 720.0)",
+        "phase": "absent",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.335,
+          "max": 12.251,
+          "median": 9.044,
+          "p95": 11.072,
+          "p99": 11.654
+        },
+        "calls": 147.0
+      },
+      {
+        "size": "(2724.0, 1532.0)",
+        "phase": "rest",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.329,
+          "max": 10.864,
+          "median": 7.734,
+          "p95": 10.096,
+          "p99": 10.846
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(2725.0, 1533.0)",
+        "phase": "turn",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.284,
+          "max": 14.507,
+          "median": 8.064,
+          "p95": 10.776,
+          "p99": 13.971
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(2725.0, 1533.0)",
+        "phase": "walk",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.347,
+          "max": 11.886,
+          "median": 8.246,
+          "p95": 10.759,
+          "p99": 11.612
+        },
+        "calls": 148.0
+      },
+      {
+        "size": "(2725.0, 1533.0)",
+        "phase": "absent",
+        "samples": 150,
+        "wall_ms": {
+          "avg": 8.336,
+          "max": 11.674,
+          "median": 8.143,
+          "p95": 11.026,
+          "p99": 11.472
+        },
+        "calls": 147.0
+      }
+    ]
+  }
+}

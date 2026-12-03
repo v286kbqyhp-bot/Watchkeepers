@@ -1,0 +1,17 @@
+{
+  "file": "druid-ground-attacks-review.blend",
+  "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+  "base_sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+  "approved_attack_sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "weapon_offset_m": [
+    -5.960464477539063e-08,
+    -2.9802322387695312e-08,
+    -0.3049997091293335
+  ],
+  "scenes": [
+    "01 Druid - Ground staff",
+    "02 Druid - Ground sword",
+    "03 Druid - Ground bow"
+  ],
+  "status": "pending checks and author review"
+}

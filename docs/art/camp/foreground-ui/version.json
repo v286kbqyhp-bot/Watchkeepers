@@ -1,0 +1,25 @@
+{
+  "base_commit": "1c822b9f",
+  "branch": "main",
+  "state": "uncommitted review",
+  "date": "2026-12-02",
+  "platform": "macOS / Godot 4.7.2 Compatibility",
+  "reference_attachment": "EB284373-B5A0-4A49-9265-B23ECA259023.jpeg",
+  "reference_sha256": "93749d9af1ed8a0a5d74b8e70d3b4c301856a6d4b72a77cff316b6ee1d0c1d9d",
+  "sha256": {
+    "game/camp/camp_scene.gd": "ad98b5c78f3592b8280380c30045e1b4705c74435da916998b38336cdc1c256b",
+    "game/camp/camp_scene.tscn": "2fd199f3274be147b70656f62821bc7049e54734a67ef016010fa1d65d7a3893",
+    "game/camp/camp_nav_button.gd": "8780c01856511b402fbd8397d08e2d45fe16749fe39e8c6c579c4659f6d5a7cc",
+    "game/camp/foreground_observer.gd": "31dfc14603d5cabdac928030a18ad672112c5532b29cb6127866fef0130de4a3",
+    "game/camp/camp_gaussian_blur.gdshader": "7b5d3fa38ebba9cd1263892d70f305bbbae476de0bcd75426439d7f9cbbb8819",
+    "game/shop/shop_scene.gd": "6b84771f7f1e7cb812bb9d95962af348586d154a198f1da5aae90fce63500669",
+    "game/shop/background_review/vignette.gdshader": "ee41a377c5cec9339554946960fbafbf8829023168171337b0a68bf46336b067",
+    "game/camp/art/foreground/hillside.png": "e6d3f8d27dedd37c843cc87137d71038eaa06b0412d62633d55e959b91729a2e",
+    "game/camp/art/foreground/observer-breathing.png": "5d926378b563b0334054d1a2d181cc63181bee1a3bd3cab5652e92d204b0341c",
+    "game/camp/art/foreground/hillside-support.png": "c5599a51bebb00a4f5110bd6fb0671b906e836fa8f1de0198c7d350c31371290",
+    "art-work/2d/environments/camp-foreground/hillside.pxo": "a47b777b352e656fd003fc3649a7adf1dd0f934022cf0da01187b9089bc76255",
+    "art-work/2d/environments/camp-foreground/observer-breathing.pxo": "e36f0522b56e4cb39416183cd46a214e76e2fc8ae64b01f01515cd23182adf4e",
+    "art-work/2d/environments/camp-foreground/author_foreground.gd": "95be9d3a991b4d28544df30e0d9ad4e548c28fa1071e66e3e3e19068f84a3bed",
+    "tests/camp_foreground_ui_test.gd": "a5ed7722611d236b6a4f78c8aadb7df2109ec9b901a66bc666f336608b76b277"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "bruno_anvil_grinder",
+    "source": "art-library/sources/3d/environments/bruno-folio-2025-anvil/bruno_anvil_grinder.glb",
+    "source_sha256": "57ad2a561e2511381fe4242351eec52b4ab4a16f059a7d8d74004ffcdcb78b1d",
+    "output_bytes": 59212
+  },
+  {
+    "id": "building_blacksmith_red",
+    "source": "art-library/sources/3d/environments/kaykit-medieval-hexagon-1.0/KayKit-Medieval-Hexagon-Pack-1.0.zip",
+    "source_sha256": "abe5b0c00456ab66a82883a6b16e860c419d822db5597596efccb09e57820c42",
+    "output_bytes": 123036
+  },
+  {
+    "id": "weapon_sword",
+    "source": "art-library/sources/3d/weapons/sword_claymore_01/historic_medieval_weapon_sword_claymore_01_xiwldii_mid.glb",
+    "source_sha256": "c771f20b43c37c14364a3a94f22b509c517524eb72707fd5264274d285950db5",
+    "output_bytes": 382264
+  },
+  {
+    "id": "weapon_bow",
+    "source": "art-library/sources/3d/weapons/bow_wood_01/historic_medieval_weapon_bow_wood_01_xiwkeab_mid.glb",
+    "source_sha256": "ef54be4b89917d2e1a2c851f0e094db67b4611e4ebaea112c8be5b54f412f866",
+    "output_bytes": 452024
+  },
+  {
+    "id": "weapon_hammer",
+    "source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+    "source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+    "output_bytes": 452016
+  },
+  {
+    "id": "weapon_staff",
+    "source": "art-work/3d/weapons/root-crystal-staff/staff.glb",
+    "source_sha256": "72c5ab64b712adeaba64df00b2fb853118249f7b01a8084d36663e246dead3a3",
+    "output_bytes": 2156056
+  }
+]

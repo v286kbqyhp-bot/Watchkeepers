@@ -1,0 +1,99 @@
+{
+  "file": "dragon-death-low-memory-review.blend",
+  "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+  "source_sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+  "fps": 24,
+  "range": [
+    1,
+    100
+  ],
+  "sources": [
+    "Original Fly",
+    "Original IdleSit"
+  ],
+  "mesh_weights": "untouched",
+  "records": [
+    {
+      "frame": 1,
+      "root_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 9,
+      "root_location": [
+        0.0,
+        0.0,
+        1.1951266527175903
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 15,
+      "root_location": [
+        0.30140966176986694,
+        0.0,
+        0.9214942455291748
+      ],
+      "fold_blend": 0.07407407407407407
+    },
+    {
+      "frame": 25,
+      "root_location": [
+        2.716611385345459,
+        0.0,
+        1.5812667608261108
+      ],
+      "fold_blend": 0.5
+    },
+    {
+      "frame": 38,
+      "root_location": [
+        1.741063117980957,
+        0.0,
+        2.295943260192871
+      ],
+      "fold_blend": 0.9872592592592593
+    },
+    {
+      "frame": 45,
+      "root_location": [
+        1.7019165754318237,
+        0.0,
+        2.348874092102051
+      ],
+      "fold_blend": 1
+    },
+    {
+      "frame": 60,
+      "root_location": [
+        1.7019165754318237,
+        0.0,
+        2.348875045776367
+      ],
+      "fold_blend": 1
+    },
+    {
+      "frame": 80,
+      "root_location": [
+        1.7019165754318237,
+        0.0,
+        2.348874807357788
+      ],
+      "fold_blend": 1
+    },
+    {
+      "frame": 100,
+      "root_location": [
+        1.7019165754318237,
+        0.0,
+        2.348875045776367
+      ],
+      "fold_blend": 1
+    }
+  ],
+  "status": "draft pending QA"
+}

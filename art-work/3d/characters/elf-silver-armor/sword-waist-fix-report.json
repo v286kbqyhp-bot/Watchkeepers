@@ -1,0 +1,517 @@
+{
+  "source": "elf-sword-attack-review.blend",
+  "source_sha256": "20604c2169151a73e9b97d4befd862b95581a102ee8e63d102358f0021aa2931",
+  "sha256": "4db42d89dd7a1d95476c6dfd61a5969545e9ff2bf119c0f3da43532de7bc7edc",
+  "scope": "Cloth tunic waist only, shape-key inward clearance; no weight or character action changes",
+  "eligible_vertices": 537,
+  "frames": [
+    {
+      "frame": 0,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.18123199458105674
+    },
+    {
+      "frame": 1,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18187077524475845
+    },
+    {
+      "frame": 2,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18243013697562835
+    },
+    {
+      "frame": 3,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.1828834049852334
+    },
+    {
+      "frame": 4,
+      "changed_vertices": 188,
+      "max_rest_correction_m": 0.18320618701530342
+    },
+    {
+      "frame": 5,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.1833757428726467
+    },
+    {
+      "frame": 6,
+      "changed_vertices": 186,
+      "max_rest_correction_m": 0.1833680350691626
+    },
+    {
+      "frame": 7,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18318160076553058
+    },
+    {
+      "frame": 8,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.18284900778373847
+    },
+    {
+      "frame": 9,
+      "changed_vertices": 191,
+      "max_rest_correction_m": 0.1823968166940604
+    },
+    {
+      "frame": 10,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18184932103088927
+    },
+    {
+      "frame": 11,
+      "changed_vertices": 195,
+      "max_rest_correction_m": 0.18123230615190075
+    },
+    {
+      "frame": 12,
+      "changed_vertices": 197,
+      "max_rest_correction_m": 0.18057243621556865
+    },
+    {
+      "frame": 13,
+      "changed_vertices": 198,
+      "max_rest_correction_m": 0.1798985636953234
+    },
+    {
+      "frame": 14,
+      "changed_vertices": 202,
+      "max_rest_correction_m": 0.17924219004363823
+    },
+    {
+      "frame": 15,
+      "changed_vertices": 202,
+      "max_rest_correction_m": 0.17954620203639382
+    },
+    {
+      "frame": 16,
+      "changed_vertices": 199,
+      "max_rest_correction_m": 0.18029598844345004
+    },
+    {
+      "frame": 17,
+      "changed_vertices": 196,
+      "max_rest_correction_m": 0.18124879371779812
+    },
+    {
+      "frame": 18,
+      "changed_vertices": 191,
+      "max_rest_correction_m": 0.18217694874939555
+    },
+    {
+      "frame": 19,
+      "changed_vertices": 188,
+      "max_rest_correction_m": 0.18287415093383472
+    },
+    {
+      "frame": 20,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.1831489015314785
+    },
+    {
+      "frame": 21,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.1831487376872357
+    },
+    {
+      "frame": 22,
+      "changed_vertices": 186,
+      "max_rest_correction_m": 0.18306845921399578
+    },
+    {
+      "frame": 23,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.18245746894809203
+    },
+    {
+      "frame": 24,
+      "changed_vertices": 194,
+      "max_rest_correction_m": 0.18062474722262215
+    },
+    {
+      "frame": 25,
+      "changed_vertices": 208,
+      "max_rest_correction_m": 0.1752111962347812
+    },
+    {
+      "frame": 26,
+      "changed_vertices": 206,
+      "max_rest_correction_m": 0.1607930289162191
+    },
+    {
+      "frame": 27,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.14634557605048326
+    },
+    {
+      "frame": 28,
+      "changed_vertices": 176,
+      "max_rest_correction_m": 0.13345231931626964
+    },
+    {
+      "frame": 29,
+      "changed_vertices": 161,
+      "max_rest_correction_m": 0.1252150236808353
+    },
+    {
+      "frame": 30,
+      "changed_vertices": 152,
+      "max_rest_correction_m": 0.12144642980046401
+    },
+    {
+      "frame": 31,
+      "changed_vertices": 182,
+      "max_rest_correction_m": 0.13315954184591117
+    },
+    {
+      "frame": 32,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.15060200596619386
+    },
+    {
+      "frame": 33,
+      "changed_vertices": 166,
+      "max_rest_correction_m": 0.14477501697719344
+    },
+    {
+      "frame": 34,
+      "changed_vertices": 176,
+      "max_rest_correction_m": 0.1653885070011938
+    },
+    {
+      "frame": 35,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.18393290291212233
+    },
+    {
+      "frame": 36,
+      "changed_vertices": 179,
+      "max_rest_correction_m": 0.19137588043606601
+    },
+    {
+      "frame": 37,
+      "changed_vertices": 185,
+      "max_rest_correction_m": 0.18973044765612518
+    },
+    {
+      "frame": 38,
+      "changed_vertices": 188,
+      "max_rest_correction_m": 0.18739733568432637
+    },
+    {
+      "frame": 39,
+      "changed_vertices": 191,
+      "max_rest_correction_m": 0.18417620356532735
+    },
+    {
+      "frame": 40,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.17922726036578382
+    },
+    {
+      "frame": 41,
+      "changed_vertices": 193,
+      "max_rest_correction_m": 0.17379831456307998
+    },
+    {
+      "frame": 42,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.1719369935600398
+    },
+    {
+      "frame": 43,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.17192361333238712
+    },
+    {
+      "frame": 44,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.1734745501330664
+    },
+    {
+      "frame": 45,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.17240681778322542
+    },
+    {
+      "frame": 46,
+      "changed_vertices": 198,
+      "max_rest_correction_m": 0.16882285096860108
+    },
+    {
+      "frame": 47,
+      "changed_vertices": 202,
+      "max_rest_correction_m": 0.16554698774330023
+    },
+    {
+      "frame": 48,
+      "changed_vertices": 208,
+      "max_rest_correction_m": 0.16191852273663979
+    },
+    {
+      "frame": 49,
+      "changed_vertices": 211,
+      "max_rest_correction_m": 0.15811517070565592
+    },
+    {
+      "frame": 50,
+      "changed_vertices": 212,
+      "max_rest_correction_m": 0.1554714917436826
+    },
+    {
+      "frame": 51,
+      "changed_vertices": 207,
+      "max_rest_correction_m": 0.15326533499355452
+    },
+    {
+      "frame": 52,
+      "changed_vertices": 202,
+      "max_rest_correction_m": 0.1562300691603439
+    },
+    {
+      "frame": 53,
+      "changed_vertices": 200,
+      "max_rest_correction_m": 0.1558637493540441
+    },
+    {
+      "frame": 54,
+      "changed_vertices": 197,
+      "max_rest_correction_m": 0.15619774975852793
+    },
+    {
+      "frame": 55,
+      "changed_vertices": 196,
+      "max_rest_correction_m": 0.1586568251734175
+    },
+    {
+      "frame": 56,
+      "changed_vertices": 197,
+      "max_rest_correction_m": 0.16345134841435624
+    },
+    {
+      "frame": 57,
+      "changed_vertices": 195,
+      "max_rest_correction_m": 0.16928965000299626
+    },
+    {
+      "frame": 58,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.17454617995516292
+    },
+    {
+      "frame": 59,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.1795026086287559
+    },
+    {
+      "frame": 60,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18276053319384283
+    },
+    {
+      "frame": 61,
+      "changed_vertices": 186,
+      "max_rest_correction_m": 0.18328017501209354
+    },
+    {
+      "frame": 62,
+      "changed_vertices": 186,
+      "max_rest_correction_m": 0.18350062789812432
+    },
+    {
+      "frame": 63,
+      "changed_vertices": 185,
+      "max_rest_correction_m": 0.18353121520837096
+    },
+    {
+      "frame": 64,
+      "changed_vertices": 185,
+      "max_rest_correction_m": 0.18344841377715193
+    },
+    {
+      "frame": 65,
+      "changed_vertices": 186,
+      "max_rest_correction_m": 0.1833223043133448
+    },
+    {
+      "frame": 66,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18320323072535324
+    },
+    {
+      "frame": 67,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18314872572132773
+    },
+    {
+      "frame": 68,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18311292585009936
+    },
+    {
+      "frame": 69,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.1830132446814052
+    },
+    {
+      "frame": 70,
+      "changed_vertices": 188,
+      "max_rest_correction_m": 0.18286138039289096
+    },
+    {
+      "frame": 71,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.18266927416980575
+    },
+    {
+      "frame": 72,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18244895936206829
+    },
+    {
+      "frame": 73,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18221306014635777
+    },
+    {
+      "frame": 74,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18197429574690857
+    },
+    {
+      "frame": 75,
+      "changed_vertices": 191,
+      "max_rest_correction_m": 0.18174650826333408
+    },
+    {
+      "frame": 76,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.18154349940874817
+    },
+    {
+      "frame": 77,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.1813802397847846
+    },
+    {
+      "frame": 78,
+      "changed_vertices": 193,
+      "max_rest_correction_m": 0.1812713064507393
+    },
+    {
+      "frame": 79,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.18123189943100168
+    },
+    {
+      "frame": 80,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.1812319886088184
+    },
+    {
+      "frame": 81,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18187071727837392
+    },
+    {
+      "frame": 82,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18243017245975296
+    },
+    {
+      "frame": 83,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.18288341213628287
+    },
+    {
+      "frame": 84,
+      "changed_vertices": 188,
+      "max_rest_correction_m": 0.1832061723850203
+    },
+    {
+      "frame": 85,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18337572680510644
+    },
+    {
+      "frame": 86,
+      "changed_vertices": 186,
+      "max_rest_correction_m": 0.18336814712962005
+    },
+    {
+      "frame": 87,
+      "changed_vertices": 187,
+      "max_rest_correction_m": 0.18318169440134896
+    },
+    {
+      "frame": 88,
+      "changed_vertices": 189,
+      "max_rest_correction_m": 0.18284900418937458
+    },
+    {
+      "frame": 89,
+      "changed_vertices": 191,
+      "max_rest_correction_m": 0.18239674568671757
+    },
+    {
+      "frame": 90,
+      "changed_vertices": 190,
+      "max_rest_correction_m": 0.18184924009631298
+    },
+    {
+      "frame": 91,
+      "changed_vertices": 195,
+      "max_rest_correction_m": 0.18123235536524585
+    },
+    {
+      "frame": 92,
+      "changed_vertices": 197,
+      "max_rest_correction_m": 0.18057257765734483
+    },
+    {
+      "frame": 93,
+      "changed_vertices": 198,
+      "max_rest_correction_m": 0.17989859474750355
+    },
+    {
+      "frame": 94,
+      "changed_vertices": 202,
+      "max_rest_correction_m": 0.1792422565325932
+    },
+    {
+      "frame": 95,
+      "changed_vertices": 200,
+      "max_rest_correction_m": 0.17937901206156148
+    },
+    {
+      "frame": 96,
+      "changed_vertices": 199,
+      "max_rest_correction_m": 0.17972822228361493
+    },
+    {
+      "frame": 97,
+      "changed_vertices": 195,
+      "max_rest_correction_m": 0.18019786724460513
+    },
+    {
+      "frame": 98,
+      "changed_vertices": 193,
+      "max_rest_correction_m": 0.180685885476898
+    },
+    {
+      "frame": 99,
+      "changed_vertices": 193,
+      "max_rest_correction_m": 0.18107361634863467
+    },
+    {
+      "frame": 100,
+      "changed_vertices": 192,
+      "max_rest_correction_m": 0.1812320441827037
+    }
+  ],
+  "max_correction_m": 0.19137588043606601,
+  "status": "rejected_trial_do_not_use",
+  "superseded_by": "elf-sword-lower-armor-review.blend"
+}

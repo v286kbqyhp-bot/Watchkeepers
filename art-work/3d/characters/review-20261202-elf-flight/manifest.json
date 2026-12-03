@@ -1,0 +1,818 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+  "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+  "scenes": [
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-hover-relaxed-review.blend",
+      "source_sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+      "fps": 30,
+      "range": [
+        0,
+        74
+      ]
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-hover-relaxed-review.blend",
+      "source_sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+      "fps": 30,
+      "range": [
+        0,
+        74
+      ]
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-sword-review.blend",
+      "source_sha256": "05fa8a2134f01d54e24573d63cab1e677ed3550392c47b8ca2f776d5a1470f76",
+      "fps": 30,
+      "range": [
+        0,
+        99
+      ]
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-bow-review.blend",
+      "source_sha256": "efa5c0fcdb11d965dc16e981e2946243b8942285bb78b62e09fbdbbc9cfe643b",
+      "fps": 30,
+      "range": [
+        0,
+        144
+      ]
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-staff-review.blend",
+      "source_sha256": "7a24298744d28864ec9747f30e8482795268f4fa6ca0bd14451ee6f52f1121d1",
+      "fps": 30,
+      "range": [
+        0,
+        202
+      ]
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-hit-review.blend",
+      "source_sha256": "71af605cd212367533263b88e9539d85fe19f211d4df00797fb25b79842bcf01",
+      "fps": 30,
+      "range": [
+        0,
+        172
+      ]
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-fall-review.blend",
+      "source_sha256": "2fc7134155ee9b0f12344587fd887a788974a080e6929e0f9481a61ef90859d0",
+      "fps": 30,
+      "range": [
+        0,
+        96
+      ]
+    }
+  ],
+  "duplicate_images_removed": [
+    {
+      "removed": "ArmChest_Base_color.png.001",
+      "kept": "ArmChest_Base_color.png",
+      "bytes": 31410755
+    },
+    {
+      "removed": "ArmChest_Base_color.png.002",
+      "kept": "ArmChest_Base_color.png",
+      "bytes": 31410755
+    },
+    {
+      "removed": "ArmChest_Base_color.png.004",
+      "kept": "ArmChest_Base_color.png",
+      "bytes": 31410755
+    },
+    {
+      "removed": "ArmChest_Metallic.png.001",
+      "kept": "ArmChest_Metallic.png",
+      "bytes": 8417090
+    },
+    {
+      "removed": "ArmChest_Metallic.png.002",
+      "kept": "ArmChest_Metallic.png",
+      "bytes": 8417090
+    },
+    {
+      "removed": "ArmChest_Metallic.png.004",
+      "kept": "ArmChest_Metallic.png",
+      "bytes": 8417090
+    },
+    {
+      "removed": "ArmChest_Normal_DirectX.png.001",
+      "kept": "ArmChest_Normal_DirectX.png",
+      "bytes": 73929236
+    },
+    {
+      "removed": "ArmChest_Normal_DirectX.png.002",
+      "kept": "ArmChest_Normal_DirectX.png",
+      "bytes": 73929236
+    },
+    {
+      "removed": "ArmChest_Normal_DirectX.png.004",
+      "kept": "ArmChest_Normal_DirectX.png",
+      "bytes": 73929236
+    },
+    {
+      "removed": "ArmChest_Roughness.png.001",
+      "kept": "ArmChest_Roughness.png",
+      "bytes": 10013573
+    },
+    {
+      "removed": "ArmChest_Roughness.png.002",
+      "kept": "ArmChest_Roughness.png",
+      "bytes": 10013573
+    },
+    {
+      "removed": "ArmChest_Roughness.png.004",
+      "kept": "ArmChest_Roughness.png",
+      "bytes": 10013573
+    },
+    {
+      "removed": "Bag_Base_color.png.001",
+      "kept": "Bag_Base_color.png",
+      "bytes": 15636524
+    },
+    {
+      "removed": "Bag_Base_color.png.002",
+      "kept": "Bag_Base_color.png",
+      "bytes": 15636524
+    },
+    {
+      "removed": "Bag_Base_color.png.004",
+      "kept": "Bag_Base_color.png",
+      "bytes": 15636524
+    },
+    {
+      "removed": "Bag_Metallic.png.001",
+      "kept": "Bag_Metallic.png",
+      "bytes": 27715
+    },
+    {
+      "removed": "Bag_Metallic.png.002",
+      "kept": "Bag_Metallic.png",
+      "bytes": 27715
+    },
+    {
+      "removed": "Bag_Metallic.png.004",
+      "kept": "Bag_Metallic.png",
+      "bytes": 27715
+    },
+    {
+      "removed": "Bag_Normal_DirectX.png.001",
+      "kept": "Bag_Normal_DirectX.png",
+      "bytes": 54287727
+    },
+    {
+      "removed": "Bag_Normal_DirectX.png.002",
+      "kept": "Bag_Normal_DirectX.png",
+      "bytes": 54287727
+    },
+    {
+      "removed": "Bag_Normal_DirectX.png.004",
+      "kept": "Bag_Normal_DirectX.png",
+      "bytes": 54287727
+    },
+    {
+      "removed": "Belt_Base_color.png.001",
+      "kept": "Belt_Base_color.png",
+      "bytes": 15232779
+    },
+    {
+      "removed": "Belt_Base_color.png.002",
+      "kept": "Belt_Base_color.png",
+      "bytes": 15232779
+    },
+    {
+      "removed": "Belt_Base_color.png.004",
+      "kept": "Belt_Base_color.png",
+      "bytes": 15232779
+    },
+    {
+      "removed": "Belt_Metallic.png.001",
+      "kept": "Belt_Metallic.png",
+      "bytes": 305284
+    },
+    {
+      "removed": "Belt_Metallic.png.002",
+      "kept": "Belt_Metallic.png",
+      "bytes": 305284
+    },
+    {
+      "removed": "Belt_Metallic.png.004",
+      "kept": "Belt_Metallic.png",
+      "bytes": 305284
+    },
+    {
+      "removed": "Belt_Normal_DirectX.png.001",
+      "kept": "Belt_Normal_DirectX.png",
+      "bytes": 59243840
+    },
+    {
+      "removed": "Belt_Normal_DirectX.png.002",
+      "kept": "Belt_Normal_DirectX.png",
+      "bytes": 59243840
+    },
+    {
+      "removed": "Belt_Normal_DirectX.png.004",
+      "kept": "Belt_Normal_DirectX.png",
+      "bytes": 59243840
+    },
+    {
+      "removed": "Belt_Roughness.png.001",
+      "kept": "Belt_Roughness.png",
+      "bytes": 5353619
+    },
+    {
+      "removed": "Belt_Roughness.png.002",
+      "kept": "Belt_Roughness.png",
+      "bytes": 5353619
+    },
+    {
+      "removed": "Belt_Roughness.png.004",
+      "kept": "Belt_Roughness.png",
+      "bytes": 5353619
+    },
+    {
+      "removed": "Boat_Base_color.png.001",
+      "kept": "Boat_Base_color.png",
+      "bytes": 13490882
+    },
+    {
+      "removed": "Boat_Base_color.png.002",
+      "kept": "Boat_Base_color.png",
+      "bytes": 13490882
+    },
+    {
+      "removed": "Boat_Base_color.png.004",
+      "kept": "Boat_Base_color.png",
+      "bytes": 13490882
+    },
+    {
+      "removed": "Boat_Metallic.png.001",
+      "kept": "Boat_Metallic.png",
+      "bytes": 16411
+    },
+    {
+      "removed": "Boat_Metallic.png.002",
+      "kept": "Boat_Metallic.png",
+      "bytes": 16411
+    },
+    {
+      "removed": "Boat_Metallic.png.004",
+      "kept": "Boat_Metallic.png",
+      "bytes": 16411
+    },
+    {
+      "removed": "Boat_Normal_DirectX.png.001",
+      "kept": "Boat_Normal_DirectX.png",
+      "bytes": 57560466
+    },
+    {
+      "removed": "Boat_Normal_DirectX.png.002",
+      "kept": "Boat_Normal_DirectX.png",
+      "bytes": 57560466
+    },
+    {
+      "removed": "Boat_Normal_DirectX.png.004",
+      "kept": "Boat_Normal_DirectX.png",
+      "bytes": 57560466
+    },
+    {
+      "removed": "Boat_Roughness.png.001",
+      "kept": "Boat_Roughness.png",
+      "bytes": 5175662
+    },
+    {
+      "removed": "Boat_Roughness.png.002",
+      "kept": "Boat_Roughness.png",
+      "bytes": 5175662
+    },
+    {
+      "removed": "Boat_Roughness.png.004",
+      "kept": "Boat_Roughness.png",
+      "bytes": 5175662
+    },
+    {
+      "removed": "Chest2_Base_color.png.001",
+      "kept": "Chest2_Base_color.png",
+      "bytes": 7577210
+    },
+    {
+      "removed": "Chest2_Base_color.png.002",
+      "kept": "Chest2_Base_color.png",
+      "bytes": 7577210
+    },
+    {
+      "removed": "Chest2_Base_color.png.004",
+      "kept": "Chest2_Base_color.png",
+      "bytes": 7577210
+    },
+    {
+      "removed": "Chest2_Metallic.png.001",
+      "kept": "Chest2_Metallic.png",
+      "bytes": 2313976
+    },
+    {
+      "removed": "Chest2_Metallic.png.002",
+      "kept": "Chest2_Metallic.png",
+      "bytes": 2313976
+    },
+    {
+      "removed": "Chest2_Metallic.png.004",
+      "kept": "Chest2_Metallic.png",
+      "bytes": 2313976
+    },
+    {
+      "removed": "Chest2_Normal_DirectX.png.001",
+      "kept": "Chest2_Normal_DirectX.png",
+      "bytes": 16969485
+    },
+    {
+      "removed": "Chest2_Normal_DirectX.png.002",
+      "kept": "Chest2_Normal_DirectX.png",
+      "bytes": 16969485
+    },
+    {
+      "removed": "Chest2_Normal_DirectX.png.004",
+      "kept": "Chest2_Normal_DirectX.png",
+      "bytes": 16969485
+    },
+    {
+      "removed": "Chest2_Roughness.png.001",
+      "kept": "Chest2_Roughness.png",
+      "bytes": 2370868
+    },
+    {
+      "removed": "Chest2_Roughness.png.002",
+      "kept": "Chest2_Roughness.png",
+      "bytes": 2370868
+    },
+    {
+      "removed": "Chest2_Roughness.png.004",
+      "kept": "Chest2_Roughness.png",
+      "bytes": 2370868
+    },
+    {
+      "removed": "Chest_Base_color.png.001",
+      "kept": "Chest_Base_color.png",
+      "bytes": 26549902
+    },
+    {
+      "removed": "Chest_Base_color.png.002",
+      "kept": "Chest_Base_color.png",
+      "bytes": 26549902
+    },
+    {
+      "removed": "Chest_Base_color.png.004",
+      "kept": "Chest_Base_color.png",
+      "bytes": 26549902
+    },
+    {
+      "removed": "Chest_Metallic.png.001",
+      "kept": "Chest_Metallic.png",
+      "bytes": 7518029
+    },
+    {
+      "removed": "Chest_Metallic.png.002",
+      "kept": "Chest_Metallic.png",
+      "bytes": 7518029
+    },
+    {
+      "removed": "Chest_Metallic.png.004",
+      "kept": "Chest_Metallic.png",
+      "bytes": 7518029
+    },
+    {
+      "removed": "Chest_Normal_DirectX.png.001",
+      "kept": "Chest_Normal_DirectX.png",
+      "bytes": 56623701
+    },
+    {
+      "removed": "Chest_Normal_DirectX.png.002",
+      "kept": "Chest_Normal_DirectX.png",
+      "bytes": 56623701
+    },
+    {
+      "removed": "Chest_Normal_DirectX.png.004",
+      "kept": "Chest_Normal_DirectX.png",
+      "bytes": 56623701
+    },
+    {
+      "removed": "Chest_Roughness.png.001",
+      "kept": "Chest_Roughness.png",
+      "bytes": 8206891
+    },
+    {
+      "removed": "Chest_Roughness.png.002",
+      "kept": "Chest_Roughness.png",
+      "bytes": 8206891
+    },
+    {
+      "removed": "Chest_Roughness.png.004",
+      "kept": "Chest_Roughness.png",
+      "bytes": 8206891
+    },
+    {
+      "removed": "Cloth_Base_color.png.001",
+      "kept": "Cloth_Base_color.png",
+      "bytes": 16751681
+    },
+    {
+      "removed": "Cloth_Base_color.png.002",
+      "kept": "Cloth_Base_color.png",
+      "bytes": 16751681
+    },
+    {
+      "removed": "Cloth_Base_color.png.004",
+      "kept": "Cloth_Base_color.png",
+      "bytes": 16751681
+    },
+    {
+      "removed": "Cloth_Metallic.png.001",
+      "kept": "Cloth_Metallic.png",
+      "bytes": 21743
+    },
+    {
+      "removed": "Cloth_Metallic.png.002",
+      "kept": "Cloth_Metallic.png",
+      "bytes": 21743
+    },
+    {
+      "removed": "Cloth_Metallic.png.004",
+      "kept": "Cloth_Metallic.png",
+      "bytes": 21743
+    },
+    {
+      "removed": "Cloth_Normal_DirectX.png.001",
+      "kept": "Cloth_Normal_DirectX.png",
+      "bytes": 65130845
+    },
+    {
+      "removed": "Cloth_Normal_DirectX.png.002",
+      "kept": "Cloth_Normal_DirectX.png",
+      "bytes": 65130845
+    },
+    {
+      "removed": "Cloth_Normal_DirectX.png.004",
+      "kept": "Cloth_Normal_DirectX.png",
+      "bytes": 65130845
+    },
+    {
+      "removed": "Cloth_Roughness.png.001",
+      "kept": "Cloth_Roughness.png",
+      "bytes": 6987977
+    },
+    {
+      "removed": "Cloth_Roughness.png.002",
+      "kept": "Cloth_Roughness.png",
+      "bytes": 6987977
+    },
+    {
+      "removed": "Cloth_Roughness.png.004",
+      "kept": "Cloth_Roughness.png",
+      "bytes": 6987977
+    },
+    {
+      "removed": "EyeBrow.png.001",
+      "kept": "EyeBrow.png",
+      "bytes": 364173
+    },
+    {
+      "removed": "EyeBrow.png.002",
+      "kept": "EyeBrow.png",
+      "bytes": 364173
+    },
+    {
+      "removed": "EyeBrow.png.004",
+      "kept": "EyeBrow.png",
+      "bytes": 364173
+    },
+    {
+      "removed": "Eyes.001",
+      "kept": "Eyes",
+      "bytes": 52925
+    },
+    {
+      "removed": "Eyes.002",
+      "kept": "Eyes",
+      "bytes": 52925
+    },
+    {
+      "removed": "Eyes.004",
+      "kept": "Eyes",
+      "bytes": 52925
+    },
+    {
+      "removed": "FullBake.001",
+      "kept": "FullBake",
+      "bytes": 817510
+    },
+    {
+      "removed": "FullBake.002",
+      "kept": "FullBake",
+      "bytes": 817510
+    },
+    {
+      "removed": "FullBake.004",
+      "kept": "FullBake",
+      "bytes": 817510
+    },
+    {
+      "removed": "Hair.001",
+      "kept": "Hair",
+      "bytes": 927825
+    },
+    {
+      "removed": "Hair.003",
+      "kept": "Hair",
+      "bytes": 927825
+    },
+    {
+      "removed": "Hair_Alpha_Map.png.002",
+      "kept": "Hair_Alpha_Map.png.001",
+      "bytes": 275132
+    },
+    {
+      "removed": "Hair_Alpha_Map.png.003",
+      "kept": "Hair_Alpha_Map.png.001",
+      "bytes": 275132
+    },
+    {
+      "removed": "Hair_Alpha_Map.png.005",
+      "kept": "Hair_Alpha_Map.png.001",
+      "bytes": 275132
+    },
+    {
+      "removed": "Hair_Diffuse_Map_2.png.001",
+      "kept": "Hair_Diffuse_Map_2.png",
+      "bytes": 936845
+    },
+    {
+      "removed": "Hair_Diffuse_Map_2.png.002",
+      "kept": "Hair_Diffuse_Map_2.png",
+      "bytes": 936845
+    },
+    {
+      "removed": "Hair_Diffuse_Map_2.png.004",
+      "kept": "Hair_Diffuse_Map_2.png",
+      "bytes": 936845
+    },
+    {
+      "removed": "Hair_Normal_Map.png.001",
+      "kept": "Hair_Normal_Map.png",
+      "bytes": 233113
+    },
+    {
+      "removed": "Hair_Normal_Map.png.002",
+      "kept": "Hair_Normal_Map.png",
+      "bytes": 233113
+    },
+    {
+      "removed": "Hair_Normal_Map.png.004",
+      "kept": "Hair_Normal_Map.png",
+      "bytes": 233113
+    },
+    {
+      "removed": "Hair_Specular_Map_2.png.001",
+      "kept": "Hair_Specular_Map_2.png",
+      "bytes": 72179
+    },
+    {
+      "removed": "Hair_Specular_Map_2.png.002",
+      "kept": "Hair_Specular_Map_2.png",
+      "bytes": 72179
+    },
+    {
+      "removed": "Hair_Specular_Map_2.png.004",
+      "kept": "Hair_Specular_Map_2.png",
+      "bytes": 72179
+    },
+    {
+      "removed": "Image_0.001",
+      "kept": "Image_0",
+      "bytes": 518173
+    },
+    {
+      "removed": "Image_0.004",
+      "kept": "Image_0.002",
+      "bytes": 619392
+    },
+    {
+      "removed": "Image_0.005",
+      "kept": "Image_0.003",
+      "bytes": 427462
+    },
+    {
+      "removed": "Image_0.007",
+      "kept": "Image_0",
+      "bytes": 518173
+    },
+    {
+      "removed": "Image_0.008",
+      "kept": "Image_0.002",
+      "bytes": 619392
+    },
+    {
+      "removed": "Image_0.009",
+      "kept": "Image_0.003",
+      "bytes": 427462
+    },
+    {
+      "removed": "Image_0.010",
+      "kept": "Image_0",
+      "bytes": 518173
+    },
+    {
+      "removed": "Image_0.011",
+      "kept": "Image_0.002",
+      "bytes": 619392
+    },
+    {
+      "removed": "Image_0.012",
+      "kept": "Image_0.003",
+      "bytes": 427462
+    },
+    {
+      "removed": "Image_0.013",
+      "kept": "Image_0",
+      "bytes": 518173
+    },
+    {
+      "removed": "Image_0.014",
+      "kept": "Image_0.002",
+      "bytes": 619392
+    },
+    {
+      "removed": "Image_0.015",
+      "kept": "Image_0.003",
+      "bytes": 427462
+    },
+    {
+      "removed": "Image_1.001",
+      "kept": "Image_1",
+      "bytes": 1264559
+    },
+    {
+      "removed": "Image_1.004",
+      "kept": "Image_1.002",
+      "bytes": 1328999
+    },
+    {
+      "removed": "Image_1.005",
+      "kept": "Image_1.003",
+      "bytes": 1128552
+    },
+    {
+      "removed": "Image_1.007",
+      "kept": "Image_1",
+      "bytes": 1264559
+    },
+    {
+      "removed": "Image_1.008",
+      "kept": "Image_1.002",
+      "bytes": 1328999
+    },
+    {
+      "removed": "Image_1.009",
+      "kept": "Image_1.003",
+      "bytes": 1128552
+    },
+    {
+      "removed": "Image_1.010",
+      "kept": "Image_1",
+      "bytes": 1264559
+    },
+    {
+      "removed": "Image_1.011",
+      "kept": "Image_1.002",
+      "bytes": 1328999
+    },
+    {
+      "removed": "Image_1.012",
+      "kept": "Image_1.003",
+      "bytes": 1128552
+    },
+    {
+      "removed": "Image_1.013",
+      "kept": "Image_1",
+      "bytes": 1264559
+    },
+    {
+      "removed": "Image_1.014",
+      "kept": "Image_1.002",
+      "bytes": 1328999
+    },
+    {
+      "removed": "Image_1.015",
+      "kept": "Image_1.003",
+      "bytes": 1128552
+    },
+    {
+      "removed": "Image_2.001",
+      "kept": "Image_2",
+      "bytes": 1510712
+    },
+    {
+      "removed": "Image_2.004",
+      "kept": "Image_2.002",
+      "bytes": 1693804
+    },
+    {
+      "removed": "Image_2.005",
+      "kept": "Image_2.003",
+      "bytes": 1109359
+    },
+    {
+      "removed": "Image_2.007",
+      "kept": "Image_2",
+      "bytes": 1510712
+    },
+    {
+      "removed": "Image_2.008",
+      "kept": "Image_2.002",
+      "bytes": 1693804
+    },
+    {
+      "removed": "Image_2.009",
+      "kept": "Image_2.003",
+      "bytes": 1109359
+    },
+    {
+      "removed": "Image_2.010",
+      "kept": "Image_2",
+      "bytes": 1510712
+    },
+    {
+      "removed": "Image_2.011",
+      "kept": "Image_2.002",
+      "bytes": 1693804
+    },
+    {
+      "removed": "Image_2.012",
+      "kept": "Image_2.003",
+      "bytes": 1109359
+    },
+    {
+      "removed": "Image_2.013",
+      "kept": "Image_2",
+      "bytes": 1510712
+    },
+    {
+      "removed": "Image_2.014",
+      "kept": "Image_2.002",
+      "bytes": 1693804
+    },
+    {
+      "removed": "Image_2.015",
+      "kept": "Image_2.003",
+      "bytes": 1109359
+    }
+  ],
+  "deduplicated_bytes": 1749886942,
+  "geometry_before_after_identical": true,
+  "geometry_receipt": {
+    "01 Elf - Relaxed hover idle": {
+      "0": "fbe63ee2bf20da25ae289653694d8d0393e23d28e9f79a96a7be63803bc317ca",
+      "37": "074b6eded2c5e788f6966ac5873ceb79292913e335264a7dde55925333133e4c",
+      "74": "846fb832f78c9d0b90461b10b49ae1f001d18241f7136a0e32f5fe9c4b07d2da"
+    },
+    "02 Elf - Relaxed flight move": {
+      "0": "19ce878ca7281f1e22d3d77a9b9bdf0c11e69802a186fdbfcaf45891a6778430",
+      "37": "fdab44717e93e28ba2ac7d7e3307df47244df2d8d33392eed0d285d895c43327",
+      "74": "bee2f92a391e305844f11f43ff6c79aafcb7b708b435e38b387626aeeb1aab45"
+    },
+    "03 Elf - Relaxed sky sword": {
+      "0": "d60eb7414dacbc1b7cb8b87344ca5c984117afa231b7a3fab270b145807cfc6f",
+      "49": "c11963129df21e6a5f509668d18eb66e570b81c2a7c85fb0fd55420d29b42221",
+      "99": "91c78314b39032ef83d39fb58a3de2ac53a4ae87dddc3abb6e40a30a9f6fbf33"
+    },
+    "04 Elf - Relaxed sky bow": {
+      "0": "cd214e61cd51602b392431f592740c8426364f8debdd81e6e8af2aa75b7efc11",
+      "72": "58484a52acace27a4a247c4ab40e9a25a632a28d401b25cc1edfc9fd12453ffb",
+      "144": "4833132bfa9fac2742a35d66deb74439ed7ff7b7f372d1abfa5d43bf034500f4"
+    },
+    "05 Elf - Relaxed sky staff": {
+      "0": "aac35494257701afc1590d5bbc8fd43a4a3b75d162d3db7e97d0c5ed18d8907d",
+      "101": "c78d5ae89433f98613033d988fb7183c9fbd0a86293f2b941064092ff7ea62cb",
+      "202": "33154ed962135ee9b0b255ae8f7314c1f4baf048c7a766621be4bb128bf2c237"
+    },
+    "06 Elf - Relaxed sky hit": {
+      "0": "5ba747ae3f3219a60211779ce04bc06434e4a4627343f69321df18e13d7e19ee",
+      "86": "7ba34185e740aa9f81c726b8cac08aa6b220a71d92b1aa91f6a8c70ad45b8558",
+      "172": "61eabcef58edfb876e5656bf204af6cac28b8dd6293732bc64263060b8145f9c"
+    },
+    "07 Elf - Relaxed sky fall": {
+      "0": "f29b9d0843ec40b14daa65d9cd6269664de76caa648d1970ba6e175e615a4b86",
+      "48": "a402b1cfa94bcc9d1279afa380ddb841d4e8bed538776039325a6fdcd11c294b",
+      "96": "363d38ec3841c677bf7e7e0f39f2218ff63d5eec3e6c2553eace6b678d323506"
+    }
+  },
+  "status": "Pending package readback and native author review"
+}

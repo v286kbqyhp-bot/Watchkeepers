@@ -3,7 +3,7 @@ func _initialize() -> void:
 	call_deferred("run")
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await create_timer(0.6).timeout
 	var world = scene.view.get_child(0)

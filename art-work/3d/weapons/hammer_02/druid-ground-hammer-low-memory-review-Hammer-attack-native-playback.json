@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/weapons/hammer_02/druid-ground-hammer-low-memory-review.blend",
+  "sha256": "1a121f036bfaee2647cf9d64ddce91d53d0d7d065c73c0c1ce92d85085c8edcf",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 29.259442865822272
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.002462194034756
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 30.0030943268558
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.60003509732629
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 29.594299651627185
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 29.996520002401965
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.59817186970912
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.591859919141676
+    },
+    {
+      "scene": "druid-ground - Hammer attack",
+      "frame": 121,
+      "playing": true,
+      "observed_fps": 29.796525463165278
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "druid-ground - Hammer attack"
+  ]
+}

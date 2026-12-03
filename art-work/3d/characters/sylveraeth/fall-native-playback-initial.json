@@ -1,0 +1,129 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-fall-review.blend",
+  "sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d",
+  "observations": [
+    {
+      "frame": 91,
+      "fps": 18.788298835215,
+      "playing": true
+    },
+    {
+      "frame": 122,
+      "fps": 18.806656364048077,
+      "playing": true
+    },
+    {
+      "frame": 154,
+      "fps": 19.11667678247922,
+      "playing": true
+    },
+    {
+      "frame": 4,
+      "fps": 17.253158954207606,
+      "playing": true
+    },
+    {
+      "frame": 34,
+      "fps": 18.303684309237184,
+      "playing": true
+    },
+    {
+      "frame": 65,
+      "fps": 19.44318568154621,
+      "playing": true
+    },
+    {
+      "frame": 95,
+      "fps": 19.796665595640942,
+      "playing": true
+    },
+    {
+      "frame": 132,
+      "fps": 17.397175587572484,
+      "playing": true
+    },
+    {
+      "frame": 164,
+      "fps": 16.545480169456166,
+      "playing": true
+    },
+    {
+      "frame": 13,
+      "fps": 17.706947019894503,
+      "playing": true
+    },
+    {
+      "frame": 44,
+      "fps": 18.52744746316383,
+      "playing": true
+    },
+    {
+      "frame": 74,
+      "fps": 17.975677551574226,
+      "playing": true
+    },
+    {
+      "frame": 106,
+      "fps": 16.193498592380273,
+      "playing": true
+    },
+    {
+      "frame": 136,
+      "fps": 16.237427727581043,
+      "playing": true
+    },
+    {
+      "frame": 166,
+      "fps": 17.406179980984135,
+      "playing": true
+    },
+    {
+      "frame": 14,
+      "fps": 20.09254290624534,
+      "playing": true
+    },
+    {
+      "frame": 47,
+      "fps": 19.350682832998334,
+      "playing": true
+    },
+    {
+      "frame": 77,
+      "fps": 19.478175749146605,
+      "playing": true
+    },
+    {
+      "frame": 108,
+      "fps": 20.16862595557328,
+      "playing": true
+    },
+    {
+      "frame": 140,
+      "fps": 19.937982176648852,
+      "playing": true
+    },
+    {
+      "frame": 170,
+      "fps": 18.82972167153898,
+      "playing": true
+    },
+    {
+      "frame": 20,
+      "fps": 19.087875731222898,
+      "playing": true
+    },
+    {
+      "frame": 52,
+      "fps": 18.092612816249904,
+      "playing": true
+    },
+    {
+      "frame": 83,
+      "fps": 18.134839842530628,
+      "playing": true
+    }
+  ],
+  "status": "author review pending",
+  "preview_end": 179,
+  "note": "The review loops; the animation itself holds down after frame 120."
+}

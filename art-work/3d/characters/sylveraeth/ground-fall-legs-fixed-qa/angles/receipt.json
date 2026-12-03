@@ -1,0 +1,79 @@
+{
+  "file": "art-work/3d/characters/sylveraeth/druid-ground-fall-legs-fixed-low-memory-review.blend",
+  "sha256": "4933b56a682edfade9e3965ac8bdd09bb9421346a8e80fd90697c903dc1c921f",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Druid - Ground fall legs corrected",
+      "view": "front",
+      "frames": [
+        0,
+        24,
+        30,
+        40,
+        48,
+        118
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall legs corrected",
+      "view": "back",
+      "frames": [
+        0,
+        24,
+        30,
+        40,
+        48,
+        118
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall legs corrected",
+      "view": "left",
+      "frames": [
+        0,
+        24,
+        30,
+        40,
+        48,
+        118
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall legs corrected",
+      "view": "right",
+      "frames": [
+        0,
+        24,
+        30,
+        40,
+        48,
+        118
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall legs corrected",
+      "view": "front45",
+      "frames": [
+        0,
+        24,
+        30,
+        40,
+        48,
+        118
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall legs corrected",
+      "view": "top",
+      "frames": [
+        0,
+        24,
+        30,
+        40,
+        48,
+        118
+      ]
+    }
+  ]
+}

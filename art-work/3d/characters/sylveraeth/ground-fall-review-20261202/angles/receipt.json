@@ -1,0 +1,97 @@
+{
+  "file": "art-work/3d/characters/sylveraeth/druid-ground-fall-review.blend",
+  "sha256": "54e2303a0a66c69c9e1198d6449707058677ed4704882d79f9dc66cb9e52f3c5",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Druid - Ground fall",
+      "view": "front",
+      "frames": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        48,
+        60,
+        96,
+        120
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall",
+      "view": "back",
+      "frames": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        48,
+        60,
+        96,
+        120
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall",
+      "view": "left",
+      "frames": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        48,
+        60,
+        96,
+        120
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall",
+      "view": "right",
+      "frames": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        48,
+        60,
+        96,
+        120
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall",
+      "view": "front45",
+      "frames": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        48,
+        60,
+        96,
+        120
+      ]
+    },
+    {
+      "scene": "Druid - Ground fall",
+      "view": "back45",
+      "frames": [
+        0,
+        15,
+        24,
+        30,
+        36,
+        48,
+        60,
+        96,
+        120
+      ]
+    }
+  ]
+}

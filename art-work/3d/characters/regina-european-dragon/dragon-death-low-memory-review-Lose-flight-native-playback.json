@@ -1,0 +1,59 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/regina-european-dragon/dragon-death-low-memory-review.blend",
+  "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 48,
+      "playing": true,
+      "observed_fps": 23.70481453972871
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 73,
+      "playing": true,
+      "observed_fps": 24.00676351191871
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 97,
+      "playing": true,
+      "observed_fps": 24.000538184994628
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 21,
+      "playing": true,
+      "observed_fps": 23.57475889863183
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 45,
+      "playing": true,
+      "observed_fps": 23.56696873614221
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 69,
+      "playing": true,
+      "observed_fps": 23.966752835967704
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 93,
+      "playing": true,
+      "observed_fps": 23.566458026408704
+    },
+    {
+      "scene": "Dragon - Lose flight and death",
+      "frame": 17,
+      "playing": true,
+      "observed_fps": 23.60482030763077
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Dragon - Lose flight and death"
+  ]
+}

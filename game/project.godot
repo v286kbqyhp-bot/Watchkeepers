@@ -10,8 +10,13 @@ config_version=5
 
 [application]
 
-run/main_scene="res://battle/terrain_scene.tscn"
+run/main_scene="res://camp/camp_scene.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
 
 [rendering]
 

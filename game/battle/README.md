@@ -1,10 +1,14 @@
 # 战场模块
 
+当前补充（2026-12-01）：基础地精已接入3格移动、四方向相邻单格普攻及既有行走/攻击/受击/倒地动作，普攻没有推动。怪物能穿过角色但不能停在占用格，玩家仍被怪物阻挡；未选择玩家时点击地精只查看移动范围。采集器1血，命中后显示既有损毁状态。编辑器提供“基础地精预告”→玩家干预→“结算地精攻击”的两阶段试跑；完整回合/波次/胜负尚未接入。旧多地精技能方案已撤回，当前新增图标只有精灵、基础地精、德鲁伊。新版基础评分及试跑选择策略、验证和素材来源详见 [本轮检查](../../docs/art/battle/basic-goblin/README.md)；本段覆盖下方历史记录中“AI未接入”“地精占位”等旧状态。
+
 AI 开工先读 [项目结构](../../../项目结构.md)与根目录 AGENTS.md。
 
-唯一入口：`res://battle/terrain_scene.tscn`。F5 和 F6 使用相同场景。
+正式入口：`res://battle/battle_scene.tscn`（F5）；关卡编辑入口：`res://level_editor/level_editor.tscn`（打开后 F6）。两者共享像素显示容器与 BattleWorld。正式场景的 `level` 属性默认读取 `res://levels/default_level.tres`，只生成运行副本，不加载 GM。
 
-- `board/`：格子状态与默认地图；运行时通过 `set_cell` 更新。
+关卡文件包含地形和初始单位／属性／武器；编辑器负责打开、另存和当前窗口试运行；底部“返回编辑”恢复草稿，试玩修改不回写草稿。测试位于 `tests/`，按需加载对应入口。旧 terrain_scene 是薄兼容壳；default_board 仅保留历史布局，不再作为新关卡数据源。
+
+- `board/`：运行时格子状态；通过 `set_cell` 更新。`../levels/` 保存关卡定义，`units/` 保存共用模板与单位实例逻辑。
 - `battle_world.gd`：组合各显示组件，合并刷新，不计算战斗规则。
 - `presentation/`：整数像素缩放、鼠标坐标转换、绿色部署覆盖。
 - `terrain/base/`：底图、外围花、光幕。
@@ -13,13 +17,13 @@ AI 开工先读 [项目结构](../../../项目结构.md)与根目录 AGENTS.md�
 - `art/terrain/`：贴图、遮罩、授权。
 - `units/`：独立单位显示组件，当前包含水晶采集器；`art/units/` 保存其运行图集与授权。
 
-不要新建各地形的 world.tscn 或 preview.tscn。新增效果在同一地图内改格子状态；测试也载入同一个场景。
+不要新建各地形的 world.tscn 或 preview.tscn。新增效果在同一地图内改格子状态；战斗测试加载正式入口，GM 测试加载编辑入口；不复制 world。
 部署状态显示绿框并隐藏光幕，战斗显示状态相反。当前只是视觉与数据接口，尚无角色落位、回合结算、光幕升起过渡；不把展示接口当成玩法完成。
 
 默认地图仍沿用原视觉验证布局，不代表作者确认了关卡设计。旧演示角色、自动行走、自动点火不再藏在地形组件里。
 
 
-路线 C 地裂试样：`game/battle/terrain/cracks/ground_crack_effect.gd` 是独立临时显示组件，含裂纹 Shader 和烟尘层。`BattleWorld.play_ground_crack(cell)` 触发；仅普通地面可试播，3.8 秒后消失，不修改 BoardState，不创建地精、不决定出怪规则。唯一战场入口里鼠标指向普通地面按 C 播放，再按 C 重播，无额外 world/preview。
+路线 C 地裂试样：`game/battle/terrain/cracks/ground_crack_effect.gd` 是独立临时显示组件，含裂纹 Shader 和烟尘层。`BattleWorld.play_ground_crack(cell)` 触发；仅普通地面可试播，3.8 秒后消失，不修改 BoardState，不创建地精、不决定出怪规则。关卡编辑入口里鼠标指向普通地面按 C 播放，再按 C 重播，无额外 world/preview。
 
 攻击意图由格子 `threatened` 字段驱动，显示红色呼吸方框与感叹号；默认三格是 UI 样稿，尚未接入地精 AI，不显示敌方移动范围。
 
@@ -42,7 +46,7 @@ AI 开工先读 [项目结构](../../../项目结构.md)与根目录 AGENTS.md�
 2026-11-29 角色操作球试样：选中蓝色角色后弹出攻击、技能、取消三个直径44屏幕像素的黑色文字圆按钮，位于角色头顶上方；仅圆形命中范围消费点击，空隙仍用于地面移动。action_ball.gd 负责外观，attack_interaction.gd 负责输入。movement_overlay.gd 用单层绘制可达格，沿用部署绿色0～18%呼吸、悬停30%。临时移动预算3，四邻接BFS，试样排除水/洞/岩石/敌人格；点击可达格落位并扣路径格数，R恢复3点，取消不重置预算。尚未接入正式回合、技能或移动动画。脚本 tests/battle/movement_balls_test.gd 验证选中、移动、攻击按钮不移动角色、取消；-- --review 可留在交互状态，仍复用唯一战场入口。
 
 
-沙尘参考适配：`terrain/sand/sandstorm_layer.gd` 与 `sandstorm.gdshader` 为 REKIEX MIT 雾算法的 2D 高度切片适配。单层绘制全部已触发格，z=5，覆盖单位而保留上层操作提示。`sand_dust: bool` 仅用于沙格，1.6 秒渐入，之后本场持续；重复触发不重新渐入。唯一战场内鼠标指向沙格按 S 预览，当前移动样稿落到沙地也触发。正式移动路径经过、武器命中和禁攻规则尚未接入。测试：`godot --path game --script ../tests/battle/sandstorm_test.gd`。许可见同目录 SANDSTORM_LICENSE.md。
+沙尘参考适配：`terrain/sand/sandstorm_layer.gd` 与 `sandstorm.gdshader` 为 REKIEX MIT 雾算法的 2D 高度切片适配。单层绘制全部已触发格，z=5，覆盖单位而保留上层操作提示。`sand_dust: bool` 仅用于沙格，1.6 秒渐入，之后本场持续；重复触发不重新渐入。关卡编辑入口内鼠标指向沙格按 S 预览，当前移动样稿落到沙地也触发。正式移动路径经过、武器命中和禁攻规则尚未接入。测试：`godot --path game --script ../tests/battle/sandstorm_test.gd`。许可见同目录 SANDSTORM_LICENSE.md。
 
 移动规则修正（覆盖旧预算说明）：movement_power=3 表示单次最多走3个四邻接格，moves_left=1 表示只有一次移动机会，走1格同样耗尽这次机会；重新选中不恢复。Z撤回最近一次已执行的移动，恢复位置和移动次数；R重置试样至初始位置、恢复一次移动并清空撤回历史。当前只有移动会产生行动记录，攻击尚为选取目标，技能仍为占位。已搜索现有game/tests，未找到可直接复用的行动撤回实现。
 
@@ -71,6 +75,80 @@ action_info_panel.gd负责侧边说明窗，仅攻击和技能按钮悬停显示
 
 岩石配色由 `battle/obstacles/rock_palette.gdshader` 独立处理，按贴图颜色区分苔藓与石面，原模型和 PNG 保留；色板与强度可在 Shader uniform 中调整。
 
-水晶采集器三态：唯一战场默认 (5,6)，`collector: bool` 表示独立占位，`collector_state` 为 working/damaged/destroyed（默认 working），均不改变 surface。BattleWorld 原位更新 WorldObjects 下的同一节点，与人物/石头共享 Y 排序。完好和受损各用 24 帧/12 fps 图集，摧毁用单帧残骸；场内缩放 0.68。受损管壁/玻璃裂开，collector_steam.gd/.gdshader 按投影位置从两处裂口向外冒气；摧毁停播、灭光，余气 0.4 秒散尽。底部下拉菜单或 5/6/7 切换供审阅。working=false 可暂停机械与晶光。状态展示保留现有占位；生命、收益和正式回合转换尚未接入。验证：`godot --path game --script ../tests/battle/crystal_collector_test.gd`；追加 `-- --review` 直接停在受损态。制作与来源见 docs/art/battle/crystal-collector/README.md。
+水晶采集器三态：唯一战场默认 (5,6)，`collector: bool` 是采集器地形的兼容编码，替换原地表；`collector_state` 为 working/damaged/destroyed（默认 working），仅切换外观状态，不改变地形类型。BattleWorld 原位更新 WorldObjects 下的同一节点，与人物/石头共享 Y 排序。完好和受损各用 24 帧/12 fps 图集，摧毁用单帧残骸；场内缩放 0.68。受损管壁/玻璃裂开，collector_steam.gd/.gdshader 按投影位置从两处裂口向外冒气；摧毁停播、灭光，余气 0.4 秒散尽。现通过关卡编辑器地形页切换三态供审阅；旧底部菜单及5/6/7入口不接入正式战斗。working=false 可暂停机械与晶光。状态展示保留现有占位；生命、收益和正式回合转换尚未接入。验证：`godot --path game --script ../tests/battle/crystal_collector_test.gd`；追加 `-- --review` 直接停在受损态。制作与来源见 docs/art/battle/crystal-collector/README.md。
 
 采集器发光：units/crystal_collector_glow.gdshader 读取同帧 crystal-mask.png，青蓝内发光按两秒周期轻微呼吸，附两原生像素范围的柔光；不提亮不透明木材和金属。遮罩由 Blender 同镜头几何生成，保留前方罐沿遮挡与玻璃透过率。glow_strength=0 关闭、1 默认，animation_time 以秒为单位随工作动画推进。上管直段缩短 0.65 模型单位，独立于整体缩放。采集器测试增加实际像素对比，验证发光、呼吸与非晶体区域原色。
+
+2026-11-30 战斗头顶 UI 适配：单位提供 `get_ui_head_position()` 世界坐标锚点；精灵 `head_height=44` 为脚底到头顶的原生像素高度，经过 visual_root 变换跟随实际行走位置，地精占位物沿用18像素。血条在头顶上方11原生像素，原操作球布局整体随头顶上移，攻击弧线起点改为头顶下方12像素。攻击／技能开始后，三颗操作球在0.18秒内缩至隐藏，同时停止命中与说明面板；血量、状态、目标范围保留。Esc／右键取消或完成目标选择后，0.20秒恢复操作球，支持中途反向恢复。技能仍为未装备试样，不新增技能规则。验证复用 action_feedback_test.gd、movement_balls_test.gd、status_icons_test.gd，包含收起中间态、隐藏命中、恢复、四朝向与移动跟随。AI 辅助修改代码，未新增美术资产；外观待作者审阅。
+
+本轮验证：Mac / Godot 4.7.2 Compatibility，基于 `551e813` 的未提交工作区；Action feedback、Movement balls、Status icons 均 failures=0。窗口尺寸800×600、1280×720、1600×1000；截图位于 `docs/art/battle/action-feedback/head-ui-selected.png`、`action-shrinking-0.png`、`action-hidden-0.png`（技能对应后缀1）。未提交、未发布，不代表 Windows 验收。
+
+
+2026-11-30 待机状态纠正：`elf_staff_unit.gd` 的 idle 固定使用当前前后图集第0帧已有放手站姿，不再循环第6～15帧施法蓄力。攻击从第0帧完整播放抬手、蓄力、释放及收手，抛射在第16帧释放时启动，完毕回到第0帧；行走结束同样返回站姿。仅修正 Godot 播放状态与特效时点，不修改 Blender 动作、模型或图集；当前是静态站姿，不代表新增待机呼吸动画。来源核对 `art-work/3d/characters/elf-silver-armor/bake_battle_sprite.py` 的 ATTACK_PLAN 与现有前后图集。验证 `godot --path game --script ../tests/battle/elf_unit_controller_test.gd`，Mac / Godot 4.7.2 Compatibility / 基于551e813的未提交工作区，`Elf unit controller test failures=0`，覆盖持续待机、四朝向、施法释放时点及攻击/行走后恢复。截图 `docs/art/weapons/unified-battle-review/idle-*.png`、`attack-charge.png`、`after-attack-idle.png`。
+
+
+2026-11-30 岸边涉水遮挡修正：人物的 `staff_pixel.gdshader` 绑定与地面相同的 water_field，按世界像素水域遮罩限制小腿裁切和白色水线，保留岸上身体像素；待机/施法和行走两套材质都绑定，独立法杖预览默认不启用地图遮罩。水波纹从身体前方调整到身体后方，身体自身 Shader 保留接触白边，避免扩散环覆盖另一条露出水面的腿。新增真实渲染验证：`godot --path game --script ../tests/battle/shore_wading_test.gd`，预期 `Shore wading failures=0`。测试冻结背景动态，比较两处岸边、四朝向的待机及行走采样帧：岸上身体像素不变、波纹不覆盖可见身体、水下仍遮挡。截图位于 `docs/art/battle/shore-wading/`。Mac / Godot 4.7.2 Compatibility / 551e813未提交工作区，岸线测试和 elf_unit_controller_test.gd 均零失败；仅修改显示逻辑，不修改地形、模型或原图集。
+
+
+2026-11-30 角色悬停详情：`presentation/unit_hover_tooltip.gd` 为只读显示组件，由 `attack_interaction.gd` 提供实时角色信息与悬停计时。连续悬停 `unit_hover_delay=0.3` 秒显示（单位：秒），移出人物、移到浮框本身或窗口外立即隐藏；切换角色重新计时。默认位于人物右侧，临近边缘仅向屏幕内限位，不翻转至左侧。仅显示名称、移动力、剩余移动次数、单位类型（作者后续要求移除浮框生命值，头顶血条保留），不新增状态/装备/技能栏；状态继续用头顶图标。浮框及全部子控件 `MOUSE_FILTER_IGNORE`，不阻挡选择、攻击或移动；人物命中区域随行走的 visual_root 位置更新。名称/单位类型由 actor_display_name、actor_unit_type 与 enemy_* 展示字段供给；敌人占位物未接入移动数据，enemy_movement_power / enemy_moves_left 的 -1 显示“—”，不冒用玩家数值。
+
+外观按作者指定采用半透明灰底（不透明度0.84）、浅色描边、居中名称和紧凑数值行。参考 [Balatro 商店截图](https://www.resetera.com/threads/balatro-ot-you-wanna-know-how-i-got-these-cards.819009/page-69) 中提示框的灰底/浅边/标题结构；仅参考布局风格，不引入第三方图片、字体或游戏资产。AI 辅助编写 Godot 控件，未采用先前概念图的固定侧栏或连接线。截图：`docs/art/battle/unit-hover/`；正式外观待作者审阅。
+
+验证：`godot --path game --script ../tests/battle/unit_hover_tooltip_test.gd`，预期 `Unit hover tooltip failures=0`；覆盖延迟、即时隐藏、换单位重计时、实时值、点击穿透、三种窗口尺寸、屏幕边缘、窗口移出与行走命中。Mac / Godot 4.7.2 Compatibility，基于551e813未提交工作区；悬停和 movement_balls_test.gd 均零失败。
+
+
+2026-11-30 状态图标与地块悬停说明：沿用 unit_hover_tooltip.gd 的半透明灰色样式和0.3秒延迟，只有一个共享浮框。命中优先级为操作界面排除 → 状态图标 → 人物 → 地块；血条不提供说明。状态框放在整排图标右侧，避免遮住相邻图标；图标缩放与重叠区域按本地坐标和最近中心判定。移出当前目标立即隐藏，切换图标/单位/格子重新计时，同格内移动不重计时；窗外和失焦沿用即时隐藏。
+
+`presentation/hover_descriptions.gd` 提供潮湿、沙尘、燃烧、濒死的策划说明；来源为 docs/design/游戏设计文档.md 的地形、伤害与濒死章节，不虚构剩余回合数，不执行伤害/禁攻/治疗结算。地块浮框读取当前 BoardState：显示六类地形名称与 burning、sand_dust、obstacle=rock 的现有标记；没有这些标记不显示浮框。地形和状态修改后，浮框在原位刷新。角色模式仍仅有名称、移动力、剩余移动次数、单位类型，不恢复生命值。状态图标与浮框均不拦截点击。
+
+`attack_interaction.gd` 的 `_hover_target_at` 负责实际坐标命中，`_advance_hover` 负责统一计时及刷新；生产鼠标事件和每帧更新使用同一调用链。验证：`godot --path game --script ../tests/battle/hover_context_test.gd`，预期 `Hover context failures=0`。测试向正式命中与计时链注入坐标，避免抢占用户系统光标；实际 Godot 渲染截图位于 docs/art/battle/hover-context/。覆盖四种状态、双方单位、图标移除、全部地形、复合及动态标记、跨格切换、角色布局恢复、操作球优先/攻击点击、800×600与1600×1000缩放、无玩法副作用。Mac / Godot 4.7.2 Compatibility / 基于551e813未提交工作区；本轮不宣称人工鼠标验收或Windows验收。AI辅助代码与已有策划文案整理，未新增美术素材。
+
+
+2026-11-30 状态浮框范围与动画尺寸（覆盖此前“无附加状态”提示）：无状态地块不显示浮框，地块带 burning、sand_dust 或 obstacle=rock 时才显示；最后一个状态被清除后原位立即隐藏。水地、草地、石地、地洞等仅有地形类型时不弹框。人物属性浮框保持原紧凑布局。
+
+状态图标与带状态地块的说明浮框统一固定为 **288×320屏幕像素**（不随战场倍率放大），左右内边距各16像素，动画区域 **256×128屏幕像素，2:1**，说明文本宽256像素。布局从上到下为名称、AnimationSlot、文字说明；动画槽为透明Control，仅预留占位，不含临时图形、占位文字或动画资产。后续动画按该区域接入；本轮尚未制作动画。尺寸常量位于 unit_hover_tooltip.gd 的 EXPLANATION_SIZE / ANIMATION_SIZE。hover_context_test.gd 已更新：验证各无状态地形不弹框、状态移除即隐藏、说明框及动画槽精确尺寸、复合状态文案容纳；Mac / Godot 4.7.2 Compatibility 下 failures=0。坐标注入测试隔离窗口焦点信号，主动绘制截图，避免用户操作系统光标或窗口遮挡干扰。
+
+
+### 移动／推动预览（2026-11-30）
+
+移动预览改为真实角色组件与同一图集的 35% 不透明影像，朝向取路径最后一段；推动预览复用受推单位外观并染黄（40% 不透明）。`targeting/push_prediction.gd` 只读计算有效攻击目标的推动方向与阻挡；`presentation/push_preview_overlay.gd` 绘制四方向贴地箭头与碰撞处 💥。按作者后续修订去掉前端横杠，箭头由受推单位当前格指向预计落点格，落点虚影位于前方一格。阻挡与落点虚影互斥，预览不会移动真实单位、改变地形或扣血。
+
+长剑／长弓推命中单位，法杖推周围四格的单位（含友军）；战锤仍沿用现有单格试样，未擅自确定额外波及范围。石地／岩石沿用策划及已有攻击阻挡口径；边界显示无法推出提示，不代表已实现边界伤害。💥 使用平台系统 Emoji 字体，当前仅 Mac 实测，Windows 字形待核对。
+
+验证：`godot --path game --script ../tests/battle/push_preview_test.gd`。检查四方向、单位／岩石／石地／边界阻挡、空目标、法杖、动态移除阻挡、确认／取消清理，以及真实 GPU 输出透明度。所有截图从唯一正式战场注入状态获得。
+
+
+### 战场 GM（2026-11-30，覆盖旧单角色控制器说明）
+
+- F1 开关 GM；「单位」页的选择／放置／删除工具进入编辑模式，右键或 Esc 返回战斗点击，F1 隐藏同样退出编辑；收起仅折叠面板并保留工具，便于编辑被面板遮住的右侧格子。默认战斗模式可以点击不同精灵切换操作。GM 内容区随窗口高度滚动，800×600 与 1280×720 已检查。
+- 单位实例表为 `presentation/battle_unit_roster.gd`。放置模板包括精灵、掠夺／投石／蛮兵地精、水晶采集器；地精数值为设计稿试算，初始地精移动力使用掠夺模板 3 格／1 次。玩家与地精可改名称、当前／最大生命、移动力、剩余移动次数、陆地／空中类型、武器／攻击样稿、攻击力及额外状态；投石地精额外可改技能冷却。采集器固定最大生命 1、不可移动和推动、不显示武器。
+- 下方独立武器选择已取消。GM 改武器后刷新选中角色的选择范围和攻击说明；选武器时回到该武器的试算伤害，之后可单独改攻击力。实际武器外观仍复用当前角色图集，未接伤害结算或地精 AI。
+- 全部单位参与占格、移动阻挡、长弓阻挡、头顶状态、悬浮说明和推动预览；固定采集器阻挡其他单位，但不生成自己的推动虚影。删除单位时同时清理状态行与缓存虚影；删除全部单位后仍可放回玩家继续操作。
+- 地形独立 Tab 包含普通、水、沙、草、石地（岩石）、地洞，以及草地燃烧和沙地沙尘。清除恢复普通地面并移除燃烧、沙尘、岩石；保留同格单位。不允许重叠放置单位，也不允许把岩石放到现有单位下。
+- 精灵复用正式图集；地精继续绿色占位，采集器已于2026-12-01接入Windows三态素材并归为可破坏地形（覆盖原方块占位方案），不恢复已退出使用的旧采集器素材。所有改变只作用于运行副本，重启还原。
+
+验证：`godot --path game --script ../tests/battle/gm_editor_test.gd`，预期 `GM editor failures=0`。使用 Viewport 注入鼠标事件（不移动系统光标），覆盖 GUI 工具按钮、五模板、独立属性、切换玩家、移动与撤回、武器阻挡、采集器固定、删除虚影缓存、六地形及清除、空场恢复、输入隔离与窗口尺寸。
+
+2026-11-30 入口分离后，本文件早期演进记录中的 R、1～4、C、S、F1 试览按键仅在关卡编辑入口启用。GM 面板迁到 level_editor/unit_editor_panel.gd，实例表迁到 battle/units/battle_unit_roster.gd；旧路径只保留兼容继承。关卡流水线验证见 tests/battle/level_pipeline_test.gd，结构与读写字段以根目录项目结构.md 为准。
+
+
+2026-11-30 沙地纹理修复：地面 Shader 原有 11 个自定义 sampler，在本机 Compatibility 路径与引擎保留槽冲突，沙地高度／法线读到默认白图／平面法线。`BattleWorld.refresh` 将沙格、石地覆盖率、草底洞合到 12×12 RGB 图，共用 terrain_regions 采样器（最近邻、不重复）；原 blend_breakup 放到 ContinuousGround 的基础 TEXTURE 槽（最近邻、重复）；原沙地法线／高度以相同尺寸、格式和完整 mip 链组成 Texture2DArray 两层，使用一个 sampler。总计 7 个自定义 sampler + 基础纹理槽，不改原素材、UV、沙岸、颜色或光照参数。原 `sand_regions` / `stone_regions` / `pit_grass_regions` 参数改为 terrain_regions 的 RGB 通道。
+
+真实 GPU 验证：`godot --path game --script ../tests/battle/sand_texture_test.gd`，不可加 --headless；预期 `Sand texture failures=0`，检查原贴图每层数据、sampler 数量上限、实际沙纹法线响应、三通道更新和清除。对比与来源记录见 `docs/art/battle/sand-texture-fix/README.md`。此前“无报错”及结构测试未覆盖这一视觉故障，本次不将此前截图记为沙纹通过；Windows 尚未复验。
+
+
+2026-11-30 攻击箭头攻击力：有效单位／空格目标在红色箭头中段上方显示红色数字，读取 `current_attack_power()`，与攻击说明共用当前单位实例的 attack_power；不计算状态倍率后的最终伤害。作者随后要求改为像素数字：`presentation/pixel_digits.gd` 保存本次明确授权制作的 0～9 五列七行点阵，按整数像素块绘制、无抗锯齿。默认 3 倍战场缩放时每块 5px、字高 35px，保留此前放大的尺寸；最小每块 3px、字高 21px。沿用箭头红色，不增加面板或点击命中区域。数字随锁定箭头淡出／隐藏；非法格、界面、取消、确认、技能、窗口移出与编辑暂停时隐藏。`_attack_curve_points` 共用箭头与数字锚点，`_draw_attack_ribbon` 保留原绘制并追加数字。
+
+验证：`godot --path game --script ../tests/battle/attack_power_hint_test.gd`（真实 GPU），预期 `Attack power hint failures=0`。测试注入坐标调用同一正式绘制函数并检查红色像素，不移动系统光标；覆盖单位、空格、四武器、实时数值、动画隐藏、取消／确认与三档窗口尺寸。截图及记录：`docs/art/battle/attack-power-hint/`。AI 辅助 UI 代码；像素数字为作者本轮明确授权制作的点阵字形，不使用外部字体素材；Mac Compatibility 实测，Windows 未复验。
+
+
+2026-11-30 战场轻微缩小：按作者“稍微缩小”要求，`pixel_world_view.gd` 新增 `battle_zoom=0.9`，在 SubViewport 的 canvas_transform 中将世界投影缩小 10%，继续以整数倍率和最近邻放大像素视口。关卡格子、角色属性、地形数据与屏幕 UI 字号不改；世界↔屏幕坐标仍通过同一 canvas_transform 互逆换算。边界缩放测试覆盖八种尺寸及恢复尺寸，均无边界顶点裁切；攻击数字 GPU 与 GM 点击放置回归通过。本项是镜头轻微缩放，不代表任意边缘位置的所有 UI 都已有自动避让。
+
+
+2026-12-01 地形编辑更新：地形页改为图标按钮持续笔刷，悬停格高亮并显示鼠标图标，单击立即替换。石头／采集器与普通地面、水、草、沙、洞互斥：笔刷替换整格，移除原地形及专属状态，反向绘制普通地形也会移除石头／采集器。旧关卡加载经过同一规范化接口。当前生命存于 `terrain_health`；石头固定2点、不显示头顶血条，采集器固定1点。旧collector单位记录加载时迁移到地形，新保存不进入单位表。清空按钮清除所有角色、可破坏地形、地表和状态，仅修改草稿。实际输入与渲染验证见 `tests/battle/terrain_brush_test.gd`，演示见 `docs/art/battle/terrain-brush/`。
+
+
+2026-12-01 实际攻击更新：BattleCombat 接入命中事件、伤害／推动／碰撞／落洞，武器效果与预览同源；战锤已由作者澄清为前方横排三格同向推。AnimatedBattleUnit 复用已确认精灵剑／弓、地精、德鲁伊现有工程的像素导出，受击与倒地接入实际生命变化，GM新增德鲁伊。旧章节中“只做预览／无伤害／地精方块／战锤范围待确认”已被本项覆盖。完整回合、AI、奖励与战锤专属人物动作仍未完成；详见根项目结构及 docs/art/battle/combat-integration/README.md。
+
+
+2026-12-03：精灵/德鲁伊地面与空中动作、地精待机/另一段受击补接；白袍女保留。新增飞行龙图标与原Fly/抬升咆哮，用同一敌方预告与结算，第29源帧命中相邻格且无推动。暂用3血/3移动/1伤害试算值。龙受击/死亡、地精弓箭/荆棘及战锤武器替换仍缺。来源、运行测试与限制见../../docs/art/battle/action-coverage-20261203/README.md。

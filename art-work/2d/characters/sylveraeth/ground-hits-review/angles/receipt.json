@@ -1,0 +1,187 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-hits-review.blend",
+  "sha256": "fffc29dbdbd2c61ad0616963634bec510f3a54d0e70434f82535f38af1d76d07",
+  "size": 700,
+  "records": [
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "view": "front",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "view": "back",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "view": "left",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "view": "right",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "view": "front45",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "view": "back45",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "view": "front",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "view": "back",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "view": "left",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "view": "right",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "view": "front45",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "view": "back45",
+      "frames": [
+        0,
+        30,
+        35,
+        40,
+        45,
+        55,
+        70,
+        100,
+        179
+      ]
+    }
+  ]
+}

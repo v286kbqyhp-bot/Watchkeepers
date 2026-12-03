@@ -1,0 +1,900 @@
+{
+  "source_saved": false,
+  "clips": [
+    {
+      "id": "elf/air_walk",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "02 Elf - Relaxed flight move",
+      "range": [
+        0,
+        74
+      ],
+      "fps": 30,
+      "actions": [
+        "Elf - relaxed floating legs with original breathing.001",
+        "Elf relaxed flight - breath heightAction.001",
+        "Hit_Head.001",
+        "Staff Front Tilt Recoil Return.001"
+      ],
+      "samples": [
+        {
+          "frame": 0,
+          "playing": true
+        },
+        {
+          "frame": 40,
+          "playing": true
+        },
+        {
+          "frame": 72,
+          "playing": true
+        },
+        {
+          "frame": 21,
+          "playing": true
+        },
+        {
+          "frame": 53,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "elf/air_sword",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "03 Elf - Relaxed sky sword",
+      "range": [
+        0,
+        99
+      ],
+      "fps": 30,
+      "actions": [
+        "Elf Sky sword - hover placementAction",
+        "Elf relaxed sky sword",
+        "Fab Claymore - right hand reviewAction.002",
+        "Staff Front Tilt Recoil Return.002",
+        "Sword_Attack"
+      ],
+      "samples": [
+        {
+          "frame": 0,
+          "playing": true
+        },
+        {
+          "frame": 32,
+          "playing": true
+        },
+        {
+          "frame": 62,
+          "playing": true
+        },
+        {
+          "frame": 94,
+          "playing": true
+        },
+        {
+          "frame": 24,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "elf/air_bow",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "04 Elf - Relaxed sky bow",
+      "range": [
+        0,
+        144
+      ],
+      "fps": 30,
+      "actions": [
+        "Bowstring - authorized connecting curveAction.001",
+        "Elf Sky bow - hover placementAction",
+        "Elf relaxed sky bow",
+        "Kevin arrow - nocked then releasedAction.002",
+        "Kevin bow - grip flex and release.002"
+      ],
+      "samples": [
+        {
+          "frame": 131,
+          "playing": true
+        },
+        {
+          "frame": 16,
+          "playing": true
+        },
+        {
+          "frame": 46,
+          "playing": true
+        },
+        {
+          "frame": 77,
+          "playing": true
+        },
+        {
+          "frame": 108,
+          "playing": true
+        },
+        {
+          "frame": 138,
+          "playing": true
+        },
+        {
+          "frame": 24,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "elf/air_staff",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "05 Elf - Relaxed sky staff",
+      "range": [
+        0,
+        202
+      ],
+      "fps": 30,
+      "actions": [
+        "Elf Sky staff - hover placementAction",
+        "Elf relaxed sky staff",
+        "Spell_Simple_Exit",
+        "Staff Front Tilt Recoil Return.003"
+      ],
+      "samples": [
+        {
+          "frame": 0,
+          "playing": true
+        },
+        {
+          "frame": 32,
+          "playing": true
+        },
+        {
+          "frame": 63,
+          "playing": true
+        },
+        {
+          "frame": 94,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "elf/air_hit",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "06 Elf - Relaxed sky hit",
+      "range": [
+        30,
+        58
+      ],
+      "fps": 30,
+      "actions": [
+        "Elf Sky hit - hover placementAction",
+        "Elf relaxed sky hit",
+        "Hit_Head.002",
+        "Staff Front Tilt Recoil Return.004"
+      ],
+      "samples": [
+        {
+          "frame": 30,
+          "playing": true
+        },
+        {
+          "frame": 32,
+          "playing": true
+        },
+        {
+          "frame": 33,
+          "playing": true
+        },
+        {
+          "frame": 34,
+          "playing": true
+        },
+        {
+          "frame": 36,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "elf/air_hit_head",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "06 Elf - Relaxed sky hit",
+      "range": [
+        104,
+        134
+      ],
+      "fps": 30,
+      "actions": [
+        "Elf Sky hit - hover placementAction",
+        "Elf relaxed sky hit",
+        "Hit_Head.002",
+        "Staff Front Tilt Recoil Return.004"
+      ],
+      "samples": [
+        {
+          "frame": 104,
+          "playing": true
+        },
+        {
+          "frame": 104,
+          "playing": true
+        },
+        {
+          "frame": 104,
+          "playing": true
+        },
+        {
+          "frame": 104,
+          "playing": true
+        },
+        {
+          "frame": 104,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_idle",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-idle-heel-planted-review.blend",
+      "sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+      "scene": "Druid - Ground standing idle",
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid Ground - planted standing pose"
+      ],
+      "samples": [
+        {
+          "frame": 27,
+          "playing": true
+        },
+        {
+          "frame": 59,
+          "playing": true
+        },
+        {
+          "frame": 0,
+          "playing": true
+        },
+        {
+          "frame": 30,
+          "playing": true
+        },
+        {
+          "frame": 63,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_walk",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-walk-trial.blend",
+      "sha256": "b1bbf1cb50ba22b417907e5e5954ec849cec16a7637ae8d263a4e2c593b61eb7",
+      "scene": "Druid - Ground walk",
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "actions": [
+        "Druid - breathing and spring hair loop",
+        "Druid Ground walk - Quaternius Walk_Loop",
+        "Druid Ground walk - foot contact placement",
+        "Walk_Loop"
+      ],
+      "samples": [
+        {
+          "frame": 36,
+          "playing": true
+        },
+        {
+          "frame": 71,
+          "playing": true
+        },
+        {
+          "frame": 108,
+          "playing": true
+        },
+        {
+          "frame": 139,
+          "playing": true
+        },
+        {
+          "frame": 171,
+          "playing": true
+        },
+        {
+          "frame": 203,
+          "playing": true
+        },
+        {
+          "frame": 237,
+          "playing": true
+        },
+        {
+          "frame": 272,
+          "playing": true
+        },
+        {
+          "frame": 308,
+          "playing": true
+        },
+        {
+          "frame": 340,
+          "playing": true
+        },
+        {
+          "frame": 12,
+          "playing": true
+        },
+        {
+          "frame": 45,
+          "playing": true
+        },
+        {
+          "frame": 78,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_staff",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-attacks-review.blend",
+      "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+      "scene": "01 Druid - Ground staff",
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid Ground - approved common casting gesture",
+        "Druid floating staff - independent attack"
+      ],
+      "samples": [
+        {
+          "frame": 33,
+          "playing": true
+        },
+        {
+          "frame": 65,
+          "playing": true
+        },
+        {
+          "frame": 97,
+          "playing": true
+        },
+        {
+          "frame": 130,
+          "playing": true
+        },
+        {
+          "frame": 162,
+          "playing": true
+        },
+        {
+          "frame": 7,
+          "playing": true
+        },
+        {
+          "frame": 38,
+          "playing": true
+        },
+        {
+          "frame": 69,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_bow",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-attacks-review.blend",
+      "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+      "scene": "03 Druid - Ground bow",
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid Ground - approved common casting gesture",
+        "Druid floating bow - arrow release",
+        "Druid floating bow - independent attack"
+      ],
+      "samples": [
+        {
+          "frame": 32,
+          "playing": true
+        },
+        {
+          "frame": 64,
+          "playing": true
+        },
+        {
+          "frame": 95,
+          "playing": true
+        },
+        {
+          "frame": 127,
+          "playing": true
+        },
+        {
+          "frame": 161,
+          "playing": true
+        },
+        {
+          "frame": 11,
+          "playing": true
+        },
+        {
+          "frame": 43,
+          "playing": true
+        },
+        {
+          "frame": 73,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_sword",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-sword-fast-downslash-review.blend",
+      "sha256": "c567e5ff42f1ad374c38bae766b569ec515238d7fc3df6ca1b3faba6b26342e0",
+      "scene": "Druid - Ground sword downslash",
+      "range": [
+        0,
+        180
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid Ground - approved common casting gesture",
+        "Druid sword - vertical ready forward downslash 45 degree finish"
+      ],
+      "samples": [
+        {
+          "frame": 27,
+          "playing": true
+        },
+        {
+          "frame": 60,
+          "playing": true
+        },
+        {
+          "frame": 90,
+          "playing": true
+        },
+        {
+          "frame": 122,
+          "playing": true
+        },
+        {
+          "frame": 153,
+          "playing": true
+        },
+        {
+          "frame": 2,
+          "playing": true
+        },
+        {
+          "frame": 34,
+          "playing": true
+        },
+        {
+          "frame": 67,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/air_sword",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-air-sword-fast-low-memory-review.blend",
+      "sha256": "476d528c7bfdc441d7da086b14528ed0529adfedf4037191d426004908228859",
+      "scene": "Druid - Low memory fast sword",
+      "range": [
+        0,
+        180
+      ],
+      "fps": 30,
+      "actions": [
+        "Druid - breathing and spring hair loop",
+        "Druid Hover - shared idle and movement",
+        "Druid common cast - reach hold release return",
+        "Fab Claymore - right hand reviewAction",
+        "Spell_Simple_Exit"
+      ],
+      "samples": [
+        {
+          "frame": 22,
+          "playing": true
+        },
+        {
+          "frame": 54,
+          "playing": true
+        },
+        {
+          "frame": 84,
+          "playing": true
+        },
+        {
+          "frame": 115,
+          "playing": true
+        },
+        {
+          "frame": 146,
+          "playing": true
+        },
+        {
+          "frame": 177,
+          "playing": true
+        },
+        {
+          "frame": 25,
+          "playing": true
+        },
+        {
+          "frame": 57,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_hit",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-chest-backward-low-memory-review.blend",
+      "sha256": "b4835964ac870933096e0faf1306a73c0bc6f6e92ae341ddffb7bbbf77f9d60b",
+      "scene": "Druid - Ground Hit_Chest backward",
+      "range": [
+        24,
+        75
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid chest hit - backward recoil"
+      ],
+      "samples": [
+        {
+          "frame": 45,
+          "playing": true
+        },
+        {
+          "frame": 24,
+          "playing": true
+        },
+        {
+          "frame": 56,
+          "playing": true
+        },
+        {
+          "frame": 35,
+          "playing": true
+        },
+        {
+          "frame": 67,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_hit_head",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-head-backward-low-memory-review.blend",
+      "sha256": "ab26d0d4f05b609795147209852699c72e130b3de8d26638a4fda42a8a443266",
+      "scene": "Druid - Ground Hit_Head backward",
+      "range": [
+        24,
+        75
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid head hit - backward recoil"
+      ],
+      "samples": [
+        {
+          "frame": 54,
+          "playing": true
+        },
+        {
+          "frame": 33,
+          "playing": true
+        },
+        {
+          "frame": 65,
+          "playing": true
+        },
+        {
+          "frame": 41,
+          "playing": true
+        },
+        {
+          "frame": 72,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/ground_defeat",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-fall-legs-fixed-low-memory-review.blend",
+      "sha256": "4933b56a682edfade9e3965ac8bdd09bb9421346a8e80fd90697c903dc1c921f",
+      "scene": "Druid - Ground fall legs corrected",
+      "range": [
+        0,
+        120
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid Death01 - loss of hover and anatomical fall",
+        "Druid hover - shared loopAction",
+        "Mesh_0Action.001"
+      ],
+      "samples": [
+        {
+          "frame": 94,
+          "playing": true
+        },
+        {
+          "frame": 4,
+          "playing": true
+        },
+        {
+          "frame": 36,
+          "playing": true
+        },
+        {
+          "frame": 67,
+          "playing": true
+        },
+        {
+          "frame": 99,
+          "playing": true
+        },
+        {
+          "frame": 7,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/air_idle",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-breath-hair-review.blend",
+      "sha256": "055d341aed18722050c32d1056dcadef49bb0c20a1b32afe8a23bd873ed265b5",
+      "scene": "01 Druid - Hover idle",
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "actions": [
+        "Druid - breathing and spring hair loop",
+        "Druid Hover - shared idle and movement"
+      ],
+      "samples": [
+        {
+          "frame": 80,
+          "playing": true
+        },
+        {
+          "frame": 0,
+          "playing": true
+        },
+        {
+          "frame": 46,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "druid/air_hit_head",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-reactions-review.blend",
+      "sha256": "aafbf0702d1c36df09858640692a4487663d44c94aa1f86fa82285bfd46938ba",
+      "scene": "02 Druid - Hit_Head",
+      "range": [
+        24,
+        75
+      ],
+      "fps": 30,
+      "actions": [
+        "Death01",
+        "Druid - breathing and spring hair loop",
+        "Druid Hit_Head - source relative hover",
+        "Druid Hover - shared idle and movement"
+      ],
+      "samples": [
+        {
+          "frame": 50,
+          "playing": true
+        },
+        {
+          "frame": 30,
+          "playing": true
+        },
+        {
+          "frame": 61,
+          "playing": true
+        },
+        {
+          "frame": 38,
+          "playing": true
+        },
+        {
+          "frame": 70,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "goblin/idle",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-idle-review.blend",
+      "sha256": "7ed8bb9c61478d69a8e89c3e62cfa13241913a1215941628b3abf4c350a7e4cd",
+      "scene": "Goblin - Sword idle review",
+      "range": [
+        0,
+        49
+      ],
+      "fps": 30,
+      "actions": [
+        "Goblin Sword Idle - breathing loop",
+        "Sword_Idle"
+      ],
+      "samples": [
+        {
+          "frame": 0,
+          "playing": true
+        },
+        {
+          "frame": 31,
+          "playing": true
+        },
+        {
+          "frame": 12,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "goblin/hit_head",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-hit-review.blend",
+      "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+      "scene": "Goblin - Chest and head hit review",
+      "range": [
+        99,
+        122
+      ],
+      "fps": 30,
+      "actions": [
+        "Goblin Hit Review - Chest then Head",
+        "Hit_Head"
+      ],
+      "samples": [
+        {
+          "frame": 99,
+          "playing": true
+        },
+        {
+          "frame": 107,
+          "playing": true
+        },
+        {
+          "frame": 113,
+          "playing": true
+        },
+        {
+          "frame": 120,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "dragon/idle",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/regina-european-dragon/dragon-rising-roar-low-memory-review.blend",
+      "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+      "scene": "01 Dragon - Fly",
+      "range": [
+        1,
+        80
+      ],
+      "fps": 24,
+      "actions": [
+        "Dragon Fly - original Regina Cachoa"
+      ],
+      "samples": [
+        {
+          "frame": 20,
+          "playing": true
+        },
+        {
+          "frame": 44,
+          "playing": true
+        },
+        {
+          "frame": 68,
+          "playing": true
+        },
+        {
+          "frame": 12,
+          "playing": true
+        },
+        {
+          "frame": 36,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "dragon/roar",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/regina-european-dragon/dragon-rising-roar-low-memory-review.blend",
+      "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+      "scene": "02 Dragon - Rising roar attack",
+      "range": [
+        1,
+        80
+      ],
+      "fps": 24,
+      "actions": [
+        "Dragon Rising Roar - Fly adaptation"
+      ],
+      "samples": [
+        {
+          "frame": 24,
+          "playing": true
+        },
+        {
+          "frame": 48,
+          "playing": true
+        },
+        {
+          "frame": 73,
+          "playing": true
+        },
+        {
+          "frame": 17,
+          "playing": true
+        },
+        {
+          "frame": 41,
+          "playing": true
+        }
+      ]
+    },
+    {
+      "id": "elf/air_idle",
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "scene": "01 Elf - Relaxed hover idle",
+      "range": [
+        0,
+        74
+      ],
+      "fps": 30,
+      "actions": [
+        "Elf - relaxed floating legs with original breathing",
+        "Elf relaxed flight - breath heightAction",
+        "Hit_Head",
+        "Staff Front Tilt Recoil Return"
+      ],
+      "samples": []
+    }
+  ],
+  "handoff": null
+}

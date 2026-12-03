@@ -1,0 +1,56 @@
+{
+  "segments": [
+    {
+      "clip": "Load",
+      "start": 0,
+      "end": 25
+    },
+    {
+      "clip": "Hold",
+      "start": 25,
+      "end": 65
+    },
+    {
+      "clip": "Hold",
+      "start": 65,
+      "end": 105
+    },
+    {
+      "clip": "Release",
+      "start": 105,
+      "end": 129
+    },
+    {
+      "clip": "Recovery - adapted blend",
+      "start": 129,
+      "end": 145
+    }
+  ],
+  "frames": 146,
+  "source_actions": {
+    "Load": {
+      "frames": [
+        1.0,
+        21.83333396911621
+      ],
+      "import_fps": 25.0,
+      "resampled_30fps_frames": 25
+    },
+    "Hold": {
+      "frames": [
+        1.0,
+        34.33333206176758
+      ],
+      "import_fps": 25.0,
+      "resampled_30fps_frames": 40
+    },
+    "Release": {
+      "frames": [
+        1.0,
+        21.0
+      ],
+      "import_fps": 25.0,
+      "resampled_30fps_frames": 24
+    }
+  }
+}

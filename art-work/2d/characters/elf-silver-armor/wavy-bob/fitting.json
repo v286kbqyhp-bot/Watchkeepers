@@ -1,0 +1,37 @@
+{
+  "file": "elf-wavy-bob-review.blend",
+  "source": "DarkNik HairV.blend",
+  "fit_scale": 0.085,
+  "fit_offset": [
+    0,
+    0,
+    1.603
+  ],
+  "rear_scalp_clearance": {
+    "offset_y": 0.005,
+    "positive_y_scale": 1.18,
+    "front_clearance": 0.012,
+    "width_scale": 1.035
+  },
+  "textures": [
+    [
+      "Hair_Normal_Map.png",
+      "Hair_Normal_Map.png"
+    ],
+    [
+      "Hair_Alpha_Map.png",
+      "Hair_Alpha_Map.png"
+    ],
+    [
+      "Hair_Specular_Map_2.png",
+      "Hair_Specular_Map.png"
+    ],
+    [
+      "Hair_Diffuse_Map_2.png",
+      "Hair_Diffuse_Map.png"
+    ]
+  ],
+  "body_animation_modified": false,
+  "hair_motion": "100 percent Head bone; no independent dynamics",
+  "status": "fitting review, not approved"
+}

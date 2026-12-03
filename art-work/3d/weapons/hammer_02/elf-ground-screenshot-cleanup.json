@@ -1,0 +1,14 @@
+{
+  "reason": "author requested temporary check images be deleted after inspection",
+  "removed": [
+    {
+      "file": "art-work/3d/weapons/hammer_02/elf-ground-hammer-low-memory-review-Hammer-attack-window-1-3.png",
+      "bytes": 1856125
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/elf-ground-hammer-low-memory-review-Hammer-attack-window-1-6.png",
+      "bytes": 1855204
+    }
+  ],
+  "preserved": "blend, sources, textures and JSON verification"
+}

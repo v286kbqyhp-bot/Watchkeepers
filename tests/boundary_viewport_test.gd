@@ -1,6 +1,6 @@
 extends SceneTree
 ## 真实图形渲染：窗口连续缩放后，幕面、光晕和外围花均完整可见。
-const DEFAULT_SCENE := "res://battle/terrain_scene.tscn"
+const DEFAULT_SCENE := "res://battle/battle_scene.tscn"
 var failures := 0
 
 func _initialize() -> void:
@@ -50,7 +50,7 @@ func _run() -> void:
 			if not Rect2(Vector2.ZERO, Vector2(dimensions)).has_point(screen_point):
 				clipped += 1
 		failures += clipped
-		await RenderingServer.frame_post_draw
+		RenderingServer.force_draw(false)
 		var screenshot := capture.get_texture().get_image()
 		if screenshot.save_png(folder + "/scene-%dx%d.png" % [dimensions.x, dimensions.y]) != OK:
 			failures += 1

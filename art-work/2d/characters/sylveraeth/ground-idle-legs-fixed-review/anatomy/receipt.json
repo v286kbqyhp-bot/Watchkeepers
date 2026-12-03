@@ -1,0 +1,41 @@
+{
+  "rest": {
+    "file": "druid-fall-body-trial.blend",
+    "sha256": "f2c7c756eb76f8205692432026a02a5a461c42a26cf9ea13d8b3c8dc0ff4b617",
+    "frame": 0,
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ]
+  },
+  "rejected": {
+    "file": "druid-ground-idle-review.blend",
+    "sha256": "f2313676b8987789960fd7906cecf1752ee16515c03482339712cd999fe4d3bc",
+    "frame": 0,
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ]
+  },
+  "fixed": {
+    "file": "druid-ground-idle-legs-fixed-review.blend",
+    "sha256": "8b96f4e45b57c477ecf2e98c5268914ac1732961d88b47953cc98b49a52da09f",
+    "frame": 0,
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ]
+  }
+}

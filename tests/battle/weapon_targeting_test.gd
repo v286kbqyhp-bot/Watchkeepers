@@ -41,7 +41,7 @@ func run() -> void:
 	check(Vector2i(4,3) not in staff and Vector2i(5,3) in staff and Vector2i(7,3) in staff,"Staff min2 max4 crosses blockers")
 	check(Vector2i(5,5) not in staff,"Staff no diagonals")
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://level_editor/level_editor.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	var ui = scene.get_node("AttackInteraction")
@@ -63,7 +63,7 @@ func run() -> void:
 	await create_timer(.3).timeout
 	ui.begin_attack()
 	for index in range(4):
-		ui.weapon_picker.item_selected.emit(index)
+		ui.get_node("LevelEditorPanel").weapon_picker.item_selected.emit(index)
 		await settle()
 		check(ui.weapon_id == Rules.IDS[index],"Weapon picker updates rules")
 		Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
@@ -82,6 +82,7 @@ func run() -> void:
 	root.get_texture().get_image().save_png(folder+"/enemy-cell-corners.png")
 	await click_at(ui._screen_point(ui.enemy.position+Vector2(18,0)))
 	check(not ui.targeting and ui.last_attack_cell == Board.from_world(ui.enemy.position),"Enemy cell edge click confirms target")
+	while ui.combat.busy: await process_frame
 	ui.begin_attack()
 	ui.set_weapon("weapon_sword")
 	await click_at(ui._screen_point(Board.to_world(Vector2(cell))))

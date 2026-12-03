@@ -1,0 +1,14 @@
+{
+  "source": "elf-sword-attack-review.blend",
+  "source_sha256": "20604c2169151a73e9b97d4befd862b95581a102ee8e63d102358f0021aa2931",
+  "sha256": "58dc9fc942b8584963de74bce5fa9433609aa99f2bf84e385cd7accdd759e94f",
+  "reweighted_vertices": {
+    "Chest": 5407,
+    "Belt": 6866,
+    "Bag": 5666,
+    "Cloth covered waist": 884,
+    "Cloth inner waistband": 658
+  },
+  "scope": "Lower Chest/Belt/Bag attachment and covered tunic/inner waistband only; original meshes, face/neck/shoulder/boot binding, body and sword motion retained; local corrective smoothing on tunic transition",
+  "status": "pending visual checks"
+}

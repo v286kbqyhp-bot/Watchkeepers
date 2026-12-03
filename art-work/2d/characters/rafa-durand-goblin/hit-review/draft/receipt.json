@@ -1,0 +1,43 @@
+{
+  "file": "goblin-hit-review.blend",
+  "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+  "frames": [
+    [
+      "front45",
+      0
+    ],
+    [
+      "front45",
+      30
+    ],
+    [
+      "front45",
+      108
+    ],
+    [
+      "left",
+      0
+    ],
+    [
+      "left",
+      30
+    ],
+    [
+      "left",
+      108
+    ],
+    [
+      "back45",
+      0
+    ],
+    [
+      "back45",
+      30
+    ],
+    [
+      "back45",
+      108
+    ]
+  ],
+  "size": 800
+}

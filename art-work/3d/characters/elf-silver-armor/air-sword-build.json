@@ -1,0 +1,24 @@
+{
+  "file": "elf-air-sword-review.blend",
+  "sha256": "3280aef65ccce6c9d3883d3b40c01cb6e08f3c58f74afdcb6e622e02503ca681",
+  "source": "elf-sword-lower-armor-review.blend",
+  "source_sha256": "58dc9fc942b8584963de74bce5fa9433609aa99f2bf84e385cd7accdd759e94f",
+  "geometry": {
+    "ArmChest": "0f246936cde9fe97340e958b64a516036c8acf480b9610378a8014818d69f040",
+    "Bag": "4ddaf380d9e7c24f81a30d0d26af86b26944814afa43e14cf2106b7bf41f1210",
+    "Belt": "3c20669ed5f54b707b5f5cc20a03863d1aea90a1671c38567f83cf6ac1b8c0b8",
+    "Cloth": "35986a09c182f3675d109dcb0308ceb7414ee6397c7dbc6418d003e54c4333e4",
+    "Chest": "b1aa00263342f41acee9a3cc774efb9c74e1f200bc77842c6c963c70a6af91da",
+    "Boat": "53bf7bf149085b08f661b79e60238dc1b5187683dd4a12f43cc8701cca850ec6",
+    "EyeHair": "e92fd69012ff04e2a18f147915e6f873ed7badb0d68b69537daace8d92e0a37f",
+    "Eyes": "296c8d08d1ef4ad863b4e449cbca88f373bd1222b6a208c45bf6a608d5f75fde",
+    "Face": "4a406f88e7a7cf48d78b4af745bedf384e65f8b66d8ed40851334c8ecfc45149",
+    "DarkNik Wavy Bob.001": "8462412dff0e20de6bf11d3448559d6a36cb84d96a1962966cad1349f9879fc8"
+  },
+  "range": [
+    0,
+    99
+  ],
+  "method": "Original upper performance; lower local pose held; hands/weapons preserved under placement adjustment",
+  "status": "pending checks and author review"
+}

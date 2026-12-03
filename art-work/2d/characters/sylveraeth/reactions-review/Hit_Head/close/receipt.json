@@ -1,0 +1,56 @@
+{
+  "file": "druid-reactions-review.blend",
+  "sha256": "aafbf0702d1c36df09858640692a4487663d44c94aa1f86fa82285bfd46938ba",
+  "scene": "02 Druid - Hit_Head",
+  "frames": [
+    [
+      "front45",
+      0
+    ],
+    [
+      "front45",
+      34
+    ],
+    [
+      "front45",
+      43
+    ],
+    [
+      "front45",
+      52
+    ],
+    [
+      "left",
+      0
+    ],
+    [
+      "left",
+      34
+    ],
+    [
+      "left",
+      43
+    ],
+    [
+      "left",
+      52
+    ],
+    [
+      "back45",
+      0
+    ],
+    [
+      "back45",
+      34
+    ],
+    [
+      "back45",
+      43
+    ],
+    [
+      "back45",
+      52
+    ]
+  ],
+  "size": 900
+}

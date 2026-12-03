@@ -1,0 +1,24 @@
+{
+  "source": "source-import.blend",
+  "original_fly_frames": [
+    1,
+    80
+  ],
+  "review_loop": [
+    1,
+    80
+  ],
+  "fps": 24,
+  "attack_contact_frame": 31,
+  "changed_bones": [
+    "DEF-Spine",
+    "DEF-neck",
+    "DEF-neck.001",
+    "DEF-neck.002",
+    "DEF-neck.003",
+    "DEF-Bone"
+  ],
+  "source_weights_preserved": true,
+  "review_texture_size": 1024,
+  "notes": "No runtime integration or author acceptance yet."
+}

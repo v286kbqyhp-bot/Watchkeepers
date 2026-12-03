@@ -1,0 +1,14 @@
+{
+  "source": "eirvanna-air-hammer-low-memory-review.blend",
+  "source_sha256": "376f5b4c161880bf4e5a304ebac14c0480a131e6b42702d0e5160e06defb5aa3",
+  "file": "eirvanna-air-hammer-fast-review.blend",
+  "sha256": "5ce5c6ebe7c2c7b485e43417421dbbc60aa7f16e6cb6f93c640824afe82822d4",
+  "original_vertices": 1056865,
+  "review_vertices": 182140,
+  "review_triangles": 233936,
+  "breathing_action": "EIRVANNA - 3 second breathing",
+  "nearest_breath_delta_transfer_max_rest_distance": 0.010496302507817745,
+  "weapon_animation": "unchanged",
+  "source_file": "untouched",
+  "status": "six-angle check and native playback verified 28-30fps; pending author approval"
+}

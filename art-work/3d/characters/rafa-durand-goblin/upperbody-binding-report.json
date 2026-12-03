@@ -1,0 +1,353 @@
+{
+  "bone_refit": {
+    "spine_03": [
+      [
+        0,
+        -0.015,
+        1.39
+      ],
+      [
+        0,
+        -0.015,
+        1.595
+      ]
+    ],
+    "neck_01": [
+      [
+        0,
+        -0.015,
+        1.595
+      ],
+      [
+        0,
+        -0.015,
+        1.66
+      ]
+    ],
+    "Head": [
+      [
+        0,
+        -0.015,
+        1.66
+      ],
+      [
+        0,
+        -0.015,
+        1.8
+      ]
+    ],
+    "clavicle_l": [
+      [
+        0,
+        -0.015,
+        1.535
+      ],
+      [
+        0.2,
+        0,
+        1.535
+      ]
+    ],
+    "upperarm_l": [
+      [
+        0.2,
+        0,
+        1.535
+      ],
+      [
+        0.255,
+        0.005,
+        1.305
+      ]
+    ],
+    "lowerarm_l": [
+      [
+        0.255,
+        0.005,
+        1.305
+      ],
+      [
+        0.275,
+        -0.03,
+        1.11
+      ]
+    ],
+    "hand_l": [
+      [
+        0.275,
+        -0.03,
+        1.11
+      ],
+      [
+        0.28,
+        -0.035,
+        1.025
+      ]
+    ],
+    "clavicle_r": [
+      [
+        0,
+        -0.015,
+        1.535
+      ],
+      [
+        -0.2,
+        0,
+        1.535
+      ]
+    ],
+    "upperarm_r": [
+      [
+        -0.2,
+        0,
+        1.535
+      ],
+      [
+        -0.255,
+        0.005,
+        1.305
+      ]
+    ],
+    "lowerarm_r": [
+      [
+        -0.255,
+        0.005,
+        1.305
+      ],
+      [
+        -0.275,
+        -0.03,
+        1.11
+      ]
+    ],
+    "hand_r": [
+      [
+        -0.275,
+        -0.03,
+        1.11
+      ],
+      [
+        -0.28,
+        -0.035,
+        1.025
+      ]
+    ]
+  },
+  "upper_skin_reweighted": 12624,
+  "accessories": [
+    {
+      "vertices": 19,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 17,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 22,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 277,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 321,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "vertices": 572,
+      "bone": "upperarm_r"
+    },
+    {
+      "vertices": 1,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 19,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 17,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 22,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 277,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 321,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 227,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 259,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 120,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 200,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 200,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 466,
+      "bone": "lowerarm_l"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 227,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 259,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 120,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 200,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 200,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 466,
+      "bone": "lowerarm_r"
+    },
+    {
+      "vertices": 7891,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 2306,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 2256,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 578,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 264,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 264,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 201,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 201,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 296,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 296,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 256,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 256,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 288,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 288,
+      "bone": "necklace anatomy blend"
+    },
+    {
+      "vertices": 124,
+      "bone": "necklace anatomy blend"
+    }
+  ],
+  "geometry": "original vertices unchanged",
+  "scope": "sword review only; approved defeat file untouched"
+}

@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-air-sword-fast-downslash-review.blend",
+  "sha256": "7fa78873f7ef127424641270722637171a41f68f612dc1f13384214253b3fe6c",
+  "size": 400,
+  "records": [
+    {
+      "scene": "Druid - Flying sword downslash",
+      "view": "left",
+      "frames": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ]
+    },
+    {
+      "scene": "Druid - Flying sword downslash",
+      "view": "front45",
+      "frames": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+extends SceneTree
+const Level = preload("res://levels/level_data.gd")
+const Board = preload("res://battle/board/board_state.gd")
+var failures := 0
+var battle
+var ui
+func _initialize() -> void: run.call_deferred()
+func check(ok: bool, message: String) -> void:
+	if not ok: failures += 1; push_error(message)
+func settle() -> void:
+	for i in range(5): await process_frame
+func click(point: Vector2) -> void:
+	for down in [true,false]:
+		var e := InputEventMouseButton.new()
+		e.position = point; e.button_index = MOUSE_BUTTON_LEFT; e.pressed = down
+		root.push_input(e,true)
+func wait_enemy() -> void:
+	var deadline := Time.get_ticks_msec()+8000
+	while ui.goblin_phase.busy and Time.get_ticks_msec() < deadline: await process_frame
+	await settle()
+	check(not ui.goblin_phase.busy,"Enemy phase completes")
+func run() -> void:
+	Engine.time_scale = 8
+	root.size = Vector2i(1280,720)
+	var level := Level.new()
+	level.units.assign([{"template":"eirvanna","cell":Vector2i(1,2)}, {"template":"elf","cell":Vector2i(1,3)}, {"template":"goblin_raider","cell":Vector2i(6,3)}])
+	level.cells = {Vector2i(1,1):{"obstacle":"rock"},Vector2i(1,2):{"collector":true},Vector2i(2,1):{"surface":"pit"},Vector2i(2,2):{"surface":"sand"}}
+	# 初始角色位置是待部署数据，不与地形占位冲突。
+	level.units[0].cell = Vector2i(0,2)
+	battle = load("res://battle/battle_scene.tscn").instantiate(); battle.level = level
+	root.add_child(battle); await settle()
+	ui = battle.get_node("AttackInteraction")
+	battle.start_deployment(); await settle()
+	var deploy = ui.deployment
+	var world = battle.view.get_child(0)
+	check(ui.roster.occupied().size() == 1 and ui.enemy.visible,"Only existing enemy occupies board before deployment")
+	check(not ui.actor.visible and ui.end_turn_button.disabled,"Unplaced heroes hidden; completion disabled")
+	check(world.ground.get_node("LaserBoundaryFront").is_visible_in_tree(),"Boundary visible during deployment")
+	check(not deploy.place(Vector2i(4,2)) and not deploy.place(Vector2i(1,1)) and not deploy.place(Vector2i(1,2)) and not deploy.place(Vector2i(2,1)),"Reject lower-right, rock, collector and ground pit")
+	check(not ui.combat.start(ui.actor,Vector2i(2,2)),"Cannot attack during deployment")
+	check(not ui.goblin_phase.can_end_turn(),"Cannot skip deployment via end turn API")
+	ui.goblin_phase.plan(); check(ui.goblin_phase.phase == "deployment","AI cannot plan before placement complete")
+	click(ui._screen_point(Board.to_world(Vector2(2,2)))); await settle()
+	check(deploy.units[0].visible and ui.roster.unit_at(Vector2i(2,2)) == deploy.units[0],"Real click places first selected hero")
+	check(not world.state.get_cell(Vector2i(2,2)).get("sand_dust",false),"Sand deployment creates no dust")
+	check(not deploy.place(Vector2i(2,2)),"Cannot overlap deployed hero")
+	click(ui._screen_point(Board.to_world(Vector2(2,3)))); await settle()
+	check(deploy.ready_to_finish() and not ui.end_turn_button.disabled,"All heroes placed enables completion")
+	check(not deploy.palette.get_global_rect().intersects(ui.panel.get_global_rect()),"Deployment icons do not overlap footer")
+	click(deploy.buttons[deploy.units[0]].get_global_rect().get_center()); await settle()
+	click(ui._screen_point(Board.to_world(Vector2(3,2)))); await settle()
+	check(ui.roster.unit_at(Vector2i(3,2)) == deploy.units[0] and ui.roster.unit_at(Vector2i(2,2)) == null,"Icon permits free reposition before confirmation")
+	var dir := "res://../docs/art/battle/deployment-sand-20261203"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+	world.deployment.pulse_time = world.deployment.pulse_seconds*.5
+	world.deployment.queue_redraw()
+	RenderingServer.force_draw(false); root.get_texture().get_image().save_png(dir+"/deployment.png")
+	click(ui.end_turn_button.get_global_rect().get_center()); await settle(); await wait_enemy()
+	check(not deploy.active and not world.state.deploying and ui.goblin_phase.phase == "telegraph","Confirm runs enemy movement and then telegraph")
+	check(ui.goblin_phase.round_index == 1 and ui.actor_health == 3,"Opening does not execute enemy attack or consume player health")
+	check(not ui.goblin_phase.intentions.is_empty(),"First player turn already has enemy intentions")
+	check(not ui.enemy_attack_previews().is_empty(),"Opening intention has a visible source-to-target arrow")
+	check(ui.end_turn_button.text == "结束回合" and not ui.end_turn_button.disabled,"Opening returns footer to player control")
+	check(ui.moves_left == 1 and not ui.roster.records[ui.actor].movement_locked_after_attack,"Player begins with fresh actions")
+	deploy.finish(); check(ui.goblin_phase.round_index == 1,"Repeated confirmation cannot reroll opening")
+	RenderingServer.force_draw(false); root.get_texture().get_image().save_png(dir+"/first-player-turn.png")
+	battle.queue_free(); await settle()
+	# 正式出征快照替换关卡的测试角色，且保留既有敌人。
+	battle = load("res://battle/battle_scene.tscn").instantiate(); root.add_child(battle); await settle()
+	battle.apply_party_loadout([{"id":"ranger_1","template":"eirvanna","name":"艾琳","weapon":"weapon_staff","attack_power":4}]); await settle()
+	ui = battle.get_node("AttackInteraction")
+	check(ui.is_deploying() and ui.deployment.units.size() == 1 and ui.deployment.units[0].character_id == "eirvanna","First expedition contains white robe only")
+	check(ui.roster.records[ui.actor].attack_power == 4 and ui.roster.occupied().size() == 1,"Equipment snapshot preserved without phantom player occupancy")
+	root.size = Vector2i(800,600); await settle()
+	check(not ui.deployment.palette.get_global_rect().intersects(ui.panel.get_global_rect()),"Deployment icons stay above footer in small viewport")
+	print("Deployment opening failures=",failures)
+	quit(1 if failures else 0)

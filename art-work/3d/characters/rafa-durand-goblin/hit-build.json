@@ -1,0 +1,26 @@
+{
+  "file": "goblin-hit-review.blend",
+  "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+  "base": "goblin-sword-structure-fixed-review.blend",
+  "base_sha256": "a2af68bbaeaa30ec7e1e4edb48ca930b4cfa09c12aa1fef15678f1c85390a7e6",
+  "geometry_weights_uv_signatures": {
+    "GOBLIN": "b05d65afd3e6655474ebe4e94fc61ab4c622c2e700d84a31b30692690d1ca5d3",
+    "Goblin original waist cloth - sword motion": "6fb56e1d87b370c14d9a6f1665d92d87b56687dc92dca9d9b7b85df0a975c151",
+    "SWORD": "9c95e5643eeb608efc193583ed1d52058018dd56754ac689c3c000e6ed32893f"
+  },
+  "source_frames": {
+    "Hit_Chest": 11,
+    "Hit_Head": 14
+  },
+  "actions": [
+    "Goblin Hit_Chest - fitted",
+    "Goblin Hit_Head - fitted",
+    "Goblin Hit Review - Chest then Head"
+  ],
+  "timeline": [
+    0,
+    179
+  ],
+  "fps": 30,
+  "status": "draft pending visual review"
+}

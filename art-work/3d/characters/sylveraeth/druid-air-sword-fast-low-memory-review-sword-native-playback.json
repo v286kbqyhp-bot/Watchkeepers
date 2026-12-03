@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-air-sword-fast-low-memory-review.blend",
+  "sha256": "476d528c7bfdc441d7da086b14528ed0529adfedf4037191d426004908228859",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 27.679257208188844
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.997628063551392
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.99786315900447
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.193758596394318
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 29.183442712630185
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 30.00275803196685
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.587741937785196
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.591299063670384
+    },
+    {
+      "scene": "Druid - Low memory fast sword",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.99749582158951
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Druid - Low memory fast sword"
+  ]
+}

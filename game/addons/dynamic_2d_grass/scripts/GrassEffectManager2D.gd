@@ -166,16 +166,25 @@ func _add_mirror(effector: Node) -> void:
 
 
 func _on_node_added(node: Node) -> void:
-  # Defer so _ready() has run and the node has joined its group
-  (func() -> void:
-    if not is_instance_valid(node) or not node.is_in_group("grass_effectors"):
+  # Local lifecycle fix (2026-11-30): a deferred lambda retained a freed
+  # manager when the level editor replaced its battle. Named deferred calls
+  # expire with the manager; WeakRef also avoids retaining a deleted source.
+  _register_added_node.call_deferred(weakref(node))
+
+
+func _register_added_node(source_ref: WeakRef) -> void:
+  var node: Node = source_ref.get_ref()
+  if not is_instance_valid(node) or not is_inside_tree() or not node.is_in_group("grass_effectors"):
+    return
+  for entry in _mirror_sprites:
+    if entry.source == node:
       return
-    # Skip if already mirrored
-    for entry in _mirror_sprites:
-      if entry.source == node:
-        return
-    _add_mirror(node)
-  ).call_deferred()
+  _add_mirror(node)
+
+
+func _exit_tree() -> void:
+  if get_tree().node_added.is_connected(_on_node_added):
+    get_tree().node_added.disconnect(_on_node_added)
 
 
 # -- Grass mask pool -------------------------------------------------------

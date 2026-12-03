@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-01",
+  "status": "pending_author_review",
+  "file": "goblin-idle-review.blend",
+  "sha256": "7ed8bb9c61478d69a8e89c3e62cfa13241913a1215941628b3abf4c350a7e4cd",
+  "base": "goblin-sword-structure-fixed-review.blend",
+  "base_sha256": "a2af68bbaeaa30ec7e1e4edb48ca930b4cfa09c12aa1fef15678f1c85390a7e6",
+  "source_action": "Quaternius Sword_Idle",
+  "visual_scope": {
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "render_counts": {
+      "angles": 54,
+      "close": 18,
+      "continuous": 300
+    },
+    "continuous_range": [
+      0,
+      49
+    ],
+    "contact_sheets_viewed": [
+      "angles-sheet-1.jpg",
+      "angles-sheet-2.jpg",
+      "close-sheet-1.jpg",
+      "continuous-sheet-1.jpg",
+      "continuous-sheet-10.jpg",
+      "continuous-sheet-2.jpg",
+      "continuous-sheet-3.jpg",
+      "continuous-sheet-4.jpg",
+      "continuous-sheet-5.jpg",
+      "continuous-sheet-6.jpg",
+      "continuous-sheet-7.jpg",
+      "continuous-sheet-8.jpg",
+      "continuous-sheet-9.jpg"
+    ]
+  },
+  "observations": [
+    "Six-view continuous poses retain head/jaw shape and shoulder/chest structure",
+    "Feet retain approved stance, no new step or skating observed",
+    "Original sword grip and arm guards remain attached through mild idle motion",
+    "No visible jump across checked cyclic endpoint"
+  ],
+  "limitations": [
+    "Original rear waist-cloth minor overlap remains",
+    "No added cloth physics or self-collision",
+    "Awaiting author visual approval; no Godot or Windows test"
+  ],
+  "numeric_report": "idle-verification.json",
+  "native_report": "idle-native-playback.json",
+  "committed": false,
+  "published": false,
+  "native_verified": {
+    "observations": 24,
+    "median_fps": 29.995944689723448,
+    "all_playing": true,
+    "file_sha_matches": true,
+    "screenshots_viewed": [
+      "idle-window-3.png"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "reason": "temporary review render and native screenshots removed after inspection per author",
+  "removed": [
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/right-087.png",
+      "bytes": 351912
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/left-087.png",
+      "bytes": 351074
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/front-oblique-115.png",
+      "bytes": 352770
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/back-115.png",
+      "bytes": 334828
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/back-oblique-087.png",
+      "bytes": 341940
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/front-oblique-000.png",
+      "bytes": 352708
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/front-087.png",
+      "bytes": 358371
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/back-000.png",
+      "bytes": 335335
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/front-115.png",
+      "bytes": 358174
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/right-000.png",
+      "bytes": 351114
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/left-000.png",
+      "bytes": 350573
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/back-oblique-115.png",
+      "bytes": 340708
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/front-000.png",
+      "bytes": 358567
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/back-087.png",
+      "bytes": 334352
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/back-oblique-000.png",
+      "bytes": 340674
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/left-115.png",
+      "bytes": 351034
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/front-oblique-087.png",
+      "bytes": 354672
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/right-115.png",
+      "bytes": 351647
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa/review-sheet.jpg",
+      "bytes": 90389
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-hammer-fast-review-Hammer-attack-window-1-6.png",
+      "bytes": 564292
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-hammer-fast-review-Hammer-attack-window-1-3.png",
+      "bytes": 562026
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "aelthorys",
+  "name": "AELTHORYS // The Ivory Dawnwarden",
+  "author": "6",
+  "author_url": "https://sketchfab.com/Atahan3D",
+  "source_url": "https://sketchfab.com/3d-models/aelthorys-the-ivory-dawnwarden-13e92a3b1c324ee58066441b2c69372c",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "checked_date": "2026-11-29",
+  "ai_source": "yes",
+  "visual_status": "approved_candidate",
+  "technical_status": "not_ready",
+  "adoption_status": "not_integrated",
+  "download_status": "complete",
+  "files": [
+    {
+      "path": "art-library/sources/3d/characters/aelthorys/aelthorys-the-ivory-dawnwarden.zip",
+      "bytes": 95884544,
+      "sha256": "ed8b906f2230c9d61d7925c675e664fa2d9c52aef4953cf2470d529486165fc8"
+    },
+    {
+      "path": "art-library/sources/3d/characters/aelthorys/original/textures/gltf_embedded_2.jpeg",
+      "bytes": 12780824,
+      "sha256": "2299bac7605351323c6c68db6e825b3e86250ad0b8ed384206e74ac520148828"
+    },
+    {
+      "path": "art-library/sources/3d/characters/aelthorys/original/textures/gltf_embedded_1@channels=B.jpeg",
+      "bytes": 1841208,
+      "sha256": "98aa94725bc2e6f270f15de8c3c511f3e522082f0957cc8f122b7f116f3431a6"
+    },
+    {
+      "path": "art-library/sources/3d/characters/aelthorys/original/textures/gltf_embedded_1@channels=G.jpeg",
+      "bytes": 1668967,
+      "sha256": "78c3303865e986dc4b101f2f8a1d6ce228141b1515b9b82d79a69af754172634"
+    },
+    {
+      "path": "art-library/sources/3d/characters/aelthorys/original/textures/gltf_embedded_0.jpeg",
+      "bytes": 14792567,
+      "sha256": "368d76246da2588a6f475422629fd184bfca4d00b305448f85d0440e1e778fbf"
+    },
+    {
+      "path": "art-library/sources/3d/characters/aelthorys/original/source/AELTHORYS  The Ivory Dawnwarden.glb",
+      "bytes": 64800216,
+      "sha256": "c4c54f97999e5b19a5d2e86013baa8b7ea04d8287ea20f0eac5ed30c30cc2071"
+    }
+  ]
+}

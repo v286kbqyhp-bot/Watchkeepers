@@ -1,0 +1,17 @@
+{
+  "file": "elf-wavy-bob-review.blend",
+  "sha256": "6b1582920f84031f7c6e19cd3c1bf7965e3e08ccec7a7941109e2fd5fbeaa3d5",
+  "blender": "5.3.0",
+  "observed_scene": "02 Staff attack",
+  "observed_frames": [
+    100,
+    171,
+    97
+  ],
+  "native_playback_verified": true,
+  "forehead_spot_removed": true,
+  "rear_scalp_visible_in_checked_views": false,
+  "ears_exposure_allowed": true,
+  "body_mesh_modified": false,
+  "user_visual_acceptance": "pending"
+}

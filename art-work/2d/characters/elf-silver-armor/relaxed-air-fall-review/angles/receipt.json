@@ -1,0 +1,91 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-fall-review.blend",
+  "sha256": "2fc7134155ee9b0f12344587fd887a788974a080e6929e0f9481a61ef90859d0",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Relaxed sky fall",
+      "view": "front",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36,
+        60,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky fall",
+      "view": "back",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36,
+        60,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky fall",
+      "view": "left",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36,
+        60,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky fall",
+      "view": "right",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36,
+        60,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky fall",
+      "view": "front45",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36,
+        60,
+        96
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky fall",
+      "view": "back45",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        36,
+        60,
+        96
+      ]
+    }
+  ]
+}

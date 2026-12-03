@@ -1,0 +1,11 @@
+{
+  "file": "elf-hover-idle-move-review.blend",
+  "sha256": "b742eab0d56cf33f5bfd806b052df58a56c60e36fe3a8fff2ce160a59eece275",
+  "base_sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+  "hover_height_m": 0.18,
+  "hover_amplitude_m": 0.025,
+  "hover_period": 75,
+  "travel_period": 300,
+  "geometry_binding_change": false,
+  "status": "pending review"
+}

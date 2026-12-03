@@ -21,10 +21,13 @@ func click_at(point: Vector2) -> void:
 		await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://level_editor/level_editor.tscn").instantiate()
 	root.add_child(scene)
+	root.grab_focus()
+	await create_timer(.4).timeout
 	await settle()
 	var ui = scene.get_node("AttackInteraction")
+	ui.get_node("LevelEditorPanel").hide()
 	ui.set_weapon("weapon_bow")
 	await click_at(ui._screen_point(ui.actor.position+Vector2(0,-9)))
 	await create_timer(.3).timeout
@@ -32,6 +35,7 @@ func run() -> void:
 	check(ui.move_overlay.visible and not ui.reachable.is_empty(),"Movement range shown")
 	for window_size in [Vector2i(800,600),Vector2i(1600,1000),Vector2i(1280,720)]:
 		root.size = window_size
+		await create_timer(.35).timeout
 		await settle()
 		var world_scale: float = scene.display.size.x / float(scene.view.size.x)
 		var ball = ui.action_balls[0]
@@ -75,6 +79,12 @@ func run() -> void:
 	Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
 	await settle()
 	check(ui.over_enemy,"Attack still targets enemy")
+	# 瞄准后操作球收起，先通过 Esc 恢复操作菜单。
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	Input.parse_input_event(escape)
+	await create_timer(.3).timeout
 	await click_at(ui.action_balls[2].get_global_rect().get_center())
 	await settle()
 	check(not ui.selected and not ui.targeting and not ui.move_overlay.visible,"Cancel closes actions")

@@ -1,0 +1,3292 @@
+{
+  "file": "druid-ground-hits-review.blend",
+  "sha256": "fffc29dbdbd2c61ad0616963634bec510f3a54d0e70434f82535f38af1d76d07",
+  "scenes": [
+    {
+      "scene": "01 Druid - Ground Hit_Chest",
+      "frames_checked": 181,
+      "foot_min_m": 0.001999916508793831,
+      "whole_mesh_min_m": 0.001999916508793831,
+      "foot_displacement_m": 1.8863363493437646e-07,
+      "max_extra_edge_extension_m": 0.06858702749013901,
+      "bone_length_error_m": 1.4656260987899739e-06,
+      "bone_scale_error": 0.0,
+      "loop_error_m": 1.1920928955078125e-07,
+      "max_vertex_step_m": 0.16903100907802582,
+      "rows": [
+        {
+          "frame": 0,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 0.0,
+          "extra_edge_extension_m": 0.0,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 1,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 5.4758042097091675e-05,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 2,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0001033581793308258,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 3,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00014517083764076233,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 4,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.00018722005188465118,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 5,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0002357717603445053,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 6,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.00028471555560827255,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 7,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00033856555819511414,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 8,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.0004000850021839142,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 9,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00046491995453834534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 10,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0005332902073860168,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 11,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006052367389202118,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 12,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0006807520985603333,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 13,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0007600858807563782,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 14,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 6.664001972467304e-08,
+          "extra_edge_extension_m": 0.0008431226015090942,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 15,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009300634264945984,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 16,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.0010207556188106537,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 17,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0011150538921356201,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 18,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0012129172682762146,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 19,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0013140365481376648,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 20,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0014183558523654938,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 21,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015251524746418,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 22,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.001634150743484497,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 23,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.001744735985994339,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 24,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 8.429369557916289e-08,
+          "extra_edge_extension_m": 0.0018564313650131226,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 25,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00196819007396698,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 26,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2644053981603065e-07,
+          "extra_edge_extension_m": 0.0020794011652469635,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 27,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0021891072392463684,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 28,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0022964738309383392,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 29,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.002400323748588562,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 30,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0024997740983963013,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 31,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00586232915520668,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 32,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.01622077077627182,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 33,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.022324353456497192,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 34,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.03667808696627617,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 35,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.05028075724840164,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 36,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.06068418174982071,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 37,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06573012471199036,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 38,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0672159492969513,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 39,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06821846216917038,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 40,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.06858702749013901,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 41,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06821101903915405,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 42,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.06712490320205688,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 43,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06539300829172134,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 44,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 8.429369557916289e-08,
+          "extra_edge_extension_m": 0.06307823956012726,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 45,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06024380028247833,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 46,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.056954145431518555,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 47,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.053274624049663544,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 48,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.04927198588848114,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 49,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.045014992356300354,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 50,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.040575072169303894,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 51,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.03602607920765877,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 52,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.03144454210996628,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 53,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.026910483837127686,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 54,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.022507209330797195,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 55,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.01831899583339691,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 56,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.014431044459342957,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 57,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.01092417910695076,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 58,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00786927342414856,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 59,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0053192973136901855,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 60,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.003298310562968254,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 61,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0017978157848119736,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 62,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0015924572944641113,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 63,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015640780329704285,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 64,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0015004053711891174,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 65,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0014175623655319214,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 66,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.001333862543106079,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 67,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.001249469816684723,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 68,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0011649802327156067,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 69,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0010806620121002197,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 70,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.000997103750705719,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 71,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009144619107246399,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 72,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0008333921432495117,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 73,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0007540881633758545,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 74,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0006770491600036621,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 75,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006026923656463623,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 76,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0005312040448188782,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 77,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004811994731426239,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 78,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00047110021114349365,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 79,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0004554465413093567,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 80,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00043445080518722534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 81,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004083290696144104,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 82,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0003773495554924011,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 83,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0003417655825614929,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 84,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00030202046036720276,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 85,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0002584792673587799,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 86,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00021160393953323364,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 87,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0001618415117263794,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 88,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00010965391993522644,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 89,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 5.602836608886719e-05,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 90,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 1.4156103134155273e-07,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 91,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 5.4758042097091675e-05,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 92,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0001033581793308258,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 93,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00014517083764076233,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 94,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00018722005188465118,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 95,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0002357717603445053,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 96,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00028471555560827255,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 97,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00033856555819511414,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 98,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0004000850021839142,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 99,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00046491995453834534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 100,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0005332902073860168,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 101,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006052367389202118,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 102,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0006807520985603333,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 103,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0007600858807563782,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 104,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0008431226015090942,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 105,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009300634264945984,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 106,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0010207556188106537,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 107,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0011150538921356201,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 108,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0012129172682762146,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 109,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0013140365481376648,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 110,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0014183558523654938,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 111,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015251524746418,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 112,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.001634150743484497,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 113,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.001744735985994339,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 114,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0018564313650131226,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 115,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00196819007396698,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 116,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0020794011652469635,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 117,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0021891072392463684,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 118,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0022964738309383392,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 119,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.002400323748588562,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 120,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0024997740983963013,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 121,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0025936849415302277,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 122,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0026810765266418457,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 123,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0027611814439296722,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 124,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.002832576632499695,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 125,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0028947927057743073,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 126,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0029468201100826263,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 127,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.002987965941429138,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 128,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.003017764538526535,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 129,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.003035362809896469,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 130,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0030408501625061035,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 131,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.003033854067325592,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 132,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0030140914022922516,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 133,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0029820576310157776,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 134,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.002937737852334976,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 135,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0028813593089580536,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 136,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0028137415647506714,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 137,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0027353502810001373,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 138,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0026467330753803253,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 139,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0025491639971733093,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 140,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.002443406730890274,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 141,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0023303069174289703,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 142,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.002279236912727356,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 143,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0022368133068084717,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 144,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.002189263701438904,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 145,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0021369904279708862,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 146,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0020802170038223267,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 147,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0020191147923469543,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 148,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0019540935754776,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 149,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00188552588224411,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 150,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0018135756254196167,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 151,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0017387792468070984,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 152,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0016613751649856567,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 153,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015817433595657349,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 154,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0015004053711891174,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 155,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0014175623655319214,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 156,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.001333862543106079,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 157,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.001249469816684723,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 158,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0011649802327156067,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 159,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0010806620121002197,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 160,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.000997103750705719,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 161,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009144619107246399,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 162,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0008333921432495117,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 163,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0007540881633758545,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 164,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0006770491600036621,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 165,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006026923656463623,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 166,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0005312040448188782,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 167,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004811994731426239,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 168,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00047110021114349365,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 169,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0004554465413093567,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 170,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00043445080518722534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 171,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004083290696144104,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 172,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0003773495554924011,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 173,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0003417655825614929,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 174,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00030202046036720276,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 175,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0002584792673587799,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 176,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00021160393953323364,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 177,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0001618415117263794,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 178,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00010965391993522644,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 179,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 5.602836608886719e-05,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 180,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 1.4156103134155273e-07,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        }
+      ]
+    },
+    {
+      "scene": "02 Druid - Ground Hit_Head",
+      "frames_checked": 181,
+      "foot_min_m": 0.001999916508793831,
+      "whole_mesh_min_m": 0.001999916508793831,
+      "foot_displacement_m": 1.8863363493437646e-07,
+      "max_extra_edge_extension_m": 0.06739103049039841,
+      "bone_length_error_m": 1.4656260987899739e-06,
+      "bone_scale_error": 0.0,
+      "loop_error_m": 1.1920928955078125e-07,
+      "max_vertex_step_m": 0.12747889757156372,
+      "rows": [
+        {
+          "frame": 0,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 0.0,
+          "extra_edge_extension_m": 0.0,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 1,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 5.4758042097091675e-05,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 2,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0001033581793308258,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 3,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00014517083764076233,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 4,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.00018722005188465118,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 5,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0002357717603445053,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 6,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.00028471555560827255,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 7,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00033856555819511414,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 8,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.0004000850021839142,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 9,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00046491995453834534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 10,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0005332902073860168,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 11,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006052367389202118,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 12,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0006807520985603333,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 13,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0007600858807563782,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 14,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 6.664001972467304e-08,
+          "extra_edge_extension_m": 0.0008431226015090942,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 15,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009300634264945984,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 16,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.0010207556188106537,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 17,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0011150538921356201,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 18,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0012129172682762146,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 19,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0013140365481376648,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 20,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0014183558523654938,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 21,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015251524746418,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 22,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.001634150743484497,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 23,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.001744735985994339,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 24,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 8.429369557916289e-08,
+          "extra_edge_extension_m": 0.0018564313650131226,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 25,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00196819007396698,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 26,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2644053981603065e-07,
+          "extra_edge_extension_m": 0.0020794011652469635,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 27,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0021891072392463684,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 28,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0022964738309383392,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 29,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.002400323748588562,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 30,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0024997740983963013,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 31,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.005356829613447189,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 32,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.040481872856616974,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 33,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06413355469703674,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 34,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.06681821495294571,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 35,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.06739103049039841,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 36,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.06436342746019363,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 37,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.05624935403466225,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 38,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.04556184634566307,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 39,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.04218512028455734,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 40,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.045882947742938995,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 41,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0501081608235836,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 42,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.052314650267362595,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 43,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.05256101116538048,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 44,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 8.429369557916289e-08,
+          "extra_edge_extension_m": 0.052274759858846664,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 45,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.051462847739458084,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 46,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.05017198249697685,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 47,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.04844924062490463,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 48,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.04634147882461548,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 49,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.04389619082212448,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 50,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.2377833513710357e-07,
+          "extra_edge_extension_m": 0.0411614291369915,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 51,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.03818506374955177,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 52,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.3514129193481494e-07,
+          "extra_edge_extension_m": 0.03501773253083229,
+          "bone_length_error_m": 1.463392359957183e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 53,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.03171025216579437,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 54,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.028313595801591873,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 55,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.024882033467292786,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 56,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.021470896899700165,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 57,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.018135331571102142,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 58,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.014933713711798191,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 59,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.011924979276955128,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 60,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.009167230688035488,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 61,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.006715984083712101,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 62,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.004619031213223934,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 63,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.003059612587094307,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 64,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0018892083317041397,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 65,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0013845711946487427,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 66,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0013255327939987183,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 67,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.001249469816684723,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 68,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0011649802327156067,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 69,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0010806620121002197,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 70,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.000997103750705719,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 71,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009144619107246399,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 72,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0008333921432495117,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 73,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0007540881633758545,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 74,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0006770491600036621,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 75,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006026923656463623,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 76,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0005312040448188782,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 77,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004811994731426239,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 78,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00047110021114349365,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 79,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0004554465413093567,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 80,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00043445080518722534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 81,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004083290696144104,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 82,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0003773495554924011,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 83,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0003417655825614929,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 84,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00030202046036720276,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 85,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0002584792673587799,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 86,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00021160393953323364,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 87,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0001618415117263794,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 88,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00010965391993522644,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 89,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 5.602836608886719e-05,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 90,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 1.4156103134155273e-07,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 91,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 5.4758042097091675e-05,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 92,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0001033581793308258,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 93,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00014517083764076233,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 94,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00018722005188465118,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 95,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0002357717603445053,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 96,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00028471555560827255,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 97,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00033856555819511414,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 98,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0004000850021839142,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 99,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00046491995453834534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 100,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0005332902073860168,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 101,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006052367389202118,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 102,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0006807520985603333,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 103,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0007600858807563782,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 104,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0008431226015090942,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 105,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009300634264945984,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 106,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0010207556188106537,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 107,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0011150538921356201,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 108,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0012129172682762146,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 109,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0013140365481376648,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 110,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0014183558523654938,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 111,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015251524746418,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 112,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.001634150743484497,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 113,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.001744735985994339,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 114,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0018564313650131226,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 115,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00196819007396698,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 116,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0020794011652469635,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 117,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0021891072392463684,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 118,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0022964738309383392,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 119,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.002400323748588562,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 120,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0024997740983963013,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 121,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0025936849415302277,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 122,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0026810765266418457,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 123,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0027611814439296722,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 124,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.002832576632499695,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 125,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0028947927057743073,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 126,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0029468201100826263,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 127,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.002987965941429138,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 128,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.003017764538526535,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 129,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.003035362809896469,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 130,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0030408501625061035,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 131,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.003033854067325592,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 132,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0030140914022922516,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 133,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0029820576310157776,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 134,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.002937737852334976,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 135,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0028813593089580536,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 136,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0028137415647506714,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 137,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0027353502810001373,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 138,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0026467330753803253,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 139,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0025491639971733093,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 140,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.002443406730890274,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 141,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0023303069174289703,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 142,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.002279236912727356,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 143,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0022368133068084717,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 144,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.002189263701438904,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 145,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0021369904279708862,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 146,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0020802170038223267,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 147,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0020191147923469543,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 148,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0019540935754776,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 149,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.00188552588224411,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 150,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0018135756254196167,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 151,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0017387792468070984,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 152,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0016613751649856567,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 153,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0015817433595657349,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 154,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0015004053711891174,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 155,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0014175623655319214,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 156,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.001333862543106079,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 157,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.001249469816684723,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 158,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0011649802327156067,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 159,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0010806620121002197,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 160,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.000997103750705719,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 161,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0009144619107246399,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 162,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.0008333921432495117,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 163,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0007540881633758545,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 164,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.0006770491600036621,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 165,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0006026923656463623,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 166,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0005312040448188782,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 167,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004811994731426239,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 168,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00047110021114349365,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 169,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0004554465413093567,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 170,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00043445080518722534,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 171,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0004083290696144104,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 172,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0003773495554924011,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 173,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0003417655825614929,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 174,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 0.00030202046036720276,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 175,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.0002584792673587799,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 176,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 9.996002603429588e-08,
+          "extra_edge_extension_m": 0.00021160393953323364,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 177,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 0.0001618415117263794,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 178,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.8863363493437646e-07,
+          "extra_edge_extension_m": 0.00010965391993522644,
+          "bone_length_error_m": 1.4477561875725353e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 179,
+          "foot_min_m": 0.001999916508793831,
+          "whole_mesh_min_m": 0.001999916508793831,
+          "foot_displacement_from_start_m": 1.6203942720949271e-07,
+          "extra_edge_extension_m": 5.602836608886719e-05,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        },
+        {
+          "frame": 180,
+          "foot_min_m": 0.0019999910145998,
+          "whole_mesh_min_m": 0.0019999910145998,
+          "foot_displacement_from_start_m": 1.4180589857915038e-07,
+          "extra_edge_extension_m": 1.4156103134155273e-07,
+          "bone_length_error_m": 1.4656260987899739e-06,
+          "bone_scale_error": 0.0
+        }
+      ]
+    }
+  ]
+}

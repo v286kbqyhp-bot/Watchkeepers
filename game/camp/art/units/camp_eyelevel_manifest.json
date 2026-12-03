@@ -1,0 +1,136 @@
+{
+  "frame_size": [
+    80,
+    80
+  ],
+  "camera_mode": "eye_level_straight_ahead",
+  "units": {
+    "camp_eirvanna_eyelevel": {
+      "texture": "camp_eirvanna_eyelevel.png",
+      "source_blend": "art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "source_sha256": "3bd1cc51f54b225379562cb223f7f272fc098e4c39cd8619eccd3d3ba3a3a09a",
+      "scene": "01 White robe - Ground breathing",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81
+      ],
+      "frame_count": 10,
+      "cols": 5,
+      "rows": 2,
+      "fps": 3.333,
+      "foot_px": [
+        40.0,
+        71.31
+      ],
+      "camera": {
+        "yaw_deg": -16.0,
+        "pitch_deg": 2.0,
+        "ortho_scale": 2.4,
+        "target_z": 0.94
+      }
+    },
+    "camp_elf_idle_eyelevel": {
+      "texture": "camp_elf_idle_eyelevel.png",
+      "source_blend": "art-work/3d/characters/elf-silver-armor/elf-idle-review.blend",
+      "source_sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+      "scene": "Elf - Idle review",
+      "frames": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72
+      ],
+      "frame_count": 10,
+      "cols": 5,
+      "rows": 2,
+      "fps": 3.75,
+      "foot_px": [
+        40.0,
+        69.89
+      ],
+      "camera": {
+        "yaw_deg": 6.0,
+        "pitch_deg": 2.0,
+        "ortho_scale": 2.3,
+        "target_z": 0.86
+      }
+    },
+    "camp_druid_idle_eyelevel": {
+      "texture": "camp_druid_idle_eyelevel.png",
+      "source_blend": "art-work/3d/characters/sylveraeth/druid-ground-idle-heel-planted-review.blend",
+      "source_sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+      "scene": "Druid - Ground standing idle",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81
+      ],
+      "frame_count": 10,
+      "cols": 5,
+      "rows": 2,
+      "fps": 3.333,
+      "foot_px": [
+        40.0,
+        70.23
+      ],
+      "camera": {
+        "yaw_deg": 18.0,
+        "pitch_deg": 2.0,
+        "ortho_scale": 2.38,
+        "target_z": 0.9
+      }
+    },
+    "camp_elf_sword_eyelevel": {
+      "texture": "camp_elf_sword_eyelevel.png",
+      "source_blend": "art-work/3d/characters/elf-silver-armor/elf-sword-lower-armor-review.blend",
+      "source_sha256": "58dc9fc942b8584963de74bce5fa9433609aa99f2bf84e385cd7accdd759e94f",
+      "scene": "Elf - Sword lower armor corrected",
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "frame_count": 8,
+      "cols": 4,
+      "rows": 2,
+      "fps": 7.5,
+      "foot_px": [
+        40.0,
+        69.56
+      ],
+      "camera": {
+        "yaw_deg": 18.0,
+        "pitch_deg": 2.0,
+        "ortho_scale": 2.38,
+        "target_z": 0.88
+      }
+    }
+  },
+  "review_blend": "art-work/3d/characters/camp-eyelevel-bake/camp-eyelevel-characters-review.blend"
+}

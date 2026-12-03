@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-02",
+  "user_statement": "锤子外观我不是放仓库里面了吗？跟剑涛用一个就行了，然后我看看德鲁伊一个一个过",
+  "model": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "decision": "使用仓库现有战锤，复用各角色已确认的剑攻击动作；仅适配武器握持或悬浮位置。",
+  "implementation_status": "待适配；不再作为未选定外观／动作处理",
+  "review_order": "先德鲁伊地面待机，随后逐项审核，不自动轮播切项。"
+}

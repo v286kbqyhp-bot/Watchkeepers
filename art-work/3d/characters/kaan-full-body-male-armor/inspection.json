@@ -1,0 +1,271 @@
+{
+  "blender": "5.3.0",
+  "source": "Armor.fbx",
+  "objects": [
+    {
+      "name": "ArmArmor",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        3.3090288639068604,
+        1.0768603086471558,
+        0.6285291314125061
+      ],
+      "modifiers": [],
+      "vertices": 7596,
+      "polygons": 7548,
+      "triangles": 15040,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "ArmArmor"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "ChestArmor",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        1.2833819389343262,
+        1.807281255722046,
+        0.959610104560852
+      ],
+      "modifiers": [],
+      "vertices": 5410,
+      "polygons": 5582,
+      "triangles": 11164,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "ChestArmor"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "ChestParts",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        1.1466095447540283,
+        1.3097474575042725,
+        0.9533509612083435
+      ],
+      "modifiers": [],
+      "vertices": 7542,
+      "polygons": 7682,
+      "triangles": 15232,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "ChestParts"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Cloak",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        1.3977510929107666,
+        3.249786853790283,
+        0.9010307192802429
+      ],
+      "modifiers": [],
+      "vertices": 4580,
+      "polygons": 4566,
+      "triangles": 9132,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Cloak"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Cloth",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        3.192845106124878,
+        3.49595046043396,
+        0.7440575957298279
+      ],
+      "modifiers": [],
+      "vertices": 4139,
+      "polygons": 4052,
+      "triangles": 8104,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Cloth"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "LegArmor",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        1.2672030925750732,
+        2.1674017906188965,
+        0.7685654163360596
+      ],
+      "modifiers": [],
+      "vertices": 3924,
+      "polygons": 3914,
+      "triangles": 7816,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "LegArmor"
+      ],
+      "shape_keys": []
+    }
+  ],
+  "actions": [],
+  "images": [
+    {
+      "name": "ArmArmor_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ArmArmor_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "ArmArmor_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ArmArmor_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "ChestArmor_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ChestArmor_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "ChestArmor_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ChestArmor_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "ChestParts_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ChestParts_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "ChestParts_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ChestParts_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloak_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloak_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloak_Opacity.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloak_Opacity.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloak_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloak_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "LegArmor.001_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "LegArmor.001_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "LegArmor.001_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "LegArmor.001_Roughness.png",
+      "external_exists": false
+    }
+  ]
+}

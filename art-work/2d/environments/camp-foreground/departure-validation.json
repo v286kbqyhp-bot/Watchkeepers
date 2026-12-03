@@ -1,0 +1,114 @@
+{
+  "documents": [
+    {
+      "columns": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-walking.pxo",
+      "fps": 6.0,
+      "frames": 12,
+      "layers": [
+        "黑袍",
+        "肩披",
+        "圆顶封闭帽兜"
+      ],
+      "pixel_and_composite_readback": true,
+      "reference_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows": 1
+    },
+    {
+      "columns": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-breathing.pxo",
+      "fps": 3.0,
+      "frames": 12,
+      "layers": [
+        "黑袍",
+        "肩披",
+        "圆顶封闭帽兜"
+      ],
+      "pixel_and_composite_readback": true,
+      "reference_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows": 1
+    },
+    {
+      "columns": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-turn-right.pxo",
+      "fps": 30.0,
+      "frames": 45,
+      "layers": [
+        "黑袍",
+        "肩披",
+        "圆顶封闭帽兜"
+      ],
+      "pixel_and_composite_readback": true,
+      "reference_frames": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44
+      ],
+      "rows": 3
+    },
+    {
+      "columns": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-walking-right.pxo",
+      "fps": 30.0,
+      "frames": 60,
+      "layers": [
+        "黑袍",
+        "肩披",
+        "圆顶封闭帽兜"
+      ],
+      "pixel_and_composite_readback": true,
+      "reference_frames": [
+        0,
+        5,
+        11,
+        16,
+        21,
+        27,
+        32,
+        38,
+        43,
+        48,
+        54,
+        59
+      ],
+      "rows": 4
+    }
+  ],
+  "failures": [],
+  "software": "Pixelorama 1.2.4 native runtime"
+}

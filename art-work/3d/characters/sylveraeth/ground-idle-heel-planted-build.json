@@ -1,0 +1,13 @@
+{
+  "source": "druid-ground-idle-anatomy-refit-fast-review.blend",
+  "source_sha256": "739ed5da4570d195e3077d8e576d98550ad43d991cea6f20f48e6c9fc84880bd",
+  "file": "druid-ground-idle-heel-planted-review.blend",
+  "sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+  "requested_ankle_back_m": 0.03,
+  "requested_ankle_down_m": 0.03,
+  "root_lowered_m": 0.03,
+  "corrected_vertices": 2338,
+  "maximum_deformation_solve_error_m": 3.8034470435377443e-06,
+  "source_basis_unchanged": true,
+  "status": "pending six-angle and author review"
+}

@@ -1,0 +1,14 @@
+{
+  "source": "eirvanna-air-sword-fast-downslash-review.blend",
+  "source_sha256": "1b84b561c746ab32b0d015127039b5c69658b43ae3fa4158123e24c91f3a1f76",
+  "file": "eirvanna-air-sword-downslash-lightweight-review.blend",
+  "sha256": "8e6f5c9100202ca9213f67fddb3a139823c18f3d6d4e9f551ac1a285089b50dc",
+  "original_vertices": 1056865,
+  "review_vertices": 182140,
+  "review_triangles": 233936,
+  "breathing_action": "EIRVANNA - 3 second breathing",
+  "nearest_breath_delta_transfer_max_rest_distance": 0.010496302507817745,
+  "weapon_animation": "unchanged",
+  "source_file": "untouched",
+  "status": "six-angle key poses and native playback checked about 29–30fps; pending author approval"
+}

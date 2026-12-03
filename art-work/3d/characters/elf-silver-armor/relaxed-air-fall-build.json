@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-fall-review.blend",
+  "sha256": "2fc7134155ee9b0f12344587fd887a788974a080e6929e0f9481a61ef90859d0",
+  "source": "elf-air-fall-review.blend",
+  "source_sha256": "d7187b7a0f41baf988d2eeaf69245e1697c6a91d71cd9c8f11b80d7e3e506bd9",
+  "approved_hover_sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "range": [
+    0,
+    96
+  ],
+  "extra_hover_lift_m": 0.0,
+  "pre_lift_min_boot_m": 1.2814998626708984e-06,
+  "fall_original_from_frame": 24,
+  "status": "pending numeric and visual checks"
+}

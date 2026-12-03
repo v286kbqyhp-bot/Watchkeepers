@@ -1,0 +1,12 @@
+{
+  "sha256": "055d341aed18722050c32d1056dcadef49bb0c20a1b32afe8a23bd873ed265b5",
+  "original_basis_sha256": "17d6ab6646b2a71cdbc01d092878082ffdefb2e40757bccd6609a3fc99277792",
+  "all_90_frames_checked": true,
+  "loop_0_90_max_m": 0.0,
+  "loop_1_91_max_m": 0.0,
+  "seam_step_max_m": 0.0008269216050393879,
+  "scalp_hair_relative_motion_max_m": 1.1827796697616577e-07,
+  "legs_local_motion_max_m": 0,
+  "idle_and_movement_share_deformation": true,
+  "moving_preview_transitions_checked": true
+}

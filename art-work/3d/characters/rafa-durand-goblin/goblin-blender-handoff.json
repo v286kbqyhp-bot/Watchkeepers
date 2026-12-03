@@ -1,0 +1,64 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/goblin-defeat-review.blend",
+  "sha256": "36530e4e23a9e1878041af64806cb04b4a8c1b961845284698d1d3436e48c55f",
+  "blender_version": "5.3.0",
+  "scene": "Goblin - Defeat review",
+  "action": "Goblin Defeat - calibrated and grounded",
+  "fps": 30,
+  "frames": [
+    0,
+    96
+  ],
+  "cloth": "Original cloth, portable per-frame shape keys",
+  "observed": [
+    {
+      "frame": 89,
+      "playing": true
+    },
+    {
+      "frame": 17,
+      "playing": true
+    },
+    {
+      "frame": 41,
+      "playing": true
+    },
+    {
+      "frame": 65,
+      "playing": true
+    },
+    {
+      "frame": 90,
+      "playing": true
+    },
+    {
+      "frame": 17,
+      "playing": true
+    },
+    {
+      "frame": 41,
+      "playing": true
+    },
+    {
+      "frame": 65,
+      "playing": true
+    },
+    {
+      "frame": 89,
+      "playing": true
+    },
+    {
+      "frame": 17,
+      "playing": true
+    },
+    {
+      "frame": 41,
+      "playing": true
+    },
+    {
+      "frame": 65,
+      "playing": true
+    }
+  ],
+  "status": "internal multi-angle check complete; awaiting author visual review"
+}

@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-staff-review.blend",
+  "sha256": "7a24298744d28864ec9747f30e8482795268f4fa6ca0bd14451ee6f52f1121d1",
+  "source_sha256": "8f7283df5d5a66f330d8b6189200cdc36eea93656ecf1cd626d5b7a84eb1a54f",
+  "frames": 203,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 0.0,
+  "hand_weapon_relative_matrix_error": 1.7881393432617188e-07,
+  "bone_length_error_m": 1.0757850573139827e-06,
+  "bone_scale_error": 0.0,
+  "suspended_leg_rotation_error": 7.450580596923828e-09,
+  "original_fall_ending_error_m": 0.0,
+  "minimum_boot_height_m": 0.09010588377714157,
+  "status": "numeric readback; visual review separate"
+}

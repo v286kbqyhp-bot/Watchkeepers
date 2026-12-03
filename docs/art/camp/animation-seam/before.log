@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+FAIL breathing frame=3 holes=47 rows=[139] rendered alpha=0.61176472902298
+FAIL breathing frame=4 holes=47 rows=[179] rendered alpha=0.61176472902298
+FAIL breathing frame=5 holes=47 rows=[195] rendered alpha=0.61176472902298
+FAIL breathing frame=6 holes=47 rows=[200] rendered alpha=0.61176472902298
+FAIL breathing frame=7 holes=47 rows=[195] rendered alpha=0.61176472902298
+FAIL breathing frame=8 holes=47 rows=[180] rendered alpha=0.61176472902298
+FAIL breathing frame=9 holes=47 rows=[140] rendered alpha=0.61176472902298
+Camp foreground seam failures=7

@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-sword-review.blend",
+  "sha256": "05fa8a2134f01d54e24573d63cab1e677ed3550392c47b8ca2f776d5a1470f76",
+  "source_sha256": "3280aef65ccce6c9d3883d3b40c01cb6e08f3c58f74afdcb6e622e02503ca681",
+  "frames": 100,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 4.76837158203125e-07,
+  "hand_weapon_relative_matrix_error": 3.3527612686157227e-07,
+  "bone_length_error_m": 1.056790580544753e-06,
+  "bone_scale_error": 0.0,
+  "suspended_leg_rotation_error": 1.4901161193847656e-08,
+  "original_fall_ending_error_m": 0.0,
+  "minimum_boot_height_m": 0.12271518260240555,
+  "status": "numeric readback; visual review separate"
+}

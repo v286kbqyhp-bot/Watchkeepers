@@ -1,0 +1,73 @@
+{
+  "file": "art-work/3d/characters/sylveraeth/druid-ground-chest-backward-low-memory-review.blend",
+  "sha256": "b4835964ac870933096e0faf1306a73c0bc6f6e92ae341ddffb7bbbf77f9d60b",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "view": "front",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "view": "back",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "view": "left",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "view": "right",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "view": "front45",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "view": "back45",
+      "frames": [
+        0,
+        34,
+        40,
+        50,
+        65
+      ]
+    }
+  ]
+}

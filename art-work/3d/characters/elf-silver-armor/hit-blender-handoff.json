@@ -1,0 +1,54 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-hit-review.blend",
+  "sha256": "da2bdcb240fbd068ddf0ed89c1b9c63f83f5ea9f463de485a4b355acb33681e6",
+  "scene": "Elf - chest and head hit review",
+  "action": "Elf Hit Review - Chest then Head",
+  "fps": 30,
+  "range": [
+    0,
+    172
+  ],
+  "observed": [
+    {
+      "frame": 60,
+      "playing": true
+    },
+    {
+      "frame": 81,
+      "playing": true
+    },
+    {
+      "frame": 103,
+      "playing": true
+    },
+    {
+      "frame": 124,
+      "playing": true
+    },
+    {
+      "frame": 145,
+      "playing": true
+    },
+    {
+      "frame": 167,
+      "playing": true
+    },
+    {
+      "frame": 15,
+      "playing": true
+    },
+    {
+      "frame": 37,
+      "playing": true
+    },
+    {
+      "frame": 58,
+      "playing": true
+    },
+    {
+      "frame": 79,
+      "playing": true
+    }
+  ],
+  "status": "inspection draft"
+}

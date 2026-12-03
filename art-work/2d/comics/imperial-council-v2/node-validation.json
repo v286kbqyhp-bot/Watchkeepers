@@ -1,0 +1,8 @@
+{
+  "component_count": 41,
+  "failures": [],
+  "hierarchy": "border < background < character < dialogue < pixel text",
+  "independent_move_up_pixels": 48,
+  "independent_visibility": true,
+  "panels": 4
+}

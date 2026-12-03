@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-03",
+  "reason": "temporary visual checks inspected; author requested cleanup",
+  "removed": [
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/right-087.png",
+      "bytes": 352584
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/left-087.png",
+      "bytes": 351882
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/front-oblique-115.png",
+      "bytes": 353312
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/back-115.png",
+      "bytes": 335243
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/back-oblique-087.png",
+      "bytes": 341594
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/front-oblique-000.png",
+      "bytes": 353041
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/front-087.png",
+      "bytes": 358204
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/back-000.png",
+      "bytes": 335906
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/front-115.png",
+      "bytes": 358536
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/right-000.png",
+      "bytes": 352114
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/left-000.png",
+      "bytes": 351411
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/back-oblique-115.png",
+      "bytes": 341082
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/front-000.png",
+      "bytes": 358665
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/back-087.png",
+      "bytes": 334860
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/back-oblique-000.png",
+      "bytes": 340896
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/left-115.png",
+      "bytes": 351202
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/front-oblique-087.png",
+      "bytes": 353882
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/right-115.png",
+      "bytes": 352145
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa/review-sheet.jpg",
+      "bytes": 89972
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/eirvanna-ground-sword-downslash-lightweight-review-sword-downslash-window-1-6.png",
+      "bytes": 562253
+    },
+    {
+      "file": "art-work/3d/characters/eirvanna/eirvanna-ground-sword-downslash-lightweight-review-sword-downslash-window-1-3.png",
+      "bytes": 561892
+    },
+    {
+      "file": "/tmp/eirvanna-sword-native-check.jpg",
+      "bytes": 53626
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+[gd_resource type="Resource" format=3 uid="uid://crwsrb62ocfbp"]
+
+[ext_resource type="Script" uid="uid://co784hi785ctj" path="res://levels/level_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+level_id = "default_battle"
+display_name = "默认战场试样"
+cells = {
+Vector2i(0, 2): {
+"deployable": true
+},
+Vector2i(0, 3): {
+"deployable": true
+},
+Vector2i(0, 4): {
+"deployable": true
+},
+Vector2i(0, 5): {
+"deployable": true,
+"stone_coverage": 0.6,
+"surface": "stone"
+},
+Vector2i(1, 2): {
+"deployable": true,
+"stone_coverage": 1.0,
+"surface": "stone"
+},
+Vector2i(1, 3): {
+"deployable": true,
+"stone_coverage": 1.0,
+"surface": "stone"
+},
+Vector2i(1, 4): {
+"deployable": true
+},
+Vector2i(1, 5): {
+"deployable": true
+},
+Vector2i(2, 0): {
+"obstacle": "rock"
+},
+Vector2i(2, 2): {
+"surface": "water"
+},
+Vector2i(2, 3): {
+"surface": "water"
+},
+Vector2i(2, 4): {
+"surface": "sand"
+},
+Vector2i(2, 5): {
+"surface": "sand"
+},
+Vector2i(2, 6): {
+"pit_ground": "grass",
+"surface": "pit"
+},
+Vector2i(3, 2): {
+"surface": "water"
+},
+Vector2i(3, 3): {
+"surface": "water"
+},
+Vector2i(3, 4): {
+"surface": "water"
+},
+Vector2i(3, 5): {
+"surface": "sand"
+},
+Vector2i(3, 6): {
+"surface": "sand"
+},
+Vector2i(4, 0): {
+"stone_coverage": 1.0,
+"surface": "stone"
+},
+Vector2i(4, 1): {
+"stone_coverage": 1.0,
+"surface": "stone"
+},
+Vector2i(4, 2): {
+"surface": "water"
+},
+Vector2i(4, 3): {
+"surface": "water"
+},
+Vector2i(4, 4): {
+"surface": "water"
+},
+Vector2i(4, 5): {
+"surface": "sand"
+},
+Vector2i(4, 6): {
+"surface": "sand",
+"threatened": true
+},
+Vector2i(4, 7): {
+"stone_coverage": 0.6,
+"surface": "stone"
+},
+Vector2i(5, 1): {
+"stone_coverage": 1.0,
+"surface": "stone"
+},
+Vector2i(5, 2): {
+"stone_coverage": 1.0,
+"surface": "stone",
+"threatened": true
+},
+Vector2i(5, 4): {
+"surface": "water"
+},
+Vector2i(5, 5): {
+"surface": "sand"
+},
+Vector2i(5, 6): {
+"collector": true,
+"collector_state": "working",
+"terrain_health": 1
+},
+Vector2i(6, 0): {
+"obstacle": "rock"
+},
+Vector2i(6, 1): {
+"surface": "grass"
+},
+Vector2i(6, 2): {
+"burning": true,
+"surface": "grass"
+},
+Vector2i(6, 3): {
+"surface": "grass"
+},
+Vector2i(6, 5): {
+"stone_coverage": 1.0,
+"surface": "stone"
+},
+Vector2i(6, 6): {
+"stone_coverage": 1.0,
+"surface": "stone",
+"threatened": true
+},
+Vector2i(7, 2): {
+"burning": true,
+"surface": "grass"
+},
+Vector2i(7, 3): {
+"surface": "grass"
+},
+Vector2i(7, 4): {
+"surface": "grass"
+},
+Vector2i(7, 5): {
+"stone_coverage": 1.0,
+"surface": "stone"
+}
+}
+units = Array[Dictionary]([{
+"cell": Vector2i(1, 4),
+"template": "elf"
+}, {
+"cell": Vector2i(4, 4),
+"template": "goblin_raider"
+}])

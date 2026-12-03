@@ -1,0 +1,95 @@
+{
+  "uid": "0dba67db8d59445a99ec4891f179cdeb",
+  "name": "GOBLIN",
+  "viewerUrl": "https://sketchfab.com/3d-models/goblin-0dba67db8d59445a99ec4891f179cdeb",
+  "description": "# ATTENTION\nIF YOU WANT ACCES TO ALL MY MODELS, Join my Patreon! including the latest releases, behind-the-scenes content, early access, and more. You can also support my work there!\n# 👉 patreon.com/RD3D251\n\n# VIDEO OF THE RIG \n👉 https://www.patreon.com/posts/goblin-rig-123813540?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link\n# ⚠️THIS MODEL DOES NOT INCLUDE THE RIGG, THIS IS JUST A POSE MESH, YOU CAN GET IT ON MY PATREON OR FAB\n👉https://www.fab.com/listings/087d58a8-69b6-4855-8003-135109e0b7bd\n# PRODUCT DESCRIPTION\n✅ FEATURES:\n✔ High-quality 3D model, rigged for games & animation✔ Fully functional rig for UE5 + custom controls & UI for Blender✔ Optimized with clean topology & organized UVs✔ 4K textures✔ FBX for Unreal Engine 5 & Blender (.blend)",
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "vertexCount": 65717,
+  "faceCount": 129672,
+  "animationCount": 0,
+  "isDownloadable": true,
+  "tags": [
+    {
+      "name": "goblin",
+      "slug": "goblin",
+      "uri": "https://api.sketchfab.com/v3/tags/goblin"
+    },
+    {
+      "name": "rpg",
+      "slug": "rpg",
+      "uri": "https://api.sketchfab.com/v3/tags/rpg"
+    },
+    {
+      "name": "orc",
+      "slug": "orc",
+      "uri": "https://api.sketchfab.com/v3/tags/orc"
+    },
+    {
+      "name": "realtime",
+      "slug": "realtime",
+      "uri": "https://api.sketchfab.com/v3/tags/realtime"
+    },
+    {
+      "name": "3dcharacter",
+      "slug": "3dcharacter",
+      "uri": "https://api.sketchfab.com/v3/tags/3dcharacter"
+    },
+    {
+      "name": "vrchat",
+      "slug": "vrchat",
+      "uri": "https://api.sketchfab.com/v3/tags/vrchat"
+    },
+    {
+      "name": "handpainted",
+      "slug": "handpainted",
+      "uri": "https://api.sketchfab.com/v3/tags/handpainted"
+    },
+    {
+      "name": "blender",
+      "slug": "blender",
+      "uri": "https://api.sketchfab.com/v3/tags/blender"
+    },
+    {
+      "name": "animation",
+      "slug": "animation",
+      "uri": "https://api.sketchfab.com/v3/tags/animation"
+    },
+    {
+      "name": "stylized",
+      "slug": "stylized",
+      "uri": "https://api.sketchfab.com/v3/tags/stylized"
+    },
+    {
+      "name": "fantasy",
+      "slug": "fantasy",
+      "uri": "https://api.sketchfab.com/v3/tags/fantasy"
+    },
+    {
+      "name": "gameready",
+      "slug": "gameready",
+      "uri": "https://api.sketchfab.com/v3/tags/gameready"
+    },
+    {
+      "name": "characterrigging",
+      "slug": "characterrigging",
+      "uri": "https://api.sketchfab.com/v3/tags/characterrigging"
+    },
+    {
+      "name": "ue5",
+      "slug": "ue5",
+      "uri": "https://api.sketchfab.com/v3/tags/ue5"
+    }
+  ],
+  "author": {
+    "displayName": "rafa durand",
+    "username": "rafadurand",
+    "profileUrl": "https://sketchfab.com/rafadurand"
+  }
+}

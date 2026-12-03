@@ -1,0 +1,15 @@
+{
+  "sha256": "47a5f25ea1296ede9d07844a294482ea5839866c39532d4ca13449eb9ffd6a2c",
+  "source_sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "frames_checked": 181,
+  "shared_reduced_body_all_scenes": true,
+  "decimation_baked_not_evaluated_per_frame": true,
+  "shape_keys_retained": 8,
+  "bone_pose_error_vs_approved": 0.0,
+  "shape_key_value_error_vs_approved": 0.0,
+  "deformed_loop_seam_m": 0.0,
+  "whole_body_bounds_max_difference_m": 0.0004138350486755371,
+  "median_evaluation_ms": 2.389978995779529,
+  "p95_evaluation_ms": 3.5128750023432076,
+  "status": "numerical checks complete, visual/performance acceptance separate"
+}

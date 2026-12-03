@@ -23,7 +23,7 @@ func click_at(point: Vector2) -> void:
 		await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	var ui = scene.get_node("AttackInteraction")

@@ -1,0 +1,371 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261202-elf-flight/elf-flight-actions-review.blend",
+  "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 61,
+      "playing": true,
+      "observed_fps": 6.571828657406415
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 91,
+      "playing": true,
+      "observed_fps": 15.578224355846906
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 22,
+      "playing": true,
+      "observed_fps": 13.853280683280055
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 54,
+      "playing": true,
+      "observed_fps": 10.310982145708913
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 84,
+      "playing": true,
+      "observed_fps": 10.635563914348605
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 16,
+      "playing": true,
+      "observed_fps": 12.792974809908348
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 47,
+      "playing": true,
+      "observed_fps": 12.058676516588715
+    },
+    {
+      "scene": "03 Elf - Relaxed sky sword",
+      "frame": 79,
+      "playing": true,
+      "observed_fps": 11.654818827104267
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 12.94671241879536
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 12.769675231998152
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 93,
+      "playing": true,
+      "observed_fps": 13.226427725379315
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 124,
+      "playing": true,
+      "observed_fps": 12.923350798561104
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 7,
+      "playing": true,
+      "observed_fps": 12.138467750134646
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 38,
+      "playing": true,
+      "observed_fps": 14.79709053087926
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 69,
+      "playing": true,
+      "observed_fps": 12.581750941484982
+    },
+    {
+      "scene": "04 Elf - Relaxed sky bow",
+      "frame": 99,
+      "playing": true,
+      "observed_fps": 12.206144278232294
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 51,
+      "playing": true,
+      "observed_fps": 0.6291215981355446
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 83,
+      "playing": true,
+      "observed_fps": 8.448501538615911
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 113,
+      "playing": true,
+      "observed_fps": 9.082732823594021
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 144,
+      "playing": true,
+      "observed_fps": 11.038308619065505
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 176,
+      "playing": true,
+      "observed_fps": 14.493564410849258
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 5,
+      "playing": true,
+      "observed_fps": 13.02674128579748
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 35,
+      "playing": true,
+      "observed_fps": 12.572916150638779
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 67,
+      "playing": true,
+      "observed_fps": 14.192045338471821
+    },
+    {
+      "scene": "05 Elf - Relaxed sky staff",
+      "frame": 99,
+      "playing": true,
+      "observed_fps": 14.087923001688491
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 129,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 161,
+      "playing": true,
+      "observed_fps": 13.209036301496447
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 18,
+      "playing": true,
+      "observed_fps": 12.847142733027884
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 49,
+      "playing": true,
+      "observed_fps": 11.879420404221724
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 79,
+      "playing": true,
+      "observed_fps": 11.294725852252437
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 110,
+      "playing": true,
+      "observed_fps": 12.721973647638713
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 141,
+      "playing": true,
+      "observed_fps": 10.954768607274596
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 8.569045558289448
+    },
+    {
+      "scene": "06 Elf - Relaxed sky hit",
+      "frame": 31,
+      "playing": true,
+      "observed_fps": 8.408137395275087
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 35,
+      "playing": true,
+      "observed_fps": 1.7288275621422193
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 66,
+      "playing": true,
+      "observed_fps": 6.817147883091375
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 10.263672442060486
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 32,
+      "playing": true,
+      "observed_fps": 9.71397209173015
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 63,
+      "playing": true,
+      "observed_fps": 8.60927865003467
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 93,
+      "playing": true,
+      "observed_fps": 7.708821188897828
+    },
+    {
+      "scene": "07 Elf - Relaxed sky fall",
+      "frame": 26,
+      "playing": true,
+      "observed_fps": 10.052319960806885
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 33,
+      "playing": true,
+      "observed_fps": 13.034218707386794
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 63,
+      "playing": true,
+      "observed_fps": 12.477675662493487
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 19,
+      "playing": true,
+      "observed_fps": 10.990827884286679
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 50,
+      "playing": true,
+      "observed_fps": 10.528972189463866
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 4,
+      "playing": true,
+      "observed_fps": 12.096883943578295
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 36,
+      "playing": true,
+      "observed_fps": 11.0122963350226
+    },
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "frame": 68,
+      "playing": true,
+      "observed_fps": 11.063285840735208
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 9.917526258117244
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 11.404132109872474
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 16,
+      "playing": true,
+      "observed_fps": 12.99195659519562
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 46,
+      "playing": true,
+      "observed_fps": 10.505837203538292
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 1,
+      "playing": true,
+      "observed_fps": 10.825630784188654
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 32,
+      "playing": true,
+      "observed_fps": 12.980229449700362
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 64,
+      "playing": true,
+      "observed_fps": 11.732912782521364
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "frame": 21,
+      "playing": true,
+      "observed_fps": 10.154512755902873
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "03 Elf - Relaxed sky sword",
+    "04 Elf - Relaxed sky bow",
+    "05 Elf - Relaxed sky staff",
+    "06 Elf - Relaxed sky hit",
+    "07 Elf - Relaxed sky fall",
+    "01 Elf - Relaxed hover idle",
+    "02 Elf - Relaxed flight move"
+  ]
+}

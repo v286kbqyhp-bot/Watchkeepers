@@ -1,0 +1,91 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-bow-review.blend",
+  "sha256": "efa5c0fcdb11d965dc16e981e2946243b8942285bb78b62e09fbdbbc9cfe643b",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Relaxed sky bow",
+      "view": "front",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky bow",
+      "view": "back",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky bow",
+      "view": "left",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky bow",
+      "view": "right",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky bow",
+      "view": "front45",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky bow",
+      "view": "back45",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/review-20261201/player-actions-review-20261201.blend",
+  "sha256": "d48aec900778ab799c953a3c649981d8cbcbd15f5b0357672ee4e2f4efc7d54b",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 25.319532977979666
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.230125811394043
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 20,
+      "playing": true,
+      "observed_fps": 29.597176348414347
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 51,
+      "playing": true,
+      "observed_fps": 28.001235784134753
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 81,
+      "playing": true,
+      "observed_fps": 28.002248121375914
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 11,
+      "playing": true,
+      "observed_fps": 29.284073109636488
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 42,
+      "playing": true,
+      "observed_fps": 28.40675606959247
+    },
+    {
+      "scene": "01 Elf - Sky sword",
+      "frame": 72,
+      "playing": true,
+      "observed_fps": 26.752565826278772
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 27.82565800599538
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 28.95368496168214
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.00079665087142
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 28.955289579367847
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 5,
+      "playing": true,
+      "observed_fps": 28.78047549172069
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 36,
+      "playing": true,
+      "observed_fps": 30.01728795264522
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 66,
+      "playing": true,
+      "observed_fps": 28.671148788241847
+    },
+    {
+      "scene": "02 Elf - Sky bow",
+      "frame": 96,
+      "playing": true,
+      "observed_fps": 28.794361342143265
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 100,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 131,
+      "playing": true,
+      "observed_fps": 13.091549203424313
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 161,
+      "playing": true,
+      "observed_fps": 21.57309549379169
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 192,
+      "playing": true,
+      "observed_fps": 28.04279392232561
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 20,
+      "playing": true,
+      "observed_fps": 26.933919487839113
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 50,
+      "playing": true,
+      "observed_fps": 26.832863098348042
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 81,
+      "playing": true,
+      "observed_fps": 25.664754310558063
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 112,
+      "playing": true,
+      "observed_fps": 24.71425117418013
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 142,
+      "playing": true,
+      "observed_fps": 25.555035691727696
+    },
+    {
+      "scene": "03 Elf - Sky staff",
+      "frame": 172,
+      "playing": true,
+      "observed_fps": 26.624539817854096
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 26,
+      "playing": true,
+      "observed_fps": 24.714287863346218
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 56,
+      "playing": true,
+      "observed_fps": 27.510408554976273
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 86,
+      "playing": true,
+      "observed_fps": 29.985788665019527
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 116,
+      "playing": true,
+      "observed_fps": 29.188985556420345
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 146,
+      "playing": true,
+      "observed_fps": 29.18897174725805
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 176,
+      "playing": true,
+      "observed_fps": 29.98554818141744
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 26,
+      "playing": true,
+      "observed_fps": 29.583490791069195
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 56,
+      "playing": true,
+      "observed_fps": 29.599932082151447
+    },
+    {
+      "scene": "04 Druid - Ground staff",
+      "frame": 87,
+      "playing": true,
+      "observed_fps": 29.999649328254534
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 30.83842349367426
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 30.412898172639075
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.999325011369017
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.188242551337815
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.178100529077266
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 30.000861515095696
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 29.598195366988126
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.601125838854898
+    },
+    {
+      "scene": "05 Druid - Ground sword",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.003536561545015
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 30.84870177090454
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 30.416363254770328
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.999995945939222
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 119,
+      "playing": true,
+      "observed_fps": 29.174524066502546
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 149,
+      "playing": true,
+      "observed_fps": 29.191309989208452
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 29.99792092088853
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 29.592119253837435
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.600408670846814
+    },
+    {
+      "scene": "06 Druid - Ground bow",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.00518603535219
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 27.758986200319228
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.903250315433993
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.45751932093023
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 28.685203102093265
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 28.388407834052842
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 88,
+      "playing": true,
+      "observed_fps": 29.59935848736485
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 29.617343916517857
+    },
+    {
+      "scene": "07 White robe - Ground hit",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 29.593815257491407
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 30.88201476917286
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 30.44467813507341
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.998748865789576
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 29.1861744388954
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 26.753008168559685
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 88,
+      "playing": true,
+      "observed_fps": 27.564138354263772
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 29.820837341046044
+    },
+    {
+      "scene": "08 White robe - Hover hit",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 29.589214060128903
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 31,
+      "playing": true,
+      "observed_fps": 23.42465054984369
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 62,
+      "playing": true,
+      "observed_fps": 23.861612863994797
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 16,
+      "playing": true,
+      "observed_fps": 23.11036605981864
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 47,
+      "playing": true,
+      "observed_fps": 22.73455450183586
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 2,
+      "playing": true,
+      "observed_fps": 24.36657728975962
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 33,
+      "playing": true,
+      "observed_fps": 22.907119417346465
+    },
+    {
+      "scene": "09 Elf - Hover idle",
+      "frame": 63,
+      "playing": true,
+      "observed_fps": 23.28662741811267
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 22.245608198466993
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 23.340494943484035
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 24.569694278848463
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 121,
+      "playing": true,
+      "observed_fps": 24.0621967748389
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 151,
+      "playing": true,
+      "observed_fps": 22.961391404645063
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 181,
+      "playing": true,
+      "observed_fps": 23.30477906960885
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 212,
+      "playing": true,
+      "observed_fps": 23.008771617070906
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 242,
+      "playing": true,
+      "observed_fps": 22.92401509784251
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 273,
+      "playing": true,
+      "observed_fps": 22.409822969628934
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 4,
+      "playing": true,
+      "observed_fps": 21.922401802161556
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 35,
+      "playing": true,
+      "observed_fps": 19.03061007812324
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 66,
+      "playing": true,
+      "observed_fps": 19.108431749612983
+    },
+    {
+      "scene": "10 Elf - Hover travel",
+      "frame": 96,
+      "playing": true,
+      "observed_fps": 22.48948705930799
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 23.555272369554967
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 24.64576946167851
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 25.732687597963206
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 24.611888671985092
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 152,
+      "playing": true,
+      "observed_fps": 25.45647226766025
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 9,
+      "playing": true,
+      "observed_fps": 26.47012155425968
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 40,
+      "playing": true,
+      "observed_fps": 24.620007260443224
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 70,
+      "playing": true,
+      "observed_fps": 24.010976617964445
+    },
+    {
+      "scene": "11 Elf - Sky hit",
+      "frame": 100,
+      "playing": true,
+      "observed_fps": 26.001891200660246
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 0
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 32,
+      "playing": true,
+      "observed_fps": 6.642403970305994
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 63,
+      "playing": true,
+      "observed_fps": 10.540379924293546
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 93,
+      "playing": true,
+      "observed_fps": 17.256752888219207
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 26,
+      "playing": true,
+      "observed_fps": 22.736107882903
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 23.21123733054585
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 88,
+      "playing": true,
+      "observed_fps": 23.21488422311786
+    },
+    {
+      "scene": "12 Elf - Sky fall",
+      "frame": 22,
+      "playing": true,
+      "observed_fps": 20.60211255892036
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 25.369666372234082
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 27.792020940928044
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 87,
+      "playing": true,
+      "observed_fps": 29.994345158098785
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 117,
+      "playing": true,
+      "observed_fps": 29.59816387709421
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 147,
+      "playing": true,
+      "observed_fps": 29.603684726110306
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 177,
+      "playing": true,
+      "observed_fps": 29.997475039511396
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 29.597728845967445
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 29.592951486035506
+    },
+    {
+      "scene": "13 Druid - Ground Hit_Chest",
+      "frame": 87,
+      "playing": true,
+      "observed_fps": 29.99813475235879
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 30.835885048226714
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 30.39609596416637
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 29.99590292845722
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 119,
+      "playing": true,
+      "observed_fps": 29.58526323852406
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 149,
+      "playing": true,
+      "observed_fps": 29.591630936532184
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 179,
+      "playing": true,
+      "observed_fps": 29.993960168972457
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 29.18299717630507
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 29.207736638873104
+    },
+    {
+      "scene": "14 Druid - Ground Hit_Head",
+      "frame": 88,
+      "playing": true,
+      "observed_fps": 29.986350132480776
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 30.93552769285338
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 30.45140335014193
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 88,
+      "playing": true,
+      "observed_fps": 30.00027871882775
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 118,
+      "playing": true,
+      "observed_fps": 29.596711359467978
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 148,
+      "playing": true,
+      "observed_fps": 29.59100968371817
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 178,
+      "playing": true,
+      "observed_fps": 30.00345039654176
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 208,
+      "playing": true,
+      "observed_fps": 29.18816513018872
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 238,
+      "playing": true,
+      "observed_fps": 29.197087691761432
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 268,
+      "playing": true,
+      "observed_fps": 29.999271816381334
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 298,
+      "playing": true,
+      "observed_fps": 29.996989153657854
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 329,
+      "playing": true,
+      "observed_fps": 29.993975365323916
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 359,
+      "playing": true,
+      "observed_fps": 30.00664200671608
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 29,
+      "playing": true,
+      "observed_fps": 30.00656443891462
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 30.00239816454083
+    },
+    {
+      "scene": "15 Druid - Ground walk",
+      "frame": 89,
+      "playing": true,
+      "observed_fps": 30.00007855142835
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 6,
+      "playing": true,
+      "observed_fps": 34.51962353956417
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 36,
+      "playing": true,
+      "observed_fps": 30.762580475219135
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 66,
+      "playing": true,
+      "observed_fps": 30.41260601455455
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 96,
+      "playing": true,
+      "observed_fps": 29.596720863125267
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 5,
+      "playing": true,
+      "observed_fps": 29.596995847053353
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 36,
+      "playing": true,
+      "observed_fps": 29.99371550590624
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 66,
+      "playing": true,
+      "observed_fps": 29.591707407674782
+    },
+    {
+      "scene": "16 Druid - Ground fall",
+      "frame": 96,
+      "playing": true,
+      "observed_fps": 29.595412971680794
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 30.92325091853204
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 57,
+      "playing": true,
+      "observed_fps": 30.43446043922748
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 87,
+      "playing": true,
+      "observed_fps": 30.00099783743036
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 27,
+      "playing": true,
+      "observed_fps": 29.18245010969998
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 29.19446145626088
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 88,
+      "playing": true,
+      "observed_fps": 30.004702241054765
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 28,
+      "playing": true,
+      "observed_fps": 29.595731426621732
+    },
+    {
+      "scene": "17 Druid - Ground standing idle",
+      "frame": 58,
+      "playing": true,
+      "observed_fps": 29.596526363977922
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "01 Elf - Sky sword",
+    "02 Elf - Sky bow",
+    "03 Elf - Sky staff",
+    "04 Druid - Ground staff",
+    "05 Druid - Ground sword",
+    "06 Druid - Ground bow",
+    "07 White robe - Ground hit",
+    "08 White robe - Hover hit",
+    "09 Elf - Hover idle",
+    "10 Elf - Hover travel",
+    "11 Elf - Sky hit",
+    "12 Elf - Sky fall",
+    "13 Druid - Ground Hit_Chest",
+    "14 Druid - Ground Hit_Head",
+    "15 Druid - Ground walk",
+    "16 Druid - Ground fall",
+    "17 Druid - Ground standing idle"
+  ]
+}

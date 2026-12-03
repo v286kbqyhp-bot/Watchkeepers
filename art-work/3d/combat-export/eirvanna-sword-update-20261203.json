@@ -1,0 +1,42 @@
+{
+  "clips": [
+    {
+      "job": [
+        "eirvanna",
+        "sword",
+        "eirvanna",
+        "eirvanna-ground-sword-downslash-lightweight-review.blend",
+        "White robe - Ground sword downslash",
+        0,
+        179,
+        3,
+        87
+      ],
+      "sha256": "5b52707971d5aca003128743a136e987f026a436fcaf5fd74884c3ed34852f34",
+      "loop": false,
+      "approval": "author approved lightweight native review 2026-12-03; not integrated into game in this batch",
+      "camera_shift_x": {
+        "back": 0.16
+      }
+    },
+    {
+      "job": [
+        "eirvanna",
+        "air_sword",
+        "eirvanna",
+        "eirvanna-air-sword-downslash-lightweight-review.blend",
+        "White robe - Flying sword downslash",
+        0,
+        179,
+        3,
+        87
+      ],
+      "sha256": "8e6f5c9100202ca9213f67fddb3a139823c18f3d6d4e9f551ac1a285089b50dc",
+      "loop": false,
+      "approval": "author approved lightweight native review 2026-12-03; no runtime changes in this review batch",
+      "camera_shift_x": {
+        "back": 0.16
+      }
+    }
+  ]
+}

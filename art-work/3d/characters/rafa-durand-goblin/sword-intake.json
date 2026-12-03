@@ -1,0 +1,236 @@
+{
+  "objects": [
+    {
+      "name": "Key",
+      "type": "LIGHT",
+      "render": true,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": null,
+      "modifiers": [],
+      "action": null
+    },
+    {
+      "name": "Fill",
+      "type": "LIGHT",
+      "render": true,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": null,
+      "modifiers": [],
+      "action": null
+    },
+    {
+      "name": "Rim",
+      "type": "LIGHT",
+      "render": true,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": null,
+      "modifiers": [],
+      "action": null
+    },
+    {
+      "name": "Review Camera",
+      "type": "CAMERA",
+      "render": true,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": null,
+      "modifiers": [],
+      "action": null
+    },
+    {
+      "name": "GOBLIN",
+      "type": "MESH",
+      "render": true,
+      "parent": "rafa-durand-goblin fitted rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 61819,
+      "modifiers": [
+        [
+          "Character skin - fitted bones",
+          "ARMATURE"
+        ],
+        [
+          "Collision",
+          "COLLISION"
+        ]
+      ],
+      "action": null
+    },
+    {
+      "name": "SWORD",
+      "type": "MESH",
+      "render": true,
+      "parent": "rafa-durand-goblin fitted rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 1873,
+      "modifiers": [
+        [
+          "Rigid original weapon attachment",
+          "ARMATURE"
+        ]
+      ],
+      "action": null
+    },
+    {
+      "name": "rafa-durand-goblin source rig",
+      "type": "ARMATURE",
+      "render": false,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": null,
+      "modifiers": [],
+      "action": "Death01"
+    },
+    {
+      "name": "Mannequin",
+      "type": "MESH",
+      "render": false,
+      "parent": "rafa-durand-goblin source rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 8546,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE"
+        ]
+      ],
+      "action": null
+    },
+    {
+      "name": "rafa-durand-goblin fitted rig",
+      "type": "ARMATURE",
+      "render": true,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": null,
+      "modifiers": [],
+      "action": "Goblin Defeat - calibrated and grounded"
+    },
+    {
+      "name": "rafa-durand-goblin skin weighting proxy",
+      "type": "MESH",
+      "render": false,
+      "parent": "rafa-durand-goblin fitted rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 8562,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE"
+        ]
+      ],
+      "action": null
+    },
+    {
+      "name": "Connected skin heat trial",
+      "type": "MESH",
+      "render": false,
+      "parent": "rafa-durand-goblin fitted rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 30218,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE"
+        ]
+      ],
+      "action": null
+    },
+    {
+      "name": "QA Ground - contact reference only",
+      "type": "MESH",
+      "render": true,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 4,
+      "modifiers": [
+        [
+          "Collision",
+          "COLLISION"
+        ]
+      ],
+      "action": null
+    },
+    {
+      "name": "Goblin original waist cloth - baked motion",
+      "type": "MESH",
+      "render": true,
+      "parent": "rafa-durand-goblin fitted rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 2027,
+      "modifiers": [],
+      "action": null
+    },
+    {
+      "name": "Icosphere",
+      "type": "MESH",
+      "render": false,
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "verts": 42,
+      "modifiers": [],
+      "action": null
+    }
+  ],
+  "source_actions": [
+    [
+      "A_TPose",
+      [
+        0.0,
+        75.0
+      ]
+    ],
+    [
+      "Death01",
+      [
+        0.0,
+        72.0
+      ]
+    ],
+    [
+      "Death01.001",
+      [
+        0.0,
+        57.60000228881836
+      ]
+    ],
+    [
+      "Goblin Defeat - calibrated Death01",
+      [
+        0.0,
+        72.0
+      ]
+    ],
+    [
+      "Sword_Attack",
+      [
+        0.0,
+        46.0
+      ]
+    ],
+    [
+      "Sword_Idle",
+      [
+        0.0,
+        50.0
+      ]
+    ]
+  ]
+}

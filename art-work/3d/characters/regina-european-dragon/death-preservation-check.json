@@ -1,0 +1,30 @@
+{
+  "file": "dragon-death-low-memory-review.blend",
+  "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+  "meshes": [
+    {
+      "mesh": "Teeth Top",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Teeth Bottom",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Eye Right",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Eye Left",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Dragon",
+      "original_geometry_and_weights_identical": true
+    }
+  ],
+  "max_scale_error": 9.59634780883789e-06,
+  "held_pose_error": 1.430511474609375e-06,
+  "minimum_held_pose_world_z": -1.9913057869302975e-09,
+  "status": "technical checks passed; author visual review pending"
+}

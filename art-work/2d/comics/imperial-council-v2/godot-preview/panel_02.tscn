@@ -1,0 +1,153 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://components/layer-02.png" id="t2"]
+
+[ext_resource type="Texture2D" path="res://components/layer-06.png" id="t6"]
+
+[ext_resource type="Texture2D" path="res://components/layer-28.png" id="t28"]
+
+[ext_resource type="Texture2D" path="res://components/layer-29.png" id="t29"]
+
+[ext_resource type="Texture2D" path="res://components/layer-30.png" id="t30"]
+
+[ext_resource type="Texture2D" path="res://components/layer-33.png" id="t33"]
+
+[ext_resource type="Texture2D" path="res://components/layer-36.png" id="t36"]
+
+[ext_resource type="Texture2D" path="res://components/layer-37.png" id="t37"]
+
+[ext_resource type="Texture2D" path="res://components/layer-38.png" id="t38"]
+
+[node name="Panel02" type="Node2D"]
+
+texture_filter = 1
+
+metadata/panel_id = 2
+
+metadata/authoring_note = "边框 → 背景 → 人物 → 对话框 → 像素文字；只需动画此父节点"
+
+[node name="L02_第2格_独立方正边框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 2
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t2")
+
+[node name="L06_第2格_会议全景（认可生成背景）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 6
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t6")
+
+[node name="L28_台词2_独立对话框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 28
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t28")
+
+[node name="L29_台词3_独立对话框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 29
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t29")
+
+[node name="L30_水晶说明_独立底框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 30
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t30")
+
+[node name="L33_插图4_已选青蓝水晶（独立）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 33
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t33")
+
+[node name="L36_台词2_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 36
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t36")
+
+[node name="L37_台词3_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 37
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t37")
+
+[node name="L38_说明5_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 38
+
+position = Vector2(-342, -4)
+
+texture = ExtResource("t38")

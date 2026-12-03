@@ -1,0 +1,30 @@
+{
+  "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+  "frames_checked": 80,
+  "max_bone_local_location_difference": 0,
+  "max_scale_difference": 0,
+  "max_unchanged_bone_rotation_difference_radians": 0,
+  "meshes": [
+    {
+      "mesh": "Teeth Top",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Teeth Bottom",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Eye Right",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Eye Left",
+      "original_geometry_and_weights_identical": true
+    },
+    {
+      "mesh": "Dragon",
+      "original_geometry_and_weights_identical": true
+    }
+  ],
+  "status": "technical preservation checks passed; visual author review pending"
+}

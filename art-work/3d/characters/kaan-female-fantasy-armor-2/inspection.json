@@ -1,0 +1,432 @@
+{
+  "blender": "5.3.0",
+  "source": "Fchest.fbx",
+  "objects": [
+    {
+      "name": "ArmChest",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.33351948857307434,
+        0.06581267714500427,
+        0.10593217611312866
+      ],
+      "modifiers": [],
+      "vertices": 26314,
+      "polygons": 26362,
+      "triangles": 52712,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "ArmChest"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Bag",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.042442601174116135,
+        0.0686192438006401,
+        0.0383986234664917
+      ],
+      "modifiers": [],
+      "vertices": 5666,
+      "polygons": 5640,
+      "triangles": 11276,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Bag"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Belt",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.16497235000133514,
+        0.1225067526102066,
+        0.12222698330879211
+      ],
+      "modifiers": [],
+      "vertices": 6866,
+      "polygons": 6873,
+      "triangles": 13707,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Belt"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Boat",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.21941912174224854,
+        0.1393439769744873,
+        0.32788336277008057
+      ],
+      "modifiers": [],
+      "vertices": 3864,
+      "polygons": 3862,
+      "triangles": 7720,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Boat"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Chest",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.15548691153526306,
+        0.13073454797267914,
+        0.23555314540863037
+      ],
+      "modifiers": [],
+      "vertices": 6485,
+      "polygons": 6388,
+      "triangles": 12776,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Chest",
+        "Chest2"
+      ],
+      "shape_keys": []
+    },
+    {
+      "name": "Cloth",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.6450220346450806,
+        0.15722990036010742,
+        0.42466872930526733
+      ],
+      "modifiers": [],
+      "vertices": 6783,
+      "polygons": 6654,
+      "triangles": 13308,
+      "uv_layers": [
+        "DiffuseUV"
+      ],
+      "vertex_groups": [],
+      "materials": [
+        "Cloth"
+      ],
+      "shape_keys": []
+    }
+  ],
+  "actions": [],
+  "images": [
+    {
+      "name": "ArmChest_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ArmChest_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "ArmChest_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ArmChest_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "ArmChest_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ArmChest_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "ArmChest_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "ArmChest_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Bag_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Bag_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "Bag_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Bag_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Bag_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Bag_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "Bag_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Bag_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Belt_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Belt_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "Belt_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Belt_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Belt_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Belt_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "Belt_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Belt_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Boat_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Boat_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "Boat_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Boat_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Boat_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Boat_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "Boat_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Boat_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest2_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest2_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest2_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest2_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest2_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest2_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest2_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest2_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "Chest_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Chest_Roughness.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Base_color.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Base_color.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Metallic.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Metallic.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Normal_DirectX.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Normal_DirectX.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Opacity.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Opacity.png",
+      "external_exists": false
+    },
+    {
+      "name": "Cloth_Roughness.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "file": "Cloth_Roughness.png",
+      "external_exists": false
+    }
+  ]
+}

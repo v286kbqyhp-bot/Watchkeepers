@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/weapons/hammer_02/eirvanna-air-hammer-fast-review.blend",
+  "sha256": "5ce5c6ebe7c2c7b485e43417421dbbc60aa7f16e6cb6f93c640824afe82822d4",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.754011137886277
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.00033649036865
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.999050367416604
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.594801554136453
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 28.065854191658907
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 27.55831737609393
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 25.9375153741124
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 28.38859204141319
+    },
+    {
+      "scene": "eirvanna-air - Hammer attack",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.999277386113167
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "eirvanna-air - Hammer attack"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source_sha256": "41845cd477935a24d242b65a831bba194718e24a9af00a8e8140b5c292fed6bd",
+  "file": "goblin-archery-shoulder-fixed-review.blend",
+  "sha256": "0103a32c9868a8bff11a7b35645c61163252e2534121363c163b3a8a89ec2640",
+  "changed_skin_vertices": 1792,
+  "geometry": "original vertex coordinates/topology preserved",
+  "actions": "unchanged from rejected archery; weight correction only",
+  "status": "pending visual check"
+}

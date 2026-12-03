@@ -1,0 +1,412 @@
+{
+  "jobs": [
+    {
+      "job": [
+        "elf",
+        "air_idle",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "01 Elf - Relaxed hover idle",
+        0,
+        74,
+        3,
+        -1
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": true,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_walk",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "02 Elf - Relaxed flight move",
+        0,
+        74,
+        3,
+        -1
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": true,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_sword",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "03 Elf - Relaxed sky sword",
+        0,
+        99,
+        3,
+        36
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_bow",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "04 Elf - Relaxed sky bow",
+        0,
+        144,
+        3,
+        108
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_staff",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "05 Elf - Relaxed sky staff",
+        0,
+        202,
+        3,
+        158
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_hit",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "06 Elf - Relaxed sky hit",
+        30,
+        58,
+        2,
+        -1
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_hit_head",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "06 Elf - Relaxed sky hit",
+        104,
+        134,
+        2,
+        -1
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "air_defeat",
+        "review-20261202-elf-flight",
+        "elf-flight-actions-review.blend",
+        "07 Elf - Relaxed sky fall",
+        0,
+        96,
+        3,
+        -1
+      ],
+      "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "elf",
+        "hit_head",
+        "elf-silver-armor",
+        "elf-hit-review.blend",
+        null,
+        104,
+        134,
+        2,
+        -1
+      ],
+      "sha256": "da2bdcb240fbd068ddf0ed89c1b9c63f83f5ea9f463de485a4b355acb33681e6",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_idle",
+        "sylveraeth",
+        "druid-ground-idle-heel-planted-review.blend",
+        null,
+        0,
+        89,
+        3,
+        -1
+      ],
+      "sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+      "loop": true,
+      "approval": "ground-idle-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_walk",
+        "sylveraeth",
+        "druid-ground-walk-trial.blend",
+        null,
+        0,
+        359,
+        3,
+        -1
+      ],
+      "sha256": "b1bbf1cb50ba22b417907e5e5954ec849cec16a7637ae8d263a4e2c593b61eb7",
+      "loop": true,
+      "approval": "ground-walk-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_staff",
+        "sylveraeth",
+        "druid-ground-attacks-review.blend",
+        "01 Druid - Ground staff",
+        0,
+        179,
+        3,
+        95
+      ],
+      "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+      "loop": false,
+      "approval": "ground-staff-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_bow",
+        "sylveraeth",
+        "druid-ground-attacks-review.blend",
+        "03 Druid - Ground bow",
+        0,
+        179,
+        3,
+        95
+      ],
+      "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+      "loop": false,
+      "approval": "ground-bow-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_sword",
+        "sylveraeth",
+        "druid-ground-sword-fast-downslash-review.blend",
+        null,
+        0,
+        180,
+        3,
+        87
+      ],
+      "sha256": "c567e5ff42f1ad374c38bae766b569ec515238d7fc3df6ca1b3faba6b26342e0",
+      "loop": false,
+      "approval": "ground-fast-sword-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "air_sword",
+        "sylveraeth",
+        "druid-air-sword-fast-low-memory-review.blend",
+        null,
+        0,
+        180,
+        3,
+        87
+      ],
+      "sha256": "476d528c7bfdc441d7da086b14528ed0529adfedf4037191d426004908228859",
+      "loop": false,
+      "approval": "air-fast-sword-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_hit",
+        "sylveraeth",
+        "druid-ground-chest-backward-low-memory-review.blend",
+        "Druid - Ground Hit_Chest backward",
+        24,
+        75,
+        2,
+        -1
+      ],
+      "sha256": "b4835964ac870933096e0faf1306a73c0bc6f6e92ae341ddffb7bbbf77f9d60b",
+      "loop": false,
+      "approval": "ground-chest-backward-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_hit_head",
+        "sylveraeth",
+        "druid-ground-head-backward-low-memory-review.blend",
+        "Druid - Ground Hit_Head backward",
+        24,
+        75,
+        2,
+        -1
+      ],
+      "sha256": "ab26d0d4f05b609795147209852699c72e130b3de8d26638a4fda42a8a443266",
+      "loop": false,
+      "approval": "ground-head-backward-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "ground_defeat",
+        "sylveraeth",
+        "druid-ground-fall-legs-fixed-low-memory-review.blend",
+        "Druid - Ground fall legs corrected",
+        0,
+        120,
+        3,
+        -1
+      ],
+      "sha256": "4933b56a682edfade9e3965ac8bdd09bb9421346a8e80fd90697c903dc1c921f",
+      "loop": false,
+      "approval": "ground-fall-legs-fixed-approval.json"
+    },
+    {
+      "job": [
+        "druid",
+        "air_idle",
+        "sylveraeth",
+        "druid-breath-hair-review.blend",
+        "01 Druid - Hover idle",
+        0,
+        89,
+        3,
+        -1
+      ],
+      "sha256": "055d341aed18722050c32d1056dcadef49bb0c20a1b32afe8a23bd873ed265b5",
+      "loop": true,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "druid",
+        "air_hit_head",
+        "sylveraeth",
+        "druid-reactions-review.blend",
+        "02 Druid - Hit_Head",
+        24,
+        75,
+        2,
+        -1
+      ],
+      "sha256": "aafbf0702d1c36df09858640692a4487663d44c94aa1f86fa82285bfd46938ba",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "goblin",
+        "idle",
+        "rafa-durand-goblin",
+        "goblin-idle-review.blend",
+        null,
+        0,
+        49,
+        3,
+        -1
+      ],
+      "sha256": "7ed8bb9c61478d69a8e89c3e62cfa13241913a1215941628b3abf4c350a7e4cd",
+      "loop": true,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "goblin",
+        "hit_head",
+        "rafa-durand-goblin",
+        "goblin-hit-review.blend",
+        null,
+        99,
+        122,
+        2,
+        -1
+      ],
+      "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+      "loop": false,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    },
+    {
+      "job": [
+        "dragon",
+        "idle",
+        "regina-european-dragon",
+        "dragon-rising-roar-low-memory-review.blend",
+        "01 Dragon - Fly",
+        1,
+        80,
+        2,
+        -1
+      ],
+      "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+      "loop": true,
+      "ortho_scale": 3.2,
+      "preserve_engine": true,
+      "approval": "roar-approval.json",
+      "camera_lift": 0.4
+    },
+    {
+      "job": [
+        "dragon",
+        "roar",
+        "regina-european-dragon",
+        "dragon-rising-roar-low-memory-review.blend",
+        "02 Dragon - Rising roar attack",
+        1,
+        80,
+        2,
+        29
+      ],
+      "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+      "loop": false,
+      "ortho_scale": 3.2,
+      "preserve_engine": true,
+      "approval": "roar-approval.json",
+      "camera_lift": 0.4
+    },
+    {
+      "job": [
+        "elf",
+        "idle",
+        "elf-silver-armor",
+        "elf-idle-review.blend",
+        null,
+        0,
+        74,
+        3,
+        -1
+      ],
+      "sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+      "loop": true,
+      "approval": "Existing reviewed asset; integration authorized 2026-12-03"
+    }
+  ],
+  "clips_installed": 25,
+  "source_files_unchanged": true
+}

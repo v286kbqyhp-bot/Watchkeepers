@@ -1,0 +1,313 @@
+{
+  "source": "Quaternius UAL1 Death01, CC0",
+  "source_frames": [
+    0,
+    72
+  ],
+  "fps": 30,
+  "review_frames": [
+    0,
+    90
+  ],
+  "bone_length_error_m": 1.9093403421654997e-06,
+  "bone_scale_error": 0.0,
+  "ground_correction": [
+    {
+      "frame": 0,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 1,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 2,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 3,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 4,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 5,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 6,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 7,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 8,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 9,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 10,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 11,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 12,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 13,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 14,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 15,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 16,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 17,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 18,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 19,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 20,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 21,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 22,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 23,
+      "floor_correction_m": 0.019182518124580383
+    },
+    {
+      "frame": 24,
+      "floor_correction_m": 0.05038069188594818
+    },
+    {
+      "frame": 25,
+      "floor_correction_m": 0.08655713498592377
+    },
+    {
+      "frame": 26,
+      "floor_correction_m": 0.11906002461910248
+    },
+    {
+      "frame": 27,
+      "floor_correction_m": 0.14609242975711823
+    },
+    {
+      "frame": 28,
+      "floor_correction_m": 0.1813061237335205
+    },
+    {
+      "frame": 29,
+      "floor_correction_m": 0.14843830466270447
+    },
+    {
+      "frame": 30,
+      "floor_correction_m": 0.09766995906829834
+    },
+    {
+      "frame": 31,
+      "floor_correction_m": 0.0501399040222168
+    },
+    {
+      "frame": 32,
+      "floor_correction_m": 0.056908369064331055
+    },
+    {
+      "frame": 33,
+      "floor_correction_m": 0.08990085124969482
+    },
+    {
+      "frame": 34,
+      "floor_correction_m": 0.09932613372802734
+    },
+    {
+      "frame": 35,
+      "floor_correction_m": 0.10800695419311523
+    },
+    {
+      "frame": 36,
+      "floor_correction_m": 0.11084699630737305
+    },
+    {
+      "frame": 37,
+      "floor_correction_m": 0.1081688404083252
+    },
+    {
+      "frame": 38,
+      "floor_correction_m": 0.10363233089447021
+    },
+    {
+      "frame": 39,
+      "floor_correction_m": 0.09774434566497803
+    },
+    {
+      "frame": 40,
+      "floor_correction_m": 0.09142172336578369
+    },
+    {
+      "frame": 41,
+      "floor_correction_m": 0.15640690922737122
+    },
+    {
+      "frame": 42,
+      "floor_correction_m": 0.1486544907093048
+    },
+    {
+      "frame": 43,
+      "floor_correction_m": 0.15334591269493103
+    },
+    {
+      "frame": 44,
+      "floor_correction_m": 0.1599694788455963
+    },
+    {
+      "frame": 45,
+      "floor_correction_m": 0.16458967328071594
+    },
+    {
+      "frame": 46,
+      "floor_correction_m": 0.16799494624137878
+    },
+    {
+      "frame": 47,
+      "floor_correction_m": 0.16989269852638245
+    },
+    {
+      "frame": 48,
+      "floor_correction_m": 0.16884002089500427
+    },
+    {
+      "frame": 49,
+      "floor_correction_m": 0.1655741035938263
+    },
+    {
+      "frame": 50,
+      "floor_correction_m": 0.16098514199256897
+    },
+    {
+      "frame": 51,
+      "floor_correction_m": 0.15835675597190857
+    },
+    {
+      "frame": 52,
+      "floor_correction_m": 0.15825265645980835
+    },
+    {
+      "frame": 53,
+      "floor_correction_m": 0.1581306755542755
+    },
+    {
+      "frame": 54,
+      "floor_correction_m": 0.1580684781074524
+    },
+    {
+      "frame": 55,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 56,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 57,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 58,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 59,
+      "floor_correction_m": 0.15806829929351807
+    },
+    {
+      "frame": 60,
+      "floor_correction_m": 0.15806832909584045
+    },
+    {
+      "frame": 61,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 62,
+      "floor_correction_m": 0.15806835889816284
+    },
+    {
+      "frame": 63,
+      "floor_correction_m": 0.15806829929351807
+    },
+    {
+      "frame": 64,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 65,
+      "floor_correction_m": 0.15806835889816284
+    },
+    {
+      "frame": 66,
+      "floor_correction_m": 0.15806829929351807
+    },
+    {
+      "frame": 67,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 68,
+      "floor_correction_m": 0.15806829929351807
+    },
+    {
+      "frame": 69,
+      "floor_correction_m": 0.15806832909584045
+    },
+    {
+      "frame": 70,
+      "floor_correction_m": 0.15806838870048523
+    },
+    {
+      "frame": 71,
+      "floor_correction_m": 0.15806829929351807
+    },
+    {
+      "frame": 72,
+      "floor_correction_m": 0.15806832909584045
+    }
+  ],
+  "missing_original_optional_maps": [],
+  "cloth_state": "bound garment, no defeat cloth bake yet",
+  "retarget_basis": "source first authored frame relative to selected model pose; no forced T-pose",
+  "druid_limb_amplitude": 1.0,
+  "status": "pending visual inspection"
+}

@@ -1,0 +1,100 @@
+{
+  "sha256": "630274688b60ef2bd0e85d3d7cbf0055b16ef3841a6309dd7bbc910b9ef79c91",
+  "scenes": [
+    {
+      "scene": "01 White robe - Ground breathing",
+      "frames": 91,
+      "min_z": 0.004000000189989805,
+      "max_face_nonrigid_error": 4.0755016925686505e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.00013971328735351562
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "frames": 91,
+      "min_z": 0.155015230178833,
+      "max_face_nonrigid_error": 5.036636594013544e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.0017499923706054688
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "frames": 361,
+      "min_z": 0.155015230178833,
+      "max_face_nonrigid_error": 5.111494829179719e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.02173364721238613
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "frames": 181,
+      "min_z": 0.155015230178833,
+      "max_face_nonrigid_error": 5.036636594013544e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.0017499923706054688
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "frames": 181,
+      "min_z": 0.155015230178833,
+      "max_face_nonrigid_error": 5.036636594013544e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.0017499923706054688
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "frames": 181,
+      "min_z": 0.155015230178833,
+      "max_face_nonrigid_error": 5.036636594013544e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.0017499923706054688
+    },
+    {
+      "scene": "07 White robe - Ground staff",
+      "frames": 181,
+      "min_z": 0.004000000189989805,
+      "max_face_nonrigid_error": 4.0755016925686505e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.00013971328735351562
+    },
+    {
+      "scene": "08 White robe - Ground sword",
+      "frames": 181,
+      "min_z": 0.004000000189989805,
+      "max_face_nonrigid_error": 4.0755016925686505e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.00013971328735351562
+    },
+    {
+      "scene": "09 White robe - Ground bow",
+      "frames": 181,
+      "min_z": 0.004000000189989805,
+      "max_face_nonrigid_error": 4.0755016925686505e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.00013971328735351562
+    },
+    {
+      "scene": "10 White robe - Ground walk",
+      "frames": 41,
+      "min_z": 0.0042043039575219154,
+      "max_face_nonrigid_error": 1.911567551360349e-06,
+      "seam_error_m": 0.0,
+      "max_frame_step_m": 0.030247613787651062
+    },
+    {
+      "scene": "11 White robe - Ground fall",
+      "frames": 112,
+      "min_z": 0.0059999823570251465,
+      "max_face_nonrigid_error": 1.5495639900109381e-06,
+      "max_frame_step_m": 0.2996692657470703
+    },
+    {
+      "scene": "12 White robe - Lose hover and fall",
+      "frames": 127,
+      "min_z": 0.0059999823570251465,
+      "max_face_nonrigid_error": 2.2649769562121946e-06,
+      "max_frame_step_m": 0.2996692657470703
+    }
+  ],
+  "missing_images": []
+}

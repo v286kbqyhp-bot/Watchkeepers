@@ -1,0 +1,13 @@
+{
+  "file": "elf-air-fall-review.blend",
+  "sha256": "d7187b7a0f41baf988d2eeaf69245e1697c6a91d71cd9c8f11b80d7e3e506bd9",
+  "source_sha256": "367ee9e59004348c47a9030dc22dd16089523ce7e6f3cf2d03156ac11d58d3b8",
+  "frames": 97,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 2.384185791015625e-07,
+  "hand_weapon_relative_matrix_error": 0.0,
+  "bone_length_error_m": 4.059603919248644e-06,
+  "bone_scale_error": 0.0,
+  "suspended_leg_rotation_error": null,
+  "status": "numeric readback; visual review separate"
+}

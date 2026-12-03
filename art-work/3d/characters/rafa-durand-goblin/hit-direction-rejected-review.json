@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-01",
+  "status": "withdrawn_direction_error",
+  "file": "goblin-hit-review.blend",
+  "sha256": "ac3744da5efc595372b59eedfbe25c9536a2869347cd44dd068f5169a4955b6f",
+  "base": "goblin-sword-structure-fixed-review.blend",
+  "base_sha256": "a2af68bbaeaa30ec7e1e4edb48ca930b4cfa09c12aa1fef15678f1c85390a7e6",
+  "visual_scope": {
+    "six_views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "render_counts": {
+      "angles": 60,
+      "close": 14,
+      "continuous": 186
+    },
+    "continuous_ranges": [
+      [
+        24,
+        68
+      ],
+      [
+        99,
+        146
+      ]
+    ],
+    "continuous_views": [
+      "front45",
+      "left"
+    ],
+    "contact_sheets_viewed": [
+      "angles-sheet-1.jpg",
+      "angles-sheet-2.jpg",
+      "close-sheet-1.jpg",
+      "continuous-sheet-1.jpg",
+      "continuous-sheet-2.jpg",
+      "continuous-sheet-3.jpg",
+      "continuous-sheet-4.jpg",
+      "continuous-sheet-5.jpg",
+      "continuous-sheet-6.jpg",
+      "continuous-sheet-7.jpg"
+    ]
+  },
+  "observations": [
+    "No new gross shoulder/chest collapse or detached arm guards seen across checked poses",
+    "Original head and jaw shape retained through reactions",
+    "Original lower-body stance and feet retained",
+    "Chest and head reactions return continuously to ready pose"
+  ],
+  "limitations": [
+    "Original approved waist-cloth overlap visible at rear belt remains",
+    "No added cloth self-collision or physics",
+    "Native review and author approval recorded separately"
+  ],
+  "numeric_report": "hit-verification.json",
+  "native_report": "hit-native-playback.json",
+  "committed": false,
+  "published": false,
+  "native_verified": {
+    "observations": 24,
+    "median_fps": 29.996986185959766,
+    "all_playing": true,
+    "file_sha_matches": true,
+    "screenshots_viewed": [
+      "hit-window-7.png",
+      "hit-window-19.png"
+    ]
+  },
+  "withdrawal_reason": "Source first frame is already recoiled. Referencing it incorrectly cancelled backward reaction and produced forward bending. User flagged direction."
+}

@@ -1,0 +1,261 @@
+{
+  "failures": [],
+  "generative_portrait_repaint": false,
+  "layers": [
+    "纸面与格间留白",
+    "第1格／独立方正边框",
+    "第2格／独立方正边框",
+    "第3格／独立方正边框",
+    "第4格／独立方正边框",
+    "第1格／王都背景（认可生成背景）",
+    "第2格／会议全景（认可生成背景）",
+    "第3格／国王会议室背景（单独生成）",
+    "第4格／男爵会议室背景（单独生成）",
+    "king／服装底色",
+    "king／头发",
+    "king／面部与颈部",
+    "king／白衬衫",
+    "king／背心",
+    "king／手",
+    "king／袖口",
+    "king／胡须",
+    "king／头环",
+    "king／手中原道具",
+    "king／作者原线稿（仅像素整理）",
+    "baron／服装底色",
+    "baron／惨白皮肤",
+    "baron／握拳的手",
+    "baron／嘴内",
+    "baron／嘴内低饱和暗部",
+    "baron／作者原线稿（仅像素整理）",
+    "王都时间地点／底框",
+    "台词1／独立对话框",
+    "台词2／独立对话框",
+    "台词3／独立对话框",
+    "水晶说明／独立底框",
+    "台词6／独立对话框",
+    "台词7／独立对话框",
+    "插图4／已选青蓝水晶（独立）",
+    "王都时间地点／像素文字",
+    "台词1／像素文字",
+    "台词2／像素文字",
+    "台词3／像素文字",
+    "说明5／像素文字",
+    "台词6／像素文字",
+    "台词7／像素文字"
+  ],
+  "original_source_layers_preserved_in": "../imperial-council-v1/source-import.pxo",
+  "panels": [
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/第1格.pxo",
+      "frame_origin": [
+        7,
+        7
+      ],
+      "layers": 6,
+      "size": [
+        331,
+        501
+      ],
+      "visual_origin": [
+        7,
+        7
+      ]
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/第2格.pxo",
+      "frame_origin": [
+        342,
+        4
+      ],
+      "layers": 9,
+      "size": [
+        340,
+        180
+      ],
+      "visual_origin": [
+        342,
+        4
+      ]
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/第3格.pxo",
+      "frame_origin": [
+        343,
+        192
+      ],
+      "layers": 15,
+      "size": [
+        318,
+        317
+      ],
+      "visual_origin": [
+        308,
+        192
+      ]
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/comics/imperial-council-v2/第4格.pxo",
+      "frame_origin": [
+        513,
+        192
+      ],
+      "layers": 10,
+      "size": [
+        311,
+        316
+      ],
+      "visual_origin": [
+        371,
+        192
+      ]
+    }
+  ],
+  "portraits": [
+    {
+      "id": "king",
+      "position": [
+        308,
+        196
+      ],
+      "size": [
+        217,
+        194
+      ],
+      "source": "king-original-lines.png",
+      "transform": "uniform scale only; unchanged face/gesture strokes; alpha threshold 0.13"
+    },
+    {
+      "id": "baron",
+      "position": [
+        491,
+        315
+      ],
+      "size": [
+        177,
+        187
+      ],
+      "source": "baron-original-lines.png",
+      "transform": "uniform scale only; unchanged face/gesture strokes; alpha threshold 0.13"
+    }
+  ],
+  "size": [
+    683,
+    512
+  ],
+  "software": "Pixelorama 1.2.4 native runtime",
+  "texts": [
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (34, 35), S: (59, 26)]",
+      "layer": "王都时间地点／像素文字",
+      "line_widths": [
+        60.0,
+        24.0
+      ],
+      "max_width": 90,
+      "position": [
+        34,
+        32
+      ],
+      "text": "公元1778年\n王都"
+    },
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (188, 136), S: (112, 56)]",
+      "layer": "台词1／像素文字",
+      "line_widths": [
+        96.0,
+        84.0,
+        120.0,
+        108.0
+      ],
+      "max_width": 142,
+      "position": [
+        188,
+        133
+      ],
+      "text": "陛下，革命初定，\n王国百废待兴。\n国库空虚，重建缺钱，\n还有外债尚未偿清。"
+    },
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (423, 30), S: (65, 41)]",
+      "layer": "台词2／像素文字",
+      "line_widths": [
+        60.0,
+        60.0,
+        72.0
+      ],
+      "max_width": 77,
+      "position": [
+        423,
+        27
+      ],
+      "text": "东边地精的\n领地里发现\n了一批水晶。"
+    },
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (517, 46), S: (53, 26)]",
+      "layer": "台词3／像素文字",
+      "line_widths": [
+        36.0,
+        60.0
+      ],
+      "max_width": 60,
+      "position": [
+        517,
+        43
+      ],
+      "text": "水晶？\n详细说说。"
+    },
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (581, 119), S: (83, 56)]",
+      "layer": "说明5／像素文字",
+      "line_widths": [
+        60.0,
+        84.0,
+        84.0,
+        84.0
+      ],
+      "max_width": 84,
+      "position": [
+        581,
+        116
+      ],
+      "text": "它可以驱动\n大型魔法机械，\n也可以直接作为\n货币进行交易。"
+    },
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (480, 214), S: (101, 56)]",
+      "layer": "台词6／像素文字",
+      "line_widths": [
+        60.0,
+        84.0,
+        96.0,
+        108.0
+      ],
+      "max_width": 136,
+      "position": [
+        480,
+        211
+      ],
+      "text": "这是好事。\n哈克南良男爵，\n就由你派人前往，\n设法取得这些水晶。"
+    },
+    {
+      "font_size": 12,
+      "ink_bounds": "[P: (383, 415), S: (77, 26)]",
+      "layer": "台词7／像素文字",
+      "line_widths": [
+        72.0,
+        84.0
+      ],
+      "max_width": 106,
+      "position": [
+        383,
+        412
+      ],
+      "text": "遵命，陛下。\n我这就去安排。"
+    }
+  ]
+}

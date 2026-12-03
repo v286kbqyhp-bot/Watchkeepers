@@ -1,0 +1,69 @@
+{
+  "blender": "5.3.0",
+  "native_size": [
+    128,
+    128
+  ],
+  "records": [
+    {
+      "id": "W005",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-library/sources/3d/weapons/W005/historic_gemstone_mineral_amethyst_stone_hard_xgogahrh_low.glb",
+      "sha256": "9dc8874b30c10d71339ec6233eb08911c22d2eaa86e27611e9af488afc177e0a",
+      "fab": "https://www.fab.com/listings/86af11fc-7b49-4d0e-b278-b66bd1b3f0b8",
+      "author": "Quixel Megascans",
+      "license_record": "Fab Standard License",
+      "mesh_count": 1,
+      "bounds": [
+        0.05189856141805649,
+        0.04556138813495636,
+        0.16948820650577545
+      ],
+      "views": [
+        {
+          "azimuth": 25,
+          "path": "/Users/a488/Documents/ChatGPT/16days/docs/art/comic/crystal-review-20261203/W005-view-1-128.png"
+        },
+        {
+          "azimuth": 115,
+          "path": "/Users/a488/Documents/ChatGPT/16days/docs/art/comic/crystal-review-20261203/W005-view-2-128.png"
+        },
+        {
+          "azimuth": 205,
+          "path": "/Users/a488/Documents/ChatGPT/16days/docs/art/comic/crystal-review-20261203/W005-view-3-128.png"
+        }
+      ],
+      "changes": "Camera and studio lighting only. Original mesh and materials retained.",
+      "status": "Appearance candidates only; not approved or integrated."
+    },
+    {
+      "id": "quartz_02",
+      "source": "/Users/a488/Documents/ChatGPT/16days/art-library/sources/3d/weapons/quartz_02/historic_gemstone_mineral_quartz_stone_hard_02_wlrmech_mid.glb",
+      "sha256": "3e4c5884a6dda012c8a7a908a1f2d7ec73e4a77cb8808769746184b960ba60a6",
+      "fab": "https://www.fab.com/listings/1e7f565f-ee01-4afa-a86e-67a909fe1395",
+      "author": "Quixel Megascans",
+      "license_record": "Fab Standard License",
+      "mesh_count": 1,
+      "bounds": [
+        0.19675657153129578,
+        0.11161413043737411,
+        0.104377381503582
+      ],
+      "views": [
+        {
+          "azimuth": 25,
+          "path": "/Users/a488/Documents/ChatGPT/16days/docs/art/comic/crystal-review-20261203/quartz_02-view-1-128.png"
+        },
+        {
+          "azimuth": 115,
+          "path": "/Users/a488/Documents/ChatGPT/16days/docs/art/comic/crystal-review-20261203/quartz_02-view-2-128.png"
+        },
+        {
+          "azimuth": 205,
+          "path": "/Users/a488/Documents/ChatGPT/16days/docs/art/comic/crystal-review-20261203/quartz_02-view-3-128.png"
+        }
+      ],
+      "changes": "Camera and studio lighting only. Original mesh and materials retained.",
+      "status": "Appearance candidates only; not approved or integrated."
+    }
+  ]
+}

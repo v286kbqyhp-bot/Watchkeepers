@@ -1,0 +1,20 @@
+{
+  "file": "druid-air-hammer-low-memory-review.blend",
+  "sha256": "3ca36b6147888a6cfdf62bf6e29170ea2357a6108a1258a238974e80badf7db0",
+  "source": "art-work/3d/characters/sylveraeth/druid-air-sword-fast-low-memory-review.blend",
+  "source_sha256": "476d528c7bfdc441d7da086b14528ed0529adfedf4037191d426004908228859",
+  "hammer_source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "hammer_source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+  "max_grip_track_error_m": 1.3657139822709083e-07,
+  "body_evaluated_geometry_unchanged_frames": [
+    0,
+    90,
+    180
+  ],
+  "fps": 30,
+  "range": [
+    0,
+    179
+  ],
+  "status": "pending QA and native review"
+}

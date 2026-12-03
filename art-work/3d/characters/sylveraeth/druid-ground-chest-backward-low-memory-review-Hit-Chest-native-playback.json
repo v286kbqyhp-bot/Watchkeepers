@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-chest-backward-low-memory-review.blend",
+  "sha256": "b4835964ac870933096e0faf1306a73c0bc6f6e92ae341ddffb7bbbf77f9d60b",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.279324317576414
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.998130180401663
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 30.005948175049056
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.202277287073393
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 29.183177052583588
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 30.006466587614643
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.587197799005924
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.588269102853978
+    },
+    {
+      "scene": "Druid - Ground Hit_Chest backward",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 30.00202260242021
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Druid - Ground Hit_Chest backward"
+  ]
+}

@@ -4,16 +4,20 @@ var tint := Color(.20,.65,1.)
 var selected := false
 var flashing := false
 var clock := 0.0
+var ghost_mode := false
 
 func _process(delta: float) -> void:
 	clock += delta
 	queue_redraw()
 
+func get_ui_head_position() -> Vector2:
+	return to_global(Vector2(0, -18))
+
 func contains(point: Vector2) -> bool:
 	return Rect2(-9,-20,18,22).has_point(to_local(point))
 
 func _draw() -> void:
-	draw_ellipse_shadow()
+	if not ghost_mode: draw_ellipse_shadow()
 	if selected:
 		draw_polyline(PackedVector2Array([Vector2(0,-5),Vector2(13,1),Vector2(0,7),Vector2(-13,1),Vector2(0,-5)]),Color(.7,.9,1.),1.)
 	var white_mix := (0.5-0.5*cos(clock*TAU*2.5))*.95 if flashing else 0.

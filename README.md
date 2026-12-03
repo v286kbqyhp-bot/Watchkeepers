@@ -31,9 +31,9 @@ These describe the game's direction; the complete loop is still under developmen
 
 **Early prototype / active development — not a finished release.**
 
-The published gameplay baseline is commit `1c822b9f`. It contains the shared battlefield presentation, terrain effects, movement and weapon-targeting prototypes, crystal collector working/damaged/destroyed visuals, camp expedition validation, economy calculations, shop functionality, rune/crest previews, and dedicated tests.
+The current main branch contains the camp scene, shared battlefield and terrain effects, movement and weapon targeting, combat resolution, crystal collector working/damaged/destroyed visuals, basic goblin planning and attack telegraphs, party deployment, a level editor with in-window playtesting, economy calculations, shop and forge systems, equipment integration, and dedicated tests.
 
-More recent local development includes a camp scene, a level editor with in-window playtesting, combat resolution, basic goblin planning and attack telegraphs, party deployment, and equipment integration. These changes are being integrated and are **not included in the published baseline described above**. The full encounter progression, wave system, victory/defeat flow, and complete expedition loop remain unfinished.
+The full encounter progression, wave system, victory/defeat flow, and complete expedition loop remain unfinished. Individual art and interaction reviews are documented separately; inclusion in the repository does not mean every feature has completed final acceptance.
 
 Target platforms are **Windows PC and macOS**. This is a development target, not a claim that a release has passed complete testing on both platforms.
 
@@ -48,13 +48,13 @@ cd 16days
 git lfs pull
 ```
 
-Import `game/project.godot` in Godot, let resource importing finish, and press **F5**. In the published baseline, the main scene is `game/battle/terrain_scene.tscn`, a battlefield prototype. The repository contains large art source files; a ZIP download or an incomplete LFS checkout may not include usable asset contents.
+Import `game/project.godot` in Godot, let resource importing finish, and press **F5**. The main scene is `game/camp/camp_scene.tscn`; expeditions enter the battle deployment flow. The standalone battle scene is `game/battle/battle_scene.tscn`. The repository contains large art source files; a ZIP download or an incomplete LFS checkout may not include usable asset contents.
 
-Additional scenes can be opened and run with **F6**, including `game/shop/shop_scene.tscn` and `game/runes/catalog_preview.tscn`.
+Open `game/level_editor/level_editor.tscn` and press **F6** to edit a level and playtest it in the same window. Additional standalone scenes include `game/shop/shop_scene.tscn` and `game/runes/catalog_preview.tscn`.
 
 ### Roadmap and planned Devin work
 
-1. Integrate the ongoing camp, deployment, combat, enemy-intent, and level-editor work into a reproducible prototype.
+1. Stabilize the integrated camp, deployment, combat, enemy-intent, and level-editor prototype through playtesting.
 2. Complete encounter progression, collector outcomes, and the return-to-camp reward/economy loop.
 3. Expand automated regression coverage for combat, terrain interactions, equipment, and save/load boundaries; fix bugs found during playtesting.
 4. Profile rendering and resource loading, validate Windows/macOS behavior, and prepare repeatable builds and releases.
@@ -113,9 +113,9 @@ The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with 
 
 **早期原型，持续开发中，尚非完整发行版本。**
 
-当前已上传的游戏代码基线为 `1c822b9f`，包含统一战场展示、地形效果、移动与武器选格原型、采集器工作／受损／摧毁三态表现、营地出征校验、经济计算、商店功能、符文／纹章预览及专项测试。
+当前 main 包含营地场景、统一战场与地形效果、移动及武器选格、伤害结算、采集器工作／受损／摧毁三态表现、基础地精规划与攻击预告、开局部署、同窗口试玩的关卡编辑器、经济计算、商店与锻造系统、装备联动及专项测试。
 
-本机后续开发已经推进营地场景、同窗口试玩的关卡编辑器、伤害结算、基础地精规划与攻击预告、开局部署和装备联动。这些内容正在整合，**尚未包含在上述已上传基线中**。完整相遇流程、波次、胜负结算与出征循环仍待完成。
+完整相遇流程、波次、胜负结算与出征循环仍待完成。具体美术与交互的审阅状态分别记录，文件纳入仓库不代表每项功能都已通过最终验收。
 
 目标平台为 **Windows PC 与 macOS**。这是开发目标，不代表已经完成双平台发行验收。
 
@@ -123,13 +123,13 @@ The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with 
 
 安装 Git、Git LFS 和 Godot 4.7.2 标准版，按上方英文部分的克隆命令下载项目并执行 `git lfs pull`。
 
-在 Godot 中导入 `game/project.godot`，等待资源导入完成后按 **F5**。已上传基线的主入口是战场原型 `game/battle/terrain_scene.tscn`。仓库包含较大的美术源文件，直接下载 ZIP 或未完整拉取 LFS 可能拿不到可用的资源内容。
+在 Godot 中导入 `game/project.godot`，等待资源导入完成后按 **F5**。主入口是营地 `game/camp/camp_scene.tscn`，出征后进入战场部署流程；独立战斗场景为 `game/battle/battle_scene.tscn`。仓库包含较大的美术源文件，直接下载 ZIP 或未完整拉取 LFS 可能拿不到可用的资源内容。
 
-也可打开 `game/shop/shop_scene.tscn` 或 `game/runes/catalog_preview.tscn`，按 **F6** 分别运行商店与符文预览。
+打开 `game/level_editor/level_editor.tscn` 按 **F6**，可编辑关卡并在当前窗口试玩。也可打开 `game/shop/shop_scene.tscn` 或 `game/runes/catalog_preview.tscn`，按 **F6** 分别运行商店与符文预览。
 
 ### 路线图与 Devin 协作需求
 
-1. 整合正在开发的营地、部署、战斗、敌方预告与关卡编辑器，形成可复现运行的原型。
+1. 通过试玩稳定已经整合的营地、部署、战斗、敌方预告与关卡编辑器原型。
 2. 补齐相遇进程、采集器结果与回营奖励／经济循环。
 3. 扩充战斗、地形交互、配装和存取边界的自动回归测试，修复试玩问题。
 4. 分析渲染及资源加载性能，验证 Windows／macOS 行为，建立可重复的构建与发布流程。

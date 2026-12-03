@@ -1,0 +1,188 @@
+{
+  "source": "elf-walk-loop.blend",
+  "output": "elf-walk-light.blend",
+  "source_duration_seconds": 1.3333333333333333,
+  "duration_seconds": 1.3333333333333333,
+  "fps": 30,
+  "period_frames": 40,
+  "steps_per_minute_before": 90,
+  "steps_per_minute_after": 90,
+  "source_landing_window_frames": [
+    17,
+    25
+  ],
+  "landing_window_old_seconds": 0.26666666666666666,
+  "landing_window_new_seconds": 0.1657564361812458,
+  "time_mapping": [
+    {
+      "source_frame": 0,
+      "new_frame": 0.0
+    },
+    {
+      "source_frame": 1,
+      "new_frame": 0.508184178458267
+    },
+    {
+      "source_frame": 2,
+      "new_frame": 1.0163683569165338
+    },
+    {
+      "source_frame": 3,
+      "new_frame": 1.5726948946696278
+    },
+    {
+      "source_frame": 4,
+      "new_frame": 2.2205936414570573
+    },
+    {
+      "source_frame": 5,
+      "new_frame": 2.994530721176953
+    },
+    {
+      "source_frame": 6,
+      "new_frame": 3.9166347475393137
+    },
+    {
+      "source_frame": 7,
+      "new_frame": 4.994530721176954
+    },
+    {
+      "source_frame": 8,
+      "new_frame": 6.220593641457057
+    },
+    {
+      "source_frame": 9,
+      "new_frame": 7.572694894669628
+    },
+    {
+      "source_frame": 10,
+      "new_frame": 9.016368356916535
+    },
+    {
+      "source_frame": 11,
+      "new_frame": 10.508184178458267
+    },
+    {
+      "source_frame": 12,
+      "new_frame": 12.0
+    },
+    {
+      "source_frame": 13,
+      "new_frame": 13.443673462246906
+    },
+    {
+      "source_frame": 14,
+      "new_frame": 14.795774715459476
+    },
+    {
+      "source_frame": 15,
+      "new_frame": 16.02183763573958
+    },
+    {
+      "source_frame": 16,
+      "new_frame": 17.09973360937722
+    },
+    {
+      "source_frame": 17,
+      "new_frame": 18.02183763573958
+    },
+    {
+      "source_frame": 18,
+      "new_frame": 18.795774715459476
+    },
+    {
+      "source_frame": 19,
+      "new_frame": 19.443673462246906
+    },
+    {
+      "source_frame": 20,
+      "new_frame": 20.0
+    },
+    {
+      "source_frame": 21,
+      "new_frame": 20.50818417845827
+    },
+    {
+      "source_frame": 22,
+      "new_frame": 21.016368356916534
+    },
+    {
+      "source_frame": 23,
+      "new_frame": 21.572694894669628
+    },
+    {
+      "source_frame": 24,
+      "new_frame": 22.220593641457057
+    },
+    {
+      "source_frame": 25,
+      "new_frame": 22.994530721176954
+    },
+    {
+      "source_frame": 26,
+      "new_frame": 23.916634747539312
+    },
+    {
+      "source_frame": 27,
+      "new_frame": 24.994530721176954
+    },
+    {
+      "source_frame": 28,
+      "new_frame": 26.220593641457057
+    },
+    {
+      "source_frame": 29,
+      "new_frame": 27.572694894669628
+    },
+    {
+      "source_frame": 30,
+      "new_frame": 29.016368356916534
+    },
+    {
+      "source_frame": 31,
+      "new_frame": 30.50818417845827
+    },
+    {
+      "source_frame": 32,
+      "new_frame": 32.0
+    },
+    {
+      "source_frame": 33,
+      "new_frame": 33.443673462246906
+    },
+    {
+      "source_frame": 34,
+      "new_frame": 34.79577471545948
+    },
+    {
+      "source_frame": 35,
+      "new_frame": 36.02183763573958
+    },
+    {
+      "source_frame": 36,
+      "new_frame": 37.09973360937722
+    },
+    {
+      "source_frame": 37,
+      "new_frame": 38.02183763573958
+    },
+    {
+      "source_frame": 38,
+      "new_frame": 38.79577471545948
+    },
+    {
+      "source_frame": 39,
+      "new_frame": 39.443673462246906
+    },
+    {
+      "source_frame": 40,
+      "new_frame": 40.0
+    }
+  ],
+  "keyed_pose_max_matrix_error": 0,
+  "repeated_loop_max_matrix_error": 2.980232238769531e-07,
+  "geometry_changed": false,
+  "skin_changed": false,
+  "status": "timing preview, pending user review",
+  "blend_sha256": "8e0c32cfb82bf621398fbb929f603e27032a59629a9a21d578484c99c20f21de"
+}

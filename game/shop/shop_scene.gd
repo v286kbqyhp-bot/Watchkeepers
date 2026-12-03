@@ -5,6 +5,7 @@ extends Control
 
 signal item_purchased(slot: int, item: Dictionary, cost_g: int)
 signal shop_refreshed(cost_g: int)
+signal redemption_requested
 signal sell_mode_changed(is_selling: bool)
 
 const BG_SCENE := preload("res://shop/background_review.tscn")
@@ -34,6 +35,8 @@ const ACTION_BAR_H := 32.0
 @export var rune_camera_size: float = 2.72
 ## 是否对背景货架与空盒施加前景突出分级（压暗背景与下排空盒、加深上排酒红丝绒）。
 @export var enable_visual_hierarchy: bool = true
+## 由营地库存宿主启用；独立商店无赎回库存时不显示空操作。
+@export var show_redemption_entry: bool = false
 
 const RUNE_POOL := [
 	{
@@ -452,6 +455,18 @@ func _build_right_controls() -> void:
 	rf_cost_row.add_child(_make_crystal_icon(14.0))
 	refresh_cost_lbl = _make_label("%d g" % refresh_cost_g, 17, Color("#bdeeff"))
 	rf_cost_row.add_child(refresh_cost_lbl)
+
+	var redeem_btn := ShopJuiceButton.new()
+	redeem_btn.name = "RedemptionButton"
+	redeem_btn.visible = show_redemption_entry
+	redeem_btn.position = Vector2(1106, 636)
+	redeem_btn.size = Vector2(148, 48)
+	redeem_btn.set_colors(Color("#362620"), Color("#1e1411"), Color("#e8d9c0"), Color("#85633c"))
+	var redeem_label := _make_label("赎回", 22, Color("#e8d9c0"))
+	redeem_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	redeem_btn.get_content_root().add_child(redeem_label)
+	redeem_btn.pressed.connect(func(): redemption_requested.emit())
+	ui_stage.add_child(redeem_btn)
 
 
 func _build_slots() -> void:

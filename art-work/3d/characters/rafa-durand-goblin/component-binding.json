@@ -1,0 +1,536 @@
+{
+  "body_preserved_from_previous_binding": true,
+  "separate_original_components": [
+    {
+      "component": 51000,
+      "vertices": 7891,
+      "bone": "neck_01"
+    },
+    {
+      "component": 57421,
+      "vertices": 2306,
+      "bone": "Head"
+    },
+    {
+      "component": 58107,
+      "vertices": 2256,
+      "bone": "Head"
+    },
+    {
+      "component": 34058,
+      "vertices": 953,
+      "bone": "pelvis"
+    },
+    {
+      "component": 34362,
+      "vertices": 748,
+      "bone": "pelvis"
+    },
+    {
+      "component": 59764,
+      "vertices": 578,
+      "bone": "Head"
+    },
+    {
+      "component": 39975,
+      "vertices": 572,
+      "bone": "upperarm_r"
+    },
+    {
+      "component": 31685,
+      "vertices": 558,
+      "bone": "pelvis"
+    },
+    {
+      "component": 32296,
+      "vertices": 558,
+      "bone": "pelvis"
+    },
+    {
+      "component": 44519,
+      "vertices": 466,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 47297,
+      "vertices": 466,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 37319,
+      "vertices": 421,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37386,
+      "vertices": 403,
+      "bone": "calf_r"
+    },
+    {
+      "component": 60439,
+      "vertices": 386,
+      "bone": "Head"
+    },
+    {
+      "component": 60823,
+      "vertices": 386,
+      "bone": "Head"
+    },
+    {
+      "component": 36687,
+      "vertices": 384,
+      "bone": "calf_r"
+    },
+    {
+      "component": 30872,
+      "vertices": 372,
+      "bone": "pelvis"
+    },
+    {
+      "component": 35174,
+      "vertices": 326,
+      "bone": "pelvis"
+    },
+    {
+      "component": 39446,
+      "vertices": 321,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 40719,
+      "vertices": 321,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 42387,
+      "vertices": 307,
+      "bone": "pelvis"
+    },
+    {
+      "component": 37938,
+      "vertices": 298,
+      "bone": "foot_l"
+    },
+    {
+      "component": 38602,
+      "vertices": 298,
+      "bone": "foot_r"
+    },
+    {
+      "component": 62337,
+      "vertices": 296,
+      "bone": "neck_01"
+    },
+    {
+      "component": 62632,
+      "vertices": 296,
+      "bone": "neck_01"
+    },
+    {
+      "component": 63424,
+      "vertices": 288,
+      "bone": "neck_01"
+    },
+    {
+      "component": 63713,
+      "vertices": 288,
+      "bone": "neck_01"
+    },
+    {
+      "component": 39122,
+      "vertices": 277,
+      "bone": "hand_r"
+    },
+    {
+      "component": 40395,
+      "vertices": 277,
+      "bone": "hand_l"
+    },
+    {
+      "component": 30589,
+      "vertices": 264,
+      "bone": "pelvis"
+    },
+    {
+      "component": 32988,
+      "vertices": 264,
+      "bone": "pelvis"
+    },
+    {
+      "component": 61374,
+      "vertices": 264,
+      "bone": "neck_01"
+    },
+    {
+      "component": 61638,
+      "vertices": 264,
+      "bone": "neck_01"
+    },
+    {
+      "component": 43227,
+      "vertices": 259,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 45689,
+      "vertices": 259,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 62889,
+      "vertices": 256,
+      "bone": "neck_01"
+    },
+    {
+      "component": 63136,
+      "vertices": 256,
+      "bone": "neck_01"
+    },
+    {
+      "component": 41349,
+      "vertices": 241,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 43008,
+      "vertices": 227,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 45470,
+      "vertices": 227,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 41698,
+      "vertices": 203,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 61838,
+      "vertices": 201,
+      "bone": "neck_01"
+    },
+    {
+      "component": 61994,
+      "vertices": 201,
+      "bone": "neck_01"
+    },
+    {
+      "component": 43494,
+      "vertices": 200,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 43698,
+      "vertices": 200,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 45926,
+      "vertices": 200,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 46130,
+      "vertices": 200,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 41056,
+      "vertices": 199,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 41499,
+      "vertices": 199,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 30824,
+      "vertices": 192,
+      "bone": "pelvis"
+    },
+    {
+      "component": 31546,
+      "vertices": 192,
+      "bone": "pelvis"
+    },
+    {
+      "component": 35483,
+      "vertices": 192,
+      "bone": "calf_l"
+    },
+    {
+      "component": 35666,
+      "vertices": 192,
+      "bone": "calf_l"
+    },
+    {
+      "component": 35896,
+      "vertices": 192,
+      "bone": "calf_r"
+    },
+    {
+      "component": 35980,
+      "vertices": 192,
+      "bone": "calf_l"
+    },
+    {
+      "component": 36189,
+      "vertices": 192,
+      "bone": "calf_r"
+    },
+    {
+      "component": 40879,
+      "vertices": 192,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 41908,
+      "vertices": 192,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 42102,
+      "vertices": 192,
+      "bone": "thigh_r"
+    },
+    {
+      "component": 42503,
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 42754,
+      "vertices": 192,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 43895,
+      "vertices": 192,
+      "bone": "hand_l"
+    },
+    {
+      "component": 44089,
+      "vertices": 192,
+      "bone": "hand_l"
+    },
+    {
+      "component": 44226,
+      "vertices": 192,
+      "bone": "hand_l"
+    },
+    {
+      "component": 45032,
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 45222,
+      "vertices": 192,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 46399,
+      "vertices": 192,
+      "bone": "hand_r"
+    },
+    {
+      "component": 46617,
+      "vertices": 192,
+      "bone": "hand_r"
+    },
+    {
+      "component": 46806,
+      "vertices": 192,
+      "bone": "hand_r"
+    },
+    {
+      "component": 35363,
+      "vertices": 165,
+      "bone": "pelvis"
+    },
+    {
+      "component": 31368,
+      "vertices": 160,
+      "bone": "pelvis"
+    },
+    {
+      "component": 32902,
+      "vertices": 126,
+      "bone": "pelvis"
+    },
+    {
+      "component": 63749,
+      "vertices": 124,
+      "bone": "neck_01"
+    },
+    {
+      "component": 43393,
+      "vertices": 120,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 45807,
+      "vertices": 120,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 30242,
+      "vertices": 98,
+      "bone": "Head"
+    },
+    {
+      "component": 30339,
+      "vertices": 98,
+      "bone": "Head"
+    },
+    {
+      "component": 36862,
+      "vertices": 84,
+      "bone": "calf_r"
+    },
+    {
+      "component": 36902,
+      "vertices": 84,
+      "bone": "calf_r"
+    },
+    {
+      "component": 36942,
+      "vertices": 84,
+      "bone": "calf_r"
+    },
+    {
+      "component": 38225,
+      "vertices": 76,
+      "bone": "foot_l"
+    },
+    {
+      "component": 38659,
+      "vertices": 76,
+      "bone": "foot_r"
+    },
+    {
+      "component": 38096,
+      "vertices": 74,
+      "bone": "foot_l"
+    },
+    {
+      "component": 38544,
+      "vertices": 74,
+      "bone": "foot_r"
+    },
+    {
+      "component": 32885,
+      "vertices": 36,
+      "bone": "pelvis"
+    },
+    {
+      "component": 32896,
+      "vertices": 36,
+      "bone": "pelvis"
+    },
+    {
+      "component": 38847,
+      "vertices": 22,
+      "bone": "hand_r"
+    },
+    {
+      "component": 40117,
+      "vertices": 22,
+      "bone": "hand_l"
+    },
+    {
+      "component": 38836,
+      "vertices": 19,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 40109,
+      "vertices": 19,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 38827,
+      "vertices": 17,
+      "bone": "lowerarm_r"
+    },
+    {
+      "component": 40100,
+      "vertices": 17,
+      "bone": "lowerarm_l"
+    },
+    {
+      "component": 37790,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37796,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37802,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37862,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37814,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37820,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37826,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37832,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37838,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 37871,
+      "vertices": 11,
+      "bone": "calf_r"
+    },
+    {
+      "component": 39452,
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "component": 39458,
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "component": 39464,
+      "vertices": 11,
+      "bone": "upperarm_r"
+    },
+    {
+      "component": 39473,
+      "vertices": 11,
+      "bone": "upperarm_r"
+    }
+  ],
+  "method": "cloth flaps follow pelvis; armor parts rigidly follow their anatomical segment; no new geometry"
+}

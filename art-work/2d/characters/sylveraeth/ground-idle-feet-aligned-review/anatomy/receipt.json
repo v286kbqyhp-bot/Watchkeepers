@@ -1,0 +1,17 @@
+{
+  "fixed": {
+    "file": "druid-ground-idle-feet-aligned-review.blend",
+    "sha256": "898b2a479817bcee7757203858fda71a777d9c332d581c0a629b48c9ab0e3b16",
+    "frame": 0,
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45",
+      "top",
+      "sole"
+    ]
+  }
+}

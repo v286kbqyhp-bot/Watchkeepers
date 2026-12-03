@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-hit-review.blend",
+  "sha256": "71af605cd212367533263b88e9539d85fe19f211d4df00797fb25b79842bcf01",
+  "source_sha256": "e1399469292e56dc0c7c07d71a3876eb53d87362b65f1e4a398b45db1fd2d882",
+  "frames": 173,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 0.0,
+  "hand_weapon_relative_matrix_error": 0.0,
+  "bone_length_error_m": 1.0690037870464408e-06,
+  "bone_scale_error": 0.0,
+  "suspended_leg_rotation_error": 9.313225746154785e-10,
+  "original_fall_ending_error_m": 0.0,
+  "minimum_boot_height_m": 0.09224320948123932,
+  "status": "numeric readback; visual review separate"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "clip": "sword",
+    "view": "front",
+    "frames": 61,
+    "empty_or_edge_frames": []
+  },
+  {
+    "clip": "sword",
+    "view": "back",
+    "frames": 61,
+    "empty_or_edge_frames": []
+  },
+  {
+    "clip": "air_sword",
+    "view": "front",
+    "frames": 61,
+    "empty_or_edge_frames": []
+  },
+  {
+    "clip": "air_sword",
+    "view": "back",
+    "frames": 61,
+    "empty_or_edge_frames": []
+  }
+]

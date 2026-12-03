@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "sha256": "79b59bacaa7fa2aca63d2c30a0c9ca3c24b664ecaa233d1e048de435caac76d6",
+  "render_receipts": [
+    {
+      "kind": "sword",
+      "mode": "angles",
+      "sha256": "05fa8a2134f01d54e24573d63cab1e677ed3550392c47b8ca2f776d5a1470f76",
+      "frame_images": 54
+    },
+    {
+      "kind": "sword",
+      "mode": "continuous",
+      "sha256": "05fa8a2134f01d54e24573d63cab1e677ed3550392c47b8ca2f776d5a1470f76",
+      "frame_images": 600
+    },
+    {
+      "kind": "bow",
+      "mode": "angles",
+      "sha256": "efa5c0fcdb11d965dc16e981e2946243b8942285bb78b62e09fbdbbc9cfe643b",
+      "frame_images": 48
+    },
+    {
+      "kind": "bow",
+      "mode": "continuous",
+      "sha256": "efa5c0fcdb11d965dc16e981e2946243b8942285bb78b62e09fbdbbc9cfe643b",
+      "frame_images": 870
+    },
+    {
+      "kind": "staff",
+      "mode": "angles",
+      "sha256": "7a24298744d28864ec9747f30e8482795268f4fa6ca0bd14451ee6f52f1121d1",
+      "frame_images": 54
+    },
+    {
+      "kind": "staff",
+      "mode": "continuous",
+      "sha256": "7a24298744d28864ec9747f30e8482795268f4fa6ca0bd14451ee6f52f1121d1",
+      "frame_images": 1218
+    },
+    {
+      "kind": "hit",
+      "mode": "angles",
+      "sha256": "71af605cd212367533263b88e9539d85fe19f211d4df00797fb25b79842bcf01",
+      "frame_images": 54
+    },
+    {
+      "kind": "hit",
+      "mode": "continuous",
+      "sha256": "71af605cd212367533263b88e9539d85fe19f211d4df00797fb25b79842bcf01",
+      "frame_images": 1038
+    },
+    {
+      "kind": "fall",
+      "mode": "angles",
+      "sha256": "2fc7134155ee9b0f12344587fd887a788974a080e6929e0f9481a61ef90859d0",
+      "frame_images": 48
+    },
+    {
+      "kind": "fall",
+      "mode": "continuous",
+      "sha256": "2fc7134155ee9b0f12344587fd887a788974a080e6929e0f9481a61ef90859d0",
+      "frame_images": 582
+    }
+  ],
+  "native_seven_scenes_played": true,
+  "review": "作者已通过本轮五项派生动作；待机及移动此前已通过",
+  "runtime_integrated": false,
+  "committed": false
+}

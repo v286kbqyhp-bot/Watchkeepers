@@ -1,0 +1,109 @@
+{
+  "file": "eirvanna-actions-review.blend",
+  "sha256": "3bd1cc51f54b225379562cb223f7f272fc098e4c39cd8619eccd3d3ba3a3a09a",
+  "scenes": [
+    {
+      "name": "01 White robe - Ground breathing",
+      "body": "EIRVANNA original pose.001",
+      "range": [
+        0,
+        89
+      ]
+    },
+    {
+      "name": "02 White robe - Hover idle",
+      "body": "EIRVANNA original pose.002",
+      "range": [
+        0,
+        89
+      ]
+    },
+    {
+      "name": "03 White robe - Hover and travel",
+      "body": "EIRVANNA original pose.003",
+      "range": [
+        0,
+        359
+      ]
+    },
+    {
+      "name": "04 White robe - Floating staff",
+      "body": "EIRVANNA original pose",
+      "range": [
+        0,
+        179
+      ]
+    },
+    {
+      "name": "05 White robe - Floating sword",
+      "body": "EIRVANNA original pose",
+      "range": [
+        0,
+        179
+      ]
+    },
+    {
+      "name": "06 White robe - Floating bow",
+      "body": "EIRVANNA original pose",
+      "range": [
+        0,
+        179
+      ]
+    },
+    {
+      "name": "07 White robe - Ground staff",
+      "body": "EIRVANNA original pose.001",
+      "range": [
+        0,
+        179
+      ]
+    },
+    {
+      "name": "08 White robe - Ground sword",
+      "body": "EIRVANNA original pose.001",
+      "range": [
+        0,
+        179
+      ]
+    },
+    {
+      "name": "09 White robe - Ground bow",
+      "body": "EIRVANNA original pose.001",
+      "range": [
+        0,
+        179
+      ]
+    },
+    {
+      "name": "10 White robe - Ground walk",
+      "body": "Mesh_0",
+      "range": [
+        0,
+        39
+      ]
+    },
+    {
+      "name": "11 White robe - Ground fall",
+      "body": "Mesh_0.001",
+      "range": [
+        0,
+        110
+      ]
+    },
+    {
+      "name": "12 White robe - Lose hover and fall",
+      "body": "White robe - air fall",
+      "range": [
+        0,
+        125
+      ]
+    }
+  ],
+  "sources": {
+    "binding-intake.blend": "b48492c62099788545658832f71106ff51ea835c9d9b7115a70f92b356499a4f",
+    "eirvanna-static-actions-review.blend": "2ed999806cf0ba2bf0837b07c04cf26fa55a3e255e54d901c9257ae8f3eaffca",
+    "eirvanna-walk-review.blend": "5e53ec976a8c727582c70eb2c499e66020d83178ff1ef84ea765c112a29b0b18",
+    "eirvanna-fall-review.blend": "984be4936fef6bb35f60ae22b3e254321bfbad6ed355aeea9271fef4e1c24986"
+  },
+  "status": "pending visual review"
+}

@@ -1,0 +1,55 @@
+{
+  "file": "goblin-walk-review.blend",
+  "sha256": "3369ce200ec1c0c7ddb6d6f14a98ddfca50f054f3485d70861875c99affd07ff",
+  "frames": [
+    [
+      "front45",
+      0
+    ],
+    [
+      "front45",
+      10
+    ],
+    [
+      "front45",
+      20
+    ],
+    [
+      "front45",
+      30
+    ],
+    [
+      "left",
+      0
+    ],
+    [
+      "left",
+      10
+    ],
+    [
+      "left",
+      20
+    ],
+    [
+      "left",
+      30
+    ],
+    [
+      "back45",
+      0
+    ],
+    [
+      "back45",
+      10
+    ],
+    [
+      "back45",
+      20
+    ],
+    [
+      "back45",
+      30
+    ]
+  ],
+  "size": 800
+}

@@ -9,7 +9,7 @@
 - `scol3d-female-elf-head`：四个独立网格 Face、Hair、Eyes、EyeHair；没有骨骼、动作或表情 shape keys。原包有四张贴图，但 FBX 导入后的材质外部路径失效，其中 Eyes.png 与实际 Eyes.jpg 不一致。适配前需修复路径并检查眉睫透明和 UV，不能宣布视觉通过。
 - `eirvanna`：一个网格 Mesh_0、一个材质、1,949,470 三角面，三个内嵌贴图（4K、2K、4K）。没有骨骼、动作、顶点组或 shape keys，头发/头/衣服不是独立对象。尚未分析网格内连通分量，不能推断一定可无损拆件；当前不是动画 ready。
 
-另四项原件已尝试下载，完成落盘后才登记下载成功。浏览器回执超时不能直接推断下载失败，需检查完整 ZIP、CRC 与文件清单。原包留 `art-library/sources/`，检查脚本和报告留 `art-work/`，不进入 `ready` 或 `game/`。
+**六项原始素材包现已全部下载、解压入库，逐包通过 ZIP CRC 与 SHA-256 核对。** 完整回执见 [六项下载校验记录](approved-six-download-receipt.json)，每项目录保留原包、解压文件、`PROVENANCE.json` 和 `ATTRIBUTION.md`。原包留 `art-library/sources/`，检查脚本和报告留 `art-work/`；下载完成不等于骨骼、材质、动作或视觉验收通过，不进入 `ready` 或 `game/`。本轮尚未提交推送，不能声称 Windows 已同步。
 
 核对日期：2026-11-29。作者认为第三轮偏现代卡通，要求继续按 Fenwillow 的精致奇幻方向找，露出头脸，头和衣服可以分开选择。此前动作库保留。第三轮 Blender Studio 等人物不再作为当前风格推荐。
 

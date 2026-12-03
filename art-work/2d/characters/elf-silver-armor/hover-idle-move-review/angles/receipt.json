@@ -1,0 +1,187 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-hover-idle-move-review.blend",
+  "sha256": "b742eab0d56cf33f5bfd806b052df58a56c60e36fe3a8fff2ce160a59eece275",
+  "size": 700,
+  "records": [
+    {
+      "scene": "01 Elf - Hover idle",
+      "view": "front",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        74
+      ]
+    },
+    {
+      "scene": "01 Elf - Hover idle",
+      "view": "back",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        74
+      ]
+    },
+    {
+      "scene": "01 Elf - Hover idle",
+      "view": "left",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        74
+      ]
+    },
+    {
+      "scene": "01 Elf - Hover idle",
+      "view": "right",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        74
+      ]
+    },
+    {
+      "scene": "01 Elf - Hover idle",
+      "view": "front45",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        74
+      ]
+    },
+    {
+      "scene": "01 Elf - Hover idle",
+      "view": "back45",
+      "frames": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        74
+      ]
+    },
+    {
+      "scene": "02 Elf - Hover travel",
+      "view": "front",
+      "frames": [
+        0,
+        75,
+        90,
+        112,
+        135,
+        150,
+        225,
+        270,
+        299
+      ]
+    },
+    {
+      "scene": "02 Elf - Hover travel",
+      "view": "back",
+      "frames": [
+        0,
+        75,
+        90,
+        112,
+        135,
+        150,
+        225,
+        270,
+        299
+      ]
+    },
+    {
+      "scene": "02 Elf - Hover travel",
+      "view": "left",
+      "frames": [
+        0,
+        75,
+        90,
+        112,
+        135,
+        150,
+        225,
+        270,
+        299
+      ]
+    },
+    {
+      "scene": "02 Elf - Hover travel",
+      "view": "right",
+      "frames": [
+        0,
+        75,
+        90,
+        112,
+        135,
+        150,
+        225,
+        270,
+        299
+      ]
+    },
+    {
+      "scene": "02 Elf - Hover travel",
+      "view": "front45",
+      "frames": [
+        0,
+        75,
+        90,
+        112,
+        135,
+        150,
+        225,
+        270,
+        299
+      ]
+    },
+    {
+      "scene": "02 Elf - Hover travel",
+      "view": "back45",
+      "frames": [
+        0,
+        75,
+        90,
+        112,
+        135,
+        150,
+        225,
+        270,
+        299
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-ground-attacks-review.blend",
+  "sha256": "3598b4cf87e091399f501987d187db600c1a28372318982fa99fb6011f9c3335",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.73386191365616
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.992097183722674
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 29.995333491775817
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 150,
+      "playing": true,
+      "observed_fps": 29.189460374731247
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 0,
+      "playing": true,
+      "observed_fps": 29.114695903197322
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 30,
+      "playing": true,
+      "observed_fps": 29.993480475459336
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 60,
+      "playing": true,
+      "observed_fps": 29.592846517138288
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 29.601474941750578
+    },
+    {
+      "scene": "01 Druid - Ground staff",
+      "frame": 121,
+      "playing": true,
+      "observed_fps": 30.00224916105649
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "01 Druid - Ground staff"
+  ]
+}

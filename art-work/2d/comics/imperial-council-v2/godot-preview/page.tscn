@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://components/layer-00.png" id="paper"]
+
+[ext_resource type="PackedScene" path="res://panel_01.tscn" id="p1"]
+
+[ext_resource type="PackedScene" path="res://panel_02.tscn" id="p2"]
+
+[ext_resource type="PackedScene" path="res://panel_03.tscn" id="p3"]
+
+[ext_resource type="PackedScene" path="res://panel_04.tscn" id="p4"]
+
+[node name="ImperialCouncil" type="Node2D"]
+
+texture_filter = 1
+
+[node name="Paper" type="Sprite2D" parent="."]
+
+centered = false
+
+z_index = -1
+
+texture = ExtResource("paper")
+
+[node name="Panel01" parent="." instance=ExtResource("p1")]
+
+position = Vector2(7, 7)
+
+[node name="Panel02" parent="." instance=ExtResource("p2")]
+
+position = Vector2(342, 4)
+
+[node name="Panel03" parent="." instance=ExtResource("p3")]
+
+position = Vector2(343, 192)
+
+[node name="Panel04" parent="." instance=ExtResource("p4")]
+
+position = Vector2(513, 192)

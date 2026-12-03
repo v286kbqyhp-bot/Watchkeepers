@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-03",
+  "review_order": "All non-deferred items have had individual native handoff; no unseen next item in this batch",
+  "items": [
+    {
+      "label": "地精射箭",
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-shoulder-refit-review.blend",
+      "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+      "size_mib": 64.5,
+      "fps": 30,
+      "frames": [
+        0,
+        144
+      ],
+      "scene_selector": "shoulder revision",
+      "qa": "art-work/3d/characters/rafa-durand-goblin/archery/shoulder-refit-qa",
+      "status": "author approved shoulder revision on 2026-12-03; not integrated into game",
+      "rejected_previous": {
+        "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-low-memory-review.blend",
+        "sha256": "41845cd477935a24d242b65a831bba194718e24a9af00a8e8140b5c292fed6bd",
+        "reason": "作者未通过；背侧肩背与上臂形变"
+      }
+    },
+    {
+      "label": "地精荆棘施法动作",
+      "file": "art-work/3d/characters/rafa-durand-goblin/goblin-thorns-cast-low-memory-review.blend",
+      "sha256": "d0749d5b763cac431af72111aa97b4069b48eab0191f6b803a2674c41bb01320",
+      "size_mib": 63.0,
+      "fps": 30,
+      "frames": [
+        0,
+        89
+      ],
+      "scene_selector": "Thorns",
+      "qa": "art-work/3d/characters/rafa-durand-goblin/thorns-qa",
+      "status": "author deferred character gesture 2026-12-03; use future in-game presentation; not approved"
+    },
+    {
+      "label": "精灵地面战锤",
+      "file": "art-work/3d/weapons/hammer_02/elf-ground-hammer-low-memory-review.blend",
+      "sha256": "a942f3f14918d2b52ca23ad84c9857244fafa31d1155885d2b491203afc48c4b",
+      "size_mib": 120.5,
+      "fps": 30,
+      "frames": [
+        0,
+        99
+      ],
+      "scene_selector": "Hammer attack",
+      "qa": "art-work/3d/weapons/hammer_02/elf-ground-qa",
+      "status": "author approved 2026-12-03; not integrated into game"
+    },
+    {
+      "label": "精灵空中战锤",
+      "file": "art-work/3d/weapons/hammer_02/elf-air-hammer-low-memory-review.blend",
+      "sha256": "d1b913b01022778e346deb8f95c5cf89991a0125abe2805f4e2543c12f480682",
+      "size_mib": 120.8,
+      "fps": 30,
+      "frames": [
+        0,
+        99
+      ],
+      "scene_selector": "Hammer attack",
+      "qa": "art-work/3d/weapons/hammer_02/elf-air-qa",
+      "status": "author requested next after native playback; moved on, no explicit visual approval recorded"
+    },
+    {
+      "label": "德鲁伊地面战锤",
+      "file": "art-work/3d/weapons/hammer_02/druid-ground-hammer-low-memory-review.blend",
+      "sha256": "1a121f036bfaee2647cf9d64ddce91d53d0d7d065c73c0c1ce92d85085c8edcf",
+      "size_mib": 60.0,
+      "fps": 30,
+      "frames": [
+        0,
+        179
+      ],
+      "scene_selector": "Hammer attack",
+      "qa": "art-work/3d/weapons/hammer_02/druid-ground-qa",
+      "status": "author approved 2026-12-03; not integrated into game"
+    },
+    {
+      "label": "德鲁伊空中战锤",
+      "file": "art-work/3d/weapons/hammer_02/druid-air-hammer-low-memory-review.blend",
+      "sha256": "3ca36b6147888a6cfdf62bf6e29170ea2357a6108a1258a238974e80badf7db0",
+      "size_mib": 54.1,
+      "fps": 30,
+      "frames": [
+        0,
+        179
+      ],
+      "scene_selector": "Hammer attack",
+      "qa": "art-work/3d/weapons/hammer_02/druid-air-qa",
+      "status": "author approved 2026-12-03; not integrated into game"
+    },
+    {
+      "label": "白袍女地面战锤",
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-ground-hammer-fast-review.blend",
+      "sha256": "814db5f7d626b4c29c8bdc4ba6a043e7037e686aacb9e602ac2fc1bfc15c7eee",
+      "size_mib": 155.7,
+      "fps": 30,
+      "frames": [
+        0,
+        179
+      ],
+      "scene_selector": "Hammer attack",
+      "qa": "art-work/3d/weapons/hammer_02/eirvanna-ground-fast-qa",
+      "status": "author approved lightweight native review 2026-12-03; source and review derivative retained; not integrated into game",
+      "source_file": "art-work/3d/weapons/hammer_02/eirvanna-ground-hammer-low-memory-review.blend",
+      "source_sha256": "2551b42ae7e1b5ec9622d0b19dfd4dfdea1740c583635864f6fcbccc8ac2ba56"
+    },
+    {
+      "label": "白袍女空中战锤",
+      "file": "art-work/3d/weapons/hammer_02/eirvanna-air-hammer-fast-review.blend",
+      "sha256": "5ce5c6ebe7c2c7b485e43417421dbbc60aa7f16e6cb6f93c640824afe82822d4",
+      "size_mib": 155.7,
+      "fps": 30,
+      "frames": [
+        0,
+        179
+      ],
+      "scene_selector": "Hammer attack",
+      "qa": "art-work/3d/weapons/hammer_02/eirvanna-air-fast-qa",
+      "status": "author approved lightweight native review 2026-12-03; not integrated into game",
+      "source_file": "art-work/3d/weapons/hammer_02/eirvanna-air-hammer-low-memory-review.blend",
+      "source_sha256": "376f5b4c161880bf4e5a304ebac14c0480a131e6b42702d0e5160e06defb5aa3"
+    },
+    {
+      "label": "白袍女地面新版剑下劈",
+      "file": "art-work/3d/characters/eirvanna/eirvanna-ground-sword-downslash-lightweight-review.blend",
+      "sha256": "5b52707971d5aca003128743a136e987f026a436fcaf5fd74884c3ed34852f34",
+      "size_mib": 150.9,
+      "fps": 30,
+      "frames": [
+        0,
+        179
+      ],
+      "scene_selector": "sword downslash",
+      "qa": "art-work/3d/characters/eirvanna/ground-sword-lightweight-qa",
+      "status": "author approved lightweight native review 2026-12-03; not integrated into game in this batch",
+      "source_file": "art-work/3d/characters/eirvanna/eirvanna-ground-sword-fast-downslash-review.blend",
+      "source_sha256": "0583b76ad2ba35d5ba2753e68f922328662f51373d66c9bc6b406d0f883ed42b"
+    },
+    {
+      "label": "白袍女空中新版剑下劈",
+      "file": "art-work/3d/characters/eirvanna/eirvanna-air-sword-downslash-lightweight-review.blend",
+      "sha256": "8e6f5c9100202ca9213f67fddb3a139823c18f3d6d4e9f551ac1a285089b50dc",
+      "size_mib": 150.9,
+      "fps": 30,
+      "frames": [
+        0,
+        179
+      ],
+      "scene_selector": "sword downslash",
+      "qa": "art-work/3d/characters/eirvanna/air-sword-lightweight-qa",
+      "status": "author approved lightweight native review 2026-12-03; no runtime changes in this review batch",
+      "source_file": "art-work/3d/characters/eirvanna/eirvanna-air-sword-fast-downslash-review.blend",
+      "source_sha256": "1b84b561c746ab32b0d015127039b5c69658b43ae3fa4158123e24c91f3a1f76"
+    },
+    {
+      "label": "龙受击",
+      "file": "art-work/3d/characters/regina-european-dragon/dragon-hit-low-memory-review.blend",
+      "sha256": "b747aa9d79d593a7df65a0517b348d274663948c8bd352be97b9165f35bcfc90",
+      "size_mib": 6.4,
+      "fps": 24,
+      "frames": [
+        1,
+        80
+      ],
+      "scene_selector": "Hit recoil",
+      "qa": "art-work/3d/characters/regina-european-dragon/hit-qa",
+      "status": "author requested continue after native playback 2026-12-03; moved to death review"
+    },
+    {
+      "label": "龙死亡",
+      "file": "art-work/3d/characters/regina-european-dragon/dragon-death-low-memory-review.blend",
+      "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+      "size_mib": 6.2,
+      "fps": 24,
+      "frames": [
+        1,
+        100
+      ],
+      "scene_selector": "Lose flight",
+      "qa": "art-work/3d/characters/regina-european-dragon/death-qa",
+      "status": "author requested continue after native playback 2026-12-03; review queue exhausted; no explicit approval wording recorded"
+    }
+  ],
+  "limits": [
+    "No Godot runtime or sprite export in this batch",
+    "Thorns character gesture deferred by author; future in-game presentation",
+    "Per-item status is authoritative; some author responses requested next/continue rather than explicit approval; thorns gesture deferred"
+  ],
+  "ai_work": "Python-assisted binding repair, action adaptation, keyframe and prop alignment; reused existing source assets, no generated replacement models"
+}

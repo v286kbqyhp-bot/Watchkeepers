@@ -1,0 +1,15 @@
+{
+  "file": "elf-hover-relaxed-review.blend",
+  "sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "source": "elf-idle-review.blend",
+  "source_sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+  "frames": [
+    0,
+    74
+  ],
+  "period": 75,
+  "fps": 30,
+  "move_forward_lean_degrees": 7,
+  "geometry_and_weights": "unchanged",
+  "status": "pending verification and author review"
+}

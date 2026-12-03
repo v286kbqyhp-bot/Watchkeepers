@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://wc4ktd62w8li"]
+
+[ext_resource type="Script" uid="uid://dwb8gnurs0n5n" path="res://battle/ai/goblin_ai_weights.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

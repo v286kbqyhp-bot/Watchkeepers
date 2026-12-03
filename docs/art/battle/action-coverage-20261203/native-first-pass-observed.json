@@ -1,0 +1,17 @@
+{
+  "provenance": "Summary of first-pass tool readback, not recovered per-frame evidence",
+  "observed_completed_clips": 25,
+  "screenshots_retained": 21,
+  "handoff_observed": {
+    "file": "art-work/3d/characters/elf-silver-armor/elf-idle-review.blend",
+    "scene": "Elf - Idle review",
+    "action": "Elf Idle - Quaternius breathing loop",
+    "fps": 30,
+    "range": [
+      0,
+      74
+    ],
+    "playing": true
+  },
+  "limitation": "Supplementary capture stopped before completion and overwrote the first report. Partial JSON preserved under explicitly incomplete filename. No full per-frame report claimed."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "status": "author approved",
+  "author_reply": "可以",
+  "scope": "欧洲龙原地抬升、昂头咆哮、回落飞行的攻击动作审阅稿",
+  "file": "art-work/3d/characters/regina-european-dragon/dragon-rising-roar-low-memory-review.blend",
+  "sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+  "scene": "02 Dragon - Rising roar attack",
+  "fps": 24,
+  "frame_range": [
+    1,
+    80
+  ],
+  "hit_sync_frame": 29,
+  "attack": "咆哮释放时目标受击，取消前冲咬击",
+  "runtime_integration": "not implemented",
+  "commit_push": "not performed"
+}

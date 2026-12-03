@@ -1,0 +1,89 @@
+{
+  "file": "dragon-hit-low-memory-review.blend",
+  "sha256": "b747aa9d79d593a7df65a0517b348d274663948c8bd352be97b9165f35bcfc90",
+  "source_sha256": "eaef9b45a4b10711ba50d4f3d65d77e55d95de6c62434a9d3ad8c88600f0092e",
+  "fps": 24,
+  "range": [
+    1,
+    80
+  ],
+  "sources": [
+    "Original Fly"
+  ],
+  "mesh_weights": "untouched",
+  "records": [
+    {
+      "frame": 1,
+      "root_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 9,
+      "root_location": [
+        0.0,
+        0.8888888955116272,
+        -0.109375
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 15,
+      "root_location": [
+        0.0,
+        1.0180758237838745,
+        -0.699999988079071
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 25,
+      "root_location": [
+        0.0,
+        0.6846356391906738,
+        -0.4535999894142151
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 38,
+      "root_location": [
+        0.0,
+        0.020961683243513107,
+        -0.012723200023174286
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 45,
+      "root_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 60,
+      "root_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fold_blend": 0
+    },
+    {
+      "frame": 80,
+      "root_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fold_blend": 0
+    }
+  ],
+  "status": "draft pending QA"
+}

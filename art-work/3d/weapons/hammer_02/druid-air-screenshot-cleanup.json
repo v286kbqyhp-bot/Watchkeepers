@@ -1,0 +1,13 @@
+{
+  "reason": "temporary native screenshots inspected, then removed per author",
+  "removed": [
+    {
+      "file": "art-work/3d/weapons/hammer_02/druid-air-hammer-low-memory-review-Hammer-attack-window-1-3.png",
+      "bytes": 669713
+    },
+    {
+      "file": "art-work/3d/weapons/hammer_02/druid-air-hammer-low-memory-review-Hammer-attack-window-1-6.png",
+      "bytes": 672994
+    }
+  ]
+}

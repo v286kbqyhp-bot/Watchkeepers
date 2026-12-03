@@ -1,0 +1,57 @@
+{
+  "file": "goblin-walk-review.blend",
+  "sha256": "3369ce200ec1c0c7ddb6d6f14a98ddfca50f054f3485d70861875c99affd07ff",
+  "status": "author_approved",
+  "source": "goblin-sword-structure-fixed-review.blend + Quaternius UAL1 Walk_Loop",
+  "reviewed": {
+    "six_direction_keyframes": 54,
+    "six_direction_continuous_frames": 240,
+    "eevee_material_keyframes": 12,
+    "sheets": [
+      "angles-sheet-1.jpg",
+      "angles-sheet-2.jpg",
+      "continuous-sheet-1.jpg",
+      "continuous-sheet-2.jpg",
+      "continuous-sheet-3.jpg",
+      "continuous-sheet-4.jpg",
+      "continuous-sheet-5.jpg",
+      "continuous-sheet-6.jpg",
+      "continuous-sheet-7.jpg",
+      "continuous-sheet-8.jpg",
+      "materials-sheet-1.jpg"
+    ]
+  },
+  "findings": [
+    "Final shoulder relaxation removed the conspicuous posterior shoulder crease from initial trial.",
+    "Continuous six-direction review shows alternating strides without visible knee reversal, torso collapse, detached wrist accessories, or facial stretching.",
+    "Original sword grip and geometry retained.",
+    "Waist cloth remains bone-following; no new cloth physics or zero-intersection guarantee."
+  ],
+  "modifications": {
+    "body_coordinates_uv_unchanged": true,
+    "body_weight_vertices_changed": 1591,
+    "scope": "local connected shoulder skin only",
+    "bone_scaling": false
+  },
+  "verification": "walk-verification.json",
+  "native_playback": "walk-native-playback.json",
+  "author_approval": {
+    "date": "2026-12-01",
+    "reply": "可以",
+    "scope": "当前地精持剑走路循环；不扩展其他动作或发布授权"
+  },
+  "game_integration": "not performed in this task",
+  "windows_validation": "not performed",
+  "native_verification": {
+    "samples": 24,
+    "all_playing": true,
+    "median_fps": 24.36459454241109,
+    "screenshot_inspected": "walk-window-13.png",
+    "scene": "Goblin - Sword walk review",
+    "range": [
+      0,
+      39
+    ],
+    "note": "Verified native playback of final file; preview process subsequently exited. Do not claim it remains open."
+  }
+}

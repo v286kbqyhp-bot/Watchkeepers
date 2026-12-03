@@ -1,0 +1,77 @@
+{
+  "sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "source_sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+  "scenes": [
+    {
+      "scene": "01 Elf - Relaxed hover idle",
+      "geometry_weights_uv_unchanged": {
+        "ArmChest": true,
+        "Bag": true,
+        "Belt": true,
+        "Cloth": true,
+        "Chest": true,
+        "Boat": true,
+        "EyeHair": true,
+        "Eyes": true,
+        "Face": true,
+        "DarkNik Wavy Bob.001": true
+      },
+      "bone_scale_error": 1.1920928955078125e-07,
+      "bone_length_error_m": 1.0494903351365714e-06,
+      "face_relative_to_head_error_m": 5.960464477539062e-07,
+      "loop_endpoint_error_m": 0.0,
+      "minimum_boot_height_m": 0.08223320543766022,
+      "max_frame_vertex_step_m": 0.005019136238843203,
+      "last_step_m": 0.004342749714851379,
+      "first_step_m": 0.004334472585469484,
+      "extra_edge_extension_vs_original_idle_m": {
+        "ArmChest": 6.107438821345568e-07,
+        "Bag": 4.544854164123535e-07,
+        "Belt": 4.2584724724292755e-07,
+        "Cloth": 0.006539568305015564,
+        "Chest": 4.209578037261963e-07,
+        "Boat": 0.002789607271552086,
+        "EyeHair": 4.139728844165802e-07,
+        "Eyes": 3.734603524208069e-07,
+        "Face": 4.284083843231201e-07,
+        "DarkNik Wavy Bob.001": 4.7497451305389404e-07
+      }
+    },
+    {
+      "scene": "02 Elf - Relaxed flight move",
+      "geometry_weights_uv_unchanged": {
+        "ArmChest": true,
+        "Bag": true,
+        "Belt": true,
+        "Cloth": true,
+        "Chest": true,
+        "Boat": true,
+        "EyeHair": true,
+        "Eyes": true,
+        "Face": true,
+        "DarkNik Wavy Bob.001": true
+      },
+      "bone_scale_error": 1.1920928955078125e-07,
+      "bone_length_error_m": 1.0494903351365714e-06,
+      "face_relative_to_head_error_m": 7.152557373046875e-07,
+      "loop_endpoint_error_m": 0.0,
+      "minimum_boot_height_m": 0.09062773734331131,
+      "max_frame_vertex_step_m": 0.005019109230488539,
+      "last_step_m": 0.004342642147094011,
+      "first_step_m": 0.004334461875259876,
+      "extra_edge_extension_vs_original_idle_m": {
+        "ArmChest": 6.155751179903746e-07,
+        "Bag": 5.164183676242828e-07,
+        "Belt": 4.4656917452812195e-07,
+        "Cloth": 0.006539652124047279,
+        "Chest": 4.256144165992737e-07,
+        "Boat": 0.0027896296232938766,
+        "EyeHair": 4.2282044887542725e-07,
+        "Eyes": 4.353933036327362e-07,
+        "Face": 4.6333298087120056e-07,
+        "DarkNik Wavy Bob.001": 4.5821070671081543e-07
+      }
+    }
+  ],
+  "status": "Numeric checks only; separate visual review required"
+}

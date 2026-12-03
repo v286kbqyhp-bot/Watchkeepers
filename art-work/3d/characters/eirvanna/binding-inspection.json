@@ -1,0 +1,27 @@
+{
+  "source": "art-library/sources/3d/characters/eirvanna/original/source/EIRVANNA  The Ivory Frost Oracle.glb",
+  "original_bounds": [
+    [
+      -0.5236430168151855,
+      -0.48750001192092896,
+      -0.9522129893302917
+    ],
+    [
+      0.5219209790229797,
+      0.4875609874725342,
+      0.9509170055389404
+    ]
+  ],
+  "normalization_scale": 0.9720828345869864,
+  "objects": [
+    {
+      "name": "Mesh_0",
+      "type": "MESH",
+      "vertices": 1056865,
+      "bones": null,
+      "materials": [
+        "Material_0"
+      ]
+    }
+  ]
+}

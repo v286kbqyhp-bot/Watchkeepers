@@ -1,0 +1,314 @@
+{
+  "source": "Quaternius UAL1 Death01, CC0",
+  "source_frames": [
+    0,
+    72
+  ],
+  "fps": 30,
+  "review_frames": [
+    0,
+    90
+  ],
+  "bone_length_error_m": 3.9723614193576395e-06,
+  "bone_scale_error": 0.0,
+  "ground_correction": [
+    {
+      "frame": 0,
+      "floor_correction_m": 0.0007941803196445107
+    },
+    {
+      "frame": 1,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 2,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 3,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 4,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 5,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 6,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 7,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 8,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 9,
+      "floor_correction_m": 0.0
+    },
+    {
+      "frame": 10,
+      "floor_correction_m": 0.00039376539643853903
+    },
+    {
+      "frame": 11,
+      "floor_correction_m": 0.0012683769455179572
+    },
+    {
+      "frame": 12,
+      "floor_correction_m": 0.0021554192062467337
+    },
+    {
+      "frame": 13,
+      "floor_correction_m": 0.0030555238481611013
+    },
+    {
+      "frame": 14,
+      "floor_correction_m": 0.003983032889664173
+    },
+    {
+      "frame": 15,
+      "floor_correction_m": 0.005037518218159676
+    },
+    {
+      "frame": 16,
+      "floor_correction_m": 0.006235182285308838
+    },
+    {
+      "frame": 17,
+      "floor_correction_m": 0.007686086930334568
+    },
+    {
+      "frame": 18,
+      "floor_correction_m": 0.009410589002072811
+    },
+    {
+      "frame": 19,
+      "floor_correction_m": 0.011402196250855923
+    },
+    {
+      "frame": 20,
+      "floor_correction_m": 0.013655141927301884
+    },
+    {
+      "frame": 21,
+      "floor_correction_m": 0.016085626557469368
+    },
+    {
+      "frame": 22,
+      "floor_correction_m": 0.018756413832306862
+    },
+    {
+      "frame": 23,
+      "floor_correction_m": 0.02161657065153122
+    },
+    {
+      "frame": 24,
+      "floor_correction_m": 0.030129985883831978
+    },
+    {
+      "frame": 25,
+      "floor_correction_m": 0.04552389308810234
+    },
+    {
+      "frame": 26,
+      "floor_correction_m": 0.05939808487892151
+    },
+    {
+      "frame": 27,
+      "floor_correction_m": 0.06538573652505875
+    },
+    {
+      "frame": 28,
+      "floor_correction_m": 0.07252120971679688
+    },
+    {
+      "frame": 29,
+      "floor_correction_m": 0.06632387638092041
+    },
+    {
+      "frame": 30,
+      "floor_correction_m": 0.0717928409576416
+    },
+    {
+      "frame": 31,
+      "floor_correction_m": 0.09418118000030518
+    },
+    {
+      "frame": 32,
+      "floor_correction_m": 0.10007941722869873
+    },
+    {
+      "frame": 33,
+      "floor_correction_m": 0.09340465068817139
+    },
+    {
+      "frame": 34,
+      "floor_correction_m": 0.08329534530639648
+    },
+    {
+      "frame": 35,
+      "floor_correction_m": 0.07689154148101807
+    },
+    {
+      "frame": 36,
+      "floor_correction_m": 0.08172142505645752
+    },
+    {
+      "frame": 37,
+      "floor_correction_m": 0.07970833778381348
+    },
+    {
+      "frame": 38,
+      "floor_correction_m": 0.08495497703552246
+    },
+    {
+      "frame": 39,
+      "floor_correction_m": 0.09095799922943115
+    },
+    {
+      "frame": 40,
+      "floor_correction_m": 0.09660625457763672
+    },
+    {
+      "frame": 41,
+      "floor_correction_m": 0.09751403331756592
+    },
+    {
+      "frame": 42,
+      "floor_correction_m": 0.09452521800994873
+    },
+    {
+      "frame": 43,
+      "floor_correction_m": 0.09143280982971191
+    },
+    {
+      "frame": 44,
+      "floor_correction_m": 0.08986878395080566
+    },
+    {
+      "frame": 45,
+      "floor_correction_m": 0.08955216407775879
+    },
+    {
+      "frame": 46,
+      "floor_correction_m": 0.08915531635284424
+    },
+    {
+      "frame": 47,
+      "floor_correction_m": 0.0886998176574707
+    },
+    {
+      "frame": 48,
+      "floor_correction_m": 0.0882028341293335
+    },
+    {
+      "frame": 49,
+      "floor_correction_m": 0.08768439292907715
+    },
+    {
+      "frame": 50,
+      "floor_correction_m": 0.08720195293426514
+    },
+    {
+      "frame": 51,
+      "floor_correction_m": 0.08676886558532715
+    },
+    {
+      "frame": 52,
+      "floor_correction_m": 0.08638465404510498
+    },
+    {
+      "frame": 53,
+      "floor_correction_m": 0.0860593318939209
+    },
+    {
+      "frame": 54,
+      "floor_correction_m": 0.08580255508422852
+    },
+    {
+      "frame": 55,
+      "floor_correction_m": 0.0856325626373291
+    },
+    {
+      "frame": 56,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 57,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 58,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 59,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 60,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 61,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 62,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 63,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 64,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 65,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 66,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 67,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 68,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 69,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 70,
+      "floor_correction_m": 0.08557212352752686
+    },
+    {
+      "frame": 71,
+      "floor_correction_m": 0.0855720043182373
+    },
+    {
+      "frame": 72,
+      "floor_correction_m": 0.08557212352752686
+    }
+  ],
+  "missing_original_optional_maps": [
+    "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+    "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png"
+  ],
+  "cloth_state": "bound garment, no defeat cloth bake yet",
+  "status": "pending visual inspection"
+}

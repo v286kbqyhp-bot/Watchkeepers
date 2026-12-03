@@ -1,0 +1,73 @@
+{
+  "checked_date": "2026-11-29",
+  "all_six_downloaded": true,
+  "git_sync": "not_committed_or_pushed_by_this_task",
+  "assets": [
+    {
+      "id": "scol3d-female-elf-head",
+      "name": "Female Elf Head",
+      "archive": "art-library/sources/3d/characters/scol3d-female-elf-head/female-elf-head.zip",
+      "bytes": 3234377,
+      "sha256": "82d17810cc659ea7c3712cedc70b2a220cfba2bed8dcc1f6a163b34080565cc6",
+      "zip_crc": "passed",
+      "source_files": 5,
+      "visual_status": "approved_candidate",
+      "technical_status": "not_ready"
+    },
+    {
+      "id": "eirvanna",
+      "name": "EIRVANNA // The Ivory Frost Oracle",
+      "archive": "art-library/sources/3d/characters/eirvanna/eirvanna-the-ivory-frost-oracle.zip",
+      "bytes": 103944371,
+      "sha256": "36e70b84d901ada368b707bf23e7a981fbdd5a33c7d905932e011dda29e7fc96",
+      "zip_crc": "passed",
+      "source_files": 5,
+      "visual_status": "approved_candidate",
+      "technical_status": "not_ready"
+    },
+    {
+      "id": "aelthorys",
+      "name": "AELTHORYS // The Ivory Dawnwarden",
+      "archive": "art-library/sources/3d/characters/aelthorys/aelthorys-the-ivory-dawnwarden.zip",
+      "bytes": 95884544,
+      "sha256": "ed8b906f2230c9d61d7925c675e664fa2d9c52aef4953cf2470d529486165fc8",
+      "zip_crc": "passed",
+      "source_files": 5,
+      "visual_status": "approved_candidate",
+      "technical_status": "not_ready"
+    },
+    {
+      "id": "sylveraeth",
+      "name": "SYLVERAETH // The Autumn Soulkeeper",
+      "archive": "art-library/sources/3d/characters/sylveraeth/sylveraeth-the-autumn-soulkeeper.zip",
+      "bytes": 118875044,
+      "sha256": "f6f2eaa2e3ff25621a2ea0f94a82d9d4c79b76109a35cc05dca43bdaee9a0c4c",
+      "zip_crc": "passed",
+      "source_files": 5,
+      "visual_status": "approved_candidate",
+      "technical_status": "not_ready"
+    },
+    {
+      "id": "kaan-female-fantasy-armor-2",
+      "name": "Free Female Fantasy Armor - 2",
+      "archive": "art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/free-female-fantasy-armor-2.zip",
+      "bytes": 590653532,
+      "sha256": "5c7de9d7c231c9ed8a25f5eb7fdf3871a338c73dcde986438d4ed293481dc21b",
+      "zip_crc": "passed",
+      "source_files": 35,
+      "visual_status": "approved_candidate",
+      "technical_status": "not_ready"
+    },
+    {
+      "id": "kaan-full-body-male-armor",
+      "name": "Free - Full Body Male Armor",
+      "archive": "art-library/sources/3d/clothing/kaan-full-body-male-armor/free-full-body-male-armor.zip",
+      "bytes": 532615995,
+      "sha256": "1c343fd651755ed446b62d210aa70cbbf90a67ffa1067aa295ad487149eb7df4",
+      "zip_crc": "passed",
+      "source_files": 32,
+      "visual_status": "approved_candidate",
+      "technical_status": "not_ready"
+    }
+  ]
+}

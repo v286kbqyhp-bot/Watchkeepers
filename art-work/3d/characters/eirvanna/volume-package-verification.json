@@ -1,0 +1,20 @@
+{
+  "file": "eirvanna-actions-volume-fixed-review.blend",
+  "sha256": "3bd1cc51f54b225379562cb223f7f272fc098e4c39cd8619eccd3d3ba3a3a09a",
+  "unchanged_body_scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "prior_package_sha256": "630274688b60ef2bd0e85d3d7cbf0055b16ef3841a6309dd7bbc910b9ef79c91",
+  "fall_source_sha256": "984be4936fef6bb35f60ae22b3e254321bfbad6ed355aeea9271fef4e1c24986",
+  "fall_baked_geometry_and_animation_match": true,
+  "status": "Geometry comparison only; visual and native checks recorded separately"
+}

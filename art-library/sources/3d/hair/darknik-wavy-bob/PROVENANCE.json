@@ -1,0 +1,55 @@
+{
+  "asset": "Free Stylized Female Hairstyle",
+  "author": "-DarkNik-",
+  "checked_date": "2026-11-29",
+  "source": "https://www.cgtrader.com/free-3d-models/character/woman/game-hair-female-hairstyle-v1",
+  "license_listing": "Royalty Free License (no AI); Free for personal and commercial use",
+  "status": "downloaded; local fitting only; redistribution and provenance review pending",
+  "files": [
+    {
+      "path": "original/HairV.blend",
+      "bytes": 3933164,
+      "sha256": "2731d2ce97282fdc282d0a26bd8b24bd2b3abed6f01730a21fdac3f307400f1e"
+    },
+    {
+      "path": "original/Texture.rar",
+      "bytes": 3773195,
+      "sha256": "45929dc4e21df1ef55a17863eb06230c2bfdcf6757ba1ec407435a6debca1a7f"
+    },
+    {
+      "path": "original/textures/Hair_Alpha_Map.png",
+      "bytes": 275132,
+      "sha256": "45d49b5a73543a98e9d0d239f46a7dd20dbef4a823c4806dcee21de474c6fc15"
+    },
+    {
+      "path": "original/textures/Hair_Diffuse_Map.png",
+      "bytes": 936845,
+      "sha256": "a502b52afc1c035e7a8a94c9ae250e983fcd7488fdf391c392c0646dfda6f497"
+    },
+    {
+      "path": "original/textures/Hair_Emission_Map.png",
+      "bytes": 262036,
+      "sha256": "c15065bff96be44fb55f159c6c2074502560b55fb2fd18b3c5475aa2b3690144"
+    },
+    {
+      "path": "original/textures/Hair_Normal_Map.png",
+      "bytes": 233113,
+      "sha256": "3168ede58f08d5f38831e8d7f7b063c4d15d7e2bee968c1df601707d253252ef"
+    },
+    {
+      "path": "original/textures/Hair_Normal_MapV2.png",
+      "bytes": 139774,
+      "sha256": "37cb47601cee997d4d9bcf193e0918b83edbea96e7ab8677393078b7a058396d"
+    },
+    {
+      "path": "original/textures/Hair_Specular_Map.png",
+      "bytes": 72179,
+      "sha256": "27c6072b0b12449d3c3d907696d340c967108a0a8c9d3df68f6e87ecf069c43b"
+    },
+    {
+      "path": "original/textures/cavi1.png",
+      "bytes": 1870654,
+      "sha256": "bc35e642095de495ff6a945499b54b0845d1520899344a047c7f973e773d0593"
+    }
+  ]
+}

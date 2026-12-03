@@ -1,0 +1,10 @@
+{
+  "status": "rejected_by_author",
+  "rejected_sha256": "630274688b60ef2bd0e85d3d7cbf0055b16ef3841a6309dd7bbc910b9ef79c91",
+  "feedback": "濒死之后裙子瘪了",
+  "cause": [
+    "Whole lower robe was compressed toward floor",
+    "Source first-frame leg directions were not calibrated: left calf went below ground, right calf lifted"
+  ],
+  "next": "Calibrate leg directions to source Death01 and remove above-ground cloth compression"
+}

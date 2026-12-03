@@ -9,10 +9,11 @@ func settle() -> void:
 	for i in range(4): await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://level_editor/level_editor.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	var ui = scene.get_node("AttackInteraction")
+	ui.get_node("LevelEditorPanel").hide()
 	var world = scene.view.get_child(0)
 	ui.actor_health = 2
 	ui.selected = true
@@ -32,7 +33,7 @@ func run() -> void:
 		if count > 1:
 			check(is_equal_approx(row.icon_center(1).x-row.icon_center(0).x,14.0),"Status spacing tightened")
 		check(row.health_rect().end.x < row.icon_center(0).x-row.ICON_SIZE*.5,"Health is left of status icons")
-		check(row.position.is_equal_approx(ui._screen_point(ui.actor.position+Vector2(0,-29))),"Aligned above actor")
+		check(row.position.is_equal_approx(ui._screen_point(ui.actor.get_ui_head_position()+Vector2(0,-11))),"Aligned above actor")
 		for ball in ui.action_balls:
 			check(ball.position.y+ball.size.y*ball.scale.y < row.position.y-8*row.scale.y,"Buttons clear status row")
 		await RenderingServer.frame_post_draw
@@ -65,6 +66,19 @@ func run() -> void:
 		Input.parse_input_event(event)
 	await settle()
 	check(ui.actor_status_row.statuses.size()==3,"Preview keys toggle three statuses")
+	for direction in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+		ui.actor.set_facing_dir(direction)
+		await settle()
+		check(ui.actor_status_row.position.is_equal_approx(ui._screen_point(ui.actor.get_ui_head_position()+Vector2(0,-11))), "Head UI follows all four facings")
+	var start: Vector2i = ui.source_cell
+	var destination: Vector2i = start + Vector2i.RIGHT
+	ui.actor.position = ui.Board.to_world(Vector2(destination))
+	var path: Array[Vector2i] = [start, destination]
+	ui.actor.walk_along_cells(path)
+	await create_timer(.1).timeout
+	check(ui.actor.visual_root.position.length() > 1, "Check while actor is still walking")
+	check(ui.actor_status_row.position.distance_to(ui._screen_point(ui.actor.get_ui_head_position()+Vector2(0,-11))) < 5.0, "Health follows moving visual, not destination cell")
+	ui.reset_actions()
 	print("Status icons failures=",failures)
 	if "--review" in OS.get_cmdline_user_args() and failures == 0: return
 	quit(failures)

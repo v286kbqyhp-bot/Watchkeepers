@@ -1,0 +1,249 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://components/layer-03.png" id="t3"]
+
+[ext_resource type="Texture2D" path="res://components/layer-07.png" id="t7"]
+
+[ext_resource type="Texture2D" path="res://components/layer-09.png" id="t9"]
+
+[ext_resource type="Texture2D" path="res://components/layer-10.png" id="t10"]
+
+[ext_resource type="Texture2D" path="res://components/layer-11.png" id="t11"]
+
+[ext_resource type="Texture2D" path="res://components/layer-12.png" id="t12"]
+
+[ext_resource type="Texture2D" path="res://components/layer-13.png" id="t13"]
+
+[ext_resource type="Texture2D" path="res://components/layer-14.png" id="t14"]
+
+[ext_resource type="Texture2D" path="res://components/layer-15.png" id="t15"]
+
+[ext_resource type="Texture2D" path="res://components/layer-16.png" id="t16"]
+
+[ext_resource type="Texture2D" path="res://components/layer-17.png" id="t17"]
+
+[ext_resource type="Texture2D" path="res://components/layer-18.png" id="t18"]
+
+[ext_resource type="Texture2D" path="res://components/layer-19.png" id="t19"]
+
+[ext_resource type="Texture2D" path="res://components/layer-31.png" id="t31"]
+
+[ext_resource type="Texture2D" path="res://components/layer-39.png" id="t39"]
+
+[node name="Panel03" type="Node2D"]
+
+texture_filter = 1
+
+metadata/panel_id = 3
+
+metadata/authoring_note = "边框 → 背景 → 人物 → 对话框 → 像素文字；只需动画此父节点"
+
+[node name="L03_第3格_独立方正边框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 3
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t3")
+
+[node name="L07_第3格_国王会议室背景（单独生成）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 7
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t7")
+
+[node name="L09_king_服装底色" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 9
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t9")
+
+[node name="L10_king_头发" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 10
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t10")
+
+[node name="L11_king_面部与颈部" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 11
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t11")
+
+[node name="L12_king_白衬衫" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 12
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t12")
+
+[node name="L13_king_背心" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 13
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t13")
+
+[node name="L14_king_手" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 14
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t14")
+
+[node name="L15_king_袖口" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 15
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t15")
+
+[node name="L16_king_胡须" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 16
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t16")
+
+[node name="L17_king_头环" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 17
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t17")
+
+[node name="L18_king_手中原道具" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 18
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t18")
+
+[node name="L19_king_作者原线稿（仅像素整理）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 19
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t19")
+
+[node name="L31_台词6_独立对话框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 31
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t31")
+
+[node name="L39_台词6_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 39
+
+position = Vector2(-343, -192)
+
+texture = ExtResource("t39")

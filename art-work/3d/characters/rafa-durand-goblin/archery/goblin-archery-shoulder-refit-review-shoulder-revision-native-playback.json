@@ -1,0 +1,59 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-shoulder-refit-review.blend",
+  "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+  "blender": "5.3.0",
+  "observations": [
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 59,
+      "playing": true,
+      "observed_fps": 28.930584678594535
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 90,
+      "playing": true,
+      "observed_fps": 30.00225466949224
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 120,
+      "playing": true,
+      "observed_fps": 30.000891411353223
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 6,
+      "playing": true,
+      "observed_fps": 29.166485641594804
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 36,
+      "playing": true,
+      "observed_fps": 29.199958145699775
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 67,
+      "playing": true,
+      "observed_fps": 30.000460003105406
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 97,
+      "playing": true,
+      "observed_fps": 29.1963960589796
+    },
+    {
+      "scene": "Goblin - Archery shoulder revision",
+      "frame": 128,
+      "playing": true,
+      "observed_fps": 29.205203386212112
+    }
+  ],
+  "status": "pending author review",
+  "completed_scenes": [
+    "Goblin - Archery shoulder revision"
+  ]
+}

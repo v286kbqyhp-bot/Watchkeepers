@@ -3,7 +3,8 @@ extends Resource
 ## cells: Vector2i -> {surface: plain/water/sand/grass/stone, burning: bool,
 ## deployable: bool, threatened: bool, stone_coverage: 0..1, collector: bool,
 ## collector_state: working/damaged/destroyed}。
-## collector 是独立单位占位，不改变地表种类；未指定格默认为普通地面。
+## 每格只有一种地形。rock / collector 沿用旧字段编码，surface=plain 仅为其渲染底面。
+## 替换地形会清除旧类型与专属状态；未指定格默认为普通地面。
 signal cell_changed(cell: Vector2i)
 signal deployment_changed
 const SURFACES := ["plain", "water", "sand", "grass", "stone", "pit"]
@@ -33,7 +34,9 @@ func set_cell(cell: Vector2i, patch: Dictionary) -> bool:
 		return false
 	var next := get_cell(cell)
 	for key in patch:
-		if key not in ["surface", "burning", "deployable", "threatened", "sand_dust", "stone_coverage", "obstacle", "pit_ground", "collector", "collector_state"]:
+		if key not in ["surface", "burning", "deployable", "threatened", "sand_dust", "stone_coverage", "obstacle", "pit_ground", "collector", "collector_state", "terrain_health"]:
+			return false
+		if key == "terrain_health" and (not patch[key] is int or patch[key] < 0 or patch[key] > 2):
 			return false
 		if key == "collector_state" and patch[key] not in COLLECTOR_STATES:
 			return false
@@ -48,6 +51,39 @@ func set_cell(cell: Vector2i, patch: Dictionary) -> bool:
 		if key == "stone_coverage" and (not (patch[key] is float or patch[key] is int) or patch[key] < 0 or patch[key] > 1):
 			return false
 		next[key] = patch[key]
+	# 显式指定一种地形即替换整格。旧关卡的 surface + 对象字段按对象地形迁移。
+	var wants_rock: bool = patch.get("obstacle","") == "rock"
+	var wants_collector: bool = patch.get("collector",false)
+	if wants_rock and wants_collector: return false
+	if wants_rock or wants_collector:
+		next.obstacle = "rock" if wants_rock else ""
+		next.collector = wants_collector
+	elif patch.has("surface"):
+		next.obstacle = ""
+		next.collector = false
+	var kind: String = "rock" if next.get("obstacle","") == "rock" else ("collector" if next.get("collector",false) else "")
+	if not kind.is_empty():
+		next.surface = "plain"
+		next.burning = false
+		next.sand_dust = false
+		next.erase("stone_coverage")
+		next.erase("pit_ground")
+		var maximum := 2 if kind == "rock" else 1
+		if not patch.has("terrain_health") and (kind != terrain_kind(cell) or not next.has("terrain_health")):
+			next.terrain_health = maximum
+		if next.terrain_health > maximum: return false
+		if kind == "collector":
+			if not patch.has("collector_state") and kind != terrain_kind(cell): next.collector_state = "working"
+		else:
+			next.erase("collector_state")
+	else:
+		next.erase("terrain_health")
+		next.erase("collector_state")
+		if patch.has("surface") and patch.surface != get_cell(cell).get("surface","plain"):
+			if not patch.has("burning"): next.burning = false
+			if not patch.has("sand_dust"): next.sand_dust = false
+			if not patch.has("stone_coverage"): next.erase("stone_coverage")
+			if not patch.has("pit_ground"): next.erase("pit_ground")
 	if next == get_cell(cell):
 		return true
 	cells[cell] = next
@@ -70,3 +106,14 @@ func flag_cells(flag: String) -> Array[Vector2i]:
 		if cell is Vector2i and inside(cell) and cells[cell].get(flag, false):
 			result.append(cell)
 	return result
+
+# 可破坏地形的血量；石头两点不显示头顶血条，采集器一点。
+func terrain_kind(cell: Vector2i) -> String:
+	var data := get_cell(cell)
+	return "rock" if data.get("obstacle","") == "rock" else ("collector" if data.get("collector",false) else "")
+
+func terrain_max_health(cell: Vector2i) -> int:
+	return {"rock":2,"collector":1}.get(terrain_kind(cell),0)
+
+func terrain_health(cell: Vector2i) -> int:
+	return clampi(int(get_cell(cell).get("terrain_health",terrain_max_health(cell))),0,terrain_max_health(cell))

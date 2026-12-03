@@ -1,0 +1,230 @@
+[
+  {
+    "file": "defeat-review.blend",
+    "sha256": "28ad79136cda397ad2550efba2724c665e2d93926f46f4f53e184db35ae35fef",
+    "frames": [
+      {
+        "frame": 0,
+        "edge_length_ratio_p01_p50_p99": [
+          0.9999945163726807,
+          1.0,
+          1.0000059604644775
+        ],
+        "edges_over_2x": 0,
+        "edges_under_half": 0
+      },
+      {
+        "frame": 18,
+        "edge_length_ratio_p01_p50_p99": [
+          0.7976541429758072,
+          1.0000073909759521,
+          1.4459138810634609
+        ],
+        "edges_over_2x": 234,
+        "edges_under_half": 26
+      },
+      {
+        "frame": 36,
+        "edge_length_ratio_p01_p50_p99": [
+          0.7306236147880554,
+          1.000003457069397,
+          2.686025071144104
+        ],
+        "edges_over_2x": 1889,
+        "edges_under_half": 56
+      },
+      {
+        "frame": 54,
+        "edge_length_ratio_p01_p50_p99": [
+          0.7460083335638047,
+          1.0000035762786865,
+          2.753599441051483
+        ],
+        "edges_over_2x": 2111,
+        "edges_under_half": 89
+      },
+      {
+        "frame": 72,
+        "edge_length_ratio_p01_p50_p99": [
+          0.7409669160842896,
+          1.0000033378601074,
+          2.8926984667777993
+        ],
+        "edges_over_2x": 2219,
+        "edges_under_half": 100
+      }
+    ],
+    "metric_note": "Original connected skin edges longer than 1mm; ratios do not measure all visual defects."
+  },
+  {
+    "file": "defeat-heat-trial.blend",
+    "sha256": "a69be505c992275cfc8b3266596a6b75f2b091184860eec391ab2f67106aed55",
+    "frames": [
+      {
+        "frame": 0,
+        "edge_length_ratio_p01_p50_p99": [
+          0.9999958276748657,
+          1.0,
+          1.0000050067901611
+        ],
+        "edges_over_2x": 0,
+        "edges_under_half": 0
+      },
+      {
+        "frame": 18,
+        "edge_length_ratio_p01_p50_p99": [
+          0.801897868514061,
+          0.9999991059303284,
+          1.3513620495796195
+        ],
+        "edges_over_2x": 0,
+        "edges_under_half": 154
+      },
+      {
+        "frame": 36,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6714799970388412,
+          1.000001311302185,
+          1.3941129624843598
+        ],
+        "edges_over_2x": 2,
+        "edges_under_half": 179
+      },
+      {
+        "frame": 54,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6982069879770278,
+          1.000000238418579,
+          1.3347654879093167
+        ],
+        "edges_over_2x": 12,
+        "edges_under_half": 145
+      },
+      {
+        "frame": 72,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6966072380542755,
+          1.000000238418579,
+          1.3347661614418025
+        ],
+        "edges_over_2x": 12,
+        "edges_under_half": 147
+      }
+    ],
+    "metric_note": "Original connected skin edges longer than 1mm; ratios do not measure all visual defects."
+  },
+  {
+    "file": "defeat-direction-trial.blend",
+    "sha256": "7278352a8be24ae62e066093e8f6c2121482d770cba78aa993977c869eb8ce3e",
+    "frames": [
+      {
+        "frame": 0,
+        "edge_length_ratio_p01_p50_p99": [
+          0.8143975406885147,
+          1.0,
+          1.4017453014850605
+        ],
+        "edges_over_2x": 234,
+        "edges_under_half": 20
+      },
+      {
+        "frame": 18,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6616230189800263,
+          0.9999987483024597,
+          1.6048961579799648
+        ],
+        "edges_over_2x": 332,
+        "edges_under_half": 379
+      },
+      {
+        "frame": 36,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6032119244337082,
+          1.0000053644180298,
+          1.5006819546222687
+        ],
+        "edges_over_2x": 153,
+        "edges_under_half": 409
+      },
+      {
+        "frame": 54,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6901805579662323,
+          1.0000022649765015,
+          1.5567056357860563
+        ],
+        "edges_over_2x": 260,
+        "edges_under_half": 128
+      },
+      {
+        "frame": 72,
+        "edge_length_ratio_p01_p50_p99": [
+          0.689011225104332,
+          1.000002384185791,
+          1.5553118765354137
+        ],
+        "edges_over_2x": 260,
+        "edges_under_half": 129
+      }
+    ],
+    "metric_note": "Original connected skin edges longer than 1mm; ratios do not measure all visual defects."
+  },
+  {
+    "file": "defeat-swing-trial.blend",
+    "sha256": "1bf634a14e7a8a7e3c00e1daa882edbe8fade5d7acfc504305aca660f6fada41",
+    "frames": [
+      {
+        "frame": 0,
+        "edge_length_ratio_p01_p50_p99": [
+          0.8492906957864761,
+          1.0000019073486328,
+          1.272473347187042
+        ],
+        "edges_over_2x": 0,
+        "edges_under_half": 17
+      },
+      {
+        "frame": 18,
+        "edge_length_ratio_p01_p50_p99": [
+          0.727904736995697,
+          0.9999991655349731,
+          1.5477215409278857
+        ],
+        "edges_over_2x": 245,
+        "edges_under_half": 176
+      },
+      {
+        "frame": 36,
+        "edge_length_ratio_p01_p50_p99": [
+          0.5602574676275254,
+          0.9999982714653015,
+          1.6836735665798184
+        ],
+        "edges_over_2x": 334,
+        "edges_under_half": 650
+      },
+      {
+        "frame": 54,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6052997708320618,
+          0.9999982118606567,
+          1.6394348502159088
+        ],
+        "edges_over_2x": 288,
+        "edges_under_half": 488
+      },
+      {
+        "frame": 72,
+        "edge_length_ratio_p01_p50_p99": [
+          0.6050221472978592,
+          0.9999983906745911,
+          1.639168566465376
+        ],
+        "edges_over_2x": 289,
+        "edges_under_half": 491
+      }
+    ],
+    "metric_note": "Original connected skin edges longer than 1mm; ratios do not measure all visual defects."
+  }
+]

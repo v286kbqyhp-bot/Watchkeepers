@@ -1,0 +1,54 @@
+[
+  {
+    "test": "character_action_coverage_test",
+    "result": "Character action coverage failures=0"
+  },
+  {
+    "test": "combat_resolution_test",
+    "result": "Combat resolution failures=0"
+  },
+  {
+    "test": "goblin_planner_test",
+    "result": "Goblin planner failures=0"
+  },
+  {
+    "test": "attack_movement_lock_test",
+    "result": "Attack movement lock failures=0"
+  },
+  {
+    "test": "unit_palette_editor_test",
+    "result": "Unit palette editor failures=0"
+  },
+  {
+    "test": "combat_characters_test",
+    "result": "Combat characters failures=0"
+  },
+  {
+    "test": "combat_visual_test",
+    "result": "Combat visual failures=0"
+  },
+  {
+    "test": "static_move_ghost_test",
+    "result": "Static move ghost failures=0"
+  },
+  {
+    "test": "staff_push_regression_test",
+    "result": "Staff push regression failures=0"
+  },
+  {
+    "test": "eirvanna_integration_test",
+    "result": "Eirvanna integration failures=0"
+  },
+  {
+    "test": "level_pipeline_test",
+    "result": "Level pipeline failures=0"
+  },
+  {
+    "test": "end_turn_button_test",
+    "result": "End turn button failures=0"
+  },
+  {
+    "test": "gm_editor_test",
+    "result": "GM editor failures=0"
+  }
+]

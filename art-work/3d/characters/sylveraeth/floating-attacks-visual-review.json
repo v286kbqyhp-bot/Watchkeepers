@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-30",
+  "file": "art-work/3d/characters/sylveraeth/druid-floating-attacks-review.blend",
+  "sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "status": "approved_by_author",
+  "reviewed": {
+    "angles": {
+      "staff": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front45",
+        "back45"
+      ],
+      "sword": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front45",
+        "back45"
+      ],
+      "bow": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front45",
+        "back45"
+      ]
+    },
+    "angle_frames": [
+      0,
+      31,
+      65,
+      95,
+      103,
+      124
+    ],
+    "continuous": {
+      "each_weapon": [
+        0,
+        179
+      ],
+      "engine": "Workbench texture view; six-angle material views are Eevee"
+    },
+    "closeups": [
+      "staff/close/left-031.png",
+      "staff/close/left-124.png",
+      "staff/close/front45-065.png",
+      "staff/close/front45-100.png"
+    ]
+  },
+  "findings": [
+    "All three scenes share the same body, rig and approved breathing/hair motion.",
+    "No newly observed face, torso or leg collapse in the reviewed views.",
+    "Initial wrist/cape smear corrected by including the full hand volume and fitting the wrist to the original mesh.",
+    "Enter/hold and shoot/exit transitions blended; loop endpoints match.",
+    "Bow string remains attached to original nock bone; arrow leaves independently.",
+    "Sword and staff remain visibly separated from the body in side views."
+  ],
+  "limitations": [
+    "Cape adjacent to the casting arm has local skinned stretching and sculpted folds; no Cloth simulation and no claim of zero overlap.",
+    "Review loop restores a nocked arrow for the next attack; no quiver reload, impact or magic VFX.",
+    "Author has not approved this new attack adaptation."
+  ],
+  "numerical_report": "floating-attacks-readback.json",
+  "authoring_only": true,
+  "committed_or_integrated": false,
+  "native_playback": {
+    "receipt": "druid-attacks-blender-handoff.json",
+    "observations_per_scene": 20,
+    "all_observations_playing": true,
+    "screenshots": [
+      "druid-attacks-blender-window-8.png",
+      "druid-attacks-blender-window-28.png",
+      "druid-attacks-blender-window-48.png"
+    ],
+    "left_open_on": "01 Druid - Floating staff"
+  },
+  "author_approval": {
+    "date": "2026-11-30",
+    "feedback": "通过了",
+    "scope": "德鲁伊统一施法手势及悬浮法杖、挥剑、弓箭攻击审阅稿；不推导提交、发布或正式接入授权"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "file": "druid-ground-idle-review.blend",
+  "sha256": "f2313676b8987789960fd7906cecf1752ee16515c03482339712cd999fe4d3bc",
+  "frames": [
+    [
+      "front45",
+      0
+    ],
+    [
+      "front45",
+      30
+    ],
+    [
+      "front45",
+      60
+    ],
+    [
+      "front45",
+      89
+    ],
+    [
+      "back45",
+      0
+    ],
+    [
+      "back45",
+      30
+    ],
+    [
+      "back45",
+      60
+    ],
+    [
+      "back45",
+      89
+    ]
+  ],
+  "size": 900
+}

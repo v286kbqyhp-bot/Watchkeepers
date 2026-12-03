@@ -1,0 +1,13 @@
+config_version=5
+[application]
+config/name="御前会议 · 独立分镜节点审阅"
+run/main_scene="res://page.tscn"
+[display]
+window/size/viewport_width=683
+window/size/viewport_height=512
+window/size/window_width_override=1366
+window/size/window_height_override=1024
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

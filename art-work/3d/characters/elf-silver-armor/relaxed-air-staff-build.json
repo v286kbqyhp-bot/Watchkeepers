@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-staff-review.blend",
+  "sha256": "7a24298744d28864ec9747f30e8482795268f4fa6ca0bd14451ee6f52f1121d1",
+  "source": "elf-air-staff-review.blend",
+  "source_sha256": "8f7283df5d5a66f330d8b6189200cdc36eea93656ecf1cd626d5b7a84eb1a54f",
+  "approved_hover_sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "range": [
+    0,
+    202
+  ],
+  "extra_hover_lift_m": 0,
+  "pre_lift_min_boot_m": 0.09010588377714157,
+  "fall_original_from_frame": null,
+  "status": "pending numeric and visual checks"
+}

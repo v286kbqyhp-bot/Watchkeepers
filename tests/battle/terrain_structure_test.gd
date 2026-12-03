@@ -13,7 +13,7 @@ func settle() -> void:
 	await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://battle/terrain_scene.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	var world = scene.view.get_child(0)
@@ -38,7 +38,7 @@ func run() -> void:
 	await settle()
 	field = world.ground_material.get_shader_parameter("water_field").get_image()
 	check(field.get_pixel(192,12).r < .5,"Old water removed when surface changes")
-	check(world.ground_material.get_shader_parameter("sand_regions").get_image().get_pixel(2,2).r > .5,"Sand gets same cell")
+	check(world.ground_material.get_shader_parameter("terrain_regions").get_image().get_pixel(2,2).r > .5,"Sand gets same cell")
 	state.set_cell(Vector2i(0,0),{"surface":"grass","burning":true})
 	await settle()
 	check(Vector2i(0,0) in world.grass.cells,"Grass accepts arbitrary cell")
@@ -60,7 +60,7 @@ func run() -> void:
 		check(scene.view.size.x >= 2 and scene.view.size.y >= 2,"Valid viewport size")
 	scene.queue_free()
 	await process_frame
-	scene = load("res://battle/terrain_scene.tscn").instantiate()
+	scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	world = scene.view.get_child(0)

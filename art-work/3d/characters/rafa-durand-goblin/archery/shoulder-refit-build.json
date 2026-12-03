@@ -1,0 +1,9 @@
+{
+  "file": "goblin-archery-shoulder-refit-review.blend",
+  "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+  "source_sha256": "41845cd477935a24d242b65a831bba194718e24a9af00a8e8140b5c292fed6bd",
+  "pivot_z_correction": -0.035,
+  "status": "native review draft; author approval pending",
+  "max_original_hand_target_adjustment_m": 0.04082339414522888,
+  "actual_contacts": "See shoulder-refit-qa/verification.json; props re-keyed to repaired hands"
+}

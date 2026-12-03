@@ -1,0 +1,55 @@
+{
+  "file": "druid-fall-review.blend",
+  "sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d",
+  "frames": [
+    [
+      "front45",
+      36
+    ],
+    [
+      "front45",
+      50
+    ],
+    [
+      "front45",
+      87
+    ],
+    [
+      "front45",
+      120
+    ],
+    [
+      "left",
+      36
+    ],
+    [
+      "left",
+      50
+    ],
+    [
+      "left",
+      87
+    ],
+    [
+      "left",
+      120
+    ],
+    [
+      "back45",
+      36
+    ],
+    [
+      "back45",
+      50
+    ],
+    [
+      "back45",
+      87
+    ],
+    [
+      "back45",
+      120
+    ]
+  ],
+  "size": 1000
+}

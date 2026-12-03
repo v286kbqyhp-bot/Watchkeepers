@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "1c822b9f651fea1bdcbd99ce21ca66bedc40f3f7",
+  "working_tree": "uncommitted, includes prior work",
+  "platform": "macOS Apple M5 / Godot 4.7.2 Compatibility",
+  "tests": [
+    {
+      "test": "combat_resolution_test.gd",
+      "result": [
+        "Combat resolution failures=0"
+      ]
+    },
+    {
+      "test": "combat_characters_test.gd",
+      "result": [
+        "Combat characters failures=0"
+      ]
+    },
+    {
+      "test": "combat_visual_test.gd",
+      "result": [
+        "Combat visual failures=0"
+      ]
+    },
+    {
+      "test": "attack_movement_lock_test.gd",
+      "result": [
+        "Attack movement lock failures=0"
+      ]
+    },
+    {
+      "test": "weapon_targeting_test.gd",
+      "result": [
+        "Weapon targeting failures=0"
+      ]
+    },
+    {
+      "test": "gm_editor_test.gd",
+      "result": [
+        "GM editor failures=0"
+      ]
+    },
+    {
+      "test": "static_move_ghost_test.gd",
+      "result": [
+        "Static move ghost failures=0"
+      ]
+    },
+    {
+      "test": "collector_health_visibility_test.gd",
+      "result": [
+        "Collector health visibility failures=0"
+      ]
+    },
+    {
+      "test": "push_preview_test.gd",
+      "result": [
+        "Push preview failures=0"
+      ]
+    }
+  ],
+  "windows": "not tested",
+  "note": "macOS input-method mach-port notices retained in original logs; no Godot script errors"
+}

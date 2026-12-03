@@ -1,0 +1,25 @@
+{
+  "file": "elf-air-fall-review.blend",
+  "sha256": "d7187b7a0f41baf988d2eeaf69245e1697c6a91d71cd9c8f11b80d7e3e506bd9",
+  "source": "elf-defeat-review.blend",
+  "source_sha256": "367ee9e59004348c47a9030dc22dd16089523ce7e6f3cf2d03156ac11d58d3b8",
+  "geometry": {
+    "ArmChest": "0f246936cde9fe97340e958b64a516036c8acf480b9610378a8014818d69f040",
+    "Bag": "4ddaf380d9e7c24f81a30d0d26af86b26944814afa43e14cf2106b7bf41f1210",
+    "Belt": "3c20669ed5f54b707b5f5cc20a03863d1aea90a1671c38567f83cf6ac1b8c0b8",
+    "Cloth": "f241ca3f972e786384c6a48719692f13161d72c67e5d2fff65109de8af8741de",
+    "Chest": "b1aa00263342f41acee9a3cc774efb9c74e1f200bc77842c6c963c70a6af91da",
+    "Boat": "53bf7bf149085b08f661b79e60238dc1b5187683dd4a12f43cc8701cca850ec6",
+    "EyeHair": "e92fd69012ff04e2a18f147915e6f873ed7badb0d68b69537daace8d92e0a37f",
+    "Eyes": "296c8d08d1ef4ad863b4e449cbca88f373bd1222b6a208c45bf6a608d5f75fde",
+    "Face": "4a406f88e7a7cf48d78b4af745bedf384e65f8b66d8ed40851334c8ecfc45149",
+    "DarkNik Wavy Bob.001": "8462412dff0e20de6bf11d3448559d6a36cb84d96a1962966cad1349f9879fc8",
+    "Original tunic - simulated hem": "6f6ec132a82d1a423e13cacf7429305b53915c5f2e970c1947e1dea8de4d5197"
+  },
+  "range": [
+    0,
+    96
+  ],
+  "method": "Full approved falling performance with loss of hover",
+  "status": "pending checks and author review"
+}

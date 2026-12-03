@@ -1,0 +1,8 @@
+{
+  "cache_baked_after_reopen": true,
+  "frame": 40,
+  "max_proxy_cloth_displacement_m": 0.07158980237114729,
+  "mean_proxy_cloth_displacement_m": 0.00020662020241444572,
+  "moving_vertices_over_1mm": 194,
+  "scope": "cloth vs same armature without cloth; no proof of zero penetration"
+}

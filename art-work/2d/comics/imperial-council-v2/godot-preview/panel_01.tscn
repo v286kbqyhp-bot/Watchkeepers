@@ -1,0 +1,105 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://components/layer-01.png" id="t1"]
+
+[ext_resource type="Texture2D" path="res://components/layer-05.png" id="t5"]
+
+[ext_resource type="Texture2D" path="res://components/layer-26.png" id="t26"]
+
+[ext_resource type="Texture2D" path="res://components/layer-27.png" id="t27"]
+
+[ext_resource type="Texture2D" path="res://components/layer-34.png" id="t34"]
+
+[ext_resource type="Texture2D" path="res://components/layer-35.png" id="t35"]
+
+[node name="Panel01" type="Node2D"]
+
+texture_filter = 1
+
+metadata/panel_id = 1
+
+metadata/authoring_note = "边框 → 背景 → 人物 → 对话框 → 像素文字；只需动画此父节点"
+
+[node name="L01_第1格_独立方正边框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 1
+
+position = Vector2(-7, -7)
+
+texture = ExtResource("t1")
+
+[node name="L05_第1格_王都背景（认可生成背景）" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 5
+
+position = Vector2(-7, -7)
+
+texture = ExtResource("t5")
+
+[node name="L26_王都时间地点_底框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 26
+
+position = Vector2(-7, -7)
+
+texture = ExtResource("t26")
+
+[node name="L27_台词1_独立对话框" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 27
+
+position = Vector2(-7, -7)
+
+texture = ExtResource("t27")
+
+[node name="L34_王都时间地点_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 34
+
+position = Vector2(-7, -7)
+
+texture = ExtResource("t34")
+
+[node name="L35_台词1_像素文字" type="Sprite2D" parent="."]
+
+centered = false
+
+texture_filter = 1
+
+z_as_relative = false
+
+z_index = 35
+
+position = Vector2(-7, -7)
+
+texture = ExtResource("t35")

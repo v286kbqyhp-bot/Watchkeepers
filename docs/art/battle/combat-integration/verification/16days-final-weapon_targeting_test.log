@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Weapon targeting failures=0
+2026-12-01 14:23:17.910 Godot[77585:8596121] error messaging the mach port for IMKCFRunLoopWakeUpReliable

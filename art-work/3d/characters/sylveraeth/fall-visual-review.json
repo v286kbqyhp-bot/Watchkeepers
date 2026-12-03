@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-01",
+  "status": "approved_by_author",
+  "file": "druid-fall-review.blend",
+  "sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d",
+  "source_action": "Quaternius UAL1 Standard Death01 CC0",
+  "source_model": "SYLVERAETH // The Autumn Soulkeeper, 6 / Atahan3D, CC BY 4.0; AI provenance retained",
+  "visual_checks": {
+    "six_angle_key_poses": 36,
+    "close_views": 12,
+    "continuous_frames": {
+      "front45": [
+        0,
+        120
+      ],
+      "left": [
+        0,
+        120
+      ]
+    },
+    "contact_sheets_viewed": [
+      "angles-sheet-1.jpg",
+      "close-sheet-1.jpg",
+      "continuous-sheet-1.jpg",
+      "continuous-sheet-2.jpg",
+      "continuous-sheet-3.jpg",
+      "continuous-sheet-4.jpg",
+      "continuous-sheet-5.jpg",
+      "continuous-sheet-6.jpg",
+      "continuous-sheet-7.jpg"
+    ]
+  },
+  "observed": "Body loses hover and falls backward; legs retain articulated shape, face retains original proportions. No explosive cloth spike from rejected trial. Holds down after animation.",
+  "limitations": [
+    "Contact corrective shapes, not verified cloth physics",
+    "Cloak remains sculptural with raised folds and local overlap; no full self-collision guarantee",
+    "Native viewport drops frames; first measurement median about 19 FPS; absolute-key trial was slower and reverted"
+  ],
+  "numeric_verification": "fall-verification.json",
+  "rejected": [
+    "druid-fall-cloth-trial.blend",
+    "druid-fall-settled-trial.blend",
+    "draft/ pre-final renders"
+  ],
+  "native_playback": "fall-native-playback.json",
+  "published": false,
+  "playback_file": "druid-fall-review.blend",
+  "playback_sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d",
+  "evidence_reuse": "121 frames vertex-equivalent within 4.5e-7 m; geometry/material/camera unchanged",
+  "equivalence_report": "fall-playback-equivalence.json",
+  "native_final": {
+    "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-fall-review.blend",
+    "sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d",
+    "samples": 24,
+    "median_fps": 14.21874958771593,
+    "min_fps": 11.48799137451502,
+    "max_fps": 16.648711995909927,
+    "playing_all_samples": true
+  },
+  "author_approval": {
+    "date": "2026-12-01",
+    "message": "通关",
+    "scope": "德鲁伊失去悬浮、落地倒下并保持躺下的动作视觉审核",
+    "file": "druid-fall-review.blend",
+    "sha256": "ef673ecc0c221f792378ae400771450d715dec016f8da24c6f4cf49ae83a871d"
+  }
+}

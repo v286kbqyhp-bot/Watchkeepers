@@ -1,0 +1,13 @@
+{
+  "file": "elf-air-staff-review.blend",
+  "sha256": "8f7283df5d5a66f330d8b6189200cdc36eea93656ecf1cd626d5b7a84eb1a54f",
+  "source_sha256": "4e90cb8849762b1ec1a600873f24e3e7dad7c57eacf7d2b8794753f2cca2a548",
+  "frames": 203,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 1.9073486328125e-06,
+  "hand_weapon_relative_matrix_error": 2.5331974029541016e-07,
+  "bone_length_error_m": 9.274274454518228e-07,
+  "bone_scale_error": 0.0,
+  "suspended_leg_rotation_error": 7.450580596923828e-09,
+  "status": "numeric readback; visual review separate"
+}

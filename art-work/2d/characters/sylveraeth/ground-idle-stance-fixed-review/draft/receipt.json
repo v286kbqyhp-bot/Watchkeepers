@@ -1,0 +1,31 @@
+{
+  "file": "druid-ground-idle-stance-fixed-review.blend",
+  "sha256": "74881574f75acee820f796e424d515a250a88e3b8438ad68c61c833d17d32fee",
+  "frames": [
+    [
+      "front",
+      0
+    ],
+    [
+      "back",
+      0
+    ],
+    [
+      "left",
+      0
+    ],
+    [
+      "right",
+      0
+    ],
+    [
+      "front45",
+      0
+    ],
+    [
+      "back45",
+      0
+    ]
+  ],
+  "size": 1000
+}

@@ -1,0 +1,97 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-air-hit-review.blend",
+  "sha256": "e1399469292e56dc0c7c07d71a3876eb53d87362b65f1e4a398b45db1fd2d882",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Sky hit",
+      "view": "front",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Sky hit",
+      "view": "back",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Sky hit",
+      "view": "left",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Sky hit",
+      "view": "right",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Sky hit",
+      "view": "front45",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    },
+    {
+      "scene": "Elf - Sky hit",
+      "view": "back45",
+      "frames": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        90,
+        172
+      ]
+    }
+  ]
+}

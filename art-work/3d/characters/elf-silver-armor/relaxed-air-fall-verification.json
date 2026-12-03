@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-fall-review.blend",
+  "sha256": "2fc7134155ee9b0f12344587fd887a788974a080e6929e0f9481a61ef90859d0",
+  "source_sha256": "d7187b7a0f41baf988d2eeaf69245e1697c6a91d71cd9c8f11b80d7e3e506bd9",
+  "frames": 97,
+  "geometry_weights_uv_unchanged": true,
+  "face_relative_to_head_error_m": 3.5762786865234375e-07,
+  "hand_weapon_relative_matrix_error": 0.0,
+  "bone_length_error_m": 4.059603919248644e-06,
+  "bone_scale_error": 0.0,
+  "suspended_leg_rotation_error": null,
+  "original_fall_ending_error_m": 5.364418029785156e-07,
+  "minimum_boot_height_m": 1.2814998626708984e-06,
+  "status": "numeric readback; visual review separate"
+}

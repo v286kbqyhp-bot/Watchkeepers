@@ -1,0 +1,32 @@
+{
+  "file": "druid-ground-idle-stance-fixed-review.blend",
+  "sha256": "74881574f75acee820f796e424d515a250a88e3b8438ad68c61c833d17d32fee",
+  "status": "not_approved_superseded_by_anatomy_refit",
+  "reviewed": [
+    "six close leg angles frame 0",
+    "six whole body angles frame 45",
+    "eight isolated anatomy views frame 0",
+    "front45 full loop frames 0-89",
+    "right close full loop frames 0-89",
+    "native playback screenshot and sampled frame changes"
+  ],
+  "changes": [
+    "refit knee rest pivots to actual mesh: right z 0.49 to 0.59; left z 0.56 to 0.63",
+    "recompute local leg weights around corrected knees",
+    "pelvis down 0.13 m; stagger ankle positions, without animated bone scaling",
+    "retain complete foot-frame roll and heel/ball support calibration",
+    "retain original breathing and hair secondary action"
+  ],
+  "approved_files_unchanged": {
+    "druid-floating-attacks-review.blend": true,
+    "druid-reduced-preview.blend": true,
+    "druid-reactions-review.blend": true,
+    "druid-fall-review.blend": true
+  },
+  "limits": [
+    "Leg stance remains asymmetrical, with one foot ahead. Author review still required.",
+    "Source bark relief and sculpted foot shapes are preserved.",
+    "Native preview drops frames; playback observations recorded separately."
+  ],
+  "latest_feedback": "Author sent side screenshot showing stance and feet still unnatural; numerical bone checks alone did not establish acceptable skin deformation."
+}

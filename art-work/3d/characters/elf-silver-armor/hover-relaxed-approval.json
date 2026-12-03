@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-02",
+  "file": "elf-hover-relaxed-review.blend",
+  "sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "user_statement": "可以然后加入其他动作",
+  "approved_scope": [
+    "Relaxed hover idle",
+    "Relaxed flight move"
+  ],
+  "next_authorized_work": "Apply accepted floating pose to other elf airborne actions; derivatives still require review"
+}

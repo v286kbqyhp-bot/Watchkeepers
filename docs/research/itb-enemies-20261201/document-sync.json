@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "1c822b9f",
+  "prior_goblin_sha256": "1c53f2d67d5feb5403b6b8ac56621b4a3ca70f7f2af11903cb08c68145d39dda",
+  "documents": [
+    {
+      "repository_path": "/Users/a488/Documents/ChatGPT/16days/docs/design/地精设计文档.md",
+      "obsidian_path": "/Users/a488/Library/Mobile Documents/iCloud~md~obsidian/Documents/zid/游戏制作/守望题材游戏/地精设计文档.md",
+      "sha256": "39169950b6e33726a91d6d4c045084462b3c54d176cf262d60e8e6e5f4ae967b",
+      "bytes": 25168,
+      "readback_match": true
+    },
+    {
+      "repository_path": "/Users/a488/Documents/ChatGPT/16days/docs/design/陷阵之志-基础敌人机制拆解.md",
+      "obsidian_path": "/Users/a488/Library/Mobile Documents/iCloud~md~obsidian/Documents/zid/游戏制作/守望题材游戏/陷阵之志-基础敌人机制拆解.md",
+      "sha256": "0a9cf4ae9bbd31f3ecbf093124987e956392c26f7154778bb4ba94ba6dbc95d6",
+      "bytes": 18186,
+      "readback_match": true
+    }
+  ],
+  "scope": "Two design documents synchronized between repository and Obsidian. Research metadata extended to 18 verified source files. No runtime code/assets changed in this documentation task.",
+  "updates": [
+    {
+      "date": "2026-12-01",
+      "change": "Confirmed initial three archetypes; added detailed scoring, ordinary optional enemies and Psion variants; corrected grapple tooltip key.",
+      "previous_documents": [
+        {
+          "path": "/Users/a488/Library/Mobile Documents/iCloud~md~obsidian/Documents/zid/游戏制作/守望题材游戏/地精设计文档.md",
+          "sha256": "8b36b8a34ed27b100c7afc7addc74388ac5553be5df45c97351427608795dd21"
+        },
+        {
+          "path": "/Users/a488/Library/Mobile Documents/iCloud~md~obsidian/Documents/zid/游戏制作/守望题材游戏/陷阵之志-基础敌人机制拆解.md",
+          "sha256": "71dd7e82a8124bf3925a5cc02b8d7067ed1c5ec8e9eb897410705927bb9ceb24"
+        }
+      ]
+    }
+  ]
+}

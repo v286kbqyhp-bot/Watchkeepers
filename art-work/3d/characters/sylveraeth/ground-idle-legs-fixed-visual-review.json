@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-01",
+  "file": "druid-ground-idle-legs-fixed-review.blend",
+  "sha256": "8b96f4e45b57c477ecf2e98c5268914ac1732961d88b47953cc98b49a52da09f",
+  "status": "rejected_by_author_foot_alignment",
+  "replaces_rejected_sha256": "f2313676b8987789960fd7906cecf1752ee16515c03482339712cd999fe4d3bc",
+  "fix": "按真实连通皮肤分开左右腿权重；移除膝盖受到对侧腿和骨盆的牵拉；调整脚踝权重过渡和脚掌角度",
+  "visual_evidence": {
+    "six_views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "full_body_key_images_reviewed": 42,
+    "leg_closeups_reviewed": 24,
+    "isolated_leg_views_reviewed": 6,
+    "source_and_rejected_front_compared": true,
+    "continuous_views": [
+      "front45",
+      "right"
+    ],
+    "continuous_frame_range": [
+      0,
+      89
+    ],
+    "continuous_images_reviewed": 180,
+    "continuous_contact_sheets_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "native_screenshots_reviewed": [
+      "ground-idle-legs-fixed-window-3.png",
+      "ground-idle-legs-fixed-window-19.png"
+    ]
+  },
+  "native_fps_median": 20.71992802795982,
+  "technical_report": "ground-idle-legs-fixed-verification.json",
+  "limits": [
+    "作者尚未确认",
+    "原始雕塑的树皮凸起、非对称腿型与披风外形保留",
+    "没有布料模拟，也不宣称零自交",
+    "预览未稳定达到30 FPS",
+    "未验证新站姿的其他动作、Godot、Windows或像素导出"
+  ],
+  "author_feedback": "2026-12-01 脚明显是歪的；脚掌侧倾与踝部折角尚未通过。"
+}

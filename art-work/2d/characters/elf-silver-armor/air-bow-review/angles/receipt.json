@@ -1,0 +1,91 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-air-bow-review.blend",
+  "sha256": "27750e32a773cf4b9ba03ab6a3af8158309c57140ad45cd362e3b7fadf75509a",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Sky bow",
+      "view": "front",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Sky bow",
+      "view": "back",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Sky bow",
+      "view": "left",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Sky bow",
+      "view": "right",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Sky bow",
+      "view": "front45",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    },
+    {
+      "scene": "Elf - Sky bow",
+      "view": "back45",
+      "frames": [
+        0,
+        24,
+        65,
+        105,
+        106,
+        110,
+        128,
+        144
+      ]
+    }
+  ]
+}

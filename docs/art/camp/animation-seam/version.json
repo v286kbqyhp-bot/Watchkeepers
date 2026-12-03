@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "1c822b9f",
+  "sha256": {
+    "art-work/2d/environments/camp-foreground/author_foreground.gd": "4dcceed3889462fb04e79b455987545653e406f470d722cbdd299bf3617799e4",
+    "art-work/2d/environments/camp-foreground/observer-breathing.pxo": "002acd2df619f0b57803f7e43ab5d5887b2f532fa89ad78c588b22f42907ea01",
+    "art-work/2d/environments/camp-foreground/observer-walking.pxo": "38609df8085ba269c64241ef7090914400175da119ef48db0ed26b4830eec951",
+    "game/camp/art/foreground/observer-breathing.png": "0f085889c7891cbe5d2169b1048803859f97e165967cee5ae57b0aa7c693b43b",
+    "game/camp/art/foreground/observer-walking.png": "af6d5c346bb4e15b61435e34a79c6e498169da0a3d3f7b65c58660fb77e80bc7",
+    "game/camp/camp_gaussian_blur.gdshader": "7b5d3fa38ebba9cd1263892d70f305bbbae476de0bcd75426439d7f9cbbb8819",
+    "tests/camp_foreground_seam_test.gd": "56de57eacf1ebf3daa581923923998180daaf9951ed7214dd144a51a9cdc3c04"
+  }
+}

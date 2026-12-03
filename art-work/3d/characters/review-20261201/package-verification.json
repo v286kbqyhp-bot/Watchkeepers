@@ -1,0 +1,154 @@
+{
+  "sha256": "d48aec900778ab799c953a3c649981d8cbcbd15f5b0357672ee4e2f4efc7d54b",
+  "scene_count": 17,
+  "saved_evaluated_geometry_matches": true,
+  "all_source_hashes_match": true,
+  "missing_connected_images": [],
+  "missing_unconnected_images": [
+    {
+      "image": "Bag_Roughness.png",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "material_nodes": [
+        {
+          "material": "Bag",
+          "node": "Image Texture.002",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Bag_Roughness.png.001",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "material_nodes": [
+        {
+          "material": "Bag.001",
+          "node": "Image Texture.002",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Bag_Roughness.png.002",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "material_nodes": [
+        {
+          "material": "Bag.002",
+          "node": "Image Texture.002",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Bag_Roughness.png.003",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "material_nodes": [
+        {
+          "material": "Bag.003",
+          "node": "Image Texture.002",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Bag_Roughness.png.004",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "material_nodes": [
+        {
+          "material": "Bag.004",
+          "node": "Image Texture.002",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Bag_Roughness.png.005",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+      "material_nodes": [
+        {
+          "material": "Bag.005",
+          "node": "Image Texture.002",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Cloth_Opacity.png",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "material_nodes": [
+        {
+          "material": "Cloth",
+          "node": "Image Texture.001",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Cloth_Opacity.png.001",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "material_nodes": [
+        {
+          "material": "Cloth.001",
+          "node": "Image Texture.001",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Cloth_Opacity.png.002",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "material_nodes": [
+        {
+          "material": "Cloth.002",
+          "node": "Image Texture.001",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Cloth_Opacity.png.003",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "material_nodes": [
+        {
+          "material": "Cloth.003",
+          "node": "Image Texture.001",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Cloth_Opacity.png.004",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "material_nodes": [
+        {
+          "material": "Cloth.004",
+          "node": "Image Texture.001",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    },
+    {
+      "image": "Cloth_Opacity.png.005",
+      "file": "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png",
+      "material_nodes": [
+        {
+          "material": "Cloth.005",
+          "node": "Image Texture.001",
+          "linked_outputs": 0
+        }
+      ],
+      "users": 1
+    }
+  ],
+  "status": "Package readback verified; author visual review pending"
+}

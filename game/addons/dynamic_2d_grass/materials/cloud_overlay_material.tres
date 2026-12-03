@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://bd3xht7fe51c4"]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://bd3xht7fe51c4"]
 
 [ext_resource type="Shader" uid="uid://dsg8p2a3qxm5w" path="res://addons/dynamic_2d_grass/shaders/cloud_overlay.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" uid="uid://casvwu72ipf4y" path="res://addons/dynamic_2d_grass/noise/Cloud_Noise.tres" id="2_cloud"]
@@ -10,9 +10,6 @@ colors = PackedColorArray(0.03199998, 0.008000001, 0.08, 1, 0.290075, 0.25010002
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_l8o42"]
 gradient = SubResource("Gradient_d8uyc")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_ful12"]
-viewport_path = NodePath("GrassEffectManager2D/@SubViewport@21024")
 
 [resource]
 shader = ExtResource("1_shader")
@@ -34,6 +31,5 @@ shader_parameter/camera_position = Vector2(0, 0)
 shader_parameter/camera_zoom = Vector2(4, 4)
 shader_parameter/viewport_size = Vector2(1043, 457)
 shader_parameter/debug_terrain = false
-shader_parameter/terrain_data_texture = SubResource("ViewportTexture_ful12")
 shader_parameter/terrain_bounds = Vector4(-129, -129, 129, 129)
 shader_parameter/cloud_y_offset_scale = 50.0

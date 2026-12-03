@@ -1,0 +1,18 @@
+{
+  "file": "druid-reactions-review.blend",
+  "sha256": "aafbf0702d1c36df09858640692a4487663d44c94aa1f86fa82285bfd46938ba",
+  "base": "druid-reduced-preview.blend",
+  "base_sha256": "47a5f25ea1296ede9d07844a294482ea5839866c39532d4ca13449eb9ffd6a2c",
+  "raw_geometry_sha256": "f1074918a5bd941136f8d516e3afea1b2c605027acf2d44447ef67491c39c398",
+  "vertices": 165058,
+  "shape_keys": 8,
+  "scenes": [
+    "01 Druid - Hit_Chest",
+    "02 Druid - Hit_Head"
+  ],
+  "sources": [
+    "Quaternius Hit_Chest",
+    "Quaternius Hit_Head"
+  ],
+  "status": "pending visual verification; near-death direction pending"
+}

@@ -1,0 +1,374 @@
+{
+  "method": "same absolute arm / rest-corrected body retarget as elf hit and cast; existing weights unchanged",
+  "ground": [
+    {
+      "frame": 0,
+      "correction": 0.0007941803196445107,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 1,
+      "correction": -0.00024382089031860232,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 2,
+      "correction": -0.0023307804949581623,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 3,
+      "correction": -0.0038776968140155077,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 4,
+      "correction": -0.00410267012193799,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 5,
+      "correction": -0.003683770541101694,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 6,
+      "correction": -0.0029531631153076887,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 7,
+      "correction": -0.002132776426151395,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 8,
+      "correction": -0.0012807418825104833,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 9,
+      "correction": -0.0004288442723918706,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 10,
+      "correction": 0.00039376539643853903,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 11,
+      "correction": 0.0012683769455179572,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 12,
+      "correction": 0.0021554192062467337,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 13,
+      "correction": 0.0030555238481611013,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 14,
+      "correction": 0.003983032889664173,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 15,
+      "correction": 0.005037518218159676,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 16,
+      "correction": 0.006235182285308838,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 17,
+      "correction": 0.007686086930334568,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 18,
+      "correction": 0.009410589002072811,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 19,
+      "correction": 0.011402196250855923,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 20,
+      "correction": 0.013655141927301884,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 21,
+      "correction": 0.016085626557469368,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 22,
+      "correction": 0.018756413832306862,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 23,
+      "correction": 0.02161657065153122,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 24,
+      "correction": 0.030129985883831978,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 25,
+      "correction": 0.04552389308810234,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 26,
+      "correction": 0.05939808487892151,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 27,
+      "correction": 0.06538573652505875,
+      "lowest_mesh": "Boat"
+    },
+    {
+      "frame": 28,
+      "correction": 0.07252120971679688,
+      "lowest_mesh": "Belt"
+    },
+    {
+      "frame": 29,
+      "correction": 0.06632387638092041,
+      "lowest_mesh": "Belt"
+    },
+    {
+      "frame": 30,
+      "correction": 0.0717928409576416,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 31,
+      "correction": 0.09418118000030518,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 32,
+      "correction": 0.10007941722869873,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 33,
+      "correction": 0.09340465068817139,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 34,
+      "correction": 0.08329534530639648,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 35,
+      "correction": 0.07689154148101807,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 36,
+      "correction": 0.08172142505645752,
+      "lowest_mesh": "DarkNik Wavy Bob.001"
+    },
+    {
+      "frame": 37,
+      "correction": 0.07970833778381348,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 38,
+      "correction": 0.08495497703552246,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 39,
+      "correction": 0.09095799922943115,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 40,
+      "correction": 0.09660625457763672,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 41,
+      "correction": 0.09751403331756592,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 42,
+      "correction": 0.09452521800994873,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 43,
+      "correction": 0.09143280982971191,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 44,
+      "correction": 0.08986878395080566,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 45,
+      "correction": 0.08955216407775879,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 46,
+      "correction": 0.08915531635284424,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 47,
+      "correction": 0.0886998176574707,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 48,
+      "correction": 0.0882028341293335,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 49,
+      "correction": 0.08768439292907715,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 50,
+      "correction": 0.08720195293426514,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 51,
+      "correction": 0.08676886558532715,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 52,
+      "correction": 0.08638465404510498,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 53,
+      "correction": 0.0860593318939209,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 54,
+      "correction": 0.08580255508422852,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 55,
+      "correction": 0.0856325626373291,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 56,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 57,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 58,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 59,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 60,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 61,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 62,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 63,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 64,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 65,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 66,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 67,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 68,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 69,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 70,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 71,
+      "correction": 0.0855720043182373,
+      "lowest_mesh": "Chest"
+    },
+    {
+      "frame": 72,
+      "correction": 0.08557212352752686,
+      "lowest_mesh": "Chest"
+    }
+  ],
+  "missing_optional_maps": [
+    "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Bag_Roughness.png",
+    "//../../../../art-library/sources/3d/clothing/kaan-female-fantasy-armor-2/original/source/ka/Cloth_Opacity.png"
+  ]
+}

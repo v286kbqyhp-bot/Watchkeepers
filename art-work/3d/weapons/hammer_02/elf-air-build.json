@@ -1,0 +1,20 @@
+{
+  "file": "elf-air-hammer-low-memory-review.blend",
+  "sha256": "d1b913b01022778e346deb8f95c5cf89991a0125abe2805f4e2543c12f480682",
+  "source": "art-work/3d/characters/elf-silver-armor/elf-relaxed-air-sword-review.blend",
+  "source_sha256": "05fa8a2134f01d54e24573d63cab1e677ed3550392c47b8ca2f776d5a1470f76",
+  "hammer_source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "hammer_source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+  "max_grip_track_error_m": 1.3657139822709083e-07,
+  "body_evaluated_geometry_unchanged_frames": [
+    0,
+    50,
+    100
+  ],
+  "fps": 30,
+  "range": [
+    0,
+    99
+  ],
+  "status": "pending QA and native review"
+}

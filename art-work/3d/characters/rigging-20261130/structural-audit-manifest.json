@@ -1,0 +1,86 @@
+[
+  {
+    "character": "rafa-durand-goblin",
+    "file": "art-work/3d/characters/rafa-durand-goblin/defeat-review.blend",
+    "sha256": "28ad79136cda397ad2550efba2724c665e2d93926f46f4f53e184db35ae35fef",
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "keyframes": [
+      0,
+      18,
+      36,
+      72
+    ],
+    "render_count": 24,
+    "accepted": false
+  },
+  {
+    "character": "sylveraeth",
+    "file": "art-work/3d/characters/sylveraeth/defeat-review.blend",
+    "sha256": "28b0d7e555dd60b7f443d1c6fbf67451faadf46070abb0e0733ae7462fd185d6",
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "keyframes": [
+      0,
+      18,
+      36,
+      72
+    ],
+    "render_count": 24,
+    "accepted": false
+  },
+  {
+    "character": "rafa-durand-goblin",
+    "file": "art-work/3d/characters/rafa-durand-goblin/defeat-heat-trial.blend",
+    "sha256": "a69be505c992275cfc8b3266596a6b75f2b091184860eec391ab2f67106aed55",
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "keyframes": [
+      0,
+      18,
+      36,
+      72
+    ],
+    "render_count": 24,
+    "accepted": false
+  },
+  {
+    "character": "rafa-durand-goblin",
+    "file": "art-work/3d/characters/rafa-durand-goblin/defeat-swing-trial.blend",
+    "sha256": "1bf634a14e7a8a7e3c00e1daa882edbe8fade5d7acfc504305aca660f6fada41",
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front45",
+      "back45"
+    ],
+    "keyframes": [
+      0,
+      18,
+      36,
+      72
+    ],
+    "render_count": 71,
+    "accepted": false
+  }
+]

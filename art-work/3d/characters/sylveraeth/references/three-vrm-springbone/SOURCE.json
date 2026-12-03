@@ -1,0 +1,14 @@
+{
+  "branch": "dev",
+  "retrieved": "2026-11-30",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/pixiv/three-vrm/dev/packages/three-vrm-springbone/src/VRMSpringBoneJoint.ts",
+      "sha256": "46fa22ada207e6dad604003ac03408c55693b2a09dabefde6b03919d577cde10"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pixiv/three-vrm/dev/LICENSE",
+      "sha256": "279ec82987aec7e72ecb9850bb704a87e352d577bc7581454c30f3551a88ea92"
+    }
+  ]
+}

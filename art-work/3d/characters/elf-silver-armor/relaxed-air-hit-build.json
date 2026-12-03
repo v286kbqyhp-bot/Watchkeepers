@@ -1,0 +1,15 @@
+{
+  "file": "elf-relaxed-air-hit-review.blend",
+  "sha256": "71af605cd212367533263b88e9539d85fe19f211d4df00797fb25b79842bcf01",
+  "source": "elf-air-hit-review.blend",
+  "source_sha256": "e1399469292e56dc0c7c07d71a3876eb53d87362b65f1e4a398b45db1fd2d882",
+  "approved_hover_sha256": "00a2a3a298f88ad69d3cffbb9e1a07b2a60acfaac2ec264281ec7486b24aab0c",
+  "range": [
+    0,
+    172
+  ],
+  "extra_hover_lift_m": 0,
+  "pre_lift_min_boot_m": 0.09224320948123932,
+  "fall_original_from_frame": null,
+  "status": "pending numeric and visual checks"
+}

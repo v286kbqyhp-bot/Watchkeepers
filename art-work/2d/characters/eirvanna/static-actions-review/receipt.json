@@ -1,0 +1,2813 @@
+{
+  "sha256": "2ed999806cf0ba2bf0837b07c04cf26fa55a3e255e54d901c9257ae8f3eaffca",
+  "frames": [
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/front-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "front",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/front-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/front45-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/front45-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/right-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "right",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/right-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/back-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "back",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/back-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/left-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "left",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/left-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/back45-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "back45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/back45-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-000.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-003.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-006.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-009.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-012.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-015.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-018.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-021.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-024.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-027.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-030.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-033.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-036.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-039.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-042.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-045.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-048.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-051.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-054.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-057.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-060.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-063.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-066.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-069.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-072.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-075.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-078.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-081.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-084.png"
+    },
+    {
+      "scene": "01 White robe - Ground breathing",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/01/continuous-087.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/front-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "front",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/front-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/front45-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/front45-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/right-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "right",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/right-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/back-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "back",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/back-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/left-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "left",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/left-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/back45-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "back45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/back45-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-000.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-003.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-006.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-009.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-012.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-015.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-018.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-021.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-024.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-027.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-030.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-033.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-036.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-039.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-042.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-045.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-048.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-051.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-054.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-057.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-060.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-063.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-066.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-069.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-072.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-075.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-078.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-081.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-084.png"
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/02/continuous-087.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/front-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "front",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/front-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/front45-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "front45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/front45-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/right-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "right",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/right-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/back-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "back",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/back-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/left-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "left",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/left-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/back45-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "back45",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/back45-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-000.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-003.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-006.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-009.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-012.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-015.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-018.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-021.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-024.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-027.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-030.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-033.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-036.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-039.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-042.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-045.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-048.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-051.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-054.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-057.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-060.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-063.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-066.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-069.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-072.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-075.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-078.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-081.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-084.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-087.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 90,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-090.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 93,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-093.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-096.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 99,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-099.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 102,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-102.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 105,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-105.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 108,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-108.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 111,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-111.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 114,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-114.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 117,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-117.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 120,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-120.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 123,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-123.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 126,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-126.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 129,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-129.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 132,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-132.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 135,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-135.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 138,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-138.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 141,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-141.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 144,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-144.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 147,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-147.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 150,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-150.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 153,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-153.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 156,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-156.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 159,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-159.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 162,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-162.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 165,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-165.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 168,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-168.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 171,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-171.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 174,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-174.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 177,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-177.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 180,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-180.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 183,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-183.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 186,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-186.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 189,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-189.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 192,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-192.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 195,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-195.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 198,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-198.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 201,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-201.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 204,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-204.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 207,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-207.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 210,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-210.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 213,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-213.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 216,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-216.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 219,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-219.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 222,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-222.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 225,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-225.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 228,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-228.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 231,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-231.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 234,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-234.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 237,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-237.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 240,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-240.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 243,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-243.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 246,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-246.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 249,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-249.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 252,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-252.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 255,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-255.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 258,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-258.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 261,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-261.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 264,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-264.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 267,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-267.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 270,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-270.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 273,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-273.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 276,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-276.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 279,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-279.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 282,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-282.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 285,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-285.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 288,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-288.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 291,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-291.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 294,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-294.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 297,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-297.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 300,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-300.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 303,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-303.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 306,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-306.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 309,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-309.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 312,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-312.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 315,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-315.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 318,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-318.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 321,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-321.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 324,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-324.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 327,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-327.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 330,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-330.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 333,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-333.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 336,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-336.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 339,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-339.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 342,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-342.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 345,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-345.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 348,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-348.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 351,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-351.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 354,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-354.png"
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "view": "continuous",
+      "frame": 357,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/03/continuous-357.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front-080.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front-112.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front45-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front45-080.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front45-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "front45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/front45-112.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/right-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "right",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/right-080.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "right",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/right-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "right",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/right-112.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back-080.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back-112.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/left-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "left",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/left-080.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "left",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/left-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "left",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/left-112.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back45-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back45-080.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back45-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "back45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/back45-112.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-000.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-003.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-006.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-009.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-012.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-015.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-018.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-021.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-024.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-027.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-030.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-033.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-036.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-039.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-042.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-045.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-048.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-051.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-054.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-057.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-060.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-063.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-066.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-069.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-072.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-075.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-078.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-081.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-084.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-087.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 90,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-090.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 93,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-093.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-096.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 99,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-099.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 102,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-102.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 105,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-105.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 108,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-108.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 111,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-111.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 114,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-114.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 117,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-117.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 120,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-120.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 123,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-123.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 126,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-126.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 129,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-129.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 132,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-132.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 135,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-135.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 138,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-138.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 141,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-141.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 144,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-144.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 147,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-147.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 150,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-150.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 153,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-153.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 156,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-156.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 159,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-159.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 162,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-162.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 165,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-165.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 168,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-168.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 171,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-171.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 174,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-174.png"
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "view": "continuous",
+      "frame": 177,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/04/continuous-177.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front-080.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front-112.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front45-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front45-080.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front45-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "front45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/front45-112.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/right-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "right",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/right-080.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "right",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/right-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "right",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/right-112.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back-080.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back-112.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/left-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "left",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/left-080.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "left",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/left-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "left",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/left-112.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back45-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back45-080.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back45-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "back45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/back45-112.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-000.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-003.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-006.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-009.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-012.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-015.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-018.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-021.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-024.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-027.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-030.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-033.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-036.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-039.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-042.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-045.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-048.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-051.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-054.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-057.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-060.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-063.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-066.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-069.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-072.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-075.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-078.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-081.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-084.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-087.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 90,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-090.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 93,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-093.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-096.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 99,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-099.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 102,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-102.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 105,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-105.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 108,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-108.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 111,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-111.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 114,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-114.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 117,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-117.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 120,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-120.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 123,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-123.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 126,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-126.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 129,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-129.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 132,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-132.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 135,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-135.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 138,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-138.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 141,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-141.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 144,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-144.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 147,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-147.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 150,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-150.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 153,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-153.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 156,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-156.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 159,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-159.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 162,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-162.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 165,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-165.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 168,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-168.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 171,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-171.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 174,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-174.png"
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "view": "continuous",
+      "frame": 177,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/05/continuous-177.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front-080.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front-112.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front45-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front45-080.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front45-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "front45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/front45-112.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "right",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/right-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "right",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/right-080.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "right",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/right-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "right",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/right-112.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back-080.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back-112.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "left",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/left-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "left",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/left-080.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "left",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/left-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "left",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/left-112.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back45",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back45-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back45",
+      "frame": 80,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back45-080.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back45",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back45-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "back45",
+      "frame": 112,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/back45-112.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 0,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-000.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 3,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-003.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 6,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-006.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 9,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-009.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 12,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-012.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 15,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-015.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 18,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-018.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 21,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-021.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 24,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-024.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 27,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-027.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 30,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-030.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 33,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-033.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 36,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-036.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 39,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-039.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 42,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-042.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 45,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-045.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 48,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-048.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 51,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-051.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 54,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-054.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 57,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-057.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 60,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-060.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 63,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-063.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 66,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-066.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 69,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-069.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 72,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-072.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 75,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-075.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 78,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-078.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 81,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-081.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 84,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-084.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 87,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-087.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 90,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-090.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 93,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-093.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 96,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-096.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 99,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-099.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 102,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-102.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 105,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-105.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 108,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-108.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 111,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-111.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 114,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-114.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 117,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-117.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 120,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-120.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 123,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-123.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 126,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-126.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 129,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-129.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 132,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-132.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 135,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-135.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 138,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-138.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 141,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-141.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 144,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-144.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 147,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-147.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 150,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-150.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 153,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-153.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 156,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-156.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 159,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-159.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 162,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-162.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 165,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-165.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 168,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-168.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 171,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-171.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 174,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-174.png"
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "view": "continuous",
+      "frame": 177,
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/characters/eirvanna/static-actions-review/06/continuous-177.png"
+    }
+  ]
+}

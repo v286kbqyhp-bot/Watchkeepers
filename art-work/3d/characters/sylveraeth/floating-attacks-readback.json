@@ -1,0 +1,34 @@
+{
+  "sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "raw_geometry_sha256": "17d6ab6646b2a71cdbc01d092878082ffdefb2e40757bccd6609a3fc99277792",
+  "shared_body_and_action_all_scenes": true,
+  "fixed_region_vertices": 1072293,
+  "fixed_region_max_difference_from_approved_secondary_motion_m": 0.0,
+  "bone_length_error_m": 8.765418857414886e-08,
+  "bone_scale_error": 0.0,
+  "body_loop_seam": 0.0,
+  "transition_rotation_steps_rad": {
+    "15": 0.0,
+    "31": 0.04928622022271156,
+    "32": 0.01951911672949791,
+    "94": 0.009493176137105763,
+    "95": 0.07540559023618698,
+    "110": 0.0074051558040082455,
+    "111": 0.019810102880001068,
+    "124": 0.03850986063480377,
+    "125": 0.03840446099638939,
+    "180": 0.0
+  },
+  "weapon_loop_seams": {
+    "staff": 0.0,
+    "sword": 3.5762786865234375e-07,
+    "bow": 1.3969838619232178e-09
+  },
+  "weapon_bounds": {
+    "sword": {
+      "maximum_y_over_all_frames": -0.7334070205688477
+    }
+  },
+  "bow_string_nock_max_error_m": 2.691506127743191e-07,
+  "status": "Numerical checks only; visual inspection and author review separate."
+}

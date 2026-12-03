@@ -1,0 +1,57 @@
+{
+  "documents": [
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/hillside.pxo",
+      "frames": 1,
+      "layers": [
+        "透视地表轮廓",
+        "纵深土面纹理",
+        "地表苔草",
+        "远小近大的草叶与同源花点"
+      ],
+      "pixel_and_composite_readback": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-walking.pxo",
+      "frames": 12,
+      "layers": [
+        "黑袍背影",
+        "布料暗部与肩线",
+        "头发与头颈"
+      ],
+      "pixel_and_composite_readback": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-breathing.pxo",
+      "frames": 12,
+      "layers": [
+        "外套背影",
+        "布料暗部与肩线",
+        "头发与头颈"
+      ],
+      "pixel_and_composite_readback": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-walking-right.pxo",
+      "frames": 12,
+      "layers": [
+        "右向黑袍",
+        "转侧肩线与衣褶",
+        "右向头颈轮廓"
+      ],
+      "pixel_and_composite_readback": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/2d/environments/camp-foreground/observer-turn-right.pxo",
+      "frames": 12,
+      "layers": [
+        "转身黑袍",
+        "转身肩线与衣褶",
+        "右转头颈轮廓"
+      ],
+      "pixel_and_composite_readback": true
+    }
+  ],
+  "failures": [],
+  "software": "Pixelorama 1.2.4 native runtime"
+}

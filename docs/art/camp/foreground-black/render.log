@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Foreground actual RGB readback: [{ "time": 0.0, "region": "[P: (800, 550), S: (50, 50)]", "max_rgb": 0.0 }, { "time": 65.0, "region": "[P: (800, 550), S: (50, 50)]", "max_rgb": 0.0 }, { "time": 65.0, "region": "[P: (1000, 320), S: (50, 100)]", "max_rgb": 0.0 }]

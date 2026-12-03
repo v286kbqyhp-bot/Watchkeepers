@@ -1,0 +1,50 @@
+extends SceneTree
+const Board = preload("res://battle/board/board_state.gd")
+const Catalog = preload("res://battle/units/unit_catalog.gd")
+const Planner = preload("res://battle/ai/goblin_planner.gd")
+const Rules = preload("res://battle/ai/goblin_rules.gd")
+var failures := 0
+func check(ok: bool, label: String) -> void:
+	if not ok: failures += 1; push_error(label)
+func _initialize() -> void:
+	var board := Board.new()
+	var origin := Vector2i(3,3)
+	var player := Catalog.defaults("elf")
+	var raider := Catalog.defaults("goblin_raider")
+	check(raider.movement_power == 3,"Basic goblin default movement is three")
+	check(not Rules.profile(raider).push,"Basic attack never pushes")
+	check(Rules.profile(Catalog.defaults("goblin_brute")).is_empty() and Rules.profile(Catalog.defaults("goblin_slinger")).is_empty(),"Withdrawn draft types have no AI attack profile")
+	check(Planner.attack_score(Vector2i(4,3),origin,raider,board,{Vector2i(4,3):player}) == 5,"New document enemy score +5")
+	raider.attack_power = 3
+	check(Planner.attack_score(Vector2i(4,3),origin,raider,board,{Vector2i(4,3):player}) == 5,"Damage and lethal hit do not multiply/add score")
+	raider.attack_power = 1
+	check(Planner.attack_score(Vector2i(4,3),origin,raider,board,{Vector2i(4,3):raider}) == -2,"Friendly damage -2")
+	board.set_cell(Vector2i(4,3),{"collector":true})
+	check(Planner.attack_score(Vector2i(4,3),origin,raider,board,{}) == 6,"Collector priority is +6")
+	board = Board.new()
+	var paths := Planner.reachable(Vector2i(0,0),raider,board,{Vector2i(1,0):player,Vector2i(0,1):raider})
+	check(paths.has(Vector2i(2,0)) and paths[Vector2i(2,0)].has(Vector2i(1,0)),"Goblin paths through player")
+	check(paths.has(Vector2i(0,2)),"Goblin paths through goblin")
+	check(not paths.has(Vector2i(4,0)),"Movement budget is three steps")
+	var occupants := {Vector2i(1,0):player,Vector2i(0,1):raider,Vector2i(3,0):player}
+	var result := Planner.choose(Vector2i(0,0),raider,board,occupants)
+	check(not occupants.has(result.cell),"Cannot stop on another unit")
+	check(result == Planner.choose(Vector2i(0,0),raider,board,occupants),"Trial tie strategy is reproducible")
+	for pair in [[Vector2i(1,0),{"obstacle":"rock"}],[Vector2i(0,1),{"surface":"pit"}]]: board.set_cell(pair[0],pair[1])
+	check(Planner.reachable(Vector2i(0,0),raider,board,{}).size() == 1,"Rock and pit still block ground goblin")
+	board = Board.new()
+	var waiting := raider.duplicate(true)
+	waiting.movement_power = 0
+	for direction in Planner.DIRECTIONS:
+		result = Planner.choose(origin,waiting,board,{origin+direction:player})
+		check(result.direction == direction and result.distance == 1,"Ordinary adjacent attack supports all four directions")
+	board.set_cell(origin,{"surface":"sand","sand_dust":true})
+	check(Planner.choose(origin,waiting,board,{Vector2i(4,3):player}).attack.is_empty(),"Dust forbids attack")
+	board = Board.new()
+	result = Planner.choose(Vector2i(0,0),raider,board,{Vector2i(7,0):player})
+	check(result.cell == Vector2i(3,0) and result.attack.is_empty(),"Trial fallback approaches player when no attack is reachable")
+	board.set_cell(Vector2i(7,0),{"collector":true})
+	check(Planner.choose(Vector2i(0,0),raider,board,{}).cell == Vector2i(3,0),"Trial fallback can approach collector")
+	check(Planner.choose(origin,raider,Board.new(),{}).cell == origin,"No targets stays still")
+	print("Goblin planner failures=%d" % failures)
+	quit(1 if failures else 0)

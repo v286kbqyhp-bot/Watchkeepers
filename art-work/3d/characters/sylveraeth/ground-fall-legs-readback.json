@@ -1,0 +1,8 @@
+{
+  "sha256": "4933b56a682edfade9e3965ac8bdd09bb9421346a8e80fd90697c903dc1c921f",
+  "frames": 121,
+  "saved_world_vertex_max_error_m": 5.960464477539063e-08,
+  "leg_min_z_m": 0.0033266469836235046,
+  "max_leg_vertex_step_m": 0.1751028597354889,
+  "status": "numeric check only; visual review separate"
+}

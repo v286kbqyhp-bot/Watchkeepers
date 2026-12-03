@@ -1,0 +1,20 @@
+{
+  "file": "eirvanna-ground-hammer-low-memory-review.blend",
+  "sha256": "2551b42ae7e1b5ec9622d0b19dfd4dfdea1740c583635864f6fcbccc8ac2ba56",
+  "source": "art-work/3d/characters/eirvanna/eirvanna-ground-sword-fast-downslash-review.blend",
+  "source_sha256": "0583b76ad2ba35d5ba2753e68f922328662f51373d66c9bc6b406d0f883ed42b",
+  "hammer_source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "hammer_source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+  "max_grip_track_error_m": 1.6924465733171325e-07,
+  "body_evaluated_geometry_unchanged_frames": [
+    0,
+    90,
+    180
+  ],
+  "fps": 30,
+  "range": [
+    0,
+    179
+  ],
+  "status": "pending QA and native review"
+}

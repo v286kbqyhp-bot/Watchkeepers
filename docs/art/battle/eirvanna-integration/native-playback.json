@@ -1,0 +1,1105 @@
+{
+  "source_saved": false,
+  "sources": [
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "sha256": "3bd1cc51f54b225379562cb223f7f272fc098e4c39cd8619eccd3d3ba3a3a09a"
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "sha256": "9edf778f2fdc84ddd18aa49c11c259d1e2249af5c20704a9d71b08d0a15bac91"
+    }
+  ],
+  "samples": [
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 62,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 0,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 34,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 65,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 10,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 41,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "01 White robe - Ground breathing",
+      "frame": 81,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 31,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 63,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 0,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 39,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 73,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 20,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "02 White robe - Hover idle",
+      "frame": 50,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 38,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 68,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 101,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 132,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 170,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 203,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "03 White robe - Hover and travel",
+      "frame": 235,
+      "range": [
+        0,
+        359
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 34,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 68,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 99,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 131,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 168,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 10,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "04 White robe - Floating staff",
+      "frame": 41,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 38,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 74,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 107,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 140,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 0,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 35,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "05 White robe - Floating sword",
+      "frame": 69,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 42,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 77,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 111,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 146,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 0,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 34,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "06 White robe - Floating bow",
+      "frame": 67,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 34,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 71,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 107,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 143,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 0,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 38,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "07 White robe - Ground staff",
+      "frame": 74,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 33,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 75,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 115,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 154,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 12,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 51,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "08 White robe - Ground sword",
+      "frame": 90,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 30,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 73,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 115,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 155,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 14,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 55,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "09 White robe - Ground bow",
+      "frame": 97,
+      "range": [
+        0,
+        179
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 29,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 19,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 8,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 39,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 23,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 14,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "10 White robe - Ground walk",
+      "frame": 5,
+      "range": [
+        0,
+        39
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 26,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 58,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 91,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 12,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 44,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 74,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "11 White robe - Ground fall",
+      "frame": 106,
+      "range": [
+        0,
+        110
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 27,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 58,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 88,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 120,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 22,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 54,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+      "scene": "12 White robe - Lose hover and fall",
+      "frame": 85,
+      "range": [
+        0,
+        125
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 6,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 37,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 68,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 8,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 39,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 71,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "01 White robe - Ground hit",
+      "frame": 13,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 30,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 60,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 0,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 30,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 60,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 0,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    },
+    {
+      "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-hit-review.blend",
+      "scene": "02 White robe - Hover hit",
+      "frame": 30,
+      "range": [
+        0,
+        89
+      ],
+      "fps": 30,
+      "playing": true
+    }
+  ],
+  "status": "existing sources; battle integration review",
+  "handoff": {
+    "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+    "scene": "01 White robe - Ground breathing",
+    "range": [
+      0,
+      89
+    ],
+    "fps": 30,
+    "frame": 0,
+    "playing": true
+  }
+}

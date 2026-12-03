@@ -1,0 +1,39 @@
+{
+  "sha256": "34930b4e379e950903c3e64c23736bb5d9b83391d16b97c8fdbec180cb1f450b",
+  "scene": "01 Druid - Floating staff",
+  "size": 1000,
+  "frames": [
+    [
+      "left",
+      0
+    ],
+    [
+      "left",
+      31
+    ],
+    [
+      "left",
+      65
+    ],
+    [
+      "left",
+      100
+    ],
+    [
+      "left",
+      124
+    ],
+    [
+      "front45",
+      31
+    ],
+    [
+      "front45",
+      65
+    ],
+    [
+      "front45",
+      100
+    ]
+  ]
+}

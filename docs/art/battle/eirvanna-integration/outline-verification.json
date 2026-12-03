@@ -1,0 +1,302 @@
+[
+  {
+    "file": "game/battle/art/units/combat/druid_bow_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 77416
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_bow_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 48604
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_defeat_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 33713
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_defeat_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 30141
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_hit_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 25650
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_hit_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 16091
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_idle_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 1292
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_idle_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 774
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_staff_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 79522
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_staff_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 49457
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_sword_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 76730
+  },
+  {
+    "file": "game/battle/art/units/combat/druid_sword_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 48740
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_bow_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 65005
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_bow_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 52569
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_defeat_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 42435
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_defeat_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 38772
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_hit_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 31520
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_hit_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 25989
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_idle_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 31574
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_idle_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 25830
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_staff_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 67104
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_staff_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 54050
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_sword_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 64345
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_air_sword_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 52683
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_bow_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 65139
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_bow_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 52776
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_defeat_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 37345
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_defeat_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 34607
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_hit_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 31573
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_hit_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 26004
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_idle_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 31642
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_idle_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 25885
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_staff_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 67238
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_staff_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 54391
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_sword_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 64479
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_sword_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 52789
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_walk_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 14974
+  },
+  {
+    "file": "game/battle/art/units/combat/eirvanna_walk_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 11822
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_bow_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 22301
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_bow_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 21320
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_defeat_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 11929
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_defeat_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 12606
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_hit_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 5185
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_hit_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 6698
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_sword_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 12429
+  },
+  {
+    "file": "game/battle/art/units/combat/elf_sword_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 14861
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_defeat_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 12951
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_defeat_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 13364
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_hit_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 4426
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_hit_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 5200
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_idle_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 400
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_idle_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 465
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_sword_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 14466
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_sword_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 15939
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_walk_back.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 5893
+  },
+  {
+    "file": "game/battle/art/units/combat/goblin_walk_front.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 6175
+  },
+  {
+    "file": "game/battle/art/units/elf_staff/elf_staff_back_albedo.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 10079
+  },
+  {
+    "file": "game/battle/art/units/elf_staff/elf_staff_front_albedo.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 12319
+  },
+  {
+    "file": "game/battle/art/units/elf_staff/elf_walk_back_albedo.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 4726
+  },
+  {
+    "file": "game/battle/art/units/elf_staff/elf_walk_front_albedo.png",
+    "outline_pixels": 0,
+    "opaque_pixels": 4619
+  }
+]

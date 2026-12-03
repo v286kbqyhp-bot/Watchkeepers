@@ -1,0 +1,27 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/sylveraeth/druid-hover-review.blend",
+  "sha256": "9a36496a41cff6a8ce6b08badf96b789793b52e1af18b96ec38dea7e90ca2894",
+  "scene": "02 Druid - Hover idle and move",
+  "view": "right",
+  "frames": [
+    0,
+    22,
+    45,
+    67,
+    90,
+    112,
+    135,
+    157,
+    180,
+    202,
+    225,
+    247,
+    270,
+    292,
+    315,
+    337,
+    359,
+    360
+  ],
+  "scope": "Rigid pose unchanged; 30fps transforms verified separately; 10fps full preview plus extrema and transitions"
+}

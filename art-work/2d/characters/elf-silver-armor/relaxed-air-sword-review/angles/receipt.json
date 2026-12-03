@@ -1,0 +1,97 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-relaxed-air-sword-review.blend",
+  "sha256": "05fa8a2134f01d54e24573d63cab1e677ed3550392c47b8ca2f776d5a1470f76",
+  "size": 700,
+  "records": [
+    {
+      "scene": "Elf - Relaxed sky sword",
+      "view": "front",
+      "frames": [
+        0,
+        15,
+        20,
+        26,
+        32,
+        46,
+        67,
+        80,
+        99
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky sword",
+      "view": "back",
+      "frames": [
+        0,
+        15,
+        20,
+        26,
+        32,
+        46,
+        67,
+        80,
+        99
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky sword",
+      "view": "left",
+      "frames": [
+        0,
+        15,
+        20,
+        26,
+        32,
+        46,
+        67,
+        80,
+        99
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky sword",
+      "view": "right",
+      "frames": [
+        0,
+        15,
+        20,
+        26,
+        32,
+        46,
+        67,
+        80,
+        99
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky sword",
+      "view": "front45",
+      "frames": [
+        0,
+        15,
+        20,
+        26,
+        32,
+        46,
+        67,
+        80,
+        99
+      ]
+    },
+    {
+      "scene": "Elf - Relaxed sky sword",
+      "view": "back45",
+      "frames": [
+        0,
+        15,
+        20,
+        26,
+        32,
+        46,
+        67,
+        80,
+        99
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "blend_file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/camp-eyelevel-bake/camp-eyelevel-characters-review.blend",
+  "scene": "Elf - Idle review",
+  "camera": "CampEyeLevelCam",
+  "frame_range": [
+    0,
+    74
+  ],
+  "fps": 30,
+  "sampled_frame": 0,
+  "is_playing": true,
+  "status": "review_draft_awaiting_author_confirmation"
+}

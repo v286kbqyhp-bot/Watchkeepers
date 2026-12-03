@@ -1,0 +1,77 @@
+{
+  "file": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/elf-silver-armor/elf-archery-complete-review.blend",
+  "sha256": "f0e17666beeea8f041633e2a20dc343f3136e023a1ab2aba78b1aacdcb0cc605",
+  "scene": "Elf - Complete archery",
+  "fps": 30,
+  "range": [
+    0,
+    144
+  ],
+  "observed": [
+    {
+      "frame": 89,
+      "playing": true
+    },
+    {
+      "frame": 109,
+      "playing": true
+    },
+    {
+      "frame": 129,
+      "playing": true
+    },
+    {
+      "frame": 4,
+      "playing": true
+    },
+    {
+      "frame": 24,
+      "playing": true
+    },
+    {
+      "frame": 44,
+      "playing": true
+    },
+    {
+      "frame": 64,
+      "playing": true
+    },
+    {
+      "frame": 84,
+      "playing": true
+    },
+    {
+      "frame": 104,
+      "playing": true
+    },
+    {
+      "frame": 124,
+      "playing": true
+    },
+    {
+      "frame": 144,
+      "playing": true
+    },
+    {
+      "frame": 20,
+      "playing": true
+    },
+    {
+      "frame": 39,
+      "playing": true
+    },
+    {
+      "frame": 59,
+      "playing": true
+    },
+    {
+      "frame": 80,
+      "playing": true
+    },
+    {
+      "frame": 99,
+      "playing": true
+    }
+  ],
+  "author_approval": "pending"
+}

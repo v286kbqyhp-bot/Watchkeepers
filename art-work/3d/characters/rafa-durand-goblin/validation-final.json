@@ -1,0 +1,21 @@
+{
+  "geometry_max_difference_from_intake_m": 0.0,
+  "vertex_count": 63846,
+  "bones": 65,
+  "unweighted_vertex_count": 0,
+  "weight_sum_range": [
+    0.999999753665179,
+    1.00000021251617
+  ],
+  "hashes": {
+    "bound-review.blend": "fd3f5aba93dd07bdb57672f982398f03f4f2d17cb9a6d7cad9f1905d5d7a1d7c",
+    "defeat-review.blend": "28ad79136cda397ad2550efba2724c665e2d93926f46f4f53e184db35ae35fef"
+  },
+  "pixel_target": [
+    80,
+    80
+  ],
+  "status": "review draft; minor hidden intersections accepted by user; large silhouette distortion checked separately",
+  "finger_motion": "individual finger deformation not fitted",
+  "native_blender": "kept closed per user request"
+}

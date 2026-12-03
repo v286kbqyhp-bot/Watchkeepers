@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-02",
+  "foreground_rgb_multiplier": 0,
+  "foreground_alpha": 1,
+  "stay_seconds": 20,
+  "sha256": {
+    "game/camp/camp_scene.tscn": "03457a3ea9a1ded919da5d9fe79b071f03ceb89770f45f11b8d1ed7cdf12d73e",
+    "game/camp/camp_gaussian_blur.gdshader": "7b5d3fa38ebba9cd1263892d70f305bbbae476de0bcd75426439d7f9cbbb8819",
+    "game/camp/foreground_observer.gd": "49c6b00034da04335eac507be1199bbad2bf39ccc83039acb256fcc7810634e9"
+  }
+}

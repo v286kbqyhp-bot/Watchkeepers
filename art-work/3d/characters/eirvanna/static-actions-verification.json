@@ -1,0 +1,72 @@
+{
+  "sha256": "2ed999806cf0ba2bf0837b07c04cf26fa55a3e255e54d901c9257ae8f3eaffca",
+  "rows": [
+    {
+      "scene": "01 White robe - Ground breathing",
+      "range": [
+        0,
+        89
+      ],
+      "original_pose_preserved": true,
+      "face_rigid": true,
+      "max_breath_m": 0.003999948501586914,
+      "min_z": 0.004000000189989805
+    },
+    {
+      "scene": "02 White robe - Hover idle",
+      "range": [
+        0,
+        89
+      ],
+      "original_pose_preserved": true,
+      "face_rigid": true,
+      "max_breath_m": 0.003999948501586914,
+      "min_z": 0.155015230178833
+    },
+    {
+      "scene": "03 White robe - Hover and travel",
+      "range": [
+        0,
+        359
+      ],
+      "original_pose_preserved": true,
+      "face_rigid": true,
+      "max_breath_m": 0.003999948501586914,
+      "min_z": 0.155015230178833
+    },
+    {
+      "scene": "04 White robe - Floating staff",
+      "range": [
+        0,
+        179
+      ],
+      "original_pose_preserved": true,
+      "face_rigid": true,
+      "max_breath_m": 0.003999948501586914,
+      "min_z": 0.155015230178833
+    },
+    {
+      "scene": "05 White robe - Floating sword",
+      "range": [
+        0,
+        179
+      ],
+      "original_pose_preserved": true,
+      "face_rigid": true,
+      "max_breath_m": 0.003999948501586914,
+      "min_z": 0.155015230178833
+    },
+    {
+      "scene": "06 White robe - Floating bow",
+      "range": [
+        0,
+        179
+      ],
+      "original_pose_preserved": true,
+      "face_rigid": true,
+      "max_breath_m": 0.003999948501586914,
+      "min_z": 0.155015230178833
+    }
+  ],
+  "status": "technical readback; visual review separate"
+}

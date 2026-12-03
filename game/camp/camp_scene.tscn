@@ -1,0 +1,794 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camp/camp_scene.gd" id="1_whw48"]
+[ext_resource type="Shader" path="res://camp/forest_harmonize.gdshader" id="2_on6ec"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0011_0.png" id="3_6a5s7"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0010_1.png" id="4_78e7g"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0009_2.png" id="5_nnwvq"]
+[ext_resource type="Texture2D" path="res://camp/art/ground/camp_parallel_ground.png" id="6_cx820"]
+[ext_resource type="Texture2D" path="res://camp/art/ground/camp_canopy_shadows.png" id="7_ctykf"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0008_3.png" id="8_5s402"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0007_Lights_soft.png" id="9_rfcaj"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0006_4.png" id="10_5dx5t"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0005_5.png" id="11_gkb62"]
+[ext_resource type="Shader" path="res://camp/camp_unit_forest_integrate.gdshader" id="14_dq7ha"]
+[ext_resource type="Texture2D" path="res://battle/art/terrain/ground/blend_breakup.png" id="15_pwjm6"]
+[ext_resource type="Texture2D" path="res://camp/art/units/camp_elf_idle_eyelevel.png" id="16_td0tx"]
+[ext_resource type="Texture2D" path="res://camp/art/units/camp_eirvanna_eyelevel.png" id="17_ljm7l"]
+[ext_resource type="Texture2D" path="res://camp/art/units/camp_druid_idle_eyelevel.png" id="18_1uhxt"]
+[ext_resource type="Texture2D" path="res://camp/art/props/camp_stone_firepit_eyelevel.png" id="20_35tv4"]
+[ext_resource type="Shader" path="res://camp/camp_organic_fire.gdshader" id="21_sdvsx"]
+[ext_resource type="Texture2D" path="res://camp/art/props/camp_stone_firepit_front_rim.png" id="22_6ow18"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0004_Lights_soft.png" id="23_ixc73"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0003_6.png" id="24_ufb0i"]
+[ext_resource type="Texture2D" path="res://camp/art/forest_layers/Layer_0002_7.png" id="25_0e0bs"]
+[ext_resource type="Shader" path="res://camp/camp_gaussian_blur.gdshader" id="26_hjbyx"]
+
+[ext_resource type="Texture2D" path="res://camp/art/foreground/hillside.png" id="27_hill"]
+[ext_resource type="Texture2D" path="res://camp/art/foreground/observer-breathing.png" id="28_observer"]
+[ext_resource type="Script" path="res://camp/foreground_observer.gd" id="29_observer"]
+[ext_resource type="Texture2D" path="res://camp/art/foreground/observer-turn-right.png" id="32_turn"]
+[ext_resource type="Texture2D" path="res://camp/art/foreground/observer-walking-right.png" id="33_exit"]
+[ext_resource type="Texture2D" path="res://camp/art/foreground/observer-walking.png" id="31_walk"]
+[ext_resource type="Shader" path="res://camp/camp_hd2d_lens.gdshader" id="30_lens"]
+[ext_resource type="Script" path="res://camp/camp_day_cycle.gd" id="34_cycle"]
+[ext_resource type="Script" path="res://camp/camp_meadow_grass.gd" id="35_grass"]
+[ext_resource type="Shader" path="res://camp/camp_distant_mist.gdshader" id="36_mist"]
+[ext_resource type="Texture2D" path="res://addons/dynamic_2d_grass/noise/Cloud_Noise.tres" id="37_clouds"]
+[ext_resource type="Shader" path="res://camp/camp_horizon_light.gdshader" id="38_sky"]
+[ext_resource type="Shader" path="res://camp/camp_bush.gdshader" id="39_bush"]
+[ext_resource type="Script" path="res://camp/camp_tree_shadows.gd" id="40_tree_shadows"]
+
+[sub_resource type="ShaderMaterial" id="HorizonLight"]
+resource_local_to_scene = true
+shader = ExtResource("38_sky")
+
+[sub_resource type="ShaderMaterial" id="DistantMistMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("36_mist")
+shader_parameter/cloud_noise = ExtResource("37_clouds")
+
+[sub_resource type="ShaderMaterial" id="CampLensMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("30_lens")
+shader_parameter/ambient_color = Color(0.96, 0.9, 0.82, 1)
+shader_parameter/sun_color = Color(1, 0.9339, 0.8451, 1)
+shader_parameter/sun_strength = 0.24
+shader_parameter/shadow_tint = Color(0.6382, 0.7292, 0.9845, 1)
+shader_parameter/shadow_tint_strength = 0.405625
+shader_parameter/exposure_ev = 0.02
+shader_parameter/lift = 0.00409325
+shader_parameter/contrast = 1.05
+shader_parameter/saturation = 1.08375
+shader_parameter/bloom_threshold = 0.90
+shader_parameter/bloom_intensity = 0.16
+shader_parameter/bloom_tint = Color(1, 0.92, 0.78, 1)
+shader_parameter/dof_Focus_y = 0.60
+shader_parameter/dof_clear_band = 0.15
+shader_parameter/dof_max_blur_px = 2.6
+shader_parameter/vignette_strength = 0.16
+shader_parameter/godray_strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_538ua"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.5294118, 0.5764706, 0.54901963)
+shader_parameter/mid_remap = Vector3(0.70980394, 0.7411765, 0.6901961)
+shader_parameter/sky_remap = Vector3(0.9098039, 0.8745098, 0.76862746)
+shader_parameter/leaf_dark = Vector3(0.78431374, 0.8117647, 0.65882355)
+shader_parameter/leaf_boost = Vector3(0.9254902, 0.8901961, 0.76862746)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.0
+shader_parameter/root_uv_y = 0.01
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f02o1"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_my3oa"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.3372549, 0.34509805, 0.36078432)
+shader_parameter/mid_remap = Vector3(0.43529412, 0.4509804, 0.4392157)
+shader_parameter/sky_remap = Vector3(0.5882353, 0.59607846, 0.5411765)
+shader_parameter/leaf_dark = Vector3(0.3372549, 0.4, 0.2901961)
+shader_parameter/leaf_boost = Vector3(0.4862745, 0.5568628, 0.36862746)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.0
+shader_parameter/root_uv_y = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihyup"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.29803923, 0.2509804, 0.23529412)
+shader_parameter/mid_remap = Vector3(0.40784314, 0.34117648, 0.30980393)
+shader_parameter/sky_remap = Vector3(0.5294118, 0.4627451, 0.40784314)
+shader_parameter/leaf_dark = Vector3(0.29411766, 0.3882353, 0.23529412)
+shader_parameter/leaf_boost = Vector3(0.49019608, 0.6039216, 0.32156864)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.58
+shader_parameter/root_uv_y = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2qv2"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.2509804, 0.19215687, 0.16862746)
+shader_parameter/mid_remap = Vector3(0.3529412, 0.27058825, 0.23137255)
+shader_parameter/sky_remap = Vector3(0.47058824, 0.36862746, 0.30588236)
+shader_parameter/leaf_dark = Vector3(0.25490198, 0.35686275, 0.20392157)
+shader_parameter/leaf_boost = Vector3(0.47058824, 0.59607846, 0.28235295)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.58
+shader_parameter/root_uv_y = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_reun6"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.20392157, 0.14509805, 0.12156863)
+shader_parameter/mid_remap = Vector3(0.30588236, 0.21568628, 0.16862746)
+shader_parameter/sky_remap = Vector3(0.42745098, 0.30980393, 0.23921569)
+shader_parameter/leaf_dark = Vector3(0.21568628, 0.3254902, 0.17254902)
+shader_parameter/leaf_boost = Vector3(0.45490196, 0.59607846, 0.25882354)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.58
+shader_parameter/root_uv_y = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5m0g"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.1764706, 0.12156863, 0.101960786)
+shader_parameter/mid_remap = Vector3(0.27450982, 0.19215687, 0.14901961)
+shader_parameter/sky_remap = Vector3(0.3882353, 0.27450982, 0.21176471)
+shader_parameter/leaf_dark = Vector3(0.19607843, 0.29803923, 0.15686275)
+shader_parameter/leaf_boost = Vector3(0.42745098, 0.5686275, 0.24313726)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.58
+shader_parameter/root_uv_y = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xbyf0"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.15686275, 0.10980392, 0.09411765)
+shader_parameter/mid_remap = Vector3(0.23137255, 0.16470589, 0.13333334)
+shader_parameter/sky_remap = Vector3(0.32156864, 0.23529412, 0.1882353)
+shader_parameter/leaf_dark = Vector3(0.18039216, 0.2784314, 0.14117648)
+shader_parameter/leaf_boost = Vector3(0.39607844, 0.53333336, 0.22352941)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.0
+shader_parameter/root_uv_y = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7yg1"]
+shader = ExtResource("14_dq7ha")
+shader_parameter/dapple_tex = ExtResource("15_pwjm6")
+shader_parameter/sheet_grid = Vector2(5, 2)
+shader_parameter/dapple_strength = 0.28
+shader_parameter/haze_amount = 0.12
+shader_parameter/foot_uv_y = 0.875
+shader_parameter/world_seed = Vector2(41, 17)
+
+[sub_resource type="ShaderMaterial" id="GladeBushLeaves"]
+shader = ExtResource("39_bush")
+shader_parameter/leaf_dark = Vector3(0.19607843, 0.29803923, 0.15686275)
+shader_parameter/leaf_boost = Vector3(0.42745098, 0.5686275, 0.24313726)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xlggx"]
+shader = ExtResource("14_dq7ha")
+shader_parameter/dapple_tex = ExtResource("15_pwjm6")
+shader_parameter/sheet_grid = Vector2(5, 2)
+shader_parameter/dapple_strength = 0.28
+shader_parameter/haze_amount = 0.08
+shader_parameter/foot_uv_y = 0.89
+shader_parameter/world_seed = Vector2(12, 53)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tsn5x"]
+shader = ExtResource("14_dq7ha")
+shader_parameter/dapple_tex = ExtResource("15_pwjm6")
+shader_parameter/sheet_grid = Vector2(5, 2)
+shader_parameter/dapple_strength = 0.34
+shader_parameter/haze_amount = 0.09
+shader_parameter/foot_uv_y = 0.88
+shader_parameter/world_seed = Vector2(83, 29)
+
+[sub_resource type="Gradient" id="HearthFalloff"]
+offsets = PackedFloat32Array(0, 0.38, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.62, 1, 1, 1, 0.18, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="HearthLightTexture"]
+gradient = SubResource("HearthFalloff")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wdoc4"]
+seed = 42
+frequency = 0.055
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8ggcd"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_wdoc4")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_etyil"]
+shader = ExtResource("21_sdvsx")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_8ggcd")
+shader_parameter/pixel_grid = Vector2(24, 27)
+shader_parameter/phase = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rw03p"]
+shader = ExtResource("21_sdvsx")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_8ggcd")
+shader_parameter/pixel_grid = Vector2(18, 20)
+shader_parameter/phase = 2.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_67tje"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.12941177, 0.08627451, 0.07450981)
+shader_parameter/mid_remap = Vector3(0.21176471, 0.13725491, 0.10980392)
+shader_parameter/sky_remap = Vector3(0.32156864, 0.21568628, 0.16862746)
+shader_parameter/leaf_dark = Vector3(0.15294118, 0.25490198, 0.13333334)
+shader_parameter/leaf_boost = Vector3(0.38039216, 0.53333336, 0.21960784)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.58
+shader_parameter/root_uv_y = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_86lex"]
+shader = ExtResource("2_on6ec")
+shader_parameter/dark_remap = Vector3(0.11372549, 0.14901961, 0.101960786)
+shader_parameter/mid_remap = Vector3(0.17254902, 0.23529412, 0.14117648)
+shader_parameter/sky_remap = Vector3(0.25882354, 0.34509805, 0.2)
+shader_parameter/leaf_dark = Vector3(0.14509805, 0.22352941, 0.12156863)
+shader_parameter/leaf_boost = Vector3(0.34509805, 0.49411765, 0.20392157)
+shader_parameter/wind_amp_px = 0.0
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_wave_x = 22.0
+shader_parameter/top_uv_y = 0.25
+shader_parameter/root_uv_y = 0.58
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ht733"]
+shader = ExtResource("26_hjbyx")
+shader_parameter/blur_radius_px = 1.2
+shader_parameter/silhouette_mix = 0.0
+shader_parameter/tint_color = Vector3(0.14, 0.12, 0.11)
+shader_parameter/opacity = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tmyh"]
+resource_local_to_scene = true
+shader = ExtResource("26_hjbyx")
+shader_parameter/blur_radius_px = 2.4
+shader_parameter/silhouette_mix = 0.0
+shader_parameter/tint_color = Vector3(0.1, 0.09, 0.1)
+shader_parameter/opacity = 1.0
+
+[node name="CampScene" type="Control" unique_id=191899159]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_whw48")
+
+[node name="CampWorld" type="Node2D" parent="." unique_id=618979913]
+texture_filter = 1
+scale = Vector2(2, 2)
+
+[node name="00_FarHorizonBackdrop" type="Node2D" parent="CampWorld" unique_id=140465580]
+
+[node name="SkyMist_0011" type="Node2D" parent="CampWorld/00_FarHorizonBackdrop" unique_id=1919691410]
+position = Vector2(-144, -638)
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/SkyMist_0011" unique_id=2342220]
+texture_filter = 1
+material = SubResource("ShaderMaterial_538ua")
+position = Vector2(-928, 0)
+texture = ExtResource("3_6a5s7")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/SkyMist_0011" unique_id=831352023]
+texture_filter = 1
+material = SubResource("ShaderMaterial_538ua")
+texture = ExtResource("3_6a5s7")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/SkyMist_0011" unique_id=1039438050]
+texture_filter = 1
+material = SubResource("ShaderMaterial_538ua")
+position = Vector2(928, 0)
+texture = ExtResource("3_6a5s7")
+centered = false
+
+[node name="HorizonSilhouette_0009" type="Node2D" parent="CampWorld/00_FarHorizonBackdrop" unique_id=818305233]
+position = Vector2(-144, -638)
+metadata/tree_shadow_base = 665
+metadata/painted_horizon = true
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/HorizonSilhouette_0009" unique_id=1185180605]
+texture_filter = 1
+material = SubResource("ShaderMaterial_my3oa")
+position = Vector2(-928, 0)
+texture = ExtResource("5_nnwvq")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/HorizonSilhouette_0009" unique_id=1524631839]
+texture_filter = 1
+material = SubResource("ShaderMaterial_my3oa")
+texture = ExtResource("5_nnwvq")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/HorizonSilhouette_0009" unique_id=921372483]
+texture_filter = 1
+material = SubResource("ShaderMaterial_my3oa")
+position = Vector2(928, 0)
+texture = ExtResource("5_nnwvq")
+centered = false
+
+[node name="DistantRays_0010" type="Node2D" parent="CampWorld/00_FarHorizonBackdrop" unique_id=1980404456]
+modulate = Color(1, 0.92, 0.68, 0.65)
+position = Vector2(-144, -638)
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/DistantRays_0010" unique_id=1877903313]
+light_mask = 0
+texture_filter = 1
+material = SubResource("HorizonLight")
+position = Vector2(-928, 0)
+texture = ExtResource("4_78e7g")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/DistantRays_0010" unique_id=161304518]
+light_mask = 0
+texture_filter = 1
+material = SubResource("HorizonLight")
+texture = ExtResource("4_78e7g")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/00_FarHorizonBackdrop/DistantRays_0010" unique_id=740057135]
+light_mask = 0
+texture_filter = 1
+material = SubResource("HorizonLight")
+position = Vector2(928, 0)
+texture = ExtResource("4_78e7g")
+centered = false
+
+[node name="00_BattleGroundBase" type="Node2D" parent="CampWorld" unique_id=993737947]
+
+[node name="ParallelGroundSprite" type="Sprite2D" parent="CampWorld/00_BattleGroundBase" unique_id=715814665]
+light_mask = 6
+texture_filter = 1
+position = Vector2(-160, 136)
+texture = ExtResource("6_cx820")
+centered = false
+
+[node name="GroundCanopyShadows" type="Sprite2D" parent="CampWorld/00_BattleGroundBase" unique_id=1187211690]
+texture_filter = 1
+position = Vector2(-160, 136)
+texture = ExtResource("7_ctykf")
+centered = false
+
+[node name="TreeShadows" type="Node2D" parent="CampWorld/00_BattleGroundBase"]
+script = ExtResource("40_tree_shadows")
+
+[node name="MeadowGrass" type="Node2D" parent="CampWorld/00_BattleGroundBase"]
+script = ExtResource("35_grass")
+planting_points = PackedVector2Array(23, 213, 61, 271, 33, 299, 206, 256, 190, 278, 239, 288, 278, 267, 312, 252, 331, 276, 371, 218, 443, 199, 565, 216, 604, 262, 630, 298)
+
+[node name="01_FarForestLayers" type="Node2D" parent="CampWorld" unique_id=1717973766]
+
+[node name="FarTrees_RowA" type="Node2D" parent="CampWorld/01_FarForestLayers" unique_id=1593296698]
+position = Vector2(-160, -501)
+scale = Vector2(0.9, 0.9)
+metadata/tree_shadow_base = 729
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarTrees_RowA" unique_id=17751998]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ihyup")
+position = Vector2(-928, 0)
+texture = ExtResource("8_5s402")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarTrees_RowA" unique_id=931126730]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ihyup")
+texture = ExtResource("8_5s402")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarTrees_RowA" unique_id=2025775145]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ihyup")
+position = Vector2(928, 0)
+texture = ExtResource("8_5s402")
+centered = false
+
+[node name="DistantMist" type="ColorRect" parent="CampWorld/01_FarForestLayers"]
+material = SubResource("DistantMistMaterial")
+offset_left = -160.0
+offset_top = 57.0
+offset_right = 800.0
+offset_bottom = 167.0
+mouse_filter = 2
+
+[node name="FarSunbeams" type="Node2D" parent="CampWorld/01_FarForestLayers" unique_id=1550492239]
+modulate = Color(1, 0.88, 0.56, 1.35)
+position = Vector2(-385, -456)
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarSunbeams" unique_id=1195200627]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f02o1")
+position = Vector2(-928, 0)
+texture = ExtResource("9_rfcaj")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarSunbeams" unique_id=1627198698]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f02o1")
+texture = ExtResource("9_rfcaj")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarSunbeams" unique_id=1280654992]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f02o1")
+position = Vector2(928, 0)
+texture = ExtResource("9_rfcaj")
+centered = false
+
+[node name="FarTrees_RowB" type="Node2D" parent="CampWorld/01_FarForestLayers" unique_id=461592947]
+position = Vector2(-232, -510)
+scale = Vector2(0.95, 0.95)
+metadata/tree_shadow_base = 729
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarTrees_RowB" unique_id=387739115]
+texture_filter = 1
+material = SubResource("ShaderMaterial_y2qv2")
+position = Vector2(-928, 0)
+texture = ExtResource("10_5dx5t")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarTrees_RowB" unique_id=1621019960]
+texture_filter = 1
+material = SubResource("ShaderMaterial_y2qv2")
+texture = ExtResource("10_5dx5t")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/01_FarForestLayers/FarTrees_RowB" unique_id=119421882]
+texture_filter = 1
+material = SubResource("ShaderMaterial_y2qv2")
+position = Vector2(928, 0)
+texture = ExtResource("10_5dx5t")
+centered = false
+
+[node name="02_MidForestLayers" type="Node2D" parent="CampWorld" unique_id=1981123770]
+
+[node name="MidTrees_RowA" type="Node2D" parent="CampWorld/02_MidForestLayers" unique_id=1042729856]
+position = Vector2(-332, -516)
+metadata/tree_shadow_base = 729
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/02_MidForestLayers/MidTrees_RowA" unique_id=1045680845]
+texture_filter = 1
+material = SubResource("ShaderMaterial_reun6")
+position = Vector2(-928, 0)
+texture = ExtResource("11_gkb62")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/02_MidForestLayers/MidTrees_RowA" unique_id=1833734564]
+texture_filter = 1
+material = SubResource("ShaderMaterial_reun6")
+texture = ExtResource("11_gkb62")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/02_MidForestLayers/MidTrees_RowA" unique_id=1833864035]
+texture_filter = 1
+material = SubResource("ShaderMaterial_reun6")
+position = Vector2(928, 0)
+texture = ExtResource("11_gkb62")
+centered = false
+
+[node name="03_CampStage" type="Node2D" parent="CampWorld" unique_id=1358713796]
+z_index = 3
+y_sort_enabled = true
+
+[node name="GladeSapling_Back" type="Sprite2D" parent="CampWorld/03_CampStage" unique_id=769378226]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_y2qv2")
+position = Vector2(269, 217)
+texture = ExtResource("10_5dx5t")
+offset = Vector2(0, -135.5)
+region_enabled = true
+region_rect = Rect2(257, 458, 30, 271)
+metadata/tree_shadow_base = 729
+
+[node name="GladeTrunk_Left" type="Sprite2D" parent="CampWorld/03_CampStage" unique_id=2013685020]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_r5m0g")
+position = Vector2(199, 240)
+texture = ExtResource("11_gkb62")
+offset = Vector2(0, -135.5)
+region_enabled = true
+region_rect = Rect2(381, 458, 26, 271)
+metadata/tree_shadow_base = 728
+
+[node name="GladeLowBush_Left" type="Sprite2D" parent="CampWorld/03_CampStage" unique_id=963851025]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_xbyf0")
+position = Vector2(184, 244)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("11_gkb62")
+offset = Vector2(0, -30)
+region_enabled = true
+region_rect = Rect2(271, 668, 79, 60)
+
+[node name="GladeTrunk_Right" type="Polygon2D" parent="CampWorld/03_CampStage" unique_id=1503243727]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_r5m0g")
+position = Vector2(314, 242)
+texture = ExtResource("10_5dx5t")
+polygon = PackedVector2Array(-34.5, -271, 34.5, -271, 34.5, 0, 10.5, 0, 10.5, -24, -34.5, -24)
+uv = PackedVector2Array(300, 458, 369, 458, 369, 729, 345, 729, 345, 705, 300, 705)
+metadata/tree_shadow_base = 729
+
+[node name="GladeLowBush_Right" type="Sprite2D" parent="CampWorld/03_CampStage"]
+light_mask = 6
+texture_filter = 1
+material = SubResource("GladeBushLeaves")
+position = Vector2(302, 266)
+texture = ExtResource("10_5dx5t")
+offset = Vector2(0, -10.5)
+region_enabled = true
+region_rect = Rect2(301, 708, 43, 21)
+
+[node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/GladeLowBush_Right" unique_id=757381953]
+show_behind_parent = true
+position = Vector2(0, 1)
+color = Color(0.12, 0.09, 0.13, 0.4)
+polygon = PackedVector2Array(22, 0, 20.32535, 1.8368804, 15.556349, 3.3941126, 8.419036, 4.434622, 1.3471115e-15, 4.8, -8.419036, 4.434622, -15.556349, 3.3941126, -20.32535, 1.8368804, -22, 5.878305e-16, -20.32535, -1.8368804, -15.556349, -3.3941126, -8.419036, -4.434622, -4.0413344e-15, -4.8, 8.419036, -4.434622, 15.556349, -3.3941126, 20.32535, -1.8368804)
+
+[node name="Hero_ranger_2" type="Sprite2D" parent="CampWorld/03_CampStage" unique_id=2133777486]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_m7yg1")
+position = Vector2(252, 223)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16_td0tx")
+centered = false
+offset = Vector2(-40, -70)
+hframes = 5
+vframes = 2
+
+[node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Hero_ranger_2" unique_id=1755473268]
+show_behind_parent = true
+color = Color(0.12, 0.09, 0.13, 0.48)
+polygon = PackedVector2Array(11, 0, 10.162675, 1.3011236, 7.7781744, 2.4041631, 4.209518, 3.1411905, 6.7355573e-16, 3.4, -4.209518, 3.1411905, -7.7781744, 2.4041631, -10.162675, 1.3011236, -11, 4.163799e-16, -10.162675, -1.3011236, -7.7781744, -2.4041631, -4.209518, -3.1411905, -2.0206672e-15, -3.4, 4.209518, -3.1411905, 7.7781744, -2.4041631, 10.162675, -1.3011236)
+
+[node name="Hero_ranger_1" type="Sprite2D" parent="CampWorld/03_CampStage" unique_id=2051394162]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_xlggx")
+position = Vector2(214, 236)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("17_ljm7l")
+centered = false
+offset = Vector2(-40, -71)
+hframes = 5
+vframes = 2
+
+[node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Hero_ranger_1" unique_id=1628349073]
+show_behind_parent = true
+color = Color(0.12, 0.09, 0.13, 0.5)
+polygon = PackedVector2Array(12, 0, 11.086555, 1.3776604, 8.485281, 2.5455844, 4.592201, 3.3259664, 7.3478806e-16, 3.6, -4.592201, 3.3259664, -8.485281, 2.5455844, -11.086555, 1.3776604, -12, 4.4087284e-16, -11.086555, -1.3776604, -8.485281, -2.5455844, -4.592201, -3.3259664, -2.2043643e-15, -3.6, 4.592201, -3.3259664, 8.485281, -2.5455844, 11.086555, -1.3776604)
+
+[node name="Hero_ranger_3" type="Sprite2D" parent="CampWorld/03_CampStage" unique_id=1346665546]
+light_mask = 6
+texture_filter = 1
+material = SubResource("ShaderMaterial_tsn5x")
+position = Vector2(292, 237)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("18_1uhxt")
+centered = false
+offset = Vector2(-40, -70)
+hframes = 5
+vframes = 2
+
+[node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Hero_ranger_3" unique_id=635204925]
+show_behind_parent = true
+color = Color(0.12, 0.09, 0.13, 0.5)
+polygon = PackedVector2Array(13, 0, 12.010434, 1.454197, 9.192389, 2.6870058, 4.9748845, 3.5107422, 7.9602044e-16, 3.8, -4.9748845, 3.5107422, -9.192389, 2.6870058, -12.010434, 1.454197, -13, 4.653658e-16, -12.010434, -1.454197, -9.192389, -2.6870058, -4.9748845, -3.5107422, -2.3880612e-15, -3.8, 4.9748845, -3.5107422, 9.192389, -2.6870058, 12.010434, -1.454197)
+
+[node name="Campfire" type="Node2D" parent="CampWorld/03_CampStage" unique_id=81873618]
+position = Vector2(250, 240)
+
+[node name="HearthLight" type="PointLight2D" parent="CampWorld/03_CampStage/Campfire"]
+position = Vector2(0, -8)
+scale = Vector2(1, 0.63)
+texture = SubResource("HearthLightTexture")
+texture_scale = 1.5
+height = 28.0
+color = Color(1, 0.64, 0.26, 1)
+energy = 0.26
+range_item_cull_mask = 2
+range_z_min = 0
+range_z_max = 3
+
+[node name="PitGroundShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Campfire" unique_id=807582758]
+position = Vector2(0, -2.5)
+color = Color(0.1, 0.07, 0.08, 0.52)
+polygon = PackedVector2Array(14.5, 0, 13.396254, 1.224587, 10.253048, 2.2627418, 5.5489097, 2.9564145, 8.8786894e-16, 3.2, -5.5489097, 2.9564145, -10.253048, 2.2627418, -13.396254, 1.224587, -14.5, 3.9188697e-16, -13.396254, -1.224587, -10.253048, -2.2627418, -5.5489097, -2.9564145, -2.6636067e-15, -3.2, 5.5489097, -2.9564145, 10.253048, -2.2627418, 13.396254, -1.224587)
+
+[node name="FirePitBase" type="Sprite2D" parent="CampWorld/03_CampStage/Campfire" unique_id=1846675799]
+light_mask = 6
+texture_filter = 1
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("20_35tv4")
+offset = Vector2(0, -9)
+
+[node name="OrganicFlameMain" type="ColorRect" parent="CampWorld/03_CampStage/Campfire" unique_id=701423233]
+material = SubResource("ShaderMaterial_etyil")
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -1.0
+mouse_filter = 2
+
+[node name="OrganicFlameSub" type="ColorRect" parent="CampWorld/03_CampStage/Campfire" unique_id=1148962761]
+material = SubResource("ShaderMaterial_rw03p")
+offset_left = -9.0
+offset_top = -21.0
+offset_right = 9.0
+offset_bottom = -1.0
+mouse_filter = 2
+
+[node name="FirePitFrontRim" type="Sprite2D" parent="CampWorld/03_CampStage/Campfire" unique_id=454416822]
+light_mask = 6
+texture_filter = 1
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("22_6ow18")
+offset = Vector2(0, -9)
+
+[node name="03b_NearForestAndLight" type="Node2D" parent="CampWorld" unique_id=1145982136]
+z_index = 4
+
+[node name="MainSunbeams" type="Node2D" parent="CampWorld/03b_NearForestAndLight" unique_id=110601224]
+z_index = -3
+modulate = Color(1, 0.88, 0.56, 1.38)
+position = Vector2(-298, -586)
+scale = Vector2(1.34, 1.34)
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/MainSunbeams" unique_id=1861532877]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f02o1")
+position = Vector2(-928, 0)
+texture = ExtResource("23_ixc73")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/MainSunbeams" unique_id=178330339]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f02o1")
+texture = ExtResource("23_ixc73")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/MainSunbeams" unique_id=211301609]
+light_mask = 0
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f02o1")
+position = Vector2(928, 0)
+texture = ExtResource("23_ixc73")
+centered = false
+
+[node name="SunlightOnStage" type="PointLight2D" parent="CampWorld/03b_NearForestAndLight/MainSunbeams"]
+position = Vector2(555, 443)
+offset = Vector2(-91, -46.5)
+texture = ExtResource("23_ixc73")
+height = 95.0
+color = Color(1, 0.91, 0.69, 1)
+energy = 1.55
+range_item_cull_mask = 4
+range_z_min = 0
+range_z_max = 3
+
+[node name="NearForegroundTrees" type="Node2D" parent="CampWorld/03b_NearForestAndLight" unique_id=1061080839]
+position = Vector2(-336, -648)
+scale = Vector2(1.24, 1.38)
+metadata/tree_shadow_base = 730
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/NearForegroundTrees" unique_id=1771964121]
+texture_filter = 1
+material = SubResource("ShaderMaterial_67tje")
+position = Vector2(-928, 0)
+texture = ExtResource("24_ufb0i")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/NearForegroundTrees" unique_id=882725918]
+texture_filter = 1
+material = SubResource("ShaderMaterial_67tje")
+texture = ExtResource("24_ufb0i")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/NearForegroundTrees" unique_id=476542300]
+texture_filter = 1
+material = SubResource("ShaderMaterial_67tje")
+position = Vector2(928, 0)
+texture = ExtResource("24_ufb0i")
+centered = false
+
+[node name="TopCanopy" type="Node2D" parent="CampWorld/03b_NearForestAndLight" unique_id=188056483]
+position = Vector2(-194, -414)
+
+[node name="Tile_0" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/TopCanopy" unique_id=2028535985]
+texture_filter = 1
+material = SubResource("ShaderMaterial_86lex")
+position = Vector2(-928, 0)
+texture = ExtResource("25_0e0bs")
+centered = false
+
+[node name="Tile_1" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/TopCanopy" unique_id=904233033]
+texture_filter = 1
+material = SubResource("ShaderMaterial_86lex")
+texture = ExtResource("25_0e0bs")
+centered = false
+
+[node name="Tile_2" type="Sprite2D" parent="CampWorld/03b_NearForestAndLight/TopCanopy" unique_id=590609902]
+texture_filter = 1
+material = SubResource("ShaderMaterial_86lex")
+position = Vector2(928, 0)
+texture = ExtResource("25_0e0bs")
+centered = false
+
+[node name="04_ForegroundCliffBlur" type="Node2D" parent="CampWorld" unique_id=1125829958]
+modulate = Color(0, 0, 0, 1)
+z_index = 15
+
+[node name="CliffSprite" type="Sprite2D" parent="CampWorld/04_ForegroundCliffBlur" unique_id=1735314382]
+material = SubResource("ShaderMaterial_ht733")
+position = Vector2(0, 0)
+z_index = 1
+texture = ExtResource("27_hill")
+centered = false
+
+[node name="MysteryShadowSlot" type="Sprite2D" parent="CampWorld/04_ForegroundCliffBlur" unique_id=1381266577]
+material = SubResource("ShaderMaterial_0tmyh")
+position = Vector2(448, 48)
+scale = Vector2(1, 1)
+z_index = 2
+texture = ExtResource("28_observer")
+centered = false
+hframes = 12
+script = ExtResource("29_observer")
+walk_texture = ExtResource("31_walk")
+turn_texture = ExtResource("32_turn")
+exit_walk_texture = ExtResource("33_exit")
+
+[node name="03c_CampLens" type="BackBufferCopy" parent="."]
+z_index = 14
+copy_mode = 2
+
+[node name="Grade" type="ColorRect" parent="03c_CampLens"]
+material = SubResource("CampLensMaterial")
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="07_UILayer" type="Control" parent="." unique_id=839426390]
+z_index = 30
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="DayCycle" type="Node" parent="."]
+script = ExtResource("34_cycle")

@@ -1,0 +1,62 @@
+{
+  "checked_date": "2026-12-02",
+  "purpose": "首批飞行近战敌人，不限地精",
+  "status": "2026-12-03 作者选定 European Dragon；原包已下载，正在制作飞行与近战攻击审阅稿；其他候选未采用",
+  "candidates": [
+    {
+      "uid": "82f393a2e6c048ad80c171ce3b3a7b87",
+      "name": "European Dragon",
+      "author": "Regina Cachoa",
+      "url": "https://sketchfab.com/3d-models/european-dragon-82f393a2e6c048ad80c171ce3b3a7b87",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "animationCount": 5,
+      "thumbnail": "https://media.sketchfab.com/models/82f393a2e6c048ad80c171ce3b3a7b87/thumbnails/15bc2d0bb686420480c1fa65d7669286/b1946431d030442eb20ff19aa9e76026.jpeg"
+    },
+    {
+      "uid": "3acb8d5ff785414ea5dc17254196d8f5",
+      "name": "Bat (Low Poly, Animated, Rigged)",
+      "author": "danielvanderkaaden",
+      "url": "https://sketchfab.com/3d-models/bat-low-poly-animated-rigged-3acb8d5ff785414ea5dc17254196d8f5",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "animationCount": 1,
+      "thumbnail": "https://media.sketchfab.com/models/3acb8d5ff785414ea5dc17254196d8f5/thumbnails/65577e1900134d398964c56daff5af6f/63076936efba46e1ba4e1b568f55c962.jpeg"
+    },
+    {
+      "uid": "6a00d21c6eda432cb9dfd76d9345f7eb",
+      "name": "Bat animated with complete rig",
+      "author": "KraftKatStudio",
+      "url": "https://sketchfab.com/3d-models/bat-animated-with-complete-rig-6a00d21c6eda432cb9dfd76d9345f7eb",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "animationCount": 1,
+      "thumbnail": "https://media.sketchfab.com/models/6a00d21c6eda432cb9dfd76d9345f7eb/thumbnails/d57032989d8b44358980c11cc57b9927/7686bb6f11d64b64b9fd27042bcf7709.jpeg"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Harpy by Firesrest",
+      "reason": "原页讨论反映比例、翅膀和UV问题，暂不列优先候选"
+    }
+  ],
+  "selected_uid": "82f393a2e6c048ad80c171ce3b3a7b87"
+}

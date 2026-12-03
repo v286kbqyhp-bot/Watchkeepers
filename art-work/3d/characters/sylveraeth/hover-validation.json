@@ -1,0 +1,4540 @@
+{
+  "file": "druid-hover-review.blend",
+  "sha256": "9a36496a41cff6a8ce6b08badf96b789793b52e1af18b96ec38dea7e90ca2894",
+  "base": "binding-intake.blend",
+  "base_sha256": "d06772d5e565ff90a8143c52b5b785e8b298ae31a1690db9ba23a8d6544abcdb",
+  "original_vertex_count": 1094871,
+  "original_geometry_sha256": "17d6ab6646b2a71cdbc01d092878082ffdefb2e40757bccd6609a3fc99277792",
+  "geometry_change": 0,
+  "rotation_scale_change": 0,
+  "hover_action_shared": true,
+  "hover_period_seconds": 3,
+  "hover_amplitude_m": 0.025,
+  "placement_height_m": 0.18,
+  "move_preview_distance_m": 1.3,
+  "move_preview_duration_seconds": 12,
+  "source_pose_preserved": true,
+  "records": [
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 0,
+      "position": [
+        0.0,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 1,
+      "position": [
+        0.0,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 2,
+      "position": [
+        0.0,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 3,
+      "position": [
+        0.0,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 4,
+      "position": [
+        0.0,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 5,
+      "position": [
+        0.0,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 6,
+      "position": [
+        0.0,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 7,
+      "position": [
+        0.0,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 8,
+      "position": [
+        0.0,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 9,
+      "position": [
+        0.0,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 10,
+      "position": [
+        0.0,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 11,
+      "position": [
+        0.0,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 12,
+      "position": [
+        0.0,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 13,
+      "position": [
+        0.0,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 14,
+      "position": [
+        0.0,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 15,
+      "position": [
+        0.0,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 16,
+      "position": [
+        0.0,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 17,
+      "position": [
+        0.0,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 18,
+      "position": [
+        0.0,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 19,
+      "position": [
+        0.0,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 20,
+      "position": [
+        0.0,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 21,
+      "position": [
+        0.0,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 22,
+      "position": [
+        0.0,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 23,
+      "position": [
+        0.0,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 24,
+      "position": [
+        0.0,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 25,
+      "position": [
+        0.0,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 26,
+      "position": [
+        0.0,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 27,
+      "position": [
+        0.0,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 28,
+      "position": [
+        0.0,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 29,
+      "position": [
+        0.0,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 30,
+      "position": [
+        0.0,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 31,
+      "position": [
+        0.0,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 32,
+      "position": [
+        0.0,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 33,
+      "position": [
+        0.0,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 34,
+      "position": [
+        0.0,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 35,
+      "position": [
+        0.0,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 36,
+      "position": [
+        0.0,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 37,
+      "position": [
+        0.0,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 38,
+      "position": [
+        0.0,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 39,
+      "position": [
+        0.0,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 40,
+      "position": [
+        0.0,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 41,
+      "position": [
+        0.0,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 42,
+      "position": [
+        0.0,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 43,
+      "position": [
+        0.0,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 44,
+      "position": [
+        0.0,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 45,
+      "position": [
+        0.0,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 46,
+      "position": [
+        0.0,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 47,
+      "position": [
+        0.0,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 48,
+      "position": [
+        0.0,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 49,
+      "position": [
+        0.0,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 50,
+      "position": [
+        0.0,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 51,
+      "position": [
+        0.0,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 52,
+      "position": [
+        0.0,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 53,
+      "position": [
+        0.0,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 54,
+      "position": [
+        0.0,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 55,
+      "position": [
+        0.0,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 56,
+      "position": [
+        0.0,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 57,
+      "position": [
+        0.0,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 58,
+      "position": [
+        0.0,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 59,
+      "position": [
+        0.0,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 60,
+      "position": [
+        0.0,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 61,
+      "position": [
+        0.0,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 62,
+      "position": [
+        0.0,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 63,
+      "position": [
+        0.0,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 64,
+      "position": [
+        0.0,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 65,
+      "position": [
+        0.0,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 66,
+      "position": [
+        0.0,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 67,
+      "position": [
+        0.0,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 68,
+      "position": [
+        0.0,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 69,
+      "position": [
+        0.0,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 70,
+      "position": [
+        0.0,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 71,
+      "position": [
+        0.0,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 72,
+      "position": [
+        0.0,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 73,
+      "position": [
+        0.0,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 74,
+      "position": [
+        0.0,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 75,
+      "position": [
+        0.0,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 76,
+      "position": [
+        0.0,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 77,
+      "position": [
+        0.0,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 78,
+      "position": [
+        0.0,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 79,
+      "position": [
+        0.0,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 80,
+      "position": [
+        0.0,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 81,
+      "position": [
+        0.0,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 82,
+      "position": [
+        0.0,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 83,
+      "position": [
+        0.0,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 84,
+      "position": [
+        0.0,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 85,
+      "position": [
+        0.0,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 86,
+      "position": [
+        0.0,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 87,
+      "position": [
+        0.0,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 88,
+      "position": [
+        0.0,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 89,
+      "position": [
+        0.0,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "01 Druid - Hover idle",
+      "frame": 90,
+      "position": [
+        0.0,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 0,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 1,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 2,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 3,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 4,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 5,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 6,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 7,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 8,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 9,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 10,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 11,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 12,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 13,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 14,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 15,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 16,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 17,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 18,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 19,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 20,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 21,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 22,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 23,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 24,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 25,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 26,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 27,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 28,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 29,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 30,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 31,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 32,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 33,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 34,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 35,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 36,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 37,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 38,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 39,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 40,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 41,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 42,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 43,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 44,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 45,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 46,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 47,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 48,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 49,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 50,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 51,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 52,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 53,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 54,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 55,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 56,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 57,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 58,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 59,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 60,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 61,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 62,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 63,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 64,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 65,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 66,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 67,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 68,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 69,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 70,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 71,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 72,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 73,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 74,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 75,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 76,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 77,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 78,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 79,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 80,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 81,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 82,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 83,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 84,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 85,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 86,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 87,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 88,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 89,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 90,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 91,
+      "position": [
+        -0.649522066116333,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 92,
+      "position": [
+        -0.6481025815010071,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 93,
+      "position": [
+        -0.6457629799842834,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 94,
+      "position": [
+        -0.6425245404243469,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 95,
+      "position": [
+        -0.6384087800979614,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 96,
+      "position": [
+        -0.6334370374679565,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 97,
+      "position": [
+        -0.6276307106018066,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 98,
+      "position": [
+        -0.6210111975669861,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 99,
+      "position": [
+        -0.6136000156402588,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 100,
+      "position": [
+        -0.60541832447052,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 101,
+      "position": [
+        -0.5964877605438232,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 102,
+      "position": [
+        -0.5868296027183533,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 103,
+      "position": [
+        -0.5764653086662292,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 104,
+      "position": [
+        -0.565416157245636,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 105,
+      "position": [
+        -0.5537036657333374,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 106,
+      "position": [
+        -0.5413492321968079,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 107,
+      "position": [
+        -0.528374195098877,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 108,
+      "position": [
+        -0.514799952507019,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 109,
+      "position": [
+        -0.500648021697998,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 110,
+      "position": [
+        -0.485939621925354,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 111,
+      "position": [
+        -0.47069627046585083,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 112,
+      "position": [
+        -0.4549393653869629,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 113,
+      "position": [
+        -0.4386902153491974,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 114,
+      "position": [
+        -0.42197033762931824,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 115,
+      "position": [
+        -0.40480107069015503,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 116,
+      "position": [
+        -0.38720381259918213,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 117,
+      "position": [
+        -0.3691999614238739,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 118,
+      "position": [
+        -0.3508109450340271,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 119,
+      "position": [
+        -0.3320581316947937,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 120,
+      "position": [
+        -0.31296294927597046,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 121,
+      "position": [
+        -0.29354673624038696,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 122,
+      "position": [
+        -0.27383100986480713,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 123,
+      "position": [
+        -0.25383704900741577,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 124,
+      "position": [
+        -0.23358626663684845,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 125,
+      "position": [
+        -0.2131001502275467,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 126,
+      "position": [
+        -0.19239996373653412,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 127,
+      "position": [
+        -0.17150723934173584,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 128,
+      "position": [
+        -0.15044337511062622,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 129,
+      "position": [
+        -0.1292295902967453,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 130,
+      "position": [
+        -0.10788749158382416,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 131,
+      "position": [
+        -0.08643841743469238,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 132,
+      "position": [
+        -0.06490370631217957,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 133,
+      "position": [
+        -0.04330480098724365,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 134,
+      "position": [
+        -0.021663129329681396,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 135,
+      "position": [
+        0.0,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 136,
+      "position": [
+        0.021663159132003784,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 137,
+      "position": [
+        0.04330480098724365,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 138,
+      "position": [
+        0.06490373611450195,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 139,
+      "position": [
+        0.08643841743469238,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 140,
+      "position": [
+        0.10788756608963013,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 141,
+      "position": [
+        0.1292296051979065,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 142,
+      "position": [
+        0.15044337511062622,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 143,
+      "position": [
+        0.17150723934173584,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 144,
+      "position": [
+        0.1924000382423401,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 145,
+      "position": [
+        0.21310007572174072,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 146,
+      "position": [
+        0.23358631134033203,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 147,
+      "position": [
+        0.253836989402771,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 148,
+      "position": [
+        0.27383100986480713,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 149,
+      "position": [
+        0.2935466170310974,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 150,
+      "position": [
+        0.31296294927597046,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 151,
+      "position": [
+        0.3320581316947937,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 152,
+      "position": [
+        0.3508110046386719,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 153,
+      "position": [
+        0.3691999912261963,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 154,
+      "position": [
+        0.38720381259918213,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 155,
+      "position": [
+        0.40480107069015503,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 156,
+      "position": [
+        0.4219702482223511,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 157,
+      "position": [
+        0.43869006633758545,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 158,
+      "position": [
+        0.4549393653869629,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 159,
+      "position": [
+        0.47069621086120605,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 160,
+      "position": [
+        0.48593950271606445,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 161,
+      "position": [
+        0.5006479024887085,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 162,
+      "position": [
+        0.5148000717163086,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 163,
+      "position": [
+        0.5283743143081665,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 164,
+      "position": [
+        0.5413492918014526,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 165,
+      "position": [
+        0.5537035465240479,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 166,
+      "position": [
+        0.5654158592224121,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 167,
+      "position": [
+        0.5764651298522949,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 168,
+      "position": [
+        0.5868297815322876,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 169,
+      "position": [
+        0.5964876413345337,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 170,
+      "position": [
+        0.60541832447052,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 171,
+      "position": [
+        0.6136001348495483,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 172,
+      "position": [
+        0.6210112571716309,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 173,
+      "position": [
+        0.6276309490203857,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 174,
+      "position": [
+        0.633436918258667,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 175,
+      "position": [
+        0.6384086608886719,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 176,
+      "position": [
+        0.6425247192382812,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 177,
+      "position": [
+        0.6457629203796387,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 178,
+      "position": [
+        0.6481022834777832,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 179,
+      "position": [
+        0.649522066116333,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 180,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 181,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 182,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 183,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 184,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 185,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 186,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 187,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 188,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 189,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 190,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 191,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 192,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 193,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 194,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 195,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 196,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 197,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 198,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 199,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 200,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 201,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 202,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 203,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 204,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 205,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 206,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 207,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 208,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 209,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 210,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 211,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 212,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 213,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 214,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 215,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 216,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 217,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 218,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 219,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 220,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 221,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 222,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 223,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 224,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 225,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 226,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 227,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 228,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 229,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 230,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 231,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 232,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 233,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 234,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 235,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 236,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 237,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 238,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 239,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 240,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 241,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 242,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 243,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 244,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 245,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 246,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 247,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 248,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 249,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 250,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 251,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 252,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 253,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 254,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 255,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 256,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 257,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 258,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 259,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 260,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 261,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 262,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 263,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 264,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 265,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 266,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 267,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 268,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 269,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 270,
+      "position": [
+        0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 271,
+      "position": [
+        0.649522066116333,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 272,
+      "position": [
+        0.6481025815010071,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 273,
+      "position": [
+        0.6457629799842834,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 274,
+      "position": [
+        0.6425245404243469,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 275,
+      "position": [
+        0.6384087800979614,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 276,
+      "position": [
+        0.6334370374679565,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 277,
+      "position": [
+        0.6276307106018066,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 278,
+      "position": [
+        0.6210111975669861,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 279,
+      "position": [
+        0.6136000156402588,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 280,
+      "position": [
+        0.60541832447052,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 281,
+      "position": [
+        0.5964877605438232,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 282,
+      "position": [
+        0.5868296027183533,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 283,
+      "position": [
+        0.5764653086662292,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 284,
+      "position": [
+        0.565416157245636,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 285,
+      "position": [
+        0.5537036657333374,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 286,
+      "position": [
+        0.5413492321968079,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 287,
+      "position": [
+        0.528374195098877,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 288,
+      "position": [
+        0.514799952507019,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 289,
+      "position": [
+        0.500648021697998,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 290,
+      "position": [
+        0.485939621925354,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 291,
+      "position": [
+        0.47069627046585083,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 292,
+      "position": [
+        0.4549393653869629,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 293,
+      "position": [
+        0.4386902153491974,
+        0.0,
+        0.20498478412628174
+      ],
+      "mesh_lowest_z": 0.20498478412628174
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 294,
+      "position": [
+        0.42197033762931824,
+        0.0,
+        0.2048630565404892
+      ],
+      "mesh_lowest_z": 0.2048630565404892
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 295,
+      "position": [
+        0.40480107069015503,
+        0.0,
+        0.20462019741535187
+      ],
+      "mesh_lowest_z": 0.20462019741535187
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 296,
+      "position": [
+        0.38720381259918213,
+        0.0,
+        0.20425739884376526
+      ],
+      "mesh_lowest_z": 0.20425739884376526
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 297,
+      "position": [
+        0.3691999614238739,
+        0.0,
+        0.20377641916275024
+      ],
+      "mesh_lowest_z": 0.20377641916275024
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 298,
+      "position": [
+        0.3508109450340271,
+        0.0,
+        0.20317959785461426
+      ],
+      "mesh_lowest_z": 0.20317959785461426
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 299,
+      "position": [
+        0.3320581316947937,
+        0.0,
+        0.2024698555469513
+      ],
+      "mesh_lowest_z": 0.2024698555469513
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 300,
+      "position": [
+        0.31296294927597046,
+        0.0,
+        0.20165064930915833
+      ],
+      "mesh_lowest_z": 0.20165064930915833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 301,
+      "position": [
+        0.29354673624038696,
+        0.0,
+        0.20072594285011292
+      ],
+      "mesh_lowest_z": 0.20072594285011292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 302,
+      "position": [
+        0.27383100986480713,
+        0.0,
+        0.1997002810239792
+      ],
+      "mesh_lowest_z": 0.1997002810239792
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 303,
+      "position": [
+        0.25383704900741577,
+        0.0,
+        0.1985786259174347
+      ],
+      "mesh_lowest_z": 0.1985786259174347
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 304,
+      "position": [
+        0.23358626663684845,
+        0.0,
+        0.19736646115779877
+      ],
+      "mesh_lowest_z": 0.19736646115779877
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 305,
+      "position": [
+        0.2131001502275467,
+        0.0,
+        0.19606970250606537
+      ],
+      "mesh_lowest_z": 0.19606970250606537
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 306,
+      "position": [
+        0.19239996373653412,
+        0.0,
+        0.1946946382522583
+      ],
+      "mesh_lowest_z": 0.1946946382522583
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 307,
+      "position": [
+        0.17150723934173584,
+        0.0,
+        0.193247988820076
+      ],
+      "mesh_lowest_z": 0.193247988820076
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 308,
+      "position": [
+        0.15044337511062622,
+        0.0,
+        0.19173680245876312
+      ],
+      "mesh_lowest_z": 0.19173680245876312
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 309,
+      "position": [
+        0.1292295902967453,
+        0.0,
+        0.19016842544078827
+      ],
+      "mesh_lowest_z": 0.19016842544078827
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 310,
+      "position": [
+        0.10788749158382416,
+        0.0,
+        0.18855051696300507
+      ],
+      "mesh_lowest_z": 0.18855051696300507
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 311,
+      "position": [
+        0.08643841743469238,
+        0.0,
+        0.18689094483852386
+      ],
+      "mesh_lowest_z": 0.18689094483852386
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 312,
+      "position": [
+        0.06490370631217957,
+        0.0,
+        0.18519780039787292
+      ],
+      "mesh_lowest_z": 0.18519780039787292
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 313,
+      "position": [
+        0.04330480098724365,
+        0.0,
+        0.18347933888435364
+      ],
+      "mesh_lowest_z": 0.18347933888435364
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 314,
+      "position": [
+        0.021663129329681396,
+        0.0,
+        0.18174391984939575
+      ],
+      "mesh_lowest_z": 0.18174391984939575
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 315,
+      "position": [
+        0.0,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 316,
+      "position": [
+        -0.021663159132003784,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 317,
+      "position": [
+        -0.04330480098724365,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 318,
+      "position": [
+        -0.06490373611450195,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 319,
+      "position": [
+        -0.08643841743469238,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 320,
+      "position": [
+        -0.10788756608963013,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 321,
+      "position": [
+        -0.1292296051979065,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 322,
+      "position": [
+        -0.15044337511062622,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 323,
+      "position": [
+        -0.17150723934173584,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 324,
+      "position": [
+        -0.1924000382423401,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 325,
+      "position": [
+        -0.21310007572174072,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 326,
+      "position": [
+        -0.23358631134033203,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 327,
+      "position": [
+        -0.253836989402771,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 328,
+      "position": [
+        -0.27383100986480713,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 329,
+      "position": [
+        -0.2935466170310974,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 330,
+      "position": [
+        -0.31296294927597046,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 331,
+      "position": [
+        -0.3320581316947937,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 332,
+      "position": [
+        -0.3508110046386719,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 333,
+      "position": [
+        -0.3691999912261963,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 334,
+      "position": [
+        -0.38720381259918213,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 335,
+      "position": [
+        -0.40480107069015503,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 336,
+      "position": [
+        -0.4219702482223511,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 337,
+      "position": [
+        -0.43869006633758545,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 338,
+      "position": [
+        -0.4549393653869629,
+        0.0,
+        0.155015230178833
+      ],
+      "mesh_lowest_z": 0.155015230178833
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 339,
+      "position": [
+        -0.47069621086120605,
+        0.0,
+        0.15513695776462555
+      ],
+      "mesh_lowest_z": 0.15513695776462555
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 340,
+      "position": [
+        -0.48593950271606445,
+        0.0,
+        0.15537981688976288
+      ],
+      "mesh_lowest_z": 0.15537981688976288
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 341,
+      "position": [
+        -0.5006479024887085,
+        0.0,
+        0.1557426154613495
+      ],
+      "mesh_lowest_z": 0.1557426154613495
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 342,
+      "position": [
+        -0.5148000717163086,
+        0.0,
+        0.1562235951423645
+      ],
+      "mesh_lowest_z": 0.1562235951423645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 343,
+      "position": [
+        -0.5283743143081665,
+        0.0,
+        0.1568204164505005
+      ],
+      "mesh_lowest_z": 0.1568204164505005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 344,
+      "position": [
+        -0.5413492918014526,
+        0.0,
+        0.15753015875816345
+      ],
+      "mesh_lowest_z": 0.15753015875816345
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 345,
+      "position": [
+        -0.5537035465240479,
+        0.0,
+        0.15834936499595642
+      ],
+      "mesh_lowest_z": 0.15834936499595642
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 346,
+      "position": [
+        -0.5654158592224121,
+        0.0,
+        0.15927407145500183
+      ],
+      "mesh_lowest_z": 0.15927407145500183
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 347,
+      "position": [
+        -0.5764651298522949,
+        0.0,
+        0.16029973328113556
+      ],
+      "mesh_lowest_z": 0.16029973328113556
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 348,
+      "position": [
+        -0.5868297815322876,
+        0.0,
+        0.16142138838768005
+      ],
+      "mesh_lowest_z": 0.16142138838768005
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 349,
+      "position": [
+        -0.5964876413345337,
+        0.0,
+        0.16263355314731598
+      ],
+      "mesh_lowest_z": 0.16263355314731598
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 350,
+      "position": [
+        -0.60541832447052,
+        0.0,
+        0.16393031179904938
+      ],
+      "mesh_lowest_z": 0.16393031179904938
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 351,
+      "position": [
+        -0.6136001348495483,
+        0.0,
+        0.16530537605285645
+      ],
+      "mesh_lowest_z": 0.16530537605285645
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 352,
+      "position": [
+        -0.6210112571716309,
+        0.0,
+        0.16675202548503876
+      ],
+      "mesh_lowest_z": 0.16675202548503876
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 353,
+      "position": [
+        -0.6276309490203857,
+        0.0,
+        0.16826321184635162
+      ],
+      "mesh_lowest_z": 0.16826321184635162
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 354,
+      "position": [
+        -0.633436918258667,
+        0.0,
+        0.16983158886432648
+      ],
+      "mesh_lowest_z": 0.16983158886432648
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 355,
+      "position": [
+        -0.6384086608886719,
+        0.0,
+        0.17144949734210968
+      ],
+      "mesh_lowest_z": 0.17144949734210968
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 356,
+      "position": [
+        -0.6425247192382812,
+        0.0,
+        0.17310906946659088
+      ],
+      "mesh_lowest_z": 0.17310906946659088
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 357,
+      "position": [
+        -0.6457629203796387,
+        0.0,
+        0.17480221390724182
+      ],
+      "mesh_lowest_z": 0.17480221390724182
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 358,
+      "position": [
+        -0.6481022834777832,
+        0.0,
+        0.1765206754207611
+      ],
+      "mesh_lowest_z": 0.1765206754207611
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 359,
+      "position": [
+        -0.649522066116333,
+        0.0,
+        0.178256094455719
+      ],
+      "mesh_lowest_z": 0.178256094455719
+    },
+    {
+      "scene": "02 Druid - Hover idle and move",
+      "frame": 360,
+      "position": [
+        -0.6499999761581421,
+        0.0,
+        0.18000000715255737
+      ],
+      "mesh_lowest_z": 0.18000000715255737
+    }
+  ],
+  "status": "technical checks complete; visual review pending"
+}

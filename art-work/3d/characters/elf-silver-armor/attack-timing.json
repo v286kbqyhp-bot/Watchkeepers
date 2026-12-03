@@ -1,0 +1,134 @@
+{
+  "fps": 14,
+  "frame_start": 0,
+  "frame_end": 23,
+  "body": [
+    {
+      "frame": 0,
+      "source_frame": 0,
+      "source_weight": 0
+    },
+    {
+      "frame": 1,
+      "source_frame": 0,
+      "source_weight": 0
+    },
+    {
+      "frame": 2,
+      "source_frame": 0,
+      "source_weight": 0
+    },
+    {
+      "frame": 3,
+      "source_frame": 0,
+      "source_weight": 0
+    },
+    {
+      "frame": 4,
+      "source_frame": 0,
+      "source_weight": 0.2
+    },
+    {
+      "frame": 5,
+      "source_frame": 0,
+      "source_weight": 0.4
+    },
+    {
+      "frame": 6,
+      "source_frame": 0,
+      "source_weight": 0.6
+    },
+    {
+      "frame": 7,
+      "source_frame": 0,
+      "source_weight": 0.8
+    },
+    {
+      "frame": 8,
+      "source_frame": 0.0,
+      "source_weight": 1
+    },
+    {
+      "frame": 9,
+      "source_frame": 0.857,
+      "source_weight": 1
+    },
+    {
+      "frame": 10,
+      "source_frame": 1.714,
+      "source_weight": 1
+    },
+    {
+      "frame": 11,
+      "source_frame": 2.571,
+      "source_weight": 1
+    },
+    {
+      "frame": 12,
+      "source_frame": 3.429,
+      "source_weight": 1
+    },
+    {
+      "frame": 13,
+      "source_frame": 4.286,
+      "source_weight": 1
+    },
+    {
+      "frame": 14,
+      "source_frame": 5.143,
+      "source_weight": 1
+    },
+    {
+      "frame": 15,
+      "source_frame": 6.0,
+      "source_weight": 1
+    },
+    {
+      "frame": 16,
+      "source_frame": 8.05,
+      "source_weight": 1
+    },
+    {
+      "frame": 17,
+      "source_frame": 10.1,
+      "source_weight": 1
+    },
+    {
+      "frame": 18,
+      "source_frame": 12.15,
+      "source_weight": 1
+    },
+    {
+      "frame": 19,
+      "source_frame": 14.2,
+      "source_weight": 1.0
+    },
+    {
+      "frame": 20,
+      "source_frame": 16.25,
+      "source_weight": 0.75
+    },
+    {
+      "frame": 21,
+      "source_frame": 18.3,
+      "source_weight": 0.5
+    },
+    {
+      "frame": 22,
+      "source_frame": 20.35,
+      "source_weight": 0.25
+    },
+    {
+      "frame": 23,
+      "source_frame": 22.4,
+      "source_weight": 0
+    }
+  ],
+  "weapon_source": "art-work/3d/weapons/root-crystal-staff/staff_anim.blend",
+  "release_frames": [
+    14,
+    15,
+    16
+  ],
+  "damage_event_integrated": false
+}

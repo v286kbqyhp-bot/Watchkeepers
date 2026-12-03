@@ -1,0 +1,20 @@
+{
+  "file": "druid-ground-hammer-low-memory-review.blend",
+  "sha256": "1a121f036bfaee2647cf9d64ddce91d53d0d7d065c73c0c1ce92d85085c8edcf",
+  "source": "art-work/3d/characters/sylveraeth/druid-ground-sword-fast-downslash-review.blend",
+  "source_sha256": "c567e5ff42f1ad374c38bae766b569ec515238d7fc3df6ca1b3faba6b26342e0",
+  "hammer_source": "art-library/sources/3d/weapons/hammer_02/historic_medieval_weapon_hammer_metal_worn_02_uh1gddpfa_mid.glb",
+  "hammer_source_sha256": "94cba8cdde8e8f4739c334497540dd462a73cd9b95323f4d138d29ac475525bc",
+  "max_grip_track_error_m": 1.228781230931777e-07,
+  "body_evaluated_geometry_unchanged_frames": [
+    0,
+    90,
+    180
+  ],
+  "fps": 30,
+  "range": [
+    0,
+    179
+  ],
+  "status": "pending QA and native review"
+}

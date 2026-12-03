@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-03",
+  "reason": "inspected temporary QA/native images removed per author request",
+  "removed": [
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-009.png",
+      "bytes": 299303
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-034.png",
+      "bytes": 312473
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-oblique-009.png",
+      "bytes": 305187
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/right-080.png",
+      "bytes": 303094
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-oblique-034.png",
+      "bytes": 326632
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/left-080.png",
+      "bytes": 302072
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-oblique-015.png",
+      "bytes": 306926
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-oblique-001.png",
+      "bytes": 304217
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-005.png",
+      "bytes": 323176
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-016.png",
+      "bytes": 306781
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-028.png",
+      "bytes": 306572
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-080.png",
+      "bytes": 295031
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-001.png",
+      "bytes": 304217
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/right-009.png",
+      "bytes": 314706
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/right-034.png",
+      "bytes": 282457
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-oblique-080.png",
+      "bytes": 313770
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-010.png",
+      "bytes": 309294
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-004.png",
+      "bytes": 301930
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-015.png",
+      "bytes": 327772
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-001.png",
+      "bytes": 303855
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/left-009.png",
+      "bytes": 312676
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-oblique-005.png",
+      "bytes": 298877
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/left-034.png",
+      "bytes": 285785
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-007.png",
+      "bytes": 303188
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-013.png",
+      "bytes": 304633
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-022.png",
+      "bytes": 311616
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-oblique-034.png",
+      "bytes": 301263
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/left-005.png",
+      "bytes": 283068
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-oblique-009.png",
+      "bytes": 309419
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-037.png",
+      "bytes": 304641
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/right-005.png",
+      "bytes": 279682
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-034.png",
+      "bytes": 301263
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/right-001.png",
+      "bytes": 303617
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/right-015.png",
+      "bytes": 281205
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-031.png",
+      "bytes": 307536
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-025.png",
+      "bytes": 308421
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-019.png",
+      "bytes": 308538
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-034.png",
+      "bytes": 327451
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/left-001.png",
+      "bytes": 302660
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/left-015.png",
+      "bytes": 283667
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-009.png",
+      "bytes": 301113
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-oblique-080.png",
+      "bytes": 302434
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-040.png",
+      "bytes": 302391
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-oblique-005.png",
+      "bytes": 322292
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-001.png",
+      "bytes": 299160
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-015.png",
+      "bytes": 315969
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/front-005.png",
+      "bytes": 309289
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-oblique-015.png",
+      "bytes": 326179
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-oblique-001.png",
+      "bytes": 314885
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/back-080.png",
+      "bytes": 301865
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/angles-sheet.jpg",
+      "bytes": 57702
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/angles-other-sheet.jpg",
+      "bytes": 56783
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/hit-qa/continuous-sheet.jpg",
+      "bytes": 51730
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/dragon-hit-low-memory-review-Hit-recoil-window-1-6.png",
+      "bytes": 513938
+    },
+    {
+      "file": "art-work/3d/characters/regina-european-dragon/dragon-hit-low-memory-review-Hit-recoil-window-1-3.png",
+      "bytes": 528409
+    },
+    {
+      "file": "/tmp/dragon-hit-low-memory-review-Hit-recoil-window-1-6.jpg",
+      "bytes": 51030
+    },
+    {
+      "file": "/tmp/dragon-hit-low-memory-review-Hit-recoil-window-1-3.jpg",
+      "bytes": 51305
+    }
+  ]
+}

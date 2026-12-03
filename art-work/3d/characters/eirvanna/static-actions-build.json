@@ -1,0 +1,20 @@
+{
+  "file": "eirvanna-static-actions-review.blend",
+  "sha256": "2ed999806cf0ba2bf0837b07c04cf26fa55a3e255e54d901c9257ae8f3eaffca",
+  "source_sha256": "b48492c62099788545658832f71106ff51ea835c9d9b7115a70f92b356499a4f",
+  "source_vertices": 1056865,
+  "original_geometry_sha256": "91e24abac0b8ac4f709f0a8763c26f4703c5c24949a9c62093db31877e847b4b",
+  "max_breath_lift_m": 0.004,
+  "hover_amplitude_m": 0.025,
+  "hover_height_m": 0.18,
+  "weapon_source": "../sylveraeth/druid-floating-attacks-review.blend",
+  "scenes": [
+    "01 White robe - Ground breathing",
+    "02 White robe - Hover idle",
+    "03 White robe - Hover and travel",
+    "04 White robe - Floating staff",
+    "05 White robe - Floating sword",
+    "06 White robe - Floating bow"
+  ],
+  "status": "visual review pending"
+}
