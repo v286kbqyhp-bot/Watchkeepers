@@ -55,7 +55,7 @@ func _ready() -> void:
 	attack_intent = AttackIntent.new()
 	attack_intent.name = "AttackIntentOverlay"
 	attack_intent.state = state
-	attack_intent.z_index = 6
+	attack_intent.z_index = -1 # 贴地预告：地面之上、所有角色和障碍物之下。
 	add_child(attack_intent)
 	ground_crack = GroundCrack.new()
 	ground_crack.name = "GroundCrackEffect"

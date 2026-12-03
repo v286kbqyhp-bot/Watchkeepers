@@ -67,7 +67,7 @@ func run() -> void:
 	ui.combat.resolve("weapon_sword",Vector2i(2,3),Vector2i(3,3),0)
 	ai.refresh_intents()
 	check(Vector2i(4,2) in scene.view.get_child(0).attack_intent.runtime_cells,"Pushed goblin's intent translates with its current cell")
-	check(ai.intentions[raider].direction == Vector2i.UP and raider.facing_dir != Vector2i.UP,"Hit reaction facing does not change locked direction")
+	check(ai.intentions[raider].direction == Vector2i.UP and raider.facing_dir == Vector2i.UP,"Pushing preserves facing and locked direction")
 	# The other goblin's own intention is removed to isolate this locked friendly-fire attack.
 	ai.intentions.erase(other)
 	await resolve()

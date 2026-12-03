@@ -66,7 +66,7 @@ func _preview_enemies() -> void:
 func _resolve_enemies() -> void:
 	editor_panel.set_editing(false)
 	await interaction.goblin_phase.resolve_attacks()
-	editor_panel.message.text = "本回合攻击已结算；点击开始下一回合或敌方行动预告，才会重新移动。"
+	editor_panel.message.text = "本回合攻击已结算；可用敌方行动预告单步调试。正式试玩结束回合后会自动推进。"
 
 func _file_dialog(mode: FileDialog.FileMode) -> FileDialog:
 	var dialog := FileDialog.new()

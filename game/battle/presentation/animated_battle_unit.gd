@@ -14,6 +14,8 @@ var impact_callback: Callable
 var finish_callback: Callable
 var impact_sent := false
 var staff_attack_pending := false
+var staff_released := false
+var staff_anchors := {}
 var reaction_count := 0
 var displacement_start := Vector2.ZERO
 var displacement_time := 1.0
@@ -22,6 +24,7 @@ const PUSH_SECONDS := 0.24
 func _ready() -> void:
 	var manifest = JSON.parse_string(FileAccess.get_file_as_string(CLIP_DIR+"clips.json"))
 	clips = manifest.characters.get(character_id,{})
+	staff_anchors = JSON.parse_string(FileAccess.get_file_as_string(CLIP_DIR+"staff_fx_anchors.json"))
 	for clip in clips.values():
 		for view in clip.views.values(): view.resource = load(CLIP_DIR+view.texture)
 	super._ready()
@@ -120,13 +123,15 @@ func _apply_clip_frame() -> void:
 	clip_material.set_shader_parameter("water_field",water_mask_tex)
 	clip_material.set_shader_parameter("water_field_enabled",water_mask_tex != null)
 	clip_material.set_shader_parameter("outline_opacity",outline_opacity)
-	back_fx.hide()
-	front_fx.hide()
+	var staff_glow := staff_attack_pending and clip_name.ends_with("staff") and fx_enabled and not ghost_mode
+	back_fx.visible = staff_glow
+	front_fx.visible = staff_glow
 
 func play_attack(weapon: String, target: Vector2i, origin: Vector2i, on_impact: Callable, on_finish: Callable) -> void:
 	impact_callback = on_impact
 	finish_callback = on_finish
 	impact_sent = false
+	staff_released = false
 	set_facing_dir(target-origin)
 	var key := weapon.trim_prefix("weapon_")
 	key = _variant_clip(key)
@@ -136,6 +141,9 @@ func play_attack(weapon: String, target: Vector2i, origin: Vector2i, on_impact: 
 		play_cast_toward(target,origin)
 	elif clips.has(key):
 		_start_clip(key)
+		if weapon == "weapon_staff":
+			staff_attack_pending = true
+			spell_target_world = Board.to_world(Vector2(target))
 	else:
 		# 尚无已确认战锤动作；执行规则，不用法杖动画冒充另一种武器。
 		on_impact.call()
@@ -199,12 +207,39 @@ func _process(delta: float) -> void:
 	if clip_playing:
 		clip_time += delta
 		var clip: Dictionary = clips[clip_name]
-		if clip.impact >= 0 and not impact_sent and int(clip_time*clip.fps) >= clip.impact:
-			impact_sent = true
-			impact_callback.call()
+		if clip.impact >= 0 and int(clip_time*clip.fps) >= clip.impact:
+			if staff_attack_pending:
+				if not staff_released:
+					staff_released = true
+					_release_spell()
+			elif not impact_sent:
+				impact_sent = true
+				impact_callback.call()
 		if clip_time >= clip.frames.size()/float(clip.fps):
 			var was_attack: bool = clip.impact >= 0
 			clip_playing = false
 			if not clip_hold: _set_idle_clip()
-			if was_attack: finish_callback.call()
+			if was_attack and not staff_attack_pending: finish_callback.call()
 	if _uses_clip(): _apply_clip_frame()
+	if staff_attack_pending and clip_name.ends_with("staff"): _sync_staff_fx()
+
+func _gem_local_pos(idx: int) -> Vector2:
+	if not clip_name.ends_with("staff") or not clips.has(clip_name): return super._gem_local_pos(idx)
+	var clip: Dictionary = clips[clip_name]
+	var anchors: Array = staff_anchors[clip.views[view_mode].texture].gem_px
+	var frame := clampi(int(clip_time*clip.fps),0,anchors.size()-1)
+	return Vector2(anchors[frame][0],anchors[frame][1])-_foot_px().floor()
+
+func _sync_staff_fx() -> void:
+	if not staff_attack_pending or not clip_name.ends_with("staff"):
+		super._sync_staff_fx()
+		return
+	# 原特效及蓄力曲线不变，仅映射到各角色已有释放帧和实际宝石位置。
+	var clip: Dictionary = clips[clip_name]
+	var release_time: float = clip.impact/float(clip.fps)
+	var fx_frame := clampi(int(clip_time/maxf(.001,release_time)*cast_start),0,atk_count-1)
+	var fmeta: Dictionary = meta.views[view_mode].frames[fx_frame]
+	var gem := _gem_local_pos(0)
+	var trail: Array[Vector2] = [gem,gem,gem]
+	for layer in [back_fx,front_fx]:
+		layer.update_state(gem,float(fmeta.get("charge",0.0)),float(fmeta.get("flash",0.0)),str(fmeta.get("phase","charge")),elapsed,fx_enabled and not ghost_mode,trail)

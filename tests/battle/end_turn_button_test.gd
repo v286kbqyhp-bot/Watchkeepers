@@ -57,21 +57,20 @@ func run() -> void:
 	ui.roster.records[ui.actor].moves_left = 0
 	ui.roster.records[ui.actor].movement_locked_after_attack = true
 	ui.roster.push_legacy(ui.actor)
+	var round_boundaries: Array[Dictionary] = []
+	ui.goblin_phase.changed.connect(func():
+		if ui.goblin_phase.phase == "round_complete":
+			round_boundaries.append({"round":ui.goblin_phase.round_index,"enemy_locked":ui.roster.records[ui.enemy].movement_locked_after_attack,"player_moves":ui.roster.records[ui.actor].moves_left})
+	)
 	click_button()
 	check(ui.enemy.clip_name == "sword" and ui.combat.busy,"Next click starts existing attack animation")
 	check(ui.actor_health == 3,"Windup does not apply damage early")
 	click_button()
 	await drain()
 	check(ui.actor_health == 2 and Board.from_world(ui.actor.position) == Vector2i(6,3),"One normal attack damages without pushing")
-	check(ui.goblin_phase.round_index == 1 and ui.goblin_phase.phase == "round_complete","Attack stops before next round")
-	check(ui.end_turn_button.text == "开始下一回合","Existing footer exposes explicit next-round action")
-	check(ui.roster.records[ui.actor].moves_left == 0,"Player actions are not refreshed before next round")
-	check(ui.roster.records[ui.enemy].movement_locked_after_attack,"Enemy movement stays locked after attack")
-	check(not ui.combat.start(ui.actor,Vector2i(5,3)),"Cannot attack between rounds")
-	await shot("after-enemy-attack-stopped")
-	click_button()
-	await drain()
-	check(ui.goblin_phase.round_index == 2 and ui.goblin_phase.phase == "telegraph","Explicit next-round click prepares telegraph")
+	check(round_boundaries.size() == 1 and round_boundaries[0].round == 1 and round_boundaries[0].enemy_locked and round_boundaries[0].player_moves == 0,"Old round finishes before any action reset")
+	check(ui.goblin_phase.round_index == 2 and ui.goblin_phase.phase == "telegraph","Same end-turn click automatically prepares next-round telegraph")
+	check(ui.end_turn_button.text == "结束回合" and not ui.roster.records[ui.enemy].movement_locked_after_attack,"No extra next-round button; enemy action reset occurs at new round")
 	check(ui.roster.records[ui.actor].moves_left == 1 and not ui.roster.records[ui.actor].movement_locked_after_attack,"Restores next player movement")
 	await shot("after-enemy-attack")
 	var walk_path: Array[Vector2i] = [Vector2i(5,3),Vector2i(6,3)]

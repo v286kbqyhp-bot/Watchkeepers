@@ -68,6 +68,9 @@ func run() -> void:
 			unit._process(contact-.05)
 			check(calls.impact == 0,"Weapon does not hit before authored release")
 			unit._process(.15)
+			if weapon == "staff":
+				check(calls.impact == 0 and unit.spell_active,"White robe staff releases existing projectile before impact")
+				unit._process(.36)
 			check(calls.impact == 1,"Weapon hits exactly once on release")
 			await shot(prefix+weapon+"-release")
 			unit._process(4.0); unit._process(.1)

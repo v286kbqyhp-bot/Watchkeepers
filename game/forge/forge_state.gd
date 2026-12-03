@@ -120,6 +120,21 @@ func add_inventory_rune(rune_id: String) -> Dictionary:
 	return entry
 
 
+func uncrafted_blueprints() -> Array[String]:
+	var remaining: Array[String] = []
+	for blueprint_id in unlocked_blueprints:
+		if not owned_weapons.has(blueprint_id):
+			remaining.append(blueprint_id)
+	return remaining
+
+
+func find_inventory_index(rune_uid: String) -> int:
+	for i in rune_inventory.size():
+		if String(rune_inventory[i].uid) == rune_uid:
+			return i
+	return -1
+
+
 func coin_price_g() -> int:
 	return int(economy.price_g("coin", stage))
 
@@ -307,11 +322,7 @@ func install_rune(weapon_id: String, slot_idx: int, rune_uid: String, acknowledg
 		return ERR_INVALID_PARAMETER
 	if slots[slot_idx] != null:
 		return ERR_ALREADY_IN_USE
-	var inv_idx := -1
-	for i in rune_inventory.size():
-		if String(rune_inventory[i].uid) == rune_uid:
-			inv_idx = i
-			break
+	var inv_idx := find_inventory_index(rune_uid)
 	if inv_idx == -1:
 		return ERR_DOES_NOT_EXIST
 	var cost := rune_install_cost_g()

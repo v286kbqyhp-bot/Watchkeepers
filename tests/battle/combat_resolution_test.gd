@@ -31,11 +31,12 @@ func run() -> void:
 	root.size = Vector2i(1280,720)
 	await setup()
 	var enemy: Node2D = ui.enemy
+	var original_facing: Vector2i = enemy.facing_dir
 	var prediction = ui.PushPrediction.predict("weapon_sword",Vector2i(2,2),Vector2i(3,2),state,ui.roster.occupied())
 	ui.combat.resolve("weapon_sword",Vector2i(2,2),Vector2i(3,2),2)
 	check(ui.roster.records[enemy].health == 3,"Sword commits 2 HP damage")
 	check(Board.from_world(enemy.position) == prediction[0].destination,"Sword executes the previewed one-cell push")
-	check(enemy.facing_dir == Vector2i.LEFT,"Hit faces impact source, recoil goes away from attacker")
+	check(enemy.facing_dir == original_facing,"Pushed target retains its original facing")
 	check(enemy.clip_name == "hit" and enemy.displacement_time == 0.0,"Pushed target uses hit animation, not walking")
 	enemy._process(0.12)
 	check(enemy.visual_root.global_position != enemy.global_position,"Push interpolates actual visual position")

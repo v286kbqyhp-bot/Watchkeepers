@@ -1,5 +1,9 @@
 # 仓库目的
 
+2026-12-03 法杖／推动后续确认：三名玩家陆地和空中均复用原 `staff_fx_overlay.gd` 与奥术弹／落点爆发，动作图集的 impact 对法杖表示释放帧，伤害及推动在弹体到达时提交，不能换角色后只播身体。`staff_fx_anchors.json` 从现有图集紫晶像素提取锚点，更新法杖图集后用 `art-work/3d/combat-export/derive_staff_fx_anchors.py` 重建并核对源哈希。被推动者保持原朝向，包括受阻；边界只挡位移，不显示💥、不记碰撞、不附加伤害。瞄准落点显示四邻外推，确认后锁定原预测，持续到攻击／受击完成再清除，不因鼠标离开或操作球收起而消失。新验证 `godot --path game --script ../tests/battle/staff_effects_push_test.gd`，三角色×陆空×四方向共24种，预期failures=0。记录见 `docs/art/battle/staff-effects-push-20261203/README.md`。
+
+2026-12-03 部署操作补充：`完成部署` 的 disabled 每帧只能赋最终值，不能先禁用再启用，否则跨帧按下/松开会被 BaseButton 取消。部署阶段在角色图标旁提供“重新部署”，收回全部玩家，保留敌人、地形和角色属性；开战后隐藏且接口拒绝重置。将选中角色放到已部署队友格时，新角色占格、原角色回到待放置状态并成为当前选中，不自动互换两格；不允许替换敌人。所有玩家重新落位后才能完成部署。`deployment_opening_test.gd`、`inline_playtest_test.gd` 使用按下后等待5帧再松开的真实 GUI 事件；禁止再只用同帧按下/松开证明按钮正常。记录见 `docs/art/battle/deployment-controls-20261203/README.md`。
+
 2026-12-03 回合后续确认：攻击结算后停在 `round_complete`，本回合怪物移动锁保持；底栏“开始下一回合”被点击后，才恢复移动并生成下一轮预告。禁止恢复“结算攻击后自动移动”的旧流程。GM分阶段入口共用 `start_next_round()`；玩家在两轮之间不能操作棋盘。验证复用 `tests/battle/goblin_phase_test.gd`、`end_turn_button_test.gd`；中文补字验证 `godot --path game --script ../tests/battle/gm_font_test.gd`，预期 failures=0，需GPU截图。记录见 `docs/art/battle/enemy-turn-font-20261203/README.md`。
 
 2026-12-03 地精评分后续确认：采集器6、满血玩家5、普通残血玩家6、一血玩家7、多怪可合击致死玩家7（最终分档，不相加）。保持实例ID行动顺序及原同分规则。Planner对先前有效预告和后续可攻击同目标的怪物做四邻站位匹配，避免重复使用同一站位；已足够致死的旧预告不再让额外攻击拿合击奖励，不增加额外过量伤害惩罚。新增 `godot --headless --path game --script ../tests/battle/goblin_priority_test.gd`，预期failures=0。覆盖此前评分未改的历史描述，当前表见 `docs/art/battle/deployment-sand-20261203/地精当前评分表.md`。

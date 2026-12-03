@@ -118,6 +118,8 @@ func _load_assets() -> void:
 
 
 func _build_nodes() -> void:
+	# 将实际脚底的 visual_root 提交给外层 Y 排序，不能用提前提交的逻辑终点。
+	y_sort_enabled = true
 	visual_root = Node2D.new()
 	visual_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(visual_root)
@@ -139,13 +141,13 @@ func _build_nodes() -> void:
 	back_fx = FX_SCRIPT.new()
 	back_fx.is_back_layer = true
 	back_fx.fx_scale = 0.60
-	back_fx.z_index = 1
+	back_fx.z_index = 0
 	flip_root.add_child(back_fx)
 
 	sprite = Sprite2D.new()
 	sprite.centered = false
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.z_index = 2
+	sprite.z_index = 0
 
 	mat_atk = ShaderMaterial.new()
 	mat_atk.shader = load(SHADER_PATH)
@@ -168,17 +170,18 @@ func _build_nodes() -> void:
 
 	water_ripple_node = Node2D.new()
 	# 水面波纹位于身体后方；接触白边由身体 Shader 绘制，不能盖到露出水面的腿上。
-	water_ripple_node.z_index = 1
+	water_ripple_node.z_index = 0
 	water_ripple_mat = ShaderMaterial.new()
 	water_ripple_mat.shader = WATER_MASK_SHADER
 	water_ripple_node.material = water_ripple_mat
 	water_ripple_node.draw.connect(_draw_water_ripples)
 	flip_root.add_child(water_ripple_node)
+	flip_root.move_child(water_ripple_node,0) # 同 Z 内靠节点顺序维持水波在身体后。
 
 	front_fx = FX_SCRIPT.new()
 	front_fx.is_back_layer = false
 	front_fx.fx_scale = 0.60
-	front_fx.z_index = 4
+	front_fx.z_index = 0
 	flip_root.add_child(front_fx)
 
 	spell_fx = Node2D.new()
@@ -337,10 +340,10 @@ func play_cast_toward(target_cell: Vector2i, from_cell: Vector2i) -> void:
 
 
 func _release_spell() -> void:
-	if fx_enabled and not ghost_mode:
+	if not ghost_mode: # 关闭视觉不应阻止法术到达与伤害结算。
 		spell_active = true
 		spell_t = 0.0
-		spell_start_world = position + _gem_visual_offset(anim_frame)
+		spell_start_world = flip_root.to_global(_gem_local_pos(anim_frame))
 		spell_fx.queue_redraw()
 
 

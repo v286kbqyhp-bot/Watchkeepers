@@ -195,9 +195,7 @@ func _update_end_turn_button() -> void:
 	redeploy_button.visible = is_deploying()
 	var disabled: bool = not goblin_phase.can_end_turn()
 	end_turn_button.text = "地精行动中…" if goblin_phase.busy or goblin_phase.advancing else "结束回合"
-	if goblin_phase.phase == "round_complete" and not goblin_phase.advancing:
-		end_turn_button.text = "开始下一回合"
-	end_turn_button.tooltip_text = "先退出编辑模式" if input_suspended else ("开始下一回合：地精移动并预告，然后玩家行动" if goblin_phase.phase in ["ready","round_complete"] else "结算本回合预告攻击；完成后停留，等待开始下一回合")
+	end_turn_button.tooltip_text = "先退出编辑模式" if input_suspended else "结算地精预告攻击，自动进入下一回合；地精移动并预告后，轮到玩家行动"
 	if is_deploying():
 		end_turn_button.text = "完成部署"
 		disabled = not deployment.ready_to_finish()
@@ -237,6 +235,8 @@ func cancel_attack() -> void:
 	skill_targeting = false
 	attack_overlay.hide()
 	push_overlay.clear()
+	if combat.busy and combat.pending.has("prediction"):
+		push_overlay.update_preview(combat.pending.prediction)
 	aimed_cell = Vector2i(-1,-1)
 	over_enemy = false
 	if roster != null:
@@ -352,6 +352,10 @@ func update_move_preview(point: Vector2) -> void:
 		Ghost.place(move_ghost, actor, cell, facing)
 
 func update_push_preview(cell: Vector2i, valid: bool) -> void:
+	if combat.busy:
+		if combat.pending.has("prediction"): push_overlay.update_preview(combat.pending.prediction)
+		else: push_overlay.clear()
+		return
 	if not targeting or not valid:
 		push_overlay.clear()
 		return

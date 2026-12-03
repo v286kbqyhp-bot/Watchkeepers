@@ -26,6 +26,8 @@ func start(attacker: Node2D, aim: Vector2i) -> bool:
 	if aim not in Weapons.selection_cells(data.weapon,origin,state,occupied): return false
 	busy = true
 	pending = {"attacker":attacker,"origin":origin,"aim":aim,"weapon":data.weapon,"power":data.attack_power,"modifiers":data.get("forge_modifiers",{}).duplicate(true),"resolved":false}
+	pending.prediction = Push.predict(data.weapon,origin,aim,state,roster.occupied(),roster.fixed_cells(),bool(pending.modifiers.get("pull_instead_of_push",false)))
+	interaction.update_push_preview(aim,true)
 	attacker.play_attack(data.weapon,aim,origin,_impact,_finish)
 	return true
 
@@ -51,6 +53,7 @@ func _impact() -> void:
 	if pending.is_empty() or pending.resolved or not is_instance_valid(interaction): return
 	pending.resolved = true
 	last_result = resolve(pending.weapon,pending.origin,pending.aim,pending.power,pending.get("rules",{}),pending.get("modifiers",{}))
+	interaction.update_push_preview(pending.aim,true)
 
 func _finish() -> void:
 	if not is_instance_valid(interaction): return
@@ -99,6 +102,7 @@ func resolve(weapon: String, origin: Vector2i, aim: Vector2i, power: int, rules:
 		state.set_cell(aim,{"burning":true})
 	for entry in pushes:
 		var unit: Node2D = entry.unit
+		if entry.blocked == "edge": continue # 边界只阻挡，不是碰撞，也不触发推动受击。
 		# 本次命中前已确定的推动必须结算完，再处理死亡移除。
 		# 直接伤害致死不能吞掉后方单位／地形的碰撞伤害。
 		result.reaction_from[unit] = entry.cell-entry.direction
@@ -143,7 +147,9 @@ func resolve(weapon: String, origin: Vector2i, aim: Vector2i, power: int, rules:
 					adj_d.statuses.append("burning")
 	for unit in result.damage:
 		var data: Dictionary = roster.records[unit]
-		unit.set_facing_dir(result.reaction_from[unit]-Board.from_world(unit.position))
+		# 被动推动（包括被阻挡）保持原朝向，不用转身代替位移。
+		if not pushes.any(func(entry): return entry.unit == unit):
+			unit.set_facing_dir(result.reaction_from[unit]-Board.from_world(unit.position))
 		if data.health <= 0:
 			result.defeated.append(unit)
 			if data.kind == "player" and "dying" not in data.statuses: data.statuses.append("dying")

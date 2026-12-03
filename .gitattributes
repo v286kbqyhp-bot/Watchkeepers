@@ -221,3 +221,8 @@ art-work/3d/characters/elf-silver-armor/elf-defeat-cloth-trial.blend filter=lfs 
 art-work/3d/characters/elf-silver-armor/skin-review-v3.blend filter=lfs diff=lfs merge=lfs -text
 art-library/sources/3d/characters/aelthorys/aelthorys-the-ivory-dawnwarden.zip filter=lfs diff=lfs merge=lfs -text
 art-library/sources/3d/characters/rafa-durand-goblin/original/textures/BODY_albedo.png filter=lfs diff=lfs merge=lfs -text
+art-library/sources/3d/characters/sylveraeth/original/source/SYLVERAETH[[:space:]][[:space:]]The[[:space:]]Autumn[[:space:]]Soulkeeper.glb filter=lfs diff=lfs merge=lfs -text
+art-library/sources/3d/animations/quaternius-ual1-standard/Universal[[:space:]]Animation[[:space:]]Library\[Standard\].zip filter=lfs diff=lfs merge=lfs -text
+art-library/sources/3d/animations/quaternius-ual2-standard/Universal[[:space:]]Animation[[:space:]]Library[[:space:]]2\[Standard\].zip filter=lfs diff=lfs merge=lfs -text
+art-library/sources/3d/characters/eirvanna/original/source/EIRVANNA[[:space:]][[:space:]]The[[:space:]]Ivory[[:space:]]Frost[[:space:]]Oracle.glb filter=lfs diff=lfs merge=lfs -text
+art-library/sources/3d/characters/aelthorys/original/source/AELTHORYS[[:space:]][[:space:]]The[[:space:]]Ivory[[:space:]]Dawnwarden.glb filter=lfs diff=lfs merge=lfs -text

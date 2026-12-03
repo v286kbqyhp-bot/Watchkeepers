@@ -1,0 +1,15 @@
+{
+  "base_commit": "6f605c99",
+  "platform": "macOS Godot 4.7.2 Compatibility",
+  "staff_cases": 24,
+  "tests": {
+    "staff_effects_push": "passed",
+    "combat_resolution": "passed",
+    "goblin_phase": "passed",
+    "staff_push_regression": "passed",
+    "push_preview": "passed",
+    "eirvanna_integration": "passed",
+    "combat_characters": "passed",
+    "character_action_coverage": "passed"
+  }
+}

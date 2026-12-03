@@ -21,7 +21,7 @@ func clear() -> void:
 
 func update_preview(prediction: Array[Dictionary]) -> void:
 	clear()
-	entries = prediction
+	entries = prediction.duplicate() # 不清空调用方锁定的攻击快照。
 	var marker_index := 0
 	for entry in entries:
 		var unit: Node2D = entry.unit
@@ -29,7 +29,7 @@ func update_preview(prediction: Array[Dictionary]) -> void:
 			if not ghosts.has(unit):
 				ghosts[unit] = Ghost.create(unit, object_parent, true)
 			Ghost.place(ghosts[unit], unit, entry.destination)
-		else:
+		elif entry.blocked != "edge":
 			if marker_index == markers.size():
 				var marker := Label.new()
 				marker.text = "💥"

@@ -71,6 +71,8 @@ func run() -> void:
 		caster._process(3.19)
 		check(ui.roster.records[ally].health == 5,"No damage before release")
 		caster._process(0.02)
+		check(caster.spell_active and ui.roster.records[ally].health == 5,"Release starts visible projectile, not early damage")
+		caster._process(0.36)
 		check(ui.roster.records[ally].health == 4 and Board.from_world(ally.position) == aim,"Centre ally loses one HP and stays on tile")
 		check(ally.visual_root.global_position == Board.to_world(Vector2(aim)),"Centre ally visual anchor does not move")
 		for entry in predictions:

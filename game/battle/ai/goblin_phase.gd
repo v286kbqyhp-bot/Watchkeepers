@@ -24,9 +24,9 @@ func end_turn() -> void:
 	advancing = true
 	interaction.deselect_actor()
 	changed.emit()
-	# 攻击结算与下一轮移动是两个明确操作，不能同一次点击连续执行。
+	# 攻击结算结束本轮；下一轮自动刷新行动，再移动和预告。
 	if phase == "telegraph": await resolve_attacks()
-	else: await start_next_round()
+	await start_next_round()
 	advancing = false
 	changed.emit()
 
@@ -155,7 +155,7 @@ func resolve_attacks() -> void:
 	intentions.clear()
 	busy = false
 	phase = "round_complete"
-	interaction.hint.text = "本回合已结束 · 点击开始下一回合"
+	interaction.hint.text = "本回合已结束"
 	refresh_intents()
 	interaction.roster.refresh()
 	changed.emit()

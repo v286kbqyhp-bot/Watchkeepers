@@ -77,6 +77,9 @@ func run() -> void:
 				unit._process(cue-.01)
 				check(calls.impact == 0,"No early hit: "+unit.character_id+"/"+key)
 				unit._process(.02)
+				if weapon == "staff":
+					check(calls.impact == 0 and unit.spell_active,"Staff release starts projectile")
+					unit._process(.36)
 				check(calls.impact == 1,"One release event: "+unit.character_id+"/"+key)
 				await shot(unit.character_id+"-"+key+"-release")
 				unit._process(10.0); unit._process(.1)
@@ -125,7 +128,7 @@ func run() -> void:
 	check(ui.goblin_phase.intentions.has(dragon),"Enemy planner generates dragon's visible attack intent")
 	await shot("dragon-intent")
 	await ui.goblin_phase.resolve_attacks()
-	check(not ui.combat.busy and ui.goblin_phase.phase == "ready","Enemy phase completes dragon attack")
+	check(not ui.combat.busy and ui.goblin_phase.phase == "round_complete","Enemy phase completes dragon attack")
 	var snapshot: Resource = scene.capture_level()
 	check(snapshot.validation_errors().is_empty(),"All characters serialize with valid templates")
 	scene.playtest(); await settle()

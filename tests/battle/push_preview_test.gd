@@ -112,7 +112,7 @@ func run() -> void:
 	click.pressed = true
 	click.position = ui._screen_point(Board.to_world(Vector2(center)))
 	ui._input(click)
-	check(not ui.targeting and ui.push_overlay.entries.is_empty() and not ui.push_overlay.markers[0].visible, "Confirming attack clears collision marker")
+	check(not ui.targeting and not ui.push_overlay.entries.is_empty() and ui.push_overlay.markers[0].visible, "Confirmed attack keeps locked collision preview through execution")
 	check(ui.enemy.position == Board.to_world(Vector2(3,2)) and ui.enemy_health == 3, "Preview does not execute movement or damage")
 	var extras: Array[Node2D] = []
 	var actual_units := {}
