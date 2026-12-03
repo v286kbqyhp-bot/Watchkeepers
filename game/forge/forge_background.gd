@@ -8,7 +8,7 @@ const SPRITES := "res://forge/art/sprites"
 const SURFACE := preload("res://shop/background_review/surface.gdshader")
 const FLAME := preload("res://camp/camp_organic_fire.gdshader")
 const CHALK := preload("res://forge/blueprint_chalk.gdshader")
-const COUNTER := preload("res://shop/counter.tscn")
+const COUNTER_LAYOUT := preload("res://shop/background_review/counter/manifest.json")
 const BOX_LAYOUT := preload("res://shop/background_review/box/manifest.json")
 const STONE_FLOOR := preload("res://battle/art/terrain/ground/stone.png")
 const PIT := preload("res://camp/art/props/camp_stone_firepit_eyelevel.png")
@@ -18,7 +18,7 @@ const BENCH_X := 130
 const BOX_X := [34, 155]
 const BOX_Y := [49, 116]
 const BILLET := Vector2(95, 205)
-const WEAPON_ANGLES := {"weapon_sword": 17.0, "weapon_bow": 9.0, "weapon_staff": 21.0, "weapon_hammer": 16.0}
+const WEAPON_ANGLES := {"weapon_sword": 9.0, "weapon_bow": 9.0, "weapon_staff": 18.0, "weapon_hammer": 16.0}
 
 var stage := SubViewport.new()
 var world := Node2D.new()
@@ -54,15 +54,16 @@ func _ready() -> void:
 	world.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	stage.add_child(world)
 	var ambient := CanvasModulate.new()
-	ambient.color = Color("#aaa4b3")
+	ambient.color = Color("#918998")
 	world.add_child(ambient)
 
 	_build_room()
 	_build_hearth()
 	_build_anvil()
 	_build_bench()
-	hearth_light = _light(Vector2(83, 142), 248, Color("#ffc084"), 0.78, 1 | 2)
-	_light(Vector2(278, 98), 396, Color("#eedac0"), 0.52, 4)
+	hearth_light = _light(Vector2(85, 150), 352, Color("#ffc28c"), 1.45, 1 | 2)
+	_light(Vector2(226, 140), 680, Color("#ffe2c2"), 0.88, 4)
+	_light(Vector2(265, 42), 520, Color("#f1e9df"), 1.03, 8)
 	display.centered = false
 	display.texture = stage.get_texture()
 	display.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -84,11 +85,12 @@ func _surface(key: String, exposure: float, tint: Color, metalness := 0.0) -> Sh
 	mat.shader = SURFACE
 	mat.set_shader_parameter("exposure", exposure)
 	mat.set_shader_parameter("albedo_tint", Vector3(tint.r, tint.g, tint.b))
-	mat.set_shader_parameter("normal_strength", 0.66)
+	mat.set_shader_parameter("normal_strength", 0.90)
+	mat.set_shader_parameter("material_kind", 2 if metalness > 0.05 else 0)
 	mat.set_shader_parameter("band_blend", 0.74)
 	mat.set_shader_parameter("wrap_amount", 0.18)
 	mat.set_shader_parameter("specular_strength", metalness)
-	mat.set_shader_parameter("specular_threshold", 0.96)
+	mat.set_shader_parameter("specular_threshold", 0.90)
 	mat.set_shader_parameter("outline_strength", 0.42)
 	mat.set_shader_parameter("crease_strength", 0.24)
 	materials[key] = mat
@@ -142,18 +144,14 @@ func _build_room() -> void:
 	var tool_iron := _surface("tools", 0.85, Color("#ccc6c7"), 0.06)
 	_prop(world, "Peg_Rack", Vector2(161, 28), tool_wood, 1)
 	_prop(world, "Axe_Bronze", Vector2(171, 35), tool_iron, 1)
-	_prop(world, "Lantern_Wall", Vector2(388, 18), tool_iron, 1)
-	_prop(world, "Whetstone", Vector2(117, 147), tool_wood, 2)
-	_prop(world, "Bucket_Metal", Vector2(34, 215), tool_iron, 2)
+	_prop(world, "Bucket_Metal", Vector2(32, 243), tool_iron, 2)
 
 func _build_hearth() -> void:
 	# 炉口和前沿用原拱石及同一石墙的截面。火焰位于石圈的后沿和前沿之间。
-	var cavity := ColorRect.new()
-	cavity.position = Vector2(25, 53)
-	cavity.size = Vector2(118, 110)
-	cavity.color = Color("#473332")
-	cavity.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	world.add_child(cavity)
+	var inner := _prop(world, "Wall_Brick", Vector2(19, 33), _surface("firebox", 0.37, Color("#986d61")), 1)
+	inner.region_enabled = true
+	inner.region_rect = Rect2(4, 25, 114, 148)
+	inner.scale = Vector2(1.18, 0.92)
 	var arch_mat := _surface("hearth masonry", 0.85, Color("#c2abb0"))
 	var arch := _prop(world, "Wall_HearthArch", Vector2(7, 12), arch_mat, 1)
 	arch.scale = Vector2(1.19, 0.84)
@@ -171,10 +169,13 @@ func _build_hearth() -> void:
 	fuel.texture = PIT
 	fuel.scale = Vector2.ONE * 0.56
 	fuel.offset = Vector2(0, -9)
-	fuel.light_mask = 1
+	var baked := CanvasItemMaterial.new()
+	baked.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	fuel.material = baked
 	fire.add_child(fuel)
 	var noise := FastNoiseLite.new()
-	noise.seed = 6131
+	noise.seed = 42
+	noise.frequency = 0.055
 	var field := NoiseTexture2D.new()
 	field.width = 64
 	field.height = 64
@@ -183,7 +184,7 @@ func _build_hearth() -> void:
 	for spec in [Vector3(24, 27, 0), Vector3(18, 20, 2.4)]:
 		var flame := ColorRect.new()
 		flame.size = Vector2(spec.x, spec.y)
-		flame.position = Vector2(-spec.x / 2.0, -spec.y - 1)
+		flame.position = Vector2(-spec.x / 2.0, -spec.y - 4)
 		flame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var mat := ShaderMaterial.new()
 		mat.shader = FLAME
@@ -197,11 +198,15 @@ func _build_hearth() -> void:
 	fire.add_child(rim)
 
 func _build_anvil() -> void:
-	metal = _surface("steel", 0.90, Color("#dbd8dd"), 0.08)
+	metal = _surface("steel", 0.99, Color("#e1dce6"), 0.19)
+	var wheel := _prop(world, "Whetstone", Vector2(7, 175), _surface("grindstone", 0.87, Color("#d1c6c0"), 0.04), 2)
+	wheel.scale = Vector2.ONE * 0.70
 	var shadow := Polygon2D.new()
+	var points := PackedVector2Array()
 	for i in 20:
 		var a := TAU * i / 20.0
-		shadow.polygon += PackedVector2Array([Vector2(cos(a) * 30.0, sin(a) * 6.0)])
+		points.append(Vector2(cos(a) * 30.0, sin(a) * 6.0))
+	shadow.polygon = points
 	shadow.position = Vector2(95, 278)
 	shadow.color = Color("#2f272581")
 	world.add_child(shadow)
@@ -225,12 +230,11 @@ func _build_anvil() -> void:
 func _build_bench() -> void:
 	bench.position = Vector2(BENCH_X, 151)
 	world.add_child(bench)
-	var cabinet := COUNTER.instantiate() as Node2D
-	bench.add_child(cabinet)
-	for part in cabinet.get_children():
-		if part is Sprite2D:
-			part.light_mask = 4
-			part.material = _surface("counter", 0.92, Color("#d2bbb1"), 0.015)
+	for layer: Dictionary in COUNTER_LAYOUT.data.layers:
+		if float(layer.visible_layer_index) >= 0:
+			var back: bool = layer.key in ["lower_floor", "back_panel"]
+			var material := _surface("cabinet interior", 0.75, Color("#cdb7b6")) if back else _surface("walnut", 1.03, Color("#f1d8c1"), 0.04)
+			_add_shop_part(bench, "counter", layer, material)
 	stand = _prop(bench, "WeaponStand", Vector2(81, -40), _surface("weapon rack", 0.91, Color("#e3ccc0")), 4)
 	stand.scale = Vector2(1.96, 1.18)
 	var coins := _prop(bench, "Coin_Pile", Vector2(26, 15), metal, 4)
@@ -245,7 +249,7 @@ func _build_bench() -> void:
 	chalk.shader = CHALK
 	weapon.name = "Weapon"
 	weapon.position = Vector2(160, -21)
-	weapon.light_mask = 4
+	weapon.light_mask = 8
 	bench.add_child(weapon)
 	for row in 2:
 		for col in 2:
@@ -255,16 +259,27 @@ func _build_bench() -> void:
 			for layer: Dictionary in BOX_LAYOUT.data.layers:
 				if float(layer.visible_layer_index) < 0:
 					continue
-				var part := Sprite2D.new()
-				part.centered = false
-				part.light_mask = 4
-				var tex := CanvasTexture.new()
-				tex.diffuse_texture = load(SHOP + "/box/" + String(layer.layer))
-				tex.normal_texture = load(SHOP + "/box/" + String(layer.normal))
-				part.texture = tex
-				part.material = _surface("velvet box", 0.92, Color("#d6c1c5"), 0.025)
-				box.add_child(part)
+				var velvet := String(layer.key).ends_with("_pad")
+				var material := _surface("velvet", 0.96, Color("#e6c1c7")) if velvet else _surface("case", 0.98, Color("#dfc6b5"), 0.04)
+				_add_shop_part(box, "box", layer, material)
 			boxes.append(box)
+
+func _add_shop_part(parent: Node2D, kind: String, layer: Dictionary, mat: ShaderMaterial) -> void:
+	var folder := SHOP.path_join(kind)
+	var key := folder.path_join(layer.layer)
+	if not textures.has(key):
+		var tex := CanvasTexture.new()
+		tex.diffuse_texture = load(key)
+		tex.normal_texture = load(folder.path_join(layer.normal))
+		tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		textures[key] = tex
+	var sprite := Sprite2D.new()
+	sprite.name = layer.key
+	sprite.centered = false
+	sprite.light_mask = 4
+	sprite.texture = textures[key]
+	sprite.material = mat
+	parent.add_child(sprite)
 
 func get_box_center(row: int, col: int) -> Vector2:
 	var box := boxes[row * 2 + col]
@@ -302,7 +317,7 @@ func set_hero_weapon(id: String, is_plan: bool, animate: bool = false) -> void:
 		weapon.rotation = 0.0
 	else:
 		weapon.texture = tex
-		weapon.material = metal
+		weapon.material = _surface("blade", 1.06, Color("#d3e2f3"), 0.24) if id == "weapon_sword" else metal
 		weapon.rotation_degrees = float(WEAPON_ANGLES[id])
 	if animate:
 		trigger_weapon_pop(0.12)
@@ -356,7 +371,7 @@ func _process(delta: float) -> void:
 		if impacts > 0:
 			flash = maxf(0, 1.0 - fmod(swings - 0.78, 1.0) * 5.0)
 	billet.self_modulate = Color("#ff9859").lerp(Color("#fff3ba"), flash)
-	hearth_light.energy = 0.78 + 0.035 * sin(_time * 3.1) + flash * 0.12
+	hearth_light.energy = 1.45 + 0.07 * sin(_time * 3.1) + flash * 0.22
 	for i in range(_sparks.size() - 1, -1, -1):
 		var particle := _sparks[i]
 		particle.life -= delta

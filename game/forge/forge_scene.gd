@@ -1,6 +1,7 @@
 extends Control
 ## 营地锻造炉。工作台的 2D 陈列与操作区共用 ForgeState 的武器、槽位、库存和价格。
 
+signal return_to_camp_requested
 signal back_requested
 signal state_changed
 signal option_upgraded(weapon_id: String, option_key: String, coin_cost: int)
@@ -55,6 +56,7 @@ var rail := Panel.new()
 var side_scroll := ScrollContainer.new()
 var side := VBoxContainer.new()
 var footer := Panel.new()
+var tab_scroll := ScrollContainer.new()
 var tabs := HBoxContainer.new()
 var top_back_btn: ShopJuiceButton
 var top_back_lbl: Label
@@ -73,9 +75,10 @@ var toast_timer := 0.0
 var modal_backdrop := ColorRect.new()
 var modal_card := PanelContainer.new()
 var modal_body := VBoxContainer.new()
-var modal_buttons := HBoxContainer.new()
+var _compact := false
 var _modal_return_focus := ""
 var _built_modal := ""
+var _last_view := ""
 var _display_dust := 0.0
 var _display_coins := 0.0
 
@@ -111,6 +114,10 @@ func _build_layout() -> void:
 	side_scroll.name = "DetailsScroll"
 	side_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	side_scroll.follow_focus = true
+	var bar := side_scroll.get_v_scroll_bar()
+	bar.add_theme_stylebox_override("scroll", _box(Color.TRANSPARENT, 3))
+	for key in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		bar.add_theme_stylebox_override(key, _box(LINE, 3))
 	rail.add_child(side_scroll)
 	side.add_theme_constant_override("separation", 0)
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -120,7 +127,14 @@ func _build_layout() -> void:
 	main.add_child(footer)
 	tabs.name = "WorkbenchTabs"
 	tabs.add_theme_constant_override("separation", 6)
-	footer.add_child(tabs)
+	tab_scroll.name = "TabScroll"
+	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	tab_scroll.follow_focus = true
+	footer.add_child(tab_scroll)
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tab_scroll.add_child(tabs)
 
 	header.add_theme_stylebox_override("panel", _box(HEADER))
 	main.add_child(header)
@@ -171,6 +185,8 @@ func _fit_ui() -> void:
 	ui_stage.size = avail / ui_zoom
 	var extent := ui_stage.size
 	var compact := extent.x < 1050
+	var layout_changed := _compact != compact
+	_compact = compact
 	var margin := 16.0 if compact else 28.0
 	var head_h := 66.0 if compact else 76.0
 	var foot_h := 60.0 if compact else 70.0
@@ -183,7 +199,8 @@ func _fit_ui() -> void:
 	var tx := top_back_btn.position.x + top_back_btn.size.x + (12.0 if compact else 20.0)
 	title_label.position = Vector2(tx, 5 if compact else 10)
 	context_label.position = Vector2(tx, 37 if compact else 43)
-	var tab_w := 96 if compact else 122
+	_update_context_label()
+	var tab_w := 91 if compact else 122
 	for button in [mode_upgrade_btn, mode_craft_btn]:
 		button.custom_minimum_size = Vector2(tab_w, 40)
 	mode_switch_holder.position = Vector2(roundf((extent.x - 2 * tab_w - 4) * 0.5), (head_h - 40.0) * 0.5)
@@ -195,18 +212,23 @@ func _fit_ui() -> void:
 
 	rail.position = Vector2(room_w, head_h)
 	rail.size = Vector2(rail_w, extent.y - head_h)
-	side_scroll.position = Vector2(margin, compact_margin())
-	side_scroll.size = rail.size - Vector2(margin * 2, compact_margin() * 2)
+	side_scroll.position = Vector2(margin, _side_margin())
+	side_scroll.size = rail.size - Vector2(margin * 2, _side_margin() * 2)
 	footer.position = Vector2(0, extent.y - foot_h)
 	footer.size = Vector2(room_w, foot_h)
-	tabs.position = Vector2(margin, (foot_h - 42) * 0.5)
-	tabs.size = Vector2(room_w - 2 * margin, 42)
+	tab_scroll.position = Vector2(margin, (foot_h - 42) * 0.5)
+	tab_scroll.size = Vector2(room_w - 2 * margin, 42)
 	toast.position = Vector2(12, head_h + 12)
 	toast.size.x = minf(room_w - 24, 410)
 	_layout_shelf_hits()
-	_center_modal()
+	if layout_changed and _last_view != "":
+		refresh_ui()
 
-func compact_margin() -> float:
+func _update_context_label() -> void:
+	var format := "阶段 %d · 税额 %d g" if ui_stage.size.x < 1050 else "第 %d 阶段  ·  下次税额 %d g"
+	context_label.text = format % [state.stage, state.next_tax_g()]
+
+func _side_margin() -> float:
 	return 16.0 if ui_stage.size.x < 1050 else 28.0
 
 func _process(delta: float) -> void:
@@ -233,10 +255,11 @@ func handle_escape_step() -> bool:
 	elif current_view == "rune":
 		close_rune_assembly()
 	else:
+		return_to_camp_requested.emit()
 		back_requested.emit()
 	return true
 
-func set_forge_state(new_state: ForgeState) -> void:
+func bind_state(new_state: ForgeState) -> void:
 	if new_state == null:
 		return
 	state = new_state
@@ -246,10 +269,23 @@ func set_forge_state(new_state: ForgeState) -> void:
 	if is_node_ready():
 		refresh_ui()
 
+func set_forge_state(new_state: ForgeState) -> void:
+	bind_state(new_state)
+
+func set_balance_and_coins(new_dust_g: int, new_coins: int) -> void:
+	state.dust_g = maxi(0, new_dust_g)
+	state.coins = maxi(0, new_coins)
+	if is_node_ready():
+		refresh_ui()
+
+func return_to_upgrade_from_rune() -> void:
+	close_rune_assembly()
+
 func _on_top_back_pressed() -> void:
 	if current_view == "rune":
 		close_rune_assembly()
 	else:
+		return_to_camp_requested.emit()
 		back_requested.emit()
 
 func switch_mode(mode: String) -> void:
@@ -363,7 +399,7 @@ func trigger_selected_upgrade() -> bool:
 		var ubtn := side.find_child("ConfirmUpgradeButton", true, false) as ShopJuiceButton
 		if ubtn != null:
 			ubtn.trigger_shake()
-		_show_toast("强化硬币不足，可点击下方铸造强化硬币。")
+		_show_toast("强化硬币不足，可先购买硬币。")
 		return false
 
 	var err := state.upgrade_option(selected_weapon_id, selected_option_key)
@@ -620,13 +656,9 @@ func _ensure_valid_selections(prefer_unupgraded: bool = false) -> void:
 		selected_blueprint_id = uncrafted[0] if not uncrafted.is_empty() else OWNED_TAB_KEY
 
 
-var _last_view := ""
-
 func refresh_ui(animate_switch := false) -> void:
-	if not is_node_ready():
-		# _ready() 内的首次绘制时 Godot 尚未设置 ready 标记。
-		if not shelf_hits.is_inside_tree():
-			return
+	if not shelf_hits.is_inside_tree():
+		return
 	var focus_owner := get_viewport().gui_get_focus_owner()
 	var previous_focus := String(focus_owner.name) if focus_owner != null and is_ancestor_of(focus_owner) else ""
 	var previous_scroll := side_scroll.scroll_vertical if current_view == _last_view else 0
@@ -636,7 +668,7 @@ func refresh_ui(animate_switch := false) -> void:
 	_clear_children(tabs)
 	var is_rune := current_view == "rune"
 	title_label.text = "符文镶嵌" if is_rune else "锻造炉"
-	context_label.text = "第 %d 阶段  ·  下次税额 %d g" % [state.stage, state.next_tax_g()]
+	_update_context_label()
 	top_back_lbl.text = "返回强化" if is_rune else "返回营地"
 	mode_switch_holder.visible = not is_rune
 	_style_tab(mode_upgrade_btn, current_view == "upgrade")
@@ -734,7 +766,7 @@ func _upgrade_row(opt: Dictionary) -> void:
 	var sub := _label(text, 15, MUTED)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(sub)
-	button.custom_minimum_size.y = 76 if opt.kind == "rune" else 65
+	button.custom_minimum_size.y = (70 if _compact else 76) if opt.kind == "rune" else (55 if _compact else 65)
 	side.add_child(button)
 	_rule(side)
 
@@ -828,7 +860,8 @@ func _build_runes() -> void:
 				entry.uid == selected_inventory_uid, select_inventory_rune.bind(String(entry.uid)))
 
 	_footer_label("符文匣  ·  %d 枚" % inventory.size())
-	var prompt := _label("未装配符文" if not inventory.is_empty() else "暂无库存，可在营地商店购买。", 15, MUTED)
+	var prompt := _label("选择空槽后可镶嵌" if not inventory.is_empty() else "可在营地商店购买符文", 15, MUTED)
+	prompt.visible = pages == 1
 	prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs.add_child(prompt)
 	if pages > 1:
@@ -989,10 +1022,13 @@ func _build_modal() -> void:
 	)
 	modal_card.mouse_filter = Control.MOUSE_FILTER_STOP
 	modal_card.add_theme_stylebox_override("panel", _box(SLATE, 24, 20))
-	modal_backdrop.add_child(modal_card)
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	modal_backdrop.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.add_child(modal_card)
 	modal_body.add_theme_constant_override("separation", 14)
 	modal_card.add_child(modal_body)
-	modal_card.resized.connect(_center_modal)
 
 func _sync_modal(previous_focus: String) -> void:
 	var newly_opened := active_modal != "" and _built_modal == ""
@@ -1056,7 +1092,7 @@ func _sync_modal(previous_focus: String) -> void:
 	detail_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	modal_body.add_child(detail_text)
 	_space(modal_body, 2)
-	modal_buttons = HBoxContainer.new()
+	var modal_buttons := HBoxContainer.new()
 	modal_buttons.add_theme_constant_override("separation", 12)
 	modal_body.add_child(modal_buttons)
 	var cancel_btn := _action_button("ModalCancelButton", cancel, close_modal, "back")
@@ -1070,13 +1106,7 @@ func _sync_modal(previous_focus: String) -> void:
 	confirm_btn.focus_next = confirm_btn.get_path_to(cancel_btn)
 	confirm_btn.focus_previous = confirm_btn.focus_next
 	modal_card.custom_minimum_size.x = minf(450, ui_stage.size.x - 32)
-	modal_card.reset_size()
-	_center_modal()
 	cancel_btn.grab_focus()
-
-func _center_modal() -> void:
-	if modal_card.is_inside_tree() and modal_backdrop.visible:
-		modal_card.position = ((ui_stage.size - modal_card.size) * 0.5).round()
 
 func _focus_named(id: String) -> void:
 	if id == "":
@@ -1086,7 +1116,7 @@ func _focus_named(id: String) -> void:
 		target.grab_focus()
 
 func _section(title: String, trailing := "") -> void:
-	_space(side, 18)
+	_space(side, 12 if _compact else 18)
 	_rule(side)
 	_space(side, 12)
 	var row := HBoxContainer.new()
@@ -1099,7 +1129,7 @@ func _section(title: String, trailing := "") -> void:
 	_space(side, 8)
 
 func _heading(title: String) -> void:
-	side.add_child(_label(title, 36, INK))
+	side.add_child(_label(title, 30 if _compact else 36, INK))
 	_space(side, 6)
 
 func _stats(items: Array) -> void:
@@ -1181,7 +1211,8 @@ func _focus_style() -> StyleBoxFlat:
 	return style
 
 func _style_tab(button: Button, selected: bool, list_item := false) -> void:
-	var normal := _box(SELECTED if selected else Color.TRANSPARENT, 6, 4)
+	var normal := _box(SELECTED if selected and list_item else Color.TRANSPARENT, 6, 4)
+	button.add_theme_color_override("font_color", INK if selected else BODY)
 	if selected and not list_item:
 		normal.border_width_bottom = 2
 		normal.border_color = Color("#d29e83")
@@ -1213,7 +1244,7 @@ func _action_button(id: String, caption: String, action: Callable, kind := "prim
 	button.depth_px = 3
 	button.corner_px = 3
 	button.hover_tilt_deg = 0.35
-	button.custom_minimum_size.y = 48 if kind != "back" else 40
+	button.custom_minimum_size.y = (44 if _compact else 48) if kind != "back" else 40
 	match kind:
 		"primary":
 			button.set_colors(CLAY, Color("#663831"), INK, Color("#b96f60"))

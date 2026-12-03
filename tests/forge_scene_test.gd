@@ -11,7 +11,9 @@ var out_dir := ""
 
 
 func _init() -> void:
-	out_dir = ProjectSettings.globalize_path("res://../docs/art/forge")
+	out_dir = OS.get_environment("FORGE_CAPTURE_DIR")
+	if out_dir.is_empty():
+		out_dir = ProjectSettings.globalize_path("res://../docs/art/forge")
 	if "--review" in OS.get_cmdline_user_args():
 		call_deferred("_run_review")
 	else:
@@ -56,6 +58,25 @@ func _click_control(ctrl: Control) -> void:
 		ev.pressed = pressed_state
 		ev.position = pt
 		root.push_input(ev)
+		await _frames(5 if pressed_state else 1)
+
+
+func _click_named(forge: Control, node_name: String) -> void:
+	var control := forge.find_child(node_name, true, false) as Control
+	_check(control != null and control.is_visible_in_tree(), "available GUI control " + node_name)
+	if control != null:
+		if forge.side_scroll.is_ancestor_of(control):
+			forge.side_scroll.ensure_control_visible(control)
+		await _frames(2)
+		await _click_control(control)
+
+
+func _escape() -> void:
+	for pressed in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ESCAPE
+		key.pressed = pressed
+		root.push_input(key)
 		await _frames(1)
 
 
@@ -84,6 +105,16 @@ func _run() -> void:
 	_check(forge.current_view == "upgrade", "starts on upgrade view")
 	_check(forge.selected_weapon_id == "weapon_sword", "default selected weapon is sword")
 	await _capture("01-upgrade-view.png")
+	_check(forge.find_children("*", "Node3D", true, false).is_empty() and forge.forge_bg.stage.disable_3d, "forge runs entirely in 2D")
+	for id in ForgeCatalog.RUNE_ORDER:
+		var tex := Image.load_from_file(ProjectSettings.globalize_path("res://forge/art/runes/%s.png" % id))
+		_check(not tex.is_empty() and tex.get_used_rect().get_area() > 200 and not tex.get_used_rect().has_point(Vector2i.ZERO) and tex.get_pixel(0, 0).a == 0.0,
+				"transparent shop rune " + id)
+	root.size = Vector2i(800, 600)
+	await _frames()
+	await _capture("08-upgrade-800.png")
+	root.size = Vector2i(1280, 720)
+	await _frames()
 
 	# 2. 切到制作界面截图（制作前）
 	await _click_control(forge.mode_craft_btn)
@@ -93,11 +124,16 @@ func _run() -> void:
 	_check(forge.current_view == "upgrade", "returned to upgrade view")
 
 	# 3. 强化长剑伤害 +1 与槽位 1 锋锐符文（消耗 2 枚硬币），验证不可重复强化与硬币不足禁用
-	forge.select_upgrade_option("weapon:sword_damage")
-	var up1: bool = forge.trigger_selected_upgrade()
-	_check(up1 and st.coins == 1, "upgraded sword_damage for 1 coin")
-	await _frames(3)
+	await _click_named(forge, "OptRow_weapon_sword_damage")
+	await _click_named(forge, "ConfirmUpgradeButton")
+	_check(st.coins == 1, "upgraded sword_damage for 1 coin")
+	var deadline := Time.get_ticks_msec() + 2500
+	while forge.forge_bg.strikes_landed == 0 and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_check(forge.forge_bg.strikes_landed >= 1, "upgrade visibly strikes the billet")
 	await _capture("07-anvil-strike-sparks.png")
+	await create_timer(1.0).timeout
+	_check(forge.forge_bg.strikes_landed == 3, "all three hammer contacts play")
 	_check(st.upgrade_option("weapon_sword", "weapon:sword_damage") == ERR_ALREADY_EXISTS, "duplicate weapon upgrade rejected")
 
 	forge.select_upgrade_option("rune:0")
@@ -110,38 +146,41 @@ func _run() -> void:
 	_check(not forge.trigger_selected_upgrade() and st.coins == 0, "upgrade blocked when coins == 0")
 
 	# 4. 进入符文界面（已强化锋锐详情 + 空槽 2 装配预览截图）
-	forge.open_rune_assembly(0)
+	await _click_named(forge, "WeaponRuneSlotBtn_0")
 	_check(forge.current_view == "rune" and forge.selected_rune_slot == 0 and forge.rune_detail_open, "opened rune assembly focused on slot 0")
 	await _capture("03-rune-remove-detail.png")
 
-	forge.select_rune_slot(1)
+	await _click_named(forge, "WeaponRuneSlotBtn_1")
 	var value_uid := String(st.rune_inventory[0].uid)
-	forge.select_inventory_rune(value_uid)
+	await _click_named(forge, "InvRuneCard_" + value_uid)
 	_check(forge.selected_rune_slot == 1 and forge.selected_inventory_uid == value_uid and forge.rune_detail_open, "selected empty slot 2 + inventory rune value")
 	await _capture("04-rune-install-detail.png")
 
 	# 验证 Esc 逐层返回：详情侧框 -> 符文大框 -> 升级界面
-	forge.handle_escape_step()
+	await _escape()
 	_check(forge.current_view == "rune" and not forge.rune_detail_open, "first Esc closes rune detail sidebar only")
-	forge.handle_escape_step()
+	await _escape()
 	_check(forge.current_view == "upgrade" and forge.selected_weapon_id == "weapon_sword", "second Esc returns to upgrade view on same weapon")
 
 	# 5. 购买强化硬币浮层截图与成交验证（买币不自动强化武器）
-	forge.open_buy_coin_modal()
+	await _click_named(forge, "OpenBuyCoinButton")
 	_check(forge.active_modal == "buy_coin" and forge.modal_backdrop.visible, "buy coin modal opened")
 	await _capture("05-buy-coin-modal.png")
-	var bought_coin: bool = forge.confirm_buy_coin()
-	_check(bought_coin and st.dust_g == 14 and st.coins == 1, "bought 1 coin: dust 24 -> 14, coins 0 -> 1")
+	var cancel := forge.find_child("ModalCancelButton", true, false) as Control
+	var dialog_bottom: float = forge.modal_card.get_global_rect().end.y
+	_check(dialog_bottom - cancel.get_global_rect().end.y < 32, "confirmation ends directly below its actions")
+	await _click_named(forge, "ModalConfirmBuyCoinButton")
+	_check(st.dust_g == 14 and st.coins == 1, "bought 1 coin: dust 24 -> 14, coins 0 -> 1")
 	_check(not bool(st.weapon_upgrades["weapon_sword"].get("sword_hp", false)), "buying coin must not auto-upgrade weapon")
 
 	# 6. 制作战锤（14g -> 8g，恰好等于下次税额 10g 的 80% 线，不打断成交）并测试「前往升级」
 	forge.switch_mode("craft")
 	forge.select_blueprint("weapon_hammer")
-	var crafted: bool = forge.trigger_craft_or_go_upgrade()
-	_check(crafted and st.dust_g == 8 and st.owned_weapons.has("weapon_hammer"), "crafted warhammer: dust 14 -> 8")
+	await _click_named(forge, "CraftPrimaryButton")
+	_check(st.dust_g == 8 and st.owned_weapons.has("weapon_hammer"), "crafted warhammer: dust 14 -> 8")
 	_check(st.craft_weapon("weapon_hammer") == ERR_ALREADY_EXISTS, "duplicate weapon crafting rejected")
-	var jumped_to_hammer: bool = forge.trigger_craft_or_go_upgrade()
-	_check(jumped_to_hammer and forge.current_view == "upgrade" and forge.selected_weapon_id == "weapon_hammer", "go-to-upgrade jumps to newly crafted warhammer")
+	await _click_named(forge, "CraftPrimaryButton")
+	_check(forge.current_view == "upgrade" and forge.selected_weapon_id == "weapon_hammer", "go-to-upgrade jumps to newly crafted warhammer")
 	_check(st.get_slots("weapon_hammer").size() == 1, "warhammer uses 1 rune slot from catalog")
 
 	# 7. 拆卸已强化锋锐触发低储备提醒（8g -> 7g < 8g）：先取消不扣费，再继续成交并验证退回 1 枚硬币
@@ -150,19 +189,19 @@ func _run() -> void:
 	var immediate_rm: bool = forge.trigger_remove_rune_paid()
 	_check(not immediate_rm and forge.active_modal == "low_reserve", "dust 8 -> 7 (<80% of 10g tax) opens low-reserve warning")
 	await _capture("06-low-reserve-modal.png")
-	forge.close_modal()
+	await _click_named(forge, "ModalCancelButton")
 	_check(st.dust_g == 8 and st.get_slot_entry("weapon_sword", 0) != null and not st.warned_this_visit, "canceling low-reserve warning keeps resources untouched")
 
-	forge.trigger_remove_rune_paid()
-	forge.confirm_low_reserve_proceed()
+	await _click_named(forge, "PaidRemoveRuneBtn")
+	await _click_named(forge, "ModalContinuePayButton")
 	_check(st.dust_g == 7 and st.coins == 2 and st.warned_this_visit, "confirming paid removal deducts 1g, refunds 1 coin (1 -> 2), marks warned")
 	_check(st.get_slot_entry("weapon_sword", 0) == null and st.rune_inventory.size() == 3, "removed rune returned to inventory")
 
 	# 8. 本次回营已提醒过一次，再次消费粉尘（装配符文 7g -> 6g）不再重复打断；同时验证已占用槽位禁止覆盖与免费清除
 	forge.select_rune_slot(0)
 	forge.select_inventory_rune(String(st.rune_inventory[0].uid))
-	var installed_no_nag: bool = forge.trigger_install_rune()
-	_check(installed_no_nag and forge.active_modal == "" and st.dust_g == 6, "second low-reserve spend in same visit proceeds without duplicate modal")
+	await _click_named(forge, "ConfirmInstallRuneBtn")
+	_check(forge.active_modal == "" and st.dust_g == 6, "second low-reserve spend in same visit proceeds without duplicate modal")
 
 	# 选中已占用的槽位 0 再选库存符文，禁止直接覆盖
 	forge.select_rune_slot(0)
@@ -172,9 +211,9 @@ func _run() -> void:
 	# 免费永久清除槽位 0 上的符文（0g，库存数量不增加）
 	var inv_count_before: int = st.rune_inventory.size()
 	forge.select_rune_slot(0)
-	forge.open_clear_rune_modal()
+	await _click_named(forge, "FreeClearRuneLink")
 	_check(forge.active_modal == "clear_rune", "free clear opens confirmation modal")
-	forge.confirm_clear_rune_permanently()
+	await _click_named(forge, "ModalConfirmClearButton")
 	_check(st.get_slot_entry("weapon_sword", 0) == null and st.dust_g == 6 and st.rune_inventory.size() == inv_count_before, "free clear permanently removes rune at 0g")
 
 	# 9. 多分辨率自适应包含检查
@@ -182,8 +221,26 @@ func _run() -> void:
 		root.size = dims
 		await _frames(3)
 		var win_rect := Rect2(Vector2.ZERO, Vector2(dims))
-		var stage_rect := Rect2(forge.ui_stage.position, forge.DESIGN_SIZE * forge.ui_stage.scale)
-		_check(win_rect.encloses(stage_rect.grow(-1.0)), "ui_stage fits inside %s" % [dims])
+		var stage_rect: Rect2 = forge.ui_stage.get_global_rect()
+		_check(stage_rect.is_equal_approx(win_rect), "responsive UI fills %s" % [dims])
+		for surface in [forge.header, forge.footer, forge.rail, forge.workshop]:
+			_check(win_rect.encloses(surface.get_global_rect().grow(-1)), "visible %s in %s" % [surface.name, dims])
+		_check(is_equal_approx(forge.workshop.get_global_rect().end.x, forge.rail.get_global_rect().position.x), "workshop meets details at %s" % [dims])
+		for hit: Control in forge.shelf_hits.get_children():
+			_check(forge.workshop.get_global_rect().encloses(hit.get_global_rect().grow(-1)), "shelf input visible in %s" % [dims])
+		_check(not forge.context_label.get_global_rect().intersects(forge.wallet_card.get_global_rect()), "stage and currency remain separate")
+
+	root.size = Vector2i(800, 600)
+	for i in 5:
+		st.add_inventory_rune("rune_flame")
+	forge.refresh_ui()
+	await _frames(4)
+	await _click_named(forge, "NextRunes")
+	await _click_named(forge, "NextRunes")
+	var page_uid := String(st.rune_inventory[4].uid)
+	await _click_named(forge, "InvRuneCard_" + page_uid)
+	_check(forge.inventory_page == 2 and forge.selected_inventory_uid == page_uid, "paged shelf targets the correct inventory instance")
+	await _capture("09-inventory-800.png")
 
 	forge.queue_free()
 	await _frames(3)
@@ -197,6 +254,7 @@ func _run() -> void:
 	await _click_control(camp.nav_buttons[2])
 	_check(camp.active_subscene_kind == "forge" and camp.subscene_host.visible, "clicking camp BlacksmithButton opens forge subscene")
 	var camp_forge: Control = camp.active_subscene
+	_check(camp_forge.state == camp.forge_state, "camp and forge share the same inventory instance")
 	camp_forge.switch_mode("craft")
 	camp_forge.select_blueprint("weapon_hammer")
 	camp_forge.trigger_craft_or_go_upgrade()
