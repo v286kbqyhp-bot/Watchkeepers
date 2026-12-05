@@ -26,6 +26,7 @@ const ORBIT_RADIUS := Vector2(292.0, 218.0)
 @onready var far_mist: ShaderMaterial = world.get_node("01_FarForestLayers/DistantMist").material
 @onready var grass: MeadowGrass = world.get_node("00_BattleGroundBase/MeadowGrass")
 @onready var ground: Sprite2D = world.get_node("00_BattleGroundBase/ParallelGroundSprite")
+@onready var stage_depth := maxf(1.0, STAGE_AIM_Y - ground.position.y)
 @onready var hearth: PointLight2D = world.get_node("03_CampStage/Campfire/HearthLight")
 @onready var sun: PointLight2D = world.get_node("03b_NearForestAndLight/MainSunbeams/SunlightOnStage")
 @onready var canopy_shadow: Sprite2D = world.get_node("00_BattleGroundBase/GroundCanopyShadows")
@@ -48,13 +49,12 @@ var shaft_rest: Array[Transform2D] = []
 var source_focus_x := 0.0
 var sun_position := Vector2.ZERO
 var sun_texture_center := Vector2.ZERO
-var foot_shadows: Array[Polygon2D] = []
-var shadow_rest: Array[Transform2D] = []
-var shadow_radii := PackedFloat32Array()
 var hour := 0.0
 var elapsed := 0.0
 
 func _ready() -> void:
+	# 地平线处光束最斜，地面纵向投影至多等于物体高度。
+	tree_shadows.build(2.0 * ORBIT_RADIUS.x / stage_depth, sun.texture)
 	overhead_canopy.visibility_changed.connect(sync_canopy_visibility)
 	sync_canopy_visibility()
 	for shaft in shafts:
@@ -64,16 +64,6 @@ func _ready() -> void:
 	var original_source := world.to_local(sun.global_position)
 	source_focus_x = original_source.x + PAINTED_SLOPE * (STAGE_AIM_Y - original_source.y)
 	sun_texture_center = sun.position + sun.offset
-	var stage := world.get_node("03_CampStage")
-	for prop in stage.get_children():
-		for child in prop.get_children():
-			if child is Polygon2D and child.show_behind_parent and child.name in [&"FootShadow", &"PitGroundShadow"]:
-				foot_shadows.append(child)
-				shadow_rest.append(child.transform)
-				var radius := 0.0
-				for point: Vector2 in child.polygon:
-					radius = maxf(radius, absf(point.x))
-				shadow_radii.append(radius)
 	grade.set_shader_parameter("hearth_falloff", hearth.texture)
 	grass.set_wind_time(elapsed)
 	set_hour(start_hour)
@@ -83,7 +73,7 @@ func sync_canopy_visibility() -> void:
 	canopy_shadow.visible = overhead_canopy.is_visible_in_tree()
 
 func sync_light_projection() -> void:
-	tree_shadows.sync_light_projection(world, hearth)
+	tree_shadows.sync_light_projection(world, ground, hearth)
 	# 与 PointLight2D 的纹理、中心和半径同源。使用镜头局部 UV，支持裁幅和视差。
 	var light_to_display := display.get_global_transform().affine_inverse() * hearth.global_transform
 	var center := (light_to_display * hearth.offset) / display.size
@@ -97,6 +87,7 @@ func align_sun_light() -> void:
 	# 点灯原点决定法线受光方向，offset 反向补偿，使灯的纹理仍与可见光束对齐。
 	sun.position = main_beam.to_local(world.to_global(sun_position))
 	sun.offset = sun_texture_center - sun.position
+	tree_shadows.sync_sun_mask(sun)
 
 func advance(delta: float) -> void:
 	if delta <= 0.0:
@@ -167,7 +158,8 @@ func update_sun_path(angle: float, elevation: float, sunshine: Color, ambient: C
 	sun_position = Vector2(source_focus_x + ORBIT_RADIUS.x * east, ground.position.y - ORBIT_RADIUS.y * altitude)
 	var direct := smoothstep(0.0, 10.0, elevation)
 	var high_sun := smoothstep(30.0, 70.0, elevation)
-	var slope := (source_focus_x - sun_position.x) / maxf(STAGE_AIM_Y - sun_position.y, 45.0)
+	var ray := Vector2(source_focus_x, STAGE_AIM_Y) - sun_position
+	var slope := ray.x / maxf(ray.y, stage_depth)
 	var tint := sunshine * ambient
 	tint.b *= 0.86
 	sky_material.set_shader_parameter("sun_position", sun_position)
@@ -184,12 +176,12 @@ func update_sun_path(angle: float, elevation: float, sunshine: Color, ambient: C
 	sun.height = lerpf(64.0, 142.0, maxf(altitude, 0.0))
 	sun.color = sunshine * Color(1.0, 0.98, 0.84)
 	sun.energy = morning_sun_energy * direct * lerpf(0.91, 0.70, high_sun)
-	tree_shadows.set_light(east, altitude, direct if sun.enabled else 0.0, hearth.energy if hearth.enabled else 0.0)
+	# 从物顶沿林隙光线落到草地。高一像素的物体，其顶到影尖的向量是 (cast.x, 1 + cast.y)。
+	# 地平线的光位于营地后方，正午位于头顶。近地平线限定纵深，避免日出时投影发散。
+	var depth_run := stage_depth * (1.0 - maxf(altitude, 0.0))
+	var cast_y := depth_run / maxf(ray.y - depth_run, stage_depth)
+	var cast := Vector2(slope * (1.0 + cast_y), cast_y)
+	var sun_direct := direct if sun.enabled and sun.energy > 0.0 else 0.0
+	tree_shadows.set_light(cast, sun_direct, hearth.energy if hearth.enabled else 0.0)
 
-	# 人物和灌木的脚影从接地点向背光侧延伸。
-	var cast := -east * direct * 1.35 / (0.82 + maxf(altitude, 0.0))
-	for i in foot_shadows.size():
-		var rest := shadow_rest[i]
-		foot_shadows[i].position = rest.origin + Vector2(cast * shadow_radii[i], 0.0)
-		foot_shadows[i].scale = rest.get_scale() * Vector2(1.0 + absf(cast), 1.0)
-	canopy_shadow.position = canopy_origin + Vector2(12.0 * cast, 0.0)
+	canopy_shadow.position = canopy_origin + 12.0 * cast * sun_direct

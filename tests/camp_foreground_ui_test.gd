@@ -38,6 +38,18 @@ func click_control(control: Control) -> void:
 		event.position=pt
 		root.push_input(event)
 		await frames(1)
+
+func check_shop_layout(shop: Control, expected: Rect2, margin: Vector2i) -> void:
+	var background: Sprite2D = shop.bg_review.preview
+	check((background.global_transform * background.get_rect()).is_equal_approx(expected), "shop counter fits %s" % root.size)
+	check(shop.ui_stage.get_global_rect().is_equal_approx(expected), "shop controls align with counter at %s" % root.size)
+	var back := camp.subscene_host.find_child("ReturnToCampButton", true, false) as Control
+	check(back != null and expected.encloses(back.get_global_rect()), "return button sits inside the shop")
+	await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	for point in [margin, image.get_size() - Vector2i.ONE - margin]:
+		check(image.get_pixelv(point).to_html(false) == "120d11", "shop margin covers the camp at %s" % point)
+
 func run() -> void:
 	root.size=Vector2i(1280,720)
 	camp=load("res://camp/camp_scene.tscn").instantiate()
@@ -101,14 +113,24 @@ func run() -> void:
 	check(camp.current_modal_id=="catalog","catalog real input")
 	await capture("catalog")
 	camp._close_modal()
+	root.size = Vector2i(800, 600)
+	await frames()
+	var camp_title := root.title
 	await click_control(camp.nav_buttons[1])
 	check(camp.active_subscene_kind=="shop","shop real input")
+	check(root.size == Vector2i(800, 600) and root.title == camp_title, "entering the shop preserves the game window")
 	check(observer.animation_paused,"observer paused behind shop")
 	var shop:Control=camp.active_subscene
+	await check_shop_layout(shop, Rect2(0, 75, 800, 450), Vector2i(400, 38))
+	root.size = Vector2i(1440, 720)
+	await frames()
+	await check_shop_layout(shop, Rect2(80, 0, 1280, 720), Vector2i(24, 360))
+	root.size = Vector2i(1280, 720)
+	await frames()
 	await click_control(shop.ui_stage.get_node("RedemptionButton"))
 	check(camp.current_modal_id=="scavenger" and camp.modal_host.visible,"redemption opens over shop")
 	check(camp.modal_host.z_index>camp.subscene_host.z_index,"redemption above shop")
-	check(camp.subscene_host.get_node("ReturnToCampButton").focus_mode==Control.FOCUS_NONE,"background return button excluded from modal focus")
+	check(shop.ui_stage.get_node("ReturnToCampButton").focus_mode==Control.FOCUS_NONE,"background return button excluded from modal focus")
 	await capture("shop-redemption")
 	var redeem_button:Button=null
 	for node in camp.modal_host.find_children("*","Button",true,false):

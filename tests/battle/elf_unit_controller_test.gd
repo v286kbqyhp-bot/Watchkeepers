@@ -1,5 +1,5 @@
 extends SceneTree
-## 关卡编辑场景 (game/level_editor/level_editor.tscn) 专项验收：
+## 正式战斗场景 (game/battle/battle_scene.tscn) 专项验收：
 ## 验证 4 朝向切换（含后向视角）、平行格移动路径、双小腿涉水波纹、角色数值控制器（移动力/血量）及法杖奥术特效。
 
 var failures := 0
@@ -25,16 +25,14 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
 
 	root.size = Vector2i(1280, 720)
-	var scene = load("res://level_editor/level_editor.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	root.grab_focus()
 	await create_timer(.3).timeout
 	await settle(6)
 
 	var ui = scene.get_node("AttackInteraction")
-	var ctrl = ui.get_node("LevelEditorPanel")
-	ctrl.hide()
-	check(ctrl != null, "UnitStatsController mounted in unified battle scene")
+	check(not ui.has_node("LevelEditorPanel"), "Formal battle has no editor controls")
 	check(ui.actor.has_method("set_facing_dir"), "Player actor is 4-direction ElfStaffUnit")
 
 	# 待机持续数秒、四朝向都不进入举手蓄力段。
@@ -43,7 +41,7 @@ func _run() -> void:
 	for direction in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
 		ui.actor.set_facing_dir(direction)
 		await settle()
-		check(ui.actor.sprite.frame == 0, "Facing change retains lowered-arm idle")
+		check(ui.actor._active_clip_name().ends_with("idle") and not ui.actor.clip_playing and not ui.actor.spell_active, "Facing change stays in existing breathing idle, never attack charge")
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(out_dir.path_join("idle-%d-%d.png" % [direction.x, direction.y]))
 	ui.actor.set_facing_dir(Vector2i.RIGHT)
@@ -53,9 +51,9 @@ func _run() -> void:
 	ui.actor.selected = true
 	ui.refresh_moves()
 	var reach_before: int = ui.reachable.size()
-	ctrl.spin_move.value = 5
-	ctrl.spin_max_hp.value = 5
-	ctrl.spin_hp.value = 2
+	ui.roster.edit(ui.actor,"movement_power",5)
+	ui.roster.edit(ui.actor,"max_health",5)
+	ui.roster.edit(ui.actor,"health",2)
 	await settle()
 	check(ui.movement_power == 5, "Controller updated movement_power to 5")
 	check(ui.reachable.size() > reach_before, "Increasing movement_power expands reachable range")

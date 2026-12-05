@@ -2,10 +2,13 @@ extends Node
 ## 开局部署：沿用角色图集图标、底栏按钮、静止虚影和绿色格覆盖。
 const Board = preload("res://battle/board/board_state.gd")
 const Ghost = preload("res://battle/presentation/unit_preview_ghost.gd")
+const DEFAULT_AREA := Rect2i(1, 1, 3, 6)
+const FALLBACK_COLUMNS := [1, 2, 3, 4, 0, 5, 6, 7]
 var interaction: Control
 var active := false
 var units: Array[Node2D] = []
 var selected_unit: Node2D
+var member_inspected := false
 var buttons: Dictionary = {}
 var palette: HBoxContainer
 var preview: Node2D
@@ -19,18 +22,22 @@ func begin() -> void:
 	ui.goblin_phase.phase = "deployment"
 	var world = ui.host.view.get_child(0)
 	world.state.deploying = true
+	world.state.cell_changed.connect(_on_cell_changed)
 	world.show_boundary_during_deployment = true
 	world._sync_phase()
 	world.deployment.use_valid_cells = true
 	world.deployment.show()
+	for collector in ui.host.intact_collectors():
+		collector.hide() # 部署时露出格里的矿晶。完成部署后由光束显出采集器。
 	palette = HBoxContainer.new()
 	palette.name = "DeploymentParty"
+	palette.theme = ui.turn_hud.theme
 	palette.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	palette.offset_left = 24
 	palette.offset_top = -176
 	palette.offset_bottom = -88
 	palette.add_theme_constant_override("separation",8)
-	ui.add_child(palette)
+	ui.hud_canvas.add_child(palette)
 	ui.blocking_controls.append(palette)
 	for unit: Node2D in ui.roster.records:
 		var data: Dictionary = ui.roster.records[unit]
@@ -38,7 +45,11 @@ func begin() -> void:
 		units.append(unit)
 		data.deployed = false
 		unit.hide()
+		ui.host.transfer_fx.show_placement_preview(unit)
 		var button := Button.new()
+		ui.turn_hud.Field.button(button)
+		button.add_theme_color_override("icon_normal_color", Color(.78, .78, .78))
+		button.add_theme_color_override("icon_pressed_color", Color.WHITE)
 		button.toggle_mode = true
 		button.custom_minimum_size = Vector2(92,76)
 		button.expand_icon = true
@@ -47,33 +58,66 @@ func begin() -> void:
 		button.add_theme_constant_override("icon_max_width",48)
 		button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		# 与编辑器角色图标相同：当前正式待机图集首帧裁掉透明边缘。
-		var clip: Dictionary = unit.clips[unit.clip_name]
-		var icon := AtlasTexture.new()
-		icon.atlas = clip.views.front.resource
-		icon.region = Rect2(icon.atlas.get_image().get_region(Rect2i(0,0,80,80)).get_used_rect())
-		button.icon = icon
+		button.icon = unit.idle_portrait()
 		button.pressed.connect(func(): select(unit))
 		palette.add_child(button)
 		buttons[unit] = button
 	ui.redeploy_button.reparent(palette)
-	if not units.is_empty(): select(units[0])
+	ui.unit_state_changed.connect(_refresh_cells)
+	if not units.is_empty(): select(units[0], false)
 	refresh()
 
-func select(unit: Node2D) -> void:
+func select(unit: Node2D, inspect := true) -> void:
 	if not active or unit not in units: return
 	selected_unit = unit
+	member_inspected = inspect
 	if is_instance_valid(preview): preview.queue_free()
 	preview = Ghost.create(unit,interaction.host.view.get_child(0).world_objects)
 	refresh()
 
 func legal(cell: Vector2i, unit: Node2D) -> bool:
-	# 等轴坐标 x 递增朝右下；x=0..3 是画面左上半边。
-	if not Board.inside(cell) or cell.x >= 4 or not is_instance_valid(unit): return false
-	var occupant: Node2D = interaction.roster.unit_at(cell)
-	if occupant != null and occupant != unit and occupant not in units: return false
-	var terrain: Dictionary = interaction.host.view.get_child(0).state.get_cell(cell)
-	if terrain.get("collector",false) or terrain.get("obstacle","") == "rock" or terrain.get("surface","") == "stone": return false
-	return terrain.get("surface","") != "pit" or interaction.roster.records[unit].unit_type == "空中"
+	return active and unit in units and cell in interaction.host.view.get_child(0).deployment.valid_cells
+
+func _open_cells(state: Resource) -> Array[Vector2i]:
+	var occupied: Dictionary = interaction.roster.occupied()
+	var cells: Array[Vector2i] = []
+	for x in range(DEFAULT_AREA.position.x, DEFAULT_AREA.end.x):
+		for y in range(DEFAULT_AREA.position.y, DEFAULT_AREA.end.y):
+			var cell := Vector2i(x, y)
+			if _can_deploy_at(cell, state, occupied):
+				cells.append(cell)
+	if cells.size() <= 2:
+		# 原作在拥挤地图按列扩区，扫描完整列后才判断是否已经有四个备选格。
+		for x: int in FALLBACK_COLUMNS:
+			for y in range(8):
+				var cell := Vector2i(x, y)
+				if cell not in cells and _can_deploy_at(cell, state, occupied):
+					cells.append(cell)
+			if cells.size() >= 4:
+				break
+	return cells
+
+func _can_deploy_at(cell: Vector2i, state: Resource, occupied: Dictionary) -> bool:
+	if occupied.has(cell):
+		return occupied[cell] in units
+	var waves = interaction.goblin_phase.reinforcements
+	if waves != null and waves.pending.has(cell):
+		return false
+	# 部署使用统一地形条件，飞行单位也不能投放在洞上。清水、草地、沙地可用。
+	var airborne: bool = selected_unit != null and interaction.roster.records[selected_unit].unit_type == "空中"
+	return state.terrain_allows_entry(cell, false, airborne) and not state.get_cell(cell).get("burning", false)
+
+func _on_cell_changed(_cell: Vector2i) -> void:
+	_refresh_cells()
+
+func _refresh_cells() -> void:
+	if not active: return
+	var world = interaction.host.view.get_child(0)
+	if selected_unit != null:
+		world.deployment.valid_cells = _open_cells(world.state)
+	else:
+		world.deployment.valid_cells.clear()
+	world.deployment.queue_redraw()
 
 func place(cell: Vector2i) -> bool:
 	if not active or not legal(cell,selected_unit): return false
@@ -92,11 +136,11 @@ func place(cell: Vector2i) -> bool:
 		interaction.source_cell = cell
 		interaction.initial_source_cell = cell
 	if displaced != null:
-		select(displaced)
+		select(displaced, false)
 	else:
 		for unit in units:
 			if not interaction.roster.records[unit].deployed:
-				select(unit)
+				select(unit, false)
 				break
 	refresh()
 	interaction.roster.refresh()
@@ -108,7 +152,7 @@ func reset_placements() -> void:
 	for unit in units:
 		interaction.roster.records[unit].deployed = false
 		unit.hide()
-	if not units.is_empty(): select(units[0])
+	if not units.is_empty(): select(units[0], false)
 	refresh()
 	interaction.roster.refresh()
 
@@ -121,15 +165,24 @@ func ready_to_finish() -> bool:
 func finish() -> void:
 	if not ready_to_finish(): return
 	active = false
-	if is_instance_valid(preview): preview.queue_free()
+	if is_instance_valid(preview):
+		preview.hide()
+		preview.queue_free()
 	palette.hide()
 	var world = interaction.host.view.get_child(0)
 	world.state.deploying = false
 	world.deployment.hide()
-	interaction.goblin_phase.phase = "ready"
+	var phase = interaction.goblin_phase
+	phase.advancing = true
+	interaction.hint.text = ""
+	phase.changed.emit()
+	await interaction.host.play_arrival(units)
+	phase.phase = "ready"
+	phase.advancing = false
 	interaction.hint.text = "地精行动中…"
-	await interaction.goblin_phase.plan()
-	interaction.hint.text = "地精已预告 · 选择角色移动和攻击"
+	await phase.plan()
+	if phase.reinforcements == null and not phase.is_finished():
+		interaction.hint.text = "地精已预告 · 选择角色移动和攻击"
 	interaction._update_end_turn_button()
 
 func handle_input(event: InputEvent) -> bool:
@@ -145,20 +198,14 @@ func handle_input(event: InputEvent) -> bool:
 	return event is InputEventMouseButton or event is InputEventKey
 
 func refresh() -> void:
-	var world = interaction.host.view.get_child(0)
-	world.deployment.valid_cells.clear()
-	for x in range(4):
-		for y in range(8):
-			var cell := Vector2i(x,y)
-			if legal(cell,selected_unit): world.deployment.valid_cells.append(cell)
-	world.deployment.queue_redraw()
+	_refresh_cells()
 	var placed := 0
 	for unit in units:
 		var data: Dictionary = interaction.roster.records[unit]
 		if data.deployed: placed += 1
 		buttons[unit].text = data.name + (" ✓" if data.deployed else "")
 		buttons[unit].set_pressed_no_signal(unit == selected_unit)
-	interaction.hint.text = "部署 %d/%d · 选择角色图标，点击左上半边空格；可反复调整" % [placed,units.size()]
+	interaction.hint.text = "部署 %d/%d · 选择角色图标，点击绿色格子；可反复调整" % [placed,units.size()]
 	interaction._update_end_turn_button()
 
 func _process(_delta: float) -> void:

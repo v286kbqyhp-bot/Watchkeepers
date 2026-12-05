@@ -1,0 +1,121 @@
+{
+  "application": "Pixelorama 1.2.4",
+  "control_cell": [
+    64,
+    24
+  ],
+  "control_families": [
+    "brass",
+    "leather",
+    "clasp",
+    "wax",
+    "bookmark",
+    "annotation",
+    "entry",
+    "banner",
+    "receipt",
+    "hud",
+    "rule",
+    "socket",
+    "mark",
+    "focus",
+    "navigation"
+  ],
+  "control_scale": 1,
+  "control_states": [
+    "normal",
+    "hover",
+    "pressed",
+    "disabled",
+    "selected",
+    "focus"
+  ],
+  "density": 1,
+  "documents": {
+    "forge-controls": {
+      "canvas": [
+        384,
+        360
+      ],
+      "layers": [
+        "边框 · 四角镜像与单像素墨线",
+        "底色 · 纸、苔布、铜与封蜡",
+        "标记 · 进退箭头与页内线",
+        "焦点 · 四角内框"
+      ],
+      "png_sha256": "0dfb242c770ec860a59864badc0411d0e4c03090de68c56bf3bdf890c0fc208e",
+      "pxo_sha256": "8a246f4133f7102f2975d2e013998033bbf39d5c824927fe8f4c053b600774ed"
+    },
+    "forge-illustrations": {
+      "canvas": [
+        256,
+        152
+      ],
+      "layers": [
+        "武器图解 · 四件侧视像素原画",
+        "武器图解 · 刃脊、弓弦、晶簇与铸纹",
+        "页签 · 四枚独立的 16 像素武器图标",
+        "属性与货币 · 生命、攻击、移动、硬币、水晶",
+        "符文 · 镶口和类别印记",
+        "外轮廓 · 单像素墨边"
+      ],
+      "png_sha256": "30aca8d0ad77c5042b35f8d011456dd337d46533d5b5dd2b5af0df2ee2d910c9",
+      "pxo_sha256": "4421f5ca6e8345b914457de5aed307c34222d2a2fa774d266ed89a807e5f9f4a"
+    },
+    "forge-workbook": {
+      "canvas": [
+        472,
+        300
+      ],
+      "layers": [
+        "左 · 三张错位散纸的纸口",
+        "左 · 符文便笺与折角",
+        "右 · 单封皮与黄铜包角",
+        "右 · 书口与独立配方页",
+        "纸面 · 短纤维与卷脚",
+        "纸间页签 · 苔绿与土金两色"
+      ],
+      "png_sha256": "37db131fb0187e4670ccc71f6e50d8a1b8fd5baf6bd22768dc60dbc315c11e4f",
+      "pxo_sha256": "e5c407937a7754baea8e823a909b1b1fe13516bcab36207276c429c4ab6fe4af"
+    }
+  },
+  "errors": [],
+  "glyph_cell": [
+    16,
+    16
+  ],
+  "glyph_stride": 18,
+  "glyph_y": 134,
+  "recipe": [
+    236,
+    0,
+    232,
+    290
+  ],
+  "side_tabs": [
+    90,
+    259,
+    36,
+    23
+  ],
+  "slips": [
+    0,
+    50,
+    224,
+    190
+  ],
+  "tab_states": [
+    "normal",
+    "selected"
+  ],
+  "tabs": [
+    0,
+    259,
+    36,
+    27
+  ],
+  "weapon_cell": [
+    64,
+    128
+  ]
+}

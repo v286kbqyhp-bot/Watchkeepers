@@ -1,0 +1,1060 @@
+{
+  "files": 116,
+  "needed": 116,
+  "frames": 4314,
+  "frames_by_character": {
+    "goblin": 246,
+    "goblin_archer": 262,
+    "dragon": 164,
+    "eirvanna": 1170,
+    "elf": 882,
+    "druid": 1590
+  },
+  "edge_frames": {},
+  "sheets": [
+    {
+      "texture": "dragon_idle_back.png",
+      "sha256": "26980efd32e505c9c25c489c554cb3d7e236437c9ae5e8bbb49f36079441b02e",
+      "frames": 41,
+      "foot": [
+        34.7,
+        64.54
+      ]
+    },
+    {
+      "texture": "dragon_idle_front.png",
+      "sha256": "d141f4a9d65ea6d5094024f4c8e9869a9e223e167e49f91654095bac31905789",
+      "frames": 41,
+      "foot": [
+        36.11,
+        57.65
+      ]
+    },
+    {
+      "texture": "dragon_roar_back.png",
+      "sha256": "536dab270454f52f2c7ab2da7b333e138a74a701d6857cfe1bfb46bdf71169a0",
+      "frames": 41,
+      "foot": [
+        34.7,
+        64.54
+      ]
+    },
+    {
+      "texture": "dragon_roar_front.png",
+      "sha256": "72dac5721089a3be4bf472e00708c60607ed9143771c02eb9fb6500825fbf210",
+      "frames": 41,
+      "foot": [
+        36.11,
+        69.65
+      ]
+    },
+    {
+      "texture": "druid_air_hit_head_back.png",
+      "sha256": "afde115ca219b7725122f945dd3ff2079f34586d1ccc47e33d661d822f625035",
+      "frames": 27,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_air_hit_head_front.png",
+      "sha256": "160c88ad5ce6d2a190b49e2a3f6aac4ee1288554e0846e02160fbcc63b147bf9",
+      "frames": 27,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_air_idle_back.png",
+      "sha256": "15b6e70dc158a45db1aeeb015a5803f1c342dea499e02331a4e318c5cfa9363c",
+      "frames": 31,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_air_idle_front.png",
+      "sha256": "a47922f76185a13eb9d19d74b0b39486f3878b6b55ccd8be1932c50d28088901",
+      "frames": 31,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_air_sword_back.png",
+      "sha256": "56dd656813bad17258b63eb5e673a0b9e6421faf4ade8a15d73a7df767121b39",
+      "frames": 61,
+      "foot": [
+        23.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_air_sword_front.png",
+      "sha256": "66903da5f8d93302d8618abe2959da2f4400997c702c5959fd0d175cefa728e7",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_bow_back.png",
+      "sha256": "8a78b70ed3649cbc54c28e9e60ac219f4239eaeba6010389a7c7648c9056bf72",
+      "frames": 61,
+      "foot": [
+        23.83,
+        69.86
+      ]
+    },
+    {
+      "texture": "druid_bow_front.png",
+      "sha256": "050b291a6c3e1aa25d289470fda1c6143ab8b2511ea8bad428dde1a6a98b33ef",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_defeat_back.png",
+      "sha256": "b21751e51706c9fe62625fdae563ff63a34939344c311f3215a423de4b72e3bc",
+      "frames": 41,
+      "foot": [
+        49.83,
+        47.86
+      ]
+    },
+    {
+      "texture": "druid_defeat_front.png",
+      "sha256": "ce5d548f0674b40849f48b0678fdc58192f3b3f7a7c8617d93d970ba8e15e71b",
+      "frames": 41,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_bow_back.png",
+      "sha256": "4b15596ad64c26370b0a715052fab4e85a6a5aebfa84b334dee43d476166f065",
+      "frames": 61,
+      "foot": [
+        23.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_bow_front.png",
+      "sha256": "324276ecc1444d7b1bbbc8f86fd3e3e6dcbd5fbba8b8564f95b2789a624dcab9",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_defeat_back.png",
+      "sha256": "4490733a332de1e2937f6ec177abc98612484d821eed343d2df393b179c48bba",
+      "frames": 41,
+      "foot": [
+        49.83,
+        45.86
+      ]
+    },
+    {
+      "texture": "druid_ground_defeat_front.png",
+      "sha256": "3e1e9a02b629ef07806a24cc4fc1339f39d5340da917cf3d399b41c4e0cad830",
+      "frames": 41,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_hit_back.png",
+      "sha256": "8533afba210a8193d69f56449a0332d26a3d3961be2e6bbdcbef7dbb1284cf28",
+      "frames": 27,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_hit_front.png",
+      "sha256": "59b9a265f9c32082c51ec7e11db8a57212b1c4965ebdbd27207fe10ec1d225d0",
+      "frames": 27,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_hit_head_back.png",
+      "sha256": "a784c20f286ccff60cb12abb91a2ad423f79fe38db72f8fef47564f2874463fb",
+      "frames": 27,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_hit_head_front.png",
+      "sha256": "84b51932bf02d3dee9e91cb3c938ee40a8480d099965511dbd08fd1233f1828d",
+      "frames": 27,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_idle_back.png",
+      "sha256": "ac49dc34160351e83caf934adda7a1d1aec79e25aee45fde2867e943fcbca21d",
+      "frames": 31,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_idle_front.png",
+      "sha256": "dd03dda623c14d746dbc84ce1c2365731d4c0e3cec51d131c8660eecbfed5158",
+      "frames": 31,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_staff_back.png",
+      "sha256": "562adf4e9aa7b1abf123ceb07a0af82eebc9ce88edc8183845f834828cbdd89e",
+      "frames": 61,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_staff_front.png",
+      "sha256": "100a689f94ed6fc1abc8cc5c6d4b11f31c1a8c9389ef211bffa3e014226a7a20",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_sword_back.png",
+      "sha256": "b39bedf53b9b815c720874a9ccd341a583d1540096ebfdf23de727766e4f219f",
+      "frames": 61,
+      "foot": [
+        23.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_sword_front.png",
+      "sha256": "2866c00d21bd30cd42df62bed05af5b8c00e12595c1fd076ed55bfab22ec2d52",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_ground_walk_back.png",
+      "sha256": "f0c37a650e60df388a7f8cf269bc0099c55baa6506673a2006218a119ac09d55",
+      "frames": 121,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_ground_walk_front.png",
+      "sha256": "ef94a9e3147bea9e361207240cf8196c1888d5fe2f8754a93f16330e7e043013",
+      "frames": 121,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_hit_back.png",
+      "sha256": "52e74f1ccc8f65d6dd9c41f43834f28db65516e1592fdc30721f8a5b1f6fe5eb",
+      "frames": 21,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_hit_front.png",
+      "sha256": "9f4e4bce67740a63c71dc5e6659936768daa7e36ac3da75fd50b2f190df13340",
+      "frames": 21,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_idle_back.png",
+      "sha256": "01a9f523886b60f0d7f737c24af59f3cbdc59cadabac8dd0627e85adab856877",
+      "frames": 1,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_idle_front.png",
+      "sha256": "476950c1f794af4aef20738cd09a9ee1b938ae8b1467973abe1d9740e1181f34",
+      "frames": 1,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_staff_back.png",
+      "sha256": "600320dc58319f928218bcde197be3c895b5e7e75bc7107bd017aac752d93cfe",
+      "frames": 61,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "druid_staff_front.png",
+      "sha256": "62508cd7c74abafe24ab8ff7e268cda2ddd1811989c15cbaddf1186ca18822b0",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "druid_sword_back.png",
+      "sha256": "7ed219f4cd23fe54af4b373b0ce4b1cd6e0d472a443a5ba5aefb2795e2d2b81f",
+      "frames": 61,
+      "foot": [
+        33.83,
+        69.86
+      ]
+    },
+    {
+      "texture": "druid_sword_front.png",
+      "sha256": "e3a6f572221eb2997e974aefe46c1e0d2adaf15584623a2ab1ce80865f50327d",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_air_bow_back.png",
+      "sha256": "8b2ecb613c69ec16c072aae404cbd9c1389ddd21443ea65596965dd1565e919c",
+      "frames": 61,
+      "foot": [
+        17.83,
+        69.86
+      ]
+    },
+    {
+      "texture": "eirvanna_air_bow_front.png",
+      "sha256": "56992bd85c94f1cbafbe6b0c59d5f3941ba97f9a37b4ca1e78bfec1c2648b5f1",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_air_defeat_back.png",
+      "sha256": "130fa88ba027abea40e0a67f1a9e8b8caf1c5e687830bf58b772e42b8ba4a6f8",
+      "frames": 43,
+      "foot": [
+        33.83,
+        46.86
+      ]
+    },
+    {
+      "texture": "eirvanna_air_defeat_front.png",
+      "sha256": "48a358502ef34ee2624b2f89898dd5b7573226e9dc60ffb99014a461ca39b2fc",
+      "frames": 43,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_air_hit_back.png",
+      "sha256": "991cb0e36b2b58f555c55705525ebc599fc3ce6c717c194543d387ac4ac84076",
+      "frames": 31,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_air_hit_front.png",
+      "sha256": "ea2b09b67a71ccb278cdd131e459563ae70848c2653e3b6a9b0ba82677ea52f1",
+      "frames": 31,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_air_idle_back.png",
+      "sha256": "15b0e17cc5285da13c42913955a39d2a0009d77fb4c5d6b5f99c3afab8a2e55e",
+      "frames": 31,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_air_idle_front.png",
+      "sha256": "a5bb608de326298601eb09f660f3238fd75ea5b4b77ef26a7c8995b577c53bee",
+      "frames": 31,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_air_staff_back.png",
+      "sha256": "08756a13ff97959689c5e8bdabe3ae214c0774ae0af013d12a3629b08a13b43c",
+      "frames": 61,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_air_staff_front.png",
+      "sha256": "73b4126918f6248488f01e305443ee23650870e3e3f5e3c0192348fa1c9c1214",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_air_sword_back.png",
+      "sha256": "4876f80874277ebd9763344e424dd0fc1953da9bf3d3a7068d9475a1a63c062f",
+      "frames": 61,
+      "foot": [
+        29.17,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_air_sword_front.png",
+      "sha256": "2b3c697d33f5b83315ceeb6792c6461a97d7d6d04539e5e77034acec8dea1932",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_bow_back.png",
+      "sha256": "8edefd83aea06904878ee5ada9f5b7cd3e54dacfcf11ed73f54fc7415ceb0ccf",
+      "frames": 61,
+      "foot": [
+        17.83,
+        66.86
+      ]
+    },
+    {
+      "texture": "eirvanna_bow_front.png",
+      "sha256": "e875c59b6fe506786ce8ea8f84347e9e8769e98089eb7e24cb63b8e28575c4b1",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_defeat_back.png",
+      "sha256": "bdece334ea30dd75da372c8bfe622b5863ecf29f9330bdffcf7785d9621817d5",
+      "frames": 38,
+      "foot": [
+        33.83,
+        44.86
+      ]
+    },
+    {
+      "texture": "eirvanna_defeat_front.png",
+      "sha256": "497196f1aaa8aed7b4f387f72fdd2084bc36bed3bd0cc12f347c9ff863189d54",
+      "frames": 38,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_hit_back.png",
+      "sha256": "82eb38e58d21dadeac01eeca66a54d03e6ee50756ae27d0b93a52d7fb698a12d",
+      "frames": 31,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_hit_front.png",
+      "sha256": "fb65b207923bc4a41dc9a0ca67c1370a1f52782408befbfbff1284b512773a42",
+      "frames": 31,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_idle_back.png",
+      "sha256": "2fb2ab356eda612bc6a77a591f5d09694a8bb0d50458647f373564f8076cc750",
+      "frames": 31,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_idle_front.png",
+      "sha256": "ed702decacb62df45e565b6a4c942ac980192a6e22179c9762a4cff331b904e1",
+      "frames": 31,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_staff_back.png",
+      "sha256": "15e7c397600d93264ec47529e4497fa9075004f98ce0c665a570c9fb8e8310ba",
+      "frames": 61,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_staff_front.png",
+      "sha256": "97fdcdf2220a088f9035bf778d3b99b4eb8e2e5fe637dd4bc8e982c962aecc6f",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_sword_back.png",
+      "sha256": "25e0dc9aa74ba69960e2eb99a29c7f697e6f47887a13ec46030b926ed89e4f26",
+      "frames": 61,
+      "foot": [
+        29.17,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_sword_front.png",
+      "sha256": "dba6b01e9e37a7c3b1fe990ba3210cae517648020c15955b56f3dff09222c16b",
+      "frames": 61,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "eirvanna_walk_back.png",
+      "sha256": "6b9d9280b4f93f5b9b19a60b63356d0d09e8b3d72db3fa15b0b869d3d58fa57c",
+      "frames": 14,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "eirvanna_walk_front.png",
+      "sha256": "630d5c62db8013c8b0d4e0a6896802e09ba070370ada34d29b1c7b6880ae8ab7",
+      "frames": 14,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_bow_back.png",
+      "sha256": "ec1e9fb069a16bde5e186f2c9a93b393b51043ed042debad7a90af7ccc2f7458",
+      "frames": 49,
+      "foot": [
+        19.83,
+        70.86
+      ]
+    },
+    {
+      "texture": "elf_air_bow_front.png",
+      "sha256": "7f61dad421b3cf8ac92a9043f5b2ae857bb57df6d489d188171ae982a8c26eb0",
+      "frames": 49,
+      "foot": [
+        19.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_defeat_back.png",
+      "sha256": "20b287a8bb7af03e161bd5288fa8a746b0b1ac02d8d155c66e9f7cf22b416d3e",
+      "frames": 33,
+      "foot": [
+        49.83,
+        44.86
+      ]
+    },
+    {
+      "texture": "elf_air_defeat_front.png",
+      "sha256": "d8595190baf1a4885681812b2111b403960e302741f38ff9741b53acd64ee094",
+      "frames": 33,
+      "foot": [
+        51.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_hit_back.png",
+      "sha256": "8df744bb8ced0fddb461051ca55525dfa088da260d9d3274e23438268c7c3205",
+      "frames": 15,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_air_hit_front.png",
+      "sha256": "a5184aa776694db5e296296d964177716f3a1018e269f3ed8afcb2ba83be0e56",
+      "frames": 15,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_hit_head_back.png",
+      "sha256": "91119ddaf00ee9e79c26b3e625e32e45f9e938592661becbfcba89e9ae37dd7e",
+      "frames": 16,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_air_hit_head_front.png",
+      "sha256": "83a38d04504851eb59de209bc034f2e26aded26aa4518e811f082533c50e5f49",
+      "frames": 16,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_idle_back.png",
+      "sha256": "8ad745c6d3f4faf0187f4536cc7719c0b41f8330acd77383cecfc5257e03985f",
+      "frames": 26,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_air_idle_front.png",
+      "sha256": "109077385432827f1e1e116f43a08a766f79610b769b14ece150cf039586e128",
+      "frames": 26,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_staff_back.png",
+      "sha256": "d51ef6cda7d4da6466d4ba03cfb88ed65cc5fee8786ee50d7bd254ea4834fcd2",
+      "frames": 69,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_air_staff_front.png",
+      "sha256": "9b4e09d1fab566aeb451646f6b7e119601587dbd6db5a5aa6657e6ea62b0ed11",
+      "frames": 69,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_sword_back.png",
+      "sha256": "91bb9cc56fd35ffaf7b40434e6150d5c3f240bdb0338b94b59d5be8eb508197d",
+      "frames": 34,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_air_sword_front.png",
+      "sha256": "4faa492b5da89bc1e345826cb63b08d2136d6dc0a3b697748d23f5b6fa3254f6",
+      "frames": 34,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_air_walk_back.png",
+      "sha256": "f690b0e952355647f6b19997ca2b1f02634dd4d307c00f3c3e2f3c70049a7796",
+      "frames": 26,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_air_walk_front.png",
+      "sha256": "e2188b448a9437bab38bb0a7a406c529aa1f61b6098f958abde16bfadef89c34",
+      "frames": 26,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_bow_back.png",
+      "sha256": "37dac12c0de411c7375adb16773fdba9408e3cabcceed95abbc278f641e2c568",
+      "frames": 49,
+      "foot": [
+        17.83,
+        67.86
+      ]
+    },
+    {
+      "texture": "elf_bow_front.png",
+      "sha256": "75353fd46e1fdeeb95f4b743a912dc2fd814aa767db84d1775fdb7de053b9f8b",
+      "frames": 49,
+      "foot": [
+        19.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_defeat_back.png",
+      "sha256": "cfc824d2cac968f8cf2f7bed1e3b1f1235919b3dab5c8fe6466dcb39c921feeb",
+      "frames": 33,
+      "foot": [
+        49.83,
+        44.86
+      ]
+    },
+    {
+      "texture": "elf_defeat_front.png",
+      "sha256": "50e3650b2656cb3aaf6437cbab57f4fdde3af340de3da86cb439d6ffc59c0484",
+      "frames": 33,
+      "foot": [
+        51.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_hit_back.png",
+      "sha256": "a9a4d1ed24bb700a2fe3a12c2080219bbd46394cca9d40bc98d6c16c556d6d02",
+      "frames": 15,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_hit_front.png",
+      "sha256": "6c42298920dfe651bf4e20b6585555c49d1f8c7e79027da82c11157a7944f750",
+      "frames": 15,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_hit_head_back.png",
+      "sha256": "cd3b6148aba3dd9542d87d99c8627b5f14d407075ebdea7613d398ff4bec79a5",
+      "frames": 16,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_hit_head_front.png",
+      "sha256": "87eadbf49b0040c8593b9f7e758ee0ec4c589388523a3fc7b7add355aeb6bdef",
+      "frames": 16,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_idle_back.png",
+      "sha256": "b888a2c6760dff332b9d343905499dde059f7f41e205ac843ba7bcf194dd64fc",
+      "frames": 26,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_idle_front.png",
+      "sha256": "5468f929784b272abeaffa6a92063a3e9b5bec57cd109060efe44180ea637be8",
+      "frames": 26,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "elf_sword_back.png",
+      "sha256": "2c4e0ee7a0afb04a5aa3f94fbf4c414d1cd26888d1a4702edf63cc5589ceeb9a",
+      "frames": 34,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "elf_sword_front.png",
+      "sha256": "7ee1a3f17c3284f112527b612d7c34829e2cf43eef5d991c04f856b0e66ce5a1",
+      "frames": 34,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_archer_bow_back.png",
+      "sha256": "3bddabaa0ff90622313258a431a7c169791da589c43c1cb71bb294c446ee31db",
+      "frames": 49,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_archer_bow_front.png",
+      "sha256": "b4afb69c0cf0c34982bf3f8ef014cdb7727d3f1f8af1a559aefd1e0964978d91",
+      "frames": 49,
+      "foot": [
+        19.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_archer_defeat_back.png",
+      "sha256": "9d1ff630e23202f184c61666ed5c673ce42222fcaa04be5a24cf2bc3a40a8503",
+      "frames": 33,
+      "foot": [
+        49.83,
+        44.86
+      ]
+    },
+    {
+      "texture": "goblin_archer_defeat_front.png",
+      "sha256": "8e400bdc7500f2faf8b5a083292437d5cb74482f0809e1d502502df75cf9d877",
+      "frames": 33,
+      "foot": [
+        51.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_archer_hit_back.png",
+      "sha256": "3a834fb8bd64150da83c34953cbcfffb13b9ac6b36850ec5cc873f2109677d3a",
+      "frames": 8,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_archer_hit_front.png",
+      "sha256": "29520de53b5701bae3ae798f7902762d10f7dd78d7608bfc8daf6669f98e85b6",
+      "frames": 8,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_archer_hit_head_back.png",
+      "sha256": "bff5015a6c2abd47c924141cda7802a1b62ec69cef9729f2af1540dfe7781d37",
+      "frames": 9,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_archer_hit_head_front.png",
+      "sha256": "e9f09836cbffaa7b61051c0a4b2748df295928fbd1393294beac0481ceaa742c",
+      "frames": 9,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_archer_idle_back.png",
+      "sha256": "08cf64021b0b0626f282f9ced1cfc890912ca9abff3948a15e82970b291335fc",
+      "frames": 18,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_archer_idle_front.png",
+      "sha256": "69d6edc76f1d640fdb1c035d560311960276408a923cd170db23c07e7d95e3ea",
+      "frames": 18,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_archer_walk_back.png",
+      "sha256": "5157b7110d5d5ef0d40a9eefc21cda9257e6b7fcaee6797ebf512795aa5b1121",
+      "frames": 14,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_archer_walk_front.png",
+      "sha256": "7deb68927137e209141b58ed44f816e9fc3e03e5e03c7cd16bfa34d43c44f725",
+      "frames": 14,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_defeat_back.png",
+      "sha256": "687467b0112eccd6f5ab1c99ccd7f05b03e6020720e0bc5e4faa0b4ae590f566",
+      "frames": 33,
+      "foot": [
+        33.83,
+        44.86
+      ]
+    },
+    {
+      "texture": "goblin_defeat_front.png",
+      "sha256": "15735592e1806c518a841e12353157fe6544bdc2817025fdad053727c0d99b5e",
+      "frames": 33,
+      "foot": [
+        51.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_hit_back.png",
+      "sha256": "3e7d55f25f4fbea6cba9427cd6a72eb1957959a2c56de10fb7bfdf01823a14cc",
+      "frames": 11,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_hit_front.png",
+      "sha256": "16f9a47d15c8155b49bfa46275321ef7838c577ce7760490410f7b092bb36697",
+      "frames": 11,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_hit_head_back.png",
+      "sha256": "94f8326423b1696b3168de64a7971bf13c6e0cda8872a4d2847d18d055abeb76",
+      "frames": 13,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_hit_head_front.png",
+      "sha256": "b5c56af53899284cf38f6d282e748679c09cf41b961dd21f5c760002fc03480c",
+      "frames": 13,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_idle_back.png",
+      "sha256": "5a7fa8f7901e39c533f1f7df3c629ef055f5b4545116bb6a3c074bfab2485570",
+      "frames": 18,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_idle_front.png",
+      "sha256": "c0b3c9c5b24daf33e1ca456c0e71c3c181db3221dc49cf013bca04f4c7ab1dd3",
+      "frames": 18,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_sword_back.png",
+      "sha256": "83be6e09841abac9b829f27e2b9c304b98e86d5301cbd77b6bfd3523179b07c2",
+      "frames": 34,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_sword_front.png",
+      "sha256": "0090731acb2800dd9ff7e9f156bf6ed6952b52c151cf69496ba3780e8a53d5de",
+      "frames": 34,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    },
+    {
+      "texture": "goblin_walk_back.png",
+      "sha256": "bfeeaace0f3fdc1aed14a8785949e9699bf09d8a88cc4784e6fc4cae3a708bc6",
+      "frames": 14,
+      "foot": [
+        33.83,
+        60.86
+      ]
+    },
+    {
+      "texture": "goblin_walk_front.png",
+      "sha256": "7366221a8f3c31b65582f0290d33e5a4a73ac48e59ed855734de9b97d7e99eec",
+      "frames": 14,
+      "foot": [
+        35.47,
+        52.84
+      ]
+    }
+  ]
+}

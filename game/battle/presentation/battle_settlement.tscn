@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battle/presentation/battle_settlement.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="SolidBanner"]
+bg_color = Color(0.204, 0.263, 0.192, 1)
+
+[sub_resource type="StyleBoxFlat" id="SolidPaper"]
+bg_color = Color(0.945, 0.894, 0.788, 1)
+border_width_left = 3
+border_width_right = 3
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(0.173, 0.204, 0.157, 1)
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+
+[node name="BattleSettlement" type="ColorRect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078, 0.11, 0.082, 0.65)
+script = ExtResource("1")
+
+[node name="Sheet" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Heading" type="Control" parent="Sheet"]
+custom_minimum_size = Vector2(0, 84)
+mouse_filter = 2
+
+[node name="LeftSword" type="TextureRect" parent="Sheet/Heading"]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = -6.0
+offset_right = 104.0
+offset_bottom = 122.0
+rotation = -0.46
+pivot_offset = Vector2(32, 106)
+mouse_filter = 2
+expand_mode = 1
+flip_v = true
+
+[node name="RightSword" type="TextureRect" parent="Sheet/Heading"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = -6.0
+offset_right = -40.0
+offset_bottom = 122.0
+rotation = 0.46
+pivot_offset = Vector2(32, 106)
+mouse_filter = 2
+expand_mode = 1
+flip_v = true
+flip_h = true
+
+[node name="TitlePlate" type="PanelContainer" parent="Sheet/Heading"]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_left = 68.0
+offset_top = 32.0
+offset_right = -68.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SolidBanner")
+
+[node name="BannerArt" type="Panel" parent="Sheet/Heading/TitlePlate"]
+mouse_filter = 2
+
+[node name="Outcome" type="Label" parent="Sheet/Heading/TitlePlate"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="Paper" type="PanelContainer" parent="Sheet"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SolidPaper")
+
+[node name="Margins" type="MarginContainer" parent="Sheet/Paper"]
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="Ledger" type="VBoxContainer" parent="Sheet/Paper/Margins"]
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Status" type="HBoxContainer" parent="Sheet/Paper/Margins/Ledger"]
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Detail" type="Label" parent="Sheet/Paper/Margins/Ledger/Status"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="Survivors" type="HBoxContainer" parent="Sheet/Paper/Margins/Ledger/Status"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Rule" type="NinePatchRect" parent="Sheet/Paper/Margins/Ledger"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+mouse_filter = 2
+
+[node name="Entries" type="VBoxContainer" parent="Sheet/Paper/Margins/Ledger"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="TotalRule" type="NinePatchRect" parent="Sheet/Paper/Margins/Ledger"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+mouse_filter = 2
+
+[node name="Total" type="VBoxContainer" parent="Sheet/Paper/Margins/Ledger"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="RewardRule" type="NinePatchRect" parent="Sheet/Paper/Margins/Ledger"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+mouse_filter = 2
+
+[node name="Rewards" type="VBoxContainer" parent="Sheet/Paper/Margins/Ledger"]
+unique_name_in_owner = true
+mouse_filter = 2
+
+[node name="Actions" type="CenterContainer" parent="Sheet"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+mouse_filter = 2

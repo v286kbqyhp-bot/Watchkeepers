@@ -3,6 +3,7 @@
 // 2D adaptation of Grass.gdshader for use with MultiMeshInstance2D
 
 shader_type canvas_item;
+#include "res://battle/board/board_projection.gdshaderinc"
 // Project burn variant; unmodified upstream shader remains the normal-grass entry.
 uniform sampler2D burn_cells : filter_nearest, repeat_disable;
 uniform float burn_progress = 0.;
@@ -120,8 +121,7 @@ void vertex() {
 	world_origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xy;
 
 	vec2 root = world_origin + vec2(0.,6.);
-	vec2 delta = root-vec2(320.,80.);
-	vec2 cell = floor(vec2(delta.x/48.+delta.y/24.,-delta.x/48.+delta.y/24.)+.5);
+	vec2 cell = floor(board_cell(root)+.5);
 	float selected = 0.;
 	if(all(greaterThanEqual(cell,vec2(0.))) && all(lessThan(cell,vec2(8.)))) selected=texture(burn_cells,(cell+.5)/8.).r;
 	blade_seed=location_seed(world_origin);

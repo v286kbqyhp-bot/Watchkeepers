@@ -1,0 +1,13 @@
+{
+  "platform": "Mac / Godot 4.7.2 Compatibility",
+  "tests": {
+    "preview-only": "Staff effects push failures=0",
+    "regression": "Push preview failures=0"
+  },
+  "sha256": {
+    "game/battle/presentation/push_preview_overlay.gd": "06c1ec7172e634312c4773f08de1fc75b68338332f9aed4720a7f960ec11740f",
+    "tests/battle/staff_effects_push_test.gd": "9753d5a25945ba724b75636c7a6806d627d415861d045b3cdf94e1a33515e916",
+    "tests/battle/push_preview_test.gd": "59c2d5450dcf7d13a8ebeaeb8ddb6130bc59385cc48d6478d7dcbab68e05b4cc"
+  },
+  "rule": "Yellow arrows and unit ghosts only before confirmation on valid aimed tile"
+}

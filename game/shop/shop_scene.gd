@@ -8,6 +8,7 @@ signal shop_refreshed(cost_g: int)
 signal redemption_requested
 signal sell_mode_changed(is_selling: bool)
 
+const Types = preload("res://art/ui/ui_type.gd")
 const BG_SCENE := preload("res://shop/background_review.tscn")
 const CREST_HOVER := preload("res://art/crests/crest_hover_view.gd")
 const CREST_COMMON_TEX := preload("res://art/crests/crest_common_color.png")
@@ -99,12 +100,9 @@ const CREST_POOL := [
 ]
 
 
-class WaveFloatEffect extends RichTextEffect:
-	var bbcode := "juice_wave"
-
-	func _process_custom_fx(char_fx: CharFXTransform) -> bool:
-		char_fx.offset.y += sin(char_fx.elapsed_time * 3.8 + char_fx.relative_index * 0.9) * 2.4
-		return true
+const WaveFloatEffect := preload("res://art/ui/float_text_effect.gd")
+const CurrencyAmount := preload("res://art/currency/currency_amount.gd")
+const DescriptionTitle := preload("res://art/ui/description_title.gd")
 
 
 var bg_review: Node2D
@@ -112,7 +110,7 @@ var ui_stage: Control
 var ui_font: SystemFont
 var balance_g := 24
 var displayed_balance := 24.0
-var balance_label: Label
+var balance_amount: CurrencyAmount
 var balance_card: Panel
 var balance_pop := 0.0
 var balance_flash := Color.TRANSPARENT
@@ -130,7 +128,7 @@ var slot_rune_shadows: Array[Polygon2D] = []
 var slot_rune_hovered: Array[bool] = []
 var slot_rune_lift: Array[float] = []
 var slot_price_btns: Array[ShopJuiceButton] = []
-var slot_price_labels: Array[Label] = []
+var slot_prices: Array[CurrencyAmount] = []
 var slot_lock_btns: Array[ShopJuiceButton] = []
 var slot_lock_labels: Array[Label] = []
 var slot_bar_nodes: Array[Control] = []
@@ -139,14 +137,13 @@ var mode_btn: ShopJuiceButton
 var mode_big_rtl: RichTextLabel
 var mode_small_lbl: Label
 var refresh_btn: ShopJuiceButton
-var refresh_cost_lbl: Label
 var settings_btn: ShopJuiceButton
 var tooltip_card: Panel
-var tooltip_name: Label
+var tooltip_name: DescriptionTitle
 var tooltip_tag_panel: Panel
 var tooltip_tag_lbl: Label
 var tooltip_desc: Label
-var tooltip_price: Label
+var tooltip_price: CurrencyAmount
 var tooltip_visible_target := false
 var tooltip_scale := 0.85
 var active_hover_slot := -1
@@ -157,7 +154,6 @@ var floating_texts: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(Color("#120d11"))
 	balance_g = initial_balance_g
 	displayed_balance = float(balance_g)
 
@@ -166,16 +162,18 @@ func _ready() -> void:
 	ui_font.font_weight = 700
 	ui_font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 
-	bg_review = BG_SCENE.instantiate()
-	add_child(bg_review)
-	if enable_visual_hierarchy:
-		_apply_shop_visual_hierarchy()
-
 	ui_stage = Control.new()
 	ui_stage.name = "UIStage"
 	ui_stage.size = DESIGN_SIZE
+	ui_stage.clip_contents = true
 	ui_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ui_stage)
+
+	bg_review = BG_SCENE.instantiate()
+	ui_stage.add_child(bg_review)
+	bg_review.set_process_unhandled_key_input(false)
+	if enable_visual_hierarchy:
+		_apply_shop_visual_hierarchy()
 
 	fx_layer = Control.new()
 	fx_layer.name = "FXLayer"
@@ -192,17 +190,15 @@ func _ready() -> void:
 	_build_sale_banner()
 
 	resized.connect(_fit_ui)
-	get_viewport().size_changed.connect(_fit_ui)
 	_fit_ui()
 
 
 func _fit_ui() -> void:
-	var view_size := get_viewport().get_visible_rect().size
-	if view_size.x <= 0.0 or view_size.y <= 0.0:
+	if size.x <= 0.0 or size.y <= 0.0:
 		return
-	var factor := minf(view_size.x / DESIGN_SIZE.x, view_size.y / DESIGN_SIZE.y)
+	var factor := minf(size.x / DESIGN_SIZE.x, size.y / DESIGN_SIZE.y)
 	ui_stage.scale = Vector2.ONE * factor
-	ui_stage.position = ((view_size - DESIGN_SIZE * factor) * 0.5).floor()
+	ui_stage.position = ((size - DESIGN_SIZE * factor) * 0.5).round()
 
 
 func _apply_shop_visual_hierarchy() -> void:
@@ -296,8 +292,8 @@ func _init_offers() -> void:
 func set_balance_g(new_balance: int) -> void:
 	balance_g = maxi(0, new_balance)
 	displayed_balance = float(balance_g)
-	if balance_label != null:
-		balance_label.text = "%d g" % balance_g
+	if balance_amount != null:
+		balance_amount.set_amount(balance_g)
 	_sync_all_buttons()
 
 
@@ -322,41 +318,8 @@ func _make_label(text: String, font_size: int, color: Color, align := HORIZONTAL
 	return l
 
 
-func _make_crystal_icon(sz: float, col := Color("#5fe4f7")) -> Control:
-	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(sz, sz)
-	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var poly := Polygon2D.new()
-	var c := sz * 0.5
-	var r := sz * 0.44
-	poly.polygon = PackedVector2Array([
-		Vector2(c, c - r),
-		Vector2(c + r * 0.72, c - r * 0.15),
-		Vector2(c + r * 0.42, c + r * 0.85),
-		Vector2(c - r * 0.42, c + r * 0.85),
-		Vector2(c - r * 0.72, c - r * 0.15),
-	])
-	poly.color = col
-	holder.add_child(poly)
-	var facet := Polygon2D.new()
-	facet.polygon = PackedVector2Array([
-		Vector2(c, c - r * 0.92),
-		Vector2(c + r * 0.30, c - r * 0.10),
-		Vector2(c, c + r * 0.45),
-		Vector2(c - r * 0.35, c - r * 0.12),
-	])
-	facet.color = Color(0.86, 0.99, 1.0, 0.82)
-	holder.add_child(facet)
-	return holder
-
-
 func _build_top_bar() -> void:
 	balance_card = Panel.new()
-	balance_card.position = Vector2(962.0, 14.0)
-	balance_card.size = Vector2(218.0, 44.0)
-	balance_card.pivot_offset = balance_card.size * 0.5
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.08, 0.09, 0.94)
 	style.border_color = Color("#9f7b46")
@@ -370,32 +333,31 @@ func _build_top_bar() -> void:
 	balance_card.add_theme_stylebox_override(&"panel", style)
 	ui_stage.add_child(balance_card)
 
-	var hbox := HBoxContainer.new()
-	hbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hbox.add_theme_constant_override(&"separation", 8)
-	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	balance_card.add_child(hbox)
-
-	hbox.add_child(_make_crystal_icon(20.0))
-	var title_lbl := _make_label("粉尘", 17, Color("#c9b79f"), HORIZONTAL_ALIGNMENT_LEFT)
-	hbox.add_child(title_lbl)
-	balance_label = _make_label("%d g" % balance_g, 22, Color("#8ceeff"), HORIZONTAL_ALIGNMENT_RIGHT)
-	balance_label.custom_minimum_size = Vector2(74, 34)
-	hbox.add_child(balance_label)
+	balance_amount = CurrencyAmount.new(&"dust", 32, 24, Color("#8ceeff"), 3)
+	balance_amount.set_amount(balance_g)
+	balance_card.add_child(balance_amount)
+	balance_amount.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	balance_amount.minimum_size_changed.connect(_fit_balance_card)
+	_fit_balance_card()
 
 	settings_btn = ShopJuiceButton.new()
 	settings_btn.position = Vector2(1194.0, 14.0)
 	settings_btn.size = Vector2(52.0, 44.0)
 	settings_btn.corner_px = 4
 	settings_btn.set_colors(Color("#362620"), Color("#1e1411"), Color("#e8d9c0"), Color("#85633c"))
-	var gear_lbl := _make_label("⚙", 22, Color("#e8d9c0"))
+	var gear_lbl := _make_label("⚙", Types.HEADING, Color("#e8d9c0"))
 	gear_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	settings_btn.get_content_root().add_child(gear_lbl)
 	settings_btn.pressed.connect(func() -> void:
 		_spawn_float_text("按 R 重置货架 · Space 暂停烛光", Vector2(980, 74), Color("#f6dea8"))
 	)
 	ui_stage.add_child(settings_btn)
+
+
+func _fit_balance_card() -> void:
+	var width := maxf(112, balance_amount.get_combined_minimum_size().x + 24)
+	balance_card.size = Vector2(width, 44)
+	balance_card.position = Vector2(1180 - width, 14)
 
 
 func _build_right_controls() -> void:
@@ -417,14 +379,14 @@ func _build_right_controls() -> void:
 	mode_big_rtl.position = Vector2(10, 14)
 	mode_big_rtl.size = Vector2(128, 48)
 	mode_big_rtl.add_theme_font_override(&"normal_font", ui_font)
-	mode_big_rtl.add_theme_font_size_override(&"normal_font_size", 32)
+	mode_big_rtl.add_theme_font_size_override(&"normal_font_size", Types.HEADING)
 	mode_big_rtl.add_theme_color_override(&"default_color", Color("#fff4e2"))
 	mode_big_rtl.add_theme_color_override(&"font_shadow_color", Color(0.12, 0.03, 0.04, 0.72))
 	mode_big_rtl.add_theme_constant_override(&"shadow_offset_y", 2)
 	mode_big_rtl.install_effect(WaveFloatEffect.new())
 	mode_btn.get_content_root().add_child(mode_big_rtl)
 
-	mode_small_lbl = _make_label("切至出售", 15, Color(0.98, 0.89, 0.78, 0.72), HORIZONTAL_ALIGNMENT_RIGHT)
+	mode_small_lbl = _make_label("切至出售", Types.BODY, Color(0.98, 0.89, 0.78, 0.72))
 	mode_small_lbl.position = Vector2(12, 66)
 	mode_small_lbl.size = Vector2(124, 22)
 	mode_btn.get_content_root().add_child(mode_small_lbl)
@@ -440,21 +402,18 @@ func _build_right_controls() -> void:
 	refresh_btn.pressed.connect(refresh_shop)
 	ui_stage.add_child(refresh_btn)
 
-	var rf_top := _make_label("↻ 刷新", 24, Color("#f7fbff"))
+	var rf_top := _make_label("↻ 刷新", Types.HEADING, Color("#f7fbff"))
 	rf_top.position = Vector2(0, 9)
 	rf_top.size = Vector2(148, 32)
 	refresh_btn.get_content_root().add_child(rf_top)
 
-	var rf_cost_row := HBoxContainer.new()
-	rf_cost_row.position = Vector2(0, 42)
-	rf_cost_row.size = Vector2(148, 22)
-	rf_cost_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	rf_cost_row.add_theme_constant_override(&"separation", 5)
-	rf_cost_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	refresh_btn.get_content_root().add_child(rf_cost_row)
-	rf_cost_row.add_child(_make_crystal_icon(14.0))
-	refresh_cost_lbl = _make_label("%d g" % refresh_cost_g, 17, Color("#bdeeff"))
-	rf_cost_row.add_child(refresh_cost_lbl)
+	var refresh_price := CurrencyAmount.new(&"dust", 16, 17, Color("#bdeeff"))
+	refresh_price.name = "RefreshPrice"
+	refresh_price.position = Vector2(0, 40)
+	refresh_price.size = Vector2(148, 28)
+	refresh_price.set_amount(refresh_cost_g)
+	refresh_btn.fixed_bounds = true
+	refresh_btn.add_child(refresh_price)
 
 	var redeem_btn := ShopJuiceButton.new()
 	redeem_btn.name = "RedemptionButton"
@@ -462,7 +421,7 @@ func _build_right_controls() -> void:
 	redeem_btn.position = Vector2(1106, 636)
 	redeem_btn.size = Vector2(148, 48)
 	redeem_btn.set_colors(Color("#362620"), Color("#1e1411"), Color("#e8d9c0"), Color("#85633c"))
-	var redeem_label := _make_label("赎回", 22, Color("#e8d9c0"))
+	var redeem_label := _make_label("赎回", Types.HEADING, Color("#e8d9c0"))
 	redeem_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	redeem_btn.get_content_root().add_child(redeem_label)
 	redeem_btn.pressed.connect(func(): redemption_requested.emit())
@@ -478,7 +437,7 @@ func _build_slots() -> void:
 	slot_rune_hovered.resize(4)
 	slot_rune_lift.resize(4)
 	slot_price_btns.resize(4)
-	slot_price_labels.resize(4)
+	slot_prices.resize(4)
 	slot_lock_btns.resize(4)
 	slot_lock_labels.resize(4)
 	slot_bar_nodes.resize(4)
@@ -518,21 +477,19 @@ func _build_slots() -> void:
 		price_btn.corner_px = 3
 		price_btn.set_colors(Color("#36251d"), Color("#1d130f"), Color("#f5e5c7"), Color("#9e7949"))
 		price_btn.pressed.connect(buy_slot.bind(i))
-		price_btn.mouse_entered.connect(_on_slot_hover.bind(i, true))
-		price_btn.mouse_exited.connect(_on_slot_hover.bind(i, false))
+		price_btn.fixed_bounds = true
 		bar.add_child(price_btn)
 		slot_price_btns[i] = price_btn
 
-		var p_row := HBoxContainer.new()
-		p_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		p_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		p_row.add_theme_constant_override(&"separation", 5)
-		p_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		price_btn.get_content_root().add_child(p_row)
-		p_row.add_child(_make_crystal_icon(14.0, Color("#5ee4f7")))
-		var p_lbl := _make_label("4 g", 17, Color("#f5e6c8"), HORIZONTAL_ALIGNMENT_LEFT, true)
-		p_row.add_child(p_lbl)
-		slot_price_labels[i] = p_lbl
+		var price := CurrencyAmount.new(&"dust", 16, 17, Color("#f5e6c8"))
+		price_btn.add_child(price)
+		price.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		price.offset_bottom = -price_btn.depth_px
+		slot_prices[i] = price
+		var sold := _make_label("已购", Types.BODY, Color("#9a8e87"))
+		sold.name = "Sold"
+		price_btn.get_content_root().add_child(sold)
+		sold.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 		var lock_btn := ShopJuiceButton.new()
 		lock_btn.toggle_mode = true
@@ -545,7 +502,7 @@ func _build_slots() -> void:
 		bar.add_child(lock_btn)
 		slot_lock_btns[i] = lock_btn
 
-		var l_lbl := _make_label("锁定", 16, Color("#b8a690"))
+		var l_lbl := _make_label("锁定", Types.BODY, Color("#b8a690"))
 		l_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		lock_btn.get_content_root().add_child(l_lbl)
 		slot_lock_labels[i] = l_lbl
@@ -659,21 +616,17 @@ func _sync_slot_buttons(slot: int) -> void:
 	var is_sold := sold_slots.has(slot)
 	var is_locked := locked_slots.has(slot)
 	var pbtn := slot_price_btns[slot]
-	var plbl := slot_price_labels[slot]
+	var quote := slot_prices[slot]
 	var lbtn := slot_lock_btns[slot]
 	var llbl := slot_lock_labels[slot]
 
-	if is_sold:
-		pbtn.set_disabled_state(true)
-		plbl.text = "已购"
-		plbl.add_theme_color_override(&"font_color", Color("#9a8e87"))
-	elif sell_mode:
-		pbtn.set_disabled_state(true)
-		plbl.text = "%d g" % price
-		plbl.add_theme_color_override(&"font_color", Color("#9a8e87"))
-	else:
-		pbtn.set_disabled_state(false)
-		plbl.text = "%d g" % price
+	quote.visible = not is_sold
+	quote.set_amount(price)
+	pbtn.get_content_root().get_node("Sold").visible = is_sold
+	pbtn.set_disabled_state(is_sold or sell_mode)
+	if sell_mode:
+		quote.set_ink(Color("#9a8e87"))
+	elif not is_sold:
 		var affordable := balance_g >= price
 		pbtn.set_colors(
 			Color("#36251d") if affordable else Color("#3c2320"),
@@ -681,7 +634,7 @@ func _sync_slot_buttons(slot: int) -> void:
 			Color("#f5e6c8") if affordable else Color("#e88c7e"),
 			Color("#9e7949") if affordable else Color("#7d453d")
 		)
-		plbl.add_theme_color_override(&"font_color", Color("#f5e6c8") if affordable else Color("#f0988a"))
+		quote.set_ink(Color("#f5e6c8") if affordable else Color("#f0988a"))
 
 	lbtn.button_pressed = is_locked
 	lbtn.set_disabled_state(is_sold or sell_mode)
@@ -743,7 +696,10 @@ func _build_tooltip() -> void:
 	tooltip_card.add_theme_stylebox_override(&"panel", st)
 	ui_stage.add_child(tooltip_card)
 
-	tooltip_name = _make_label("", 22, Color("#fff3db"), HORIZONTAL_ALIGNMENT_LEFT)
+	tooltip_name = DescriptionTitle.new("", 22, Color("#fff3db"), ui_font)
+	tooltip_name.add_theme_color_override("font_shadow_color", Color(0.06, 0.03, 0.04, 0.65))
+	tooltip_name.add_theme_constant_override("shadow_offset_x", 0)
+	tooltip_name.add_theme_constant_override("shadow_offset_y", 2)
 	tooltip_name.position = Vector2(18, 12)
 	tooltip_name.size = Vector2(210, 30)
 	tooltip_card.add_child(tooltip_name)
@@ -754,18 +710,20 @@ func _build_tooltip() -> void:
 	tooltip_tag_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tooltip_card.add_child(tooltip_tag_panel)
 
-	tooltip_tag_lbl = _make_label("", 14, Color("#ffffff"))
+	tooltip_tag_lbl = _make_label("", Types.CAPTION, Color("#ffffff"))
 	tooltip_tag_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tooltip_tag_panel.add_child(tooltip_tag_lbl)
 
-	tooltip_desc = _make_label("", 16, Color("#dcd0c0"), HORIZONTAL_ALIGNMENT_LEFT)
+	tooltip_desc = _make_label("", Types.BODY, Color("#dcd0c0"), HORIZONTAL_ALIGNMENT_LEFT)
 	tooltip_desc.position = Vector2(18, 48)
 	tooltip_desc.size = Vector2(324, 48)
 	tooltip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tooltip_desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	tooltip_card.add_child(tooltip_desc)
 
-	tooltip_price = _make_label("", 15, Color("#7ef0ff"), HORIZONTAL_ALIGNMENT_RIGHT)
+	tooltip_price = CurrencyAmount.new(&"dust", 16, 16, Color("#7ef0ff"))
+	tooltip_price.alignment = BoxContainer.ALIGNMENT_END
+	tooltip_price.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tooltip_price.position = Vector2(210, 96)
 	tooltip_price.size = Vector2(132, 22)
 	tooltip_card.add_child(tooltip_price)
@@ -784,7 +742,7 @@ func _build_sale_banner() -> void:
 	st.corner_detail = 1
 	st.anti_aliasing = false
 	sale_banner.add_theme_stylebox_override(&"panel", st)
-	var lbl := _make_label("出售模式 · 点右侧绿色按钮切回购买（待接入营地仓库）", 17, Color("#e9fff5"))
+	var lbl := _make_label("出售模式 · 点右侧绿色按钮切回购买（待接入营地仓库）", Types.BODY, Color("#e9fff5"))
 	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sale_banner.add_child(lbl)
 	ui_stage.add_child(sale_banner)
@@ -797,7 +755,7 @@ func _on_slot_hover(slot: int, entered: bool) -> void:
 			return
 		active_hover_slot = slot
 		var item := offers[slot]
-		tooltip_name.text = String(item.name)
+		tooltip_name.set_title(String(item.name), true)
 		tooltip_tag_lbl.text = String(item.rarity)
 		var tag_style := StyleBoxFlat.new()
 		tag_style.bg_color = item.rarity_color
@@ -806,7 +764,7 @@ func _on_slot_hover(slot: int, entered: bool) -> void:
 		tag_style.anti_aliasing = false
 		tooltip_tag_panel.add_theme_stylebox_override(&"panel", tag_style)
 		tooltip_desc.text = String(item.desc)
-		tooltip_price.text = "售价  %d g" % _price_of(item)
+		tooltip_price.set_amount(_price_of(item))
 		tooltip_card.position = Vector2(clampf(SLOT_CENTERS_X[slot] - 180.0, 22.0, 898.0), 266.0)
 		tooltip_visible_target = true
 		tooltip_scale = 0.86
@@ -917,9 +875,9 @@ func _change_balance(delta_g: int, spawn_pos: Vector2) -> void:
 	balance_g += delta_g
 	balance_pop = 1.0
 	balance_flash = Color("#ffab8a") if delta_g < 0 else Color("#88ffc6")
-	var txt := "%d g" % delta_g if delta_g < 0 else "+%d g" % delta_g
+	var txt := "%+d" % delta_g
 	_spawn_float_text(txt, spawn_pos, balance_flash)
-	_spawn_float_text(txt, Vector2(1070.0, 62.0), balance_flash)
+	_spawn_float_text(txt, balance_card.position + Vector2(balance_card.size.x * 0.5, balance_card.size.y + 4), balance_flash)
 
 
 func _spawn_float_text(text: String, pos: Vector2, color: Color) -> void:
@@ -938,7 +896,7 @@ func _spawn_float_text(text: String, pos: Vector2, color: Color) -> void:
 	st.content_margin_top = 3
 	st.content_margin_bottom = 3
 	pill.add_theme_stylebox_override(&"panel", st)
-	var lbl := _make_label(text, 19, color, HORIZONTAL_ALIGNMENT_CENTER)
+	var lbl := _make_label(text, Types.EMPHASIS, color, HORIZONTAL_ALIGNMENT_CENTER)
 	pill.add_child(lbl)
 	fx_layer.add_child(pill)
 	floating_texts.append({
@@ -974,19 +932,18 @@ func _process(delta: float) -> void:
 	if absf(displayed_balance - float(balance_g)) > 0.05:
 		var speed := maxf(18.0, absf(float(balance_g) - displayed_balance) * 9.0)
 		displayed_balance = move_toward(displayed_balance, float(balance_g), speed * dt)
-		balance_label.text = "%d g" % int(round(displayed_balance))
+		balance_amount.set_amount(roundi(displayed_balance))
 	else:
 		displayed_balance = float(balance_g)
-		balance_label.text = "%d g" % balance_g
+		balance_amount.set_amount(balance_g)
 
-	if balance_pop > 0.001:
+	if balance_pop > 0.0:
 		balance_pop = maxf(0.0, balance_pop - dt * 3.8)
 		var pulse := 1.0 + sin(balance_pop * PI) * 0.16
-		balance_card.scale = Vector2.ONE * pulse
-		balance_label.add_theme_color_override(&"font_color", Color("#8ceeff").lerp(balance_flash, balance_pop))
-	else:
-		balance_card.scale = Vector2.ONE
-		balance_label.add_theme_color_override(&"font_color", Color("#8ceeff"))
+		if not DisplayServer.accessibility_should_reduce_animation():
+			balance_amount.set_digit_scale(pulse)
+		balance_amount.set_ink(Color("#8ceeff").lerp(balance_flash, balance_pop))
+
 
 	for i in 3:
 		var rune := slot_rune_nodes[i]

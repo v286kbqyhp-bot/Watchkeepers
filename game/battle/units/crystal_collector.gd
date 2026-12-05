@@ -1,5 +1,6 @@
 extends Node2D
 ## 三态视觉组件；生命、收益和正式状态转换由单位规则层驱动。
+const Board = preload("res://battle/board/board_state.gd")
 const ATLAS := preload("res://battle/art/units/crystal_collector/working.png")
 const CRYSTAL_MASK := preload("res://battle/art/units/crystal_collector/crystal-mask.png")
 const GLOW_SHADER := preload("res://battle/units/crystal_collector_glow.gdshader")
@@ -13,8 +14,9 @@ const STATE_TEXTURES := {
 const FRAME_SIZE := Vector2i(80,96)
 const FRAME_COUNT := 24
 const FPS := 12.0
-const ANCHOR := Vector2(39,73)
+const ANCHOR := Vector2(39,67)
 const VISUAL_SCALE := 0.68
+static var _first_frame_top := {}
 var sprite: Sprite2D
 var glow_material: ShaderMaterial
 var steam: Polygon2D
@@ -44,6 +46,13 @@ func _ready() -> void:
 	add_child(steam)
 	_apply_visual_state()
 	queue_redraw()
+
+func get_ui_head_position() -> Vector2:
+	var texture := sprite.texture
+	if not _first_frame_top.has(texture):
+		var frame := texture.get_image().get_region(Rect2i(Vector2i.ZERO,FRAME_SIZE))
+		_first_frame_top[texture] = frame.get_used_rect().position.y
+	return to_global(Vector2(0,float(_first_frame_top[texture]) - ANCHOR.y))
 
 func set_visual_state(value: String) -> bool:
 	if value not in STATES:
@@ -78,6 +87,6 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	# 接地阴影在单位层，不把建筑烘进地表；排序由脚底锚点决定。
-	draw_set_transform(Vector2.ZERO,0.,Vector2(1.,.45))
+	draw_set_transform(Vector2.ZERO,0.,Vector2(1.,Board.SLOPE * 0.9))
 	draw_circle(Vector2.ZERO,16.,Color(.09,.13,.10,.18))
 	draw_set_transform(Vector2.ZERO)

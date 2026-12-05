@@ -1,4 +1,5 @@
 extends SceneTree
+const Board = preload("res://battle/board/board_state.gd")
 func _initialize() -> void:
 	call_deferred("render")
 func render() -> void:
@@ -50,6 +51,13 @@ func render() -> void:
 		var angle := deg_to_rad(45.0+float(i)*90.0)
 		camera.position = Vector3(cos(angle)*span*3,span*1.732,sin(angle)*span*3)
 		camera.look_at(Vector3.ZERO)
+		# Track the authored moss contact on the original floor when changing the view.
+		var old_anchor := Vector2(32,51)
+		var floor_plane := Plane(Vector3.UP,-bounds.size.y / 2.0)
+		var contact: Vector3 = floor_plane.intersects_ray(camera.project_ray_origin(old_anchor),camera.project_ray_normal(old_anchor))
+		camera.position.y = span * 3.0 * tan(asin(Board.SLOPE))
+		camera.look_at(Vector3.ZERO)
+		print("Rock ",i," foot=",camera.unproject_position(contact).round())
 		await process_frame
 		await RenderingServer.frame_post_draw
 		viewport.get_texture().get_image().save_png(output+"/rock-%d.png" % i)

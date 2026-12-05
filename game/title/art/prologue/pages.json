@@ -1,0 +1,999 @@
+[
+  {
+    "title": "御前会议",
+    "voices": {
+      "baron": 0,
+      "king": 1
+    },
+    "size": [
+      683,
+      512
+    ],
+    "panels": [
+      {
+        "number": 1,
+        "origin": [
+          7,
+          7
+        ],
+        "size": [
+          331,
+          501
+        ],
+        "layers": [
+          {
+            "name": "第1格／独立方正边框",
+            "role": "static",
+            "position": [
+              -7,
+              -7
+            ],
+            "texture": "res://title/art/prologue/council-01.png"
+          },
+          {
+            "name": "第1格／王都背景（认可生成背景）",
+            "role": "static",
+            "position": [
+              -7,
+              -7
+            ],
+            "texture": "res://title/art/prologue/council-05.png"
+          },
+          {
+            "name": "王都时间地点／底框",
+            "role": "static",
+            "position": [
+              -7,
+              -7
+            ],
+            "texture": "res://title/art/prologue/council-26.png"
+          },
+          {
+            "name": "台词1／独立对话框",
+            "role": "static",
+            "position": [
+              -7,
+              -7
+            ],
+            "texture": "res://title/art/prologue/council-27.png"
+          },
+          {
+            "name": "王都时间地点／像素文字",
+            "role": "static",
+            "position": [
+              -7,
+              -7
+            ],
+            "texture": "res://title/art/prologue/council-34.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "baron",
+            "text": "陛下，革命初定，\n王国百废待兴。\n国库空虚，重建缺钱，\n还有外债尚未偿清。",
+            "position": [
+              181,
+              126
+            ],
+            "font_size": 12,
+            "line_spacing": -1,
+            "color": "252420",
+            "reading_bounds": [
+              177,
+              123,
+              150,
+              67
+            ],
+            "reading_font_max": 14
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "origin": [
+          342,
+          4
+        ],
+        "size": [
+          340,
+          180
+        ],
+        "layers": [
+          {
+            "name": "第2格／独立方正边框",
+            "role": "static",
+            "position": [
+              -342,
+              -4
+            ],
+            "texture": "res://title/art/prologue/council-02.png"
+          },
+          {
+            "name": "第2格／会议全景（认可生成背景）",
+            "role": "static",
+            "position": [
+              -342,
+              -4
+            ],
+            "texture": "res://title/art/prologue/council-06.png"
+          },
+          {
+            "name": "台词2／独立对话框",
+            "role": "static",
+            "position": [
+              -342,
+              -4
+            ],
+            "texture": "res://title/art/prologue/council-28.png"
+          },
+          {
+            "name": "台词3／独立对话框",
+            "role": "static",
+            "position": [
+              -342,
+              -4
+            ],
+            "texture": "res://title/art/prologue/council-29.png"
+          },
+          {
+            "name": "水晶说明／独立底框",
+            "role": "static",
+            "position": [
+              -342,
+              -4
+            ],
+            "texture": "res://title/art/prologue/council-30.png"
+          },
+          {
+            "name": "插图4／已选青蓝水晶（独立）",
+            "role": "static",
+            "position": [
+              -342,
+              -4
+            ],
+            "texture": "res://title/art/prologue/council-33.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "baron",
+            "text": "东边地精的\n领地里发现\n了一批水晶。",
+            "position": [
+              81,
+              23
+            ],
+            "font_size": 12,
+            "line_spacing": -1,
+            "color": "252420",
+            "reading_bounds": [
+              78,
+              19,
+              83,
+              61
+            ],
+            "reading_font_max": 14
+          },
+          {
+            "speaker": "king",
+            "text": "水晶？\n详细说说。",
+            "position": [
+              175,
+              39
+            ],
+            "font_size": 12,
+            "line_spacing": -1,
+            "color": "252420",
+            "reading_bounds": [
+              170,
+              30,
+              60,
+              48
+            ],
+            "reading_font_max": 14
+          },
+          {
+            "speaker": "baron",
+            "text": "它可以驱动\n大型魔法机械，\n也可以直接作为\n货币进行交易。",
+            "position": [
+              239,
+              112
+            ],
+            "font_size": 12,
+            "line_spacing": -1,
+            "color": "252420",
+            "reading_bounds": [
+              238,
+              110,
+              86,
+              62
+            ],
+            "reading_font_max": 14
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "origin": [
+          308,
+          192
+        ],
+        "size": [
+          318,
+          317
+        ],
+        "layers": [
+          {
+            "name": "第3格／独立方正边框",
+            "role": "static",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-03.png"
+          },
+          {
+            "name": "第3格／国王会议室背景（单独生成）",
+            "role": "static",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-07.png"
+          },
+          {
+            "name": "king／服装底色",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-09.png"
+          },
+          {
+            "name": "king／头发",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-10.png"
+          },
+          {
+            "name": "king／面部与颈部",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-11.png"
+          },
+          {
+            "name": "king／白衬衫",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-12.png"
+          },
+          {
+            "name": "king／背心",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-13.png"
+          },
+          {
+            "name": "king／手",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-14.png"
+          },
+          {
+            "name": "king／袖口",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-15.png"
+          },
+          {
+            "name": "king／胡须",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-16.png"
+          },
+          {
+            "name": "king／头环",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-17.png"
+          },
+          {
+            "name": "king／手中原道具",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-18.png"
+          },
+          {
+            "name": "king／作者原线稿（仅像素整理）",
+            "role": "actor",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-19.png"
+          },
+          {
+            "name": "台词6／独立对话框",
+            "role": "static",
+            "position": [
+              -308,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-31.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "king",
+            "text": "这是好事。\n哈克南良男爵，\n就由你派人前往，\n设法取得这些水晶。",
+            "position": [
+              172,
+              19
+            ],
+            "font_size": 12,
+            "line_spacing": -1,
+            "color": "252420",
+            "reading_bounds": [
+              168,
+              13,
+              145,
+              76
+            ],
+            "reading_font_max": 14
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "origin": [
+          371,
+          192
+        ],
+        "size": [
+          311,
+          316
+        ],
+        "layers": [
+          {
+            "name": "第4格／独立方正边框",
+            "role": "static",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-04.png"
+          },
+          {
+            "name": "第4格／男爵会议室背景（单独生成）",
+            "role": "static",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-08.png"
+          },
+          {
+            "name": "baron／服装底色",
+            "role": "actor",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-20.png"
+          },
+          {
+            "name": "baron／惨白皮肤",
+            "role": "actor",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-21.png"
+          },
+          {
+            "name": "baron／握拳的手",
+            "role": "actor",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-22.png"
+          },
+          {
+            "name": "baron／嘴内",
+            "role": "actor",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-23.png"
+          },
+          {
+            "name": "baron／嘴内低饱和暗部",
+            "role": "actor",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-24.png"
+          },
+          {
+            "name": "baron／作者原线稿（仅像素整理）",
+            "role": "actor",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-25.png"
+          },
+          {
+            "name": "台词7／独立对话框",
+            "role": "static",
+            "position": [
+              -371,
+              -192
+            ],
+            "texture": "res://title/art/prologue/council-32.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "baron",
+            "text": "遵命，陛下。\n我这就去安排。",
+            "position": [
+              12,
+              220
+            ],
+            "font_size": 12,
+            "line_spacing": -1,
+            "color": "252420",
+            "reading_bounds": [
+              6,
+              207,
+              118,
+              67
+            ],
+            "reading_font_max": 14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "洛萨特宅邸",
+    "voices": {
+      "baron": 0,
+      "hiel": 2,
+      "erin": 3
+    },
+    "size": [
+      1366,
+      1024
+    ],
+    "panels": [
+      {
+        "number": 1,
+        "origin": [
+          16,
+          20
+        ],
+        "size": [
+          322,
+          384
+        ],
+        "layers": [
+          {
+            "name": "00／方正底框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-01-layer-00.png"
+          },
+          {
+            "name": "01／男爵府·照片滤镜",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-01-layer-01.png"
+          },
+          {
+            "name": "02／男爵·黑马褂与惨白肤色",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-01-layer-02.png"
+          },
+          {
+            "name": "03／男爵·原稿表情动作",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-01-layer-03.png"
+          },
+          {
+            "name": "04／台词框与地点框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-01-layer-04.png"
+          },
+          {
+            "name": "最上层文字／地点",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-01-layer-05.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "baron",
+            "text": "国王交给了我\n一项任务，要派人\n前往东部边境，\n采集地精领地上\n的水晶。\n你可有合适的人选？",
+            "position": [
+              192,
+              83
+            ],
+            "font_size": 12,
+            "line_spacing": 1,
+            "color": "171c1b",
+            "thought": false,
+            "reading_bounds": [
+              186,
+              71,
+              118,
+              142
+            ],
+            "reading_font_max": 18
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "origin": [
+          272,
+          118
+        ],
+        "size": [
+          406,
+          438
+        ],
+        "layers": [
+          {
+            "name": "00／方正底框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-00.png"
+          },
+          {
+            "name": "01／男爵府·同室远景",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-01.png"
+          },
+          {
+            "name": "01b／脚底接触阴影",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-02.png"
+          },
+          {
+            "name": "02／两人底色",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-03.png"
+          },
+          {
+            "name": "03／两人原稿线条",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-04.png"
+          },
+          {
+            "name": "04／③干净对白框与②身份框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-05.png"
+          },
+          {
+            "name": "最上层文字／②姓名",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-02-layer-06.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "hiel",
+            "text": "洛萨特家的女儿\n艾琳，还被软禁\n在他们的宅邸里。\n她出身魔法世家，\n也懂得魔法，\n应该是个不错\n的人选。",
+            "position": [
+              233,
+              35.5
+            ],
+            "font_size": 12,
+            "line_spacing": 1,
+            "color": "171c1b",
+            "thought": false,
+            "reading_bounds": [
+              217,
+              6,
+              117,
+              176
+            ],
+            "reading_font_max": 18
+          }
+        ],
+        "captions": [
+          {
+            "name": "最上层文字／②身份",
+            "text": "哈克南良男爵的手下",
+            "position": [
+              41,
+              378
+            ],
+            "font_size": 12,
+            "line_spacing": 0,
+            "color": "171c1b",
+            "reading_bounds": [
+              41,
+              376,
+              150,
+              34
+            ],
+            "reading_font_max": 16
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "origin": [
+          24,
+          588
+        ],
+        "size": [
+          622,
+          384
+        ],
+        "layers": [
+          {
+            "name": "00／方正底框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-00.png"
+          },
+          {
+            "name": "01／洛萨特宅邸·照片滤镜",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-01.png"
+          },
+          {
+            "name": "01b／脚底接触阴影",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-02.png"
+          },
+          {
+            "name": "02／希尔·黑色帽兜长袍",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-03.png"
+          },
+          {
+            "name": "03／艾琳·原参考白袍浅金发底色",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-04.png"
+          },
+          {
+            "name": "04／希尔·原稿动作",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-05.png"
+          },
+          {
+            "name": "05／艾琳·原稿表情动作",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-06.png"
+          },
+          {
+            "name": "06／④⑤清理后的像素对白框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-03-layer-07.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "hiel",
+            "text": "洛萨特小姐，困在这宅子里这么久，\n也该出去透透气了。男爵安排你\n去东境，采集地精领地上的水晶。",
+            "position": [
+              331,
+              37
+            ],
+            "font_size": 12,
+            "line_spacing": 1,
+            "color": "171c1b",
+            "thought": false,
+            "reading_bounds": [
+              319,
+              24,
+              220,
+              88
+            ],
+            "reading_font_max": 18
+          },
+          {
+            "speaker": "erin",
+            "text": "既然是男爵\n的安排，\n我去便是。",
+            "position": [
+              302,
+              180.5
+            ],
+            "font_size": 12,
+            "line_spacing": 1,
+            "color": "171c1b",
+            "thought": false,
+            "reading_bounds": [
+              287,
+              163,
+              112,
+              89
+            ],
+            "reading_font_max": 22
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "origin": [
+          696,
+          32
+        ],
+        "size": [
+          640,
+          402
+        ],
+        "layers": [
+          {
+            "name": "00／方正底框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-04-layer-00.png"
+          },
+          {
+            "name": "01／洛萨特宅邸·同室近景",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-04-layer-01.png"
+          },
+          {
+            "name": "02／艾琳侧脸与手·底色",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-04-layer-02.png"
+          },
+          {
+            "name": "03／艾琳原稿侧脸与手势",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-04-layer-03.png"
+          },
+          {
+            "name": "04／内心独白方框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-04-layer-04.png"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "erin",
+            "text": "出去透透气……\n\n只要离开这里，\n就有机会逃走。",
+            "position": [
+              394,
+              120
+            ],
+            "font_size": 12,
+            "line_spacing": 1,
+            "color": "171c1b",
+            "thought": true,
+            "reading_bounds": [
+              381,
+              79,
+              174,
+              194
+            ],
+            "reading_font_max": 24
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "origin": [
+          718,
+          480
+        ],
+        "size": [
+          634,
+          484
+        ],
+        "layers": [
+          {
+            "name": "00／方正底框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-00.png"
+          },
+          {
+            "name": "01／山路出发·像素背景",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-01.png"
+          },
+          {
+            "name": "01b／脚底接触阴影",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-02.png"
+          },
+          {
+            "name": "01b／脚底接触阴影",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-03.png"
+          },
+          {
+            "name": "02／出发人物·艾琳骑马",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-04.png"
+          },
+          {
+            "name": "03／出发人物·希尔带队",
+            "role": "actor",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-05.png"
+          },
+          {
+            "name": "02／出发文字底框",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-06.png"
+          },
+          {
+            "name": "最上层文字／出发",
+            "role": "static",
+            "position": [
+              0,
+              0
+            ],
+            "texture": "res://title/art/prologue/house-05-layer-07.png"
+          }
+        ],
+        "lines": [],
+        "finish_after": 1.8
+      }
+    ]
+  }
+]

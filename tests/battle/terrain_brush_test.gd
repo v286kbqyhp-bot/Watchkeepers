@@ -47,6 +47,7 @@ func run() -> void:
 	folder = ProjectSettings.globalize_path("res://../docs/art/battle/terrain-brush")
 	DirAccess.make_dir_recursive_absolute(folder)
 	scene = load("res://level_editor/level_editor.tscn").instantiate()
+	scene.level = preload("res://levels/default_level.tres")
 	root.add_child(scene)
 	await settle()
 	ui = scene.interaction
@@ -92,7 +93,7 @@ func run() -> void:
 	gm.tabs.current_tab = 1
 	await settle()
 	gm.set_editing(false)
-	check(not gm.editing and not gm.brush_preview.cursor.visible,"Stopping tool clears preview")
+	check(gm.editing and gm.tool == "select" and not gm.brush_preview.cursor.visible,"Stopping tool clears preview")
 	await click(gm.object_buttons.rock.get_global_rect().get_center())
 	pointer(point(first))
 	await shot()
@@ -157,13 +158,16 @@ func run() -> void:
 	await click(gm.object_buttons.collector.get_global_rect().get_center())
 	await click(point(Vector2i(3,3)))
 	check(scene.view.get_child(0).collectors.has(Vector2i(3,3)),"Empty scene can be edited again")
+	for corner in [Vector2i(0,0),Vector2i(7,0),Vector2i(7,7),Vector2i(0,7)]:
+		await click(point(corner))
+		check(scene.view.get_child(0).collectors.has(corner),"A click places the collector on the outer cell " + str(corner))
 	# 清空草稿的序列化和正式试运行使用同一管线。
 	gm.clear_scene()
 	check(scene.save_level_file(path),"Save empty scene")
 	var play = scene.create_playtest()
 	root.add_child(play)
 	await settle()
-	check(play.get_node("AttackInteraction").roster.records.is_empty(),"Empty scene runs without default respawn")
+	check(play.get_node("AttackInteraction").roster.records.values().all(func(data): return data.kind == "player" and not data.get("deployed",true)),"Empty map keeps selected party in deployment without map respawn")
 	play.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("Terrain brush failures=",failures)

@@ -1,0 +1,66 @@
+[
+  {
+    "source": "art-work/3d/characters/regina-european-dragon/dragon-death-low-memory-review.blend",
+    "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+    "blender": "5.3.0",
+    "scene": "Dragon - Lose flight and death",
+    "action": "Dragon death - original skeleton adaptation",
+    "source_fps": 24,
+    "range": [
+      1,
+      100
+    ],
+    "observed": [
+      {
+        "scene": "Dragon - Lose flight and death",
+        "frame": 69,
+        "playing": true,
+        "observed_fps": 24.00036976146894
+      },
+      {
+        "scene": "Dragon - Lose flight and death",
+        "frame": 93,
+        "playing": true,
+        "observed_fps": 23.585248524964566
+      },
+      {
+        "scene": "Dragon - Lose flight and death",
+        "frame": 17,
+        "playing": true,
+        "observed_fps": 23.590855262070967
+      }
+    ]
+  },
+  {
+    "source": "art-work/3d/characters/regina-european-dragon/dragon-hit-low-memory-review.blend",
+    "sha256": "b747aa9d79d593a7df65a0517b348d274663948c8bd352be97b9165f35bcfc90",
+    "blender": "5.3.0",
+    "scene": "Dragon - Hit recoil",
+    "action": "Dragon hit - original skeleton adaptation",
+    "source_fps": 24,
+    "range": [
+      1,
+      80
+    ],
+    "observed": [
+      {
+        "scene": "Dragon - Hit recoil",
+        "frame": 9,
+        "playing": true,
+        "observed_fps": 23.991692781047856
+      },
+      {
+        "scene": "Dragon - Hit recoil",
+        "frame": 33,
+        "playing": true,
+        "observed_fps": 23.584856902342707
+      },
+      {
+        "scene": "Dragon - Hit recoil",
+        "frame": 57,
+        "playing": true,
+        "observed_fps": 23.59298281247723
+      }
+    ]
+  }
+]

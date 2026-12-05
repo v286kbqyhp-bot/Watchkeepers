@@ -1,7 +1,8 @@
 extends RefCounted
 ## 从水格生成旧水面 Shader 所需的岸线距离场；仅布局变化时重算。
-const W := 384
-const H := 192
+const Board = preload("res://battle/board/board_state.gd")
+const W := int(Board.BOUNDS.size.x)
+const H := int(Board.BOUNDS.size.y)
 
 static func build(cells: Array[Vector2i]) -> ImageTexture:
 	var occupied := {}
@@ -11,9 +12,8 @@ static func build(cells: Array[Vector2i]) -> ImageTexture:
 	mask.resize(W*H)
 	for y in range(H):
 		for x in range(W):
-			var dx := x+128.5-320.
-			var dy := y+68.5-80.
-			var p := Vector2((dx/24.+dy/12.)*.5+.5,(-dx/24.+dy/12.)*.5+.5)
+			var point := Board.BOUNDS.position + Vector2(x + 0.5,y + 0.5)
+			var p := Board.cell_coordinates(point) + Vector2(0.5,0.5)
 			var c := Vector2i(p.floor())
 			if not occupied.has(c):
 				continue

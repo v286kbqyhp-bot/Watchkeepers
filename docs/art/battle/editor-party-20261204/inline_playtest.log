@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+2026-12-04 13:24:42.461 Godot[48146:16651403] error messaging the mach port for IMKCFRunLoopWakeUpReliable
+Two archers: arrows=[[(5, 4), (4, 4)], [(4, 5), (4, 4)]] hp=[3, 3] collector=0 round=2
+Inline playtest failures=0

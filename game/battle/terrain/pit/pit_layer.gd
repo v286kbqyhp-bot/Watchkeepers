@@ -1,5 +1,6 @@
 extends Node2D
 ## 一层绘制所有地洞，只消费地图状态，不处理坠落死亡。
+const Board = preload("res://battle/board/board_state.gd")
 var shader_material: ShaderMaterial
 func _ready() -> void:
 	z_index = -5
@@ -9,7 +10,7 @@ func _ready() -> void:
 	ground_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
 	add_child(ground_copy)
 	var polygon := Polygon2D.new()
-	polygon.polygon = PackedVector2Array([Vector2(120,60),Vector2(520,60),Vector2(520,270),Vector2(120,270)])
+	polygon.polygon = Board.diamond(Board.CENTER,Board.SIDE)
 	shader_material = ShaderMaterial.new()
 	shader_material.shader = preload("res://battle/terrain/pit/parallax_pit.gdshader")
 	shader_material.set_shader_parameter("noise_texture",preload("res://battle/art/terrain/ground/blend_breakup.png"))

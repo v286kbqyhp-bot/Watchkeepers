@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://title/display_options.tscn" id="display_options"]
+[ext_resource type="PackedScene" path="res://camp/camp_scene.tscn" id="1_camp"]
+[ext_resource type="Script" path="res://title/title_screen.gd" id="2_game"]
+[ext_resource type="Script" path="res://title/title_menu.gd" id="3_menu"]
+[ext_resource type="PackedScene" path="res://title/opening_poster.tscn" id="poster"]
+[ext_resource type="AudioStream" path="res://art/audio/title/stories_of_long_ago.ogg" id="cover_music"]
+[ext_resource type="FontFile" path="res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf" id="4_font"]
+
+[sub_resource type="FontVariation" id="Font_english"]
+base_font = ExtResource("4_font")
+spacing_glyph = 7
+
+[sub_resource type="Theme" id="Theme_title"]
+default_font = ExtResource("4_font")
+default_font_size = 18
+
+[node name="Watchkeepers" instance=ExtResource("1_camp")]
+script = ExtResource("2_game")
+
+[node name="CoverMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("cover_music")
+
+[node name="TitleMenu" type="Control" parent="."]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = SubResource("Theme_title")
+script = ExtResource("3_menu")
+
+[node name="OpeningPoster" parent="TitleMenu" instance=ExtResource("poster")]
+
+[node name="Frame" type="MarginContainer" parent="TitleMenu"]
+mouse_filter = 2
+
+[node name="Wordmark" type="VBoxContainer" parent="TitleMenu/Frame"]
+visible = false
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="GameName" type="Label" parent="TitleMenu/Frame/Wordmark"]
+theme_override_font_sizes/font_size = 96
+text = "守望者"
+
+[node name="EnglishName" type="Label" parent="TitleMenu/Frame/Wordmark"]
+theme_override_fonts/font = SubResource("Font_english")
+theme_override_font_sizes/font_size = 24
+text = "WATCHKEEPERS"
+
+[node name="Corner" type="VBoxContainer" parent="TitleMenu/Frame"]
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Notice" type="Label" parent="TitleMenu/Frame/Corner"]
+visible = false
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="Commands" type="VBoxContainer" parent="TitleMenu/Frame/Corner"]
+mouse_filter = 2
+
+[node name="Settings" parent="TitleMenu/Frame/Corner" instance=ExtResource("display_options")]
+
+[node name="Overwrite" type="PanelContainer" parent="TitleMenu/Frame/Corner"]
+visible = false
+
+[node name="Rows" type="VBoxContainer" parent="TitleMenu/Frame/Corner/Overwrite"]
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="TitleMenu/Frame/Corner/Overwrite/Rows"]
+theme_override_font_sizes/font_size = 24
+text = "开启新游戏？"
+
+[node name="Message" type="Label" parent="TitleMenu/Frame/Corner/Overwrite/Rows"]
+text = "将替换当前的营地存档。"
+autowrap_mode = 3

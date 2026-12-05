@@ -4,6 +4,7 @@
 // internal wind wisps, and fine grit particles strictly clipped to the active cloud volume.
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://battle/board/board_projection.gdshaderinc"
 uniform sampler2D noise_tex : filter_linear, repeat_enable;
 uniform sampler2D dust_cells : filter_linear, repeat_disable;
 uniform float clock = 0.0;
@@ -93,8 +94,7 @@ void fragment() {
 	float opacity = 0.0;
 
 	// 0. Ground-hugging swirling ochre base shadow so affected sand tiles are unmistakable.
-	vec2 g_delta = p - vec2(320.0, 80.0);
-	vec2 g_cell = vec2(g_delta.x / 24.0 + g_delta.y / 12.0, -g_delta.x / 24.0 + g_delta.y / 12.0) * 0.5;
+	vec2 g_cell = board_cell(p);
 	float g_region = texture(dust_cells, (g_cell + vec2(2.5)) / 12.0).r;
 	if (g_region > 0.03) {
 		vec2 g_uv = p * vec2(0.0075, 0.015) + vec2(1.0, 0.15) * clock * fog_speed * 0.65;
@@ -111,8 +111,7 @@ void fragment() {
 	for (int i = 0; i < 6; i++) {
 		float layer = float(i) / 5.0;
 		vec2 ground = p + vec2(0.0, layer * cloud_height);
-		vec2 delta = ground - vec2(320.0, 80.0);
-		vec2 cell = vec2(delta.x / 24.0 + delta.y / 12.0, -delta.x / 24.0 + delta.y / 12.0) * 0.5;
+		vec2 cell = board_cell(ground);
 		float region = texture(dust_cells, (cell + vec2(2.5)) / 12.0).r;
 		// Rise progressively from ground up during 1.6s fade-in.
 		float rise_gate = smoothstep(layer * 0.60, layer * 0.60 + 0.38, region);

@@ -19,7 +19,7 @@ func run() -> void:
 	var world = scene.view.get_child(0)
 	var state = world.state
 	check(scene.view.get_child_count() == 1,"One battle world")
-	check(not world.ground.get_node("LaserBoundaryFront").visible,"Deployment starts without curtain")
+	check(world.ground.get_node("LaserBoundaryFront").visible,"Runtime boundary is visible during deployment")
 	var original = state.get_cell(Vector2i(1,4))
 	var leaked = state.get_cell(Vector2i(1,4))
 	leaked.surface = "water"
@@ -33,11 +33,11 @@ func run() -> void:
 	state.set_cell(Vector2i(0,0),{"surface":"water"})
 	await settle()
 	var field: Image = world.ground_material.get_shader_parameter("water_field").get_image()
-	check(field.get_pixel(192,12).r > .5,"Water renders at newly assigned cell")
+	check(field.get_pixelv(Vector2i(Board.ORIGIN - Board.BOUNDS.position)).r > .5,"Water renders at newly assigned cell")
 	state.set_cell(Vector2i(0,0),{"surface":"sand"})
 	await settle()
 	field = world.ground_material.get_shader_parameter("water_field").get_image()
-	check(field.get_pixel(192,12).r < .5,"Old water removed when surface changes")
+	check(field.get_pixelv(Vector2i(Board.ORIGIN - Board.BOUNDS.position)).r < .5,"Old water removed when surface changes")
 	check(world.ground_material.get_shader_parameter("terrain_regions").get_image().get_pixel(2,2).r > .5,"Sand gets same cell")
 	state.set_cell(Vector2i(0,0),{"surface":"grass","burning":true})
 	await settle()
@@ -52,6 +52,17 @@ func run() -> void:
 		state.set_cell(cell,{"surface":"plain"})
 	await settle()
 	check(world.grass.cells.is_empty(),"Empty grass layout supported")
+	# The bottom cell is below the old 192-pixel water field and grass planting area.
+	var last := Vector2i(Board.SIDE-1,Board.SIDE-1)
+	var foot := Board.to_world(Vector2(last))
+	state.set_cell(last,{"surface":"water"})
+	await settle()
+	field = world.ground_material.get_shader_parameter("water_field").get_image()
+	check(field.get_size() == Vector2i(Board.BOUNDS.size) and field.get_pixelv(Vector2i(foot-Board.BOUNDS.position)).r > 0.5,"Water reaches the lowest cell")
+	state.set_cell(last,{"surface":"grass"})
+	await settle()
+	var planting: TileMapLayer = world.grass.planting_tiles
+	check(planting.get_cell_source_id(planting.local_to_map(foot)) >= 0,"Grass navigation mask reaches the lowest cell")
 	state.deploying = false
 	check(world.ground.get_node("LaserBoundaryFront").visible,"Curtain follows phase")
 	for dimensions in [Vector2i(1,1),Vector2i(640,360),Vector2i(1280,720)]:

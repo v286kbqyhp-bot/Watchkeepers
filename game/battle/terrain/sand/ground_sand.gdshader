@@ -14,9 +14,23 @@ uniform float sand_span = 3.5;
 // 孤立格约 7/8 面积：每边收进 (1-sqrt(7/8))/2 格。
 uniform float sand_margin = 0.0323;
 uniform float edge_softness = 0.012;
+// 仅为少数共边的短痕提亮底色；0 关闭，0.15 表示最多增加 15% 的本色亮度。
+uniform float grid_highlight : hint_range(0.0, 1.0) = 0.15;
 varying vec2 world_pos;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,0.,1.)).xy;}
 float patch(vec2 p,vec2 center,vec2 size){return length((p-center)/size);}
+float broken_edge(float axis, float along, float half_row, float orientation) {
+ float edge = floor(axis + 0.5);
+ if (edge < 1.0 || edge >= BOARD_SIDE || along < 0.0 || along >= BOARD_SIDE ||
+     floor(axis - half_row) == floor(axis + half_row)) return 0.0;
+ // 两侧共用这条边的编号；短痕固定在地面，随视口缩放也不会闪动或接成菱形。
+ vec2 key = vec2(edge + orientation, floor(along));
+ if (water_hash(key) > 0.36) return 0.0;
+ float start = mix(0.13, 0.58, water_hash(key + 11.0));
+ float span = mix(0.16, 0.32, water_hash(key + 23.0));
+ float t = fract(along) - start;
+ return smoothstep(0.0, 0.04, t) * (1.0 - smoothstep(span - 0.04, span, t));
+}
 float sand_cell(vec2 c){
  if(any(lessThan(c,vec2(0.))) || any(greaterThan(c,vec2(7.)))) return 0.;
  return step(.5,texture(terrain_regions,(c+vec2(2.5))/12.).r);
@@ -24,8 +38,7 @@ float sand_cell(vec2 c){
 // 水格中心采样只用于邻接判定；岸线细节仍使用原水面距离场。
 float water_cell(vec2 c){
  if(!water_enabled || any(lessThan(c,vec2(0.))) || any(greaterThan(c,vec2(7.)))) return 0.;
- vec2 pixel=vec2(320.,80.)+vec2((c.x-c.y)*24.,(c.x+c.y)*12.);
- return step(.5,texture(water_field,(pixel-vec2(128.,68.))/vec2(384.,192.)).r);
+ return step(.5,texture(water_field,board_field_uv(board_world(c))).r);
 }
 float shore_segment(vec2 p,vec2 a,vec2 b){
  vec2 v=b-a;
@@ -63,8 +76,7 @@ float sand_edge_distance(vec2 cell){
  return d;
 }
 void fragment(){
- vec2 delta=floor(world_pos)+.5-vec2(320.,80.);
- vec2 cell=vec2(delta.x/24.+delta.y/12.,-delta.x/24.+delta.y/12.)*.5;
+ vec2 cell=board_cell(floor(world_pos)+.5);
  vec2 uv=(cell+.5)/4.;
  float breakup=texture(TEXTURE,uv*.69+vec2(.17,.31)).r;
  float fine=texture(TEXTURE,uv*1.91+vec2(.47,.09)).r;
@@ -117,5 +129,8 @@ void fragment(){
  sand*=mix(vec3(1.),vec3(.96,.97,.96),shore);
  land=mix(land,sand,coverage);
  vec3 result=shade_water_with_shore(land,floor(world_pos)+.5,uv,sand,shore);
- COLOR=vec4(result,1.);
+ vec2 tile = board_cell(world_pos) + 0.5;
+ vec2 half_row = abs(dFdy(tile)) * 0.5;
+ float line = max(broken_edge(tile.x, tile.y, half_row.x, 0.0), broken_edge(tile.y, tile.x, half_row.y, 17.0));
+ COLOR=vec4(result * (1.0 + line * grid_highlight),1.);
 }

@@ -7,6 +7,7 @@ import bpy
 import bmesh
 import math
 import json
+import sys
 import numpy as np
 from pathlib import Path
 from mathutils import Vector, Matrix, Euler
@@ -63,6 +64,10 @@ def place_piece(obj, xy, floor_z, rotation=(0,0,0), scale=1.0):
     reset_normals(obj)
 
 
+# Authored fracture positions in the working model's local coordinate system.
+LEAKS = {'pipe': (-.07, 1.34, 2.40), 'glass': (.521*math.cos(-.72), .521*math.sin(-.72), 1.34)}
+
+
 def damage():
     objects = bpy.data.objects
     dark = solid_material('Pipe crack recessed bronze',(.09,.075,.045))
@@ -97,7 +102,7 @@ def damage():
     for frame,offset in [(1,0),(7,.055),(11,0),(16,0),(21,.07),(25,0)]:
         piston.location.z = offset
         piston.keyframe_insert('location',frame=frame)
-    return {'pipe':[-.07,1.34,2.40], 'glass':list(glass_point(-.72,1.34))}
+    return LEAKS
 
 
 def destroy():
@@ -174,36 +179,69 @@ def use_mask_materials():
             slot.material=masks[kind if kind in ('crystal','glass') else 'solid']
 
 
-metadata = {}
-for state in ('damaged','destroyed'):
-    bpy.ops.wm.open_mainfile(filepath=str(WORK/'collector-working.blend'))
-    scene=bpy.context.scene
+
+def project_pixels(scene, point):
+    ndc = world_to_camera_view(scene, scene.camera, Vector(point))
+    return [round(ndc.x * 80, 2), round((1.0 - ndc.y) * 96, 2)]
+
+
+def render_state(state, frames_dir, derive=False):
+    source = 'working' if derive else state
+    bpy.ops.wm.open_mainfile(filepath=str(WORK/f'collector-{source}.blend'))
+    scene = bpy.context.scene
     scene.frame_set(1)
-    leaks=damage() if state=='damaged' else {}
-    if state=='destroyed': destroy()
-    scene.frame_set(1)
-    metadata[state]={'frame_count':24 if state=='damaged' else 1,'size':[80,96],'anchor':[39,73]}
-    if leaks:
-        projected={}
-        for name,point in leaks.items():
-            p=world_to_camera_view(scene,scene.camera,Vector(point))
-            projected[name]=[round(p.x*80,2),round((1-p.y)*96,2)]
-        metadata[state]['steam_pixels']=projected
-    bpy.ops.wm.save_as_mainfile(filepath=str(WORK/f'collector-{state}.blend'))
-    scene.render.resolution_x=400; scene.render.resolution_y=480
-    scene.render.filepath=str(REVIEW/f'{state}-model.png'); bpy.ops.render.render(write_still=True)
-    scene.render.resolution_x=80; scene.render.resolution_y=96
-    for frame in range(1,metadata[state]['frame_count']+1):
-        scene.frame_set(frame)
-        scene.render.filepath=str(FRAMES/f'{state}-{frame-1:02}.png')
+    if derive:
+        if state == 'damaged':
+            damage()
+        else:
+            destroy()
+        scene.frame_set(1)
+    # The same orthographic lens, azimuth and target as the original working model.
+    target = Vector((0, .65, 1.6))
+    camera = scene.camera
+    offset = camera.location - target
+    horizontal = Vector((offset.x, offset.y, 0)).normalized()
+    elevation = math.asin(18 / 24)
+    camera.location = target + offset.length * (horizontal * math.cos(elevation) + Vector((0, 0, math.sin(elevation))))
+    camera.rotation_euler = (target - camera.location).to_track_quat('-Z', 'Y').to_euler()
+    bpy.context.view_layer.update()
+    scene.render.resolution_x, scene.render.resolution_y = 80, 96
+    scene.render.resolution_percentage = 100
+    meta = {'frame_count': 1 if state == 'destroyed' else 24, 'size': [80, 96],
+            'anchor': [round(v) for v in project_pixels(scene, (0, .55, 0))]}
+    if state == 'damaged':
+        meta['steam_pixels'] = {name: project_pixels(scene, point) for name, point in LEAKS.items()}
+    if derive:
+        bpy.ops.wm.save_as_mainfile(filepath=str(WORK/f'collector-{state}.blend'))
+        scene.render.resolution_x, scene.render.resolution_y = 400, 480
+        scene.render.filepath = str(REVIEW/f'{state}-model.png')
         bpy.ops.render.render(write_still=True)
-    use_mask_materials()
-    scene.cycles.samples=16; scene.cycles.use_denoising=False
-    scene.world.node_tree.nodes['Background'].inputs[1].default_value=0
-    for frame in range(1,metadata[state]['frame_count']+1):
-        scene.frame_set(frame)
-        scene.render.filepath=str(FRAMES/f'{state}-mask-{frame-1:02}.png')
-        bpy.ops.render.render(write_still=True)
-    print('COLLECTOR_STATE_DONE',state,flush=True)
-(WORK/'states-manifest.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
-print('COLLECTOR_STATES_OK',json.dumps(metadata),flush=True)
+        scene.render.resolution_x, scene.render.resolution_y = 80, 96
+    for mask in (False, True):
+        layer = state
+        if mask:
+            use_mask_materials()
+            scene.cycles.samples = 16
+            scene.cycles.use_denoising = False
+            scene.world.node_tree.nodes['Background'].inputs[1].default_value = 0
+            layer = 'crystal-mask' if state == 'working' else state + '-mask'
+        for i in range(meta['frame_count']):
+            scene.frame_set(i + 1)
+            scene.render.filepath = str(frames_dir/f'{layer}-{i:02}.png')
+            bpy.ops.render.render(write_still=True)
+    print('COLLECTOR_STATE_DONE', state, flush=True)
+    return meta
+
+
+if __name__ == '__main__':
+    args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    if args and args[0] == '--render-existing':
+        output = Path(args[1])
+        output.mkdir(parents=True, exist_ok=True)
+        metadata = {state: render_state(state, output) for state in ('working','damaged','destroyed')}
+        manifest = output / 'projection.json'
+    else:
+        metadata = {state: render_state(state, FRAMES, derive=True) for state in ('damaged','destroyed')}
+        manifest = WORK / 'states-manifest.json'
+    manifest.write_text(json.dumps(metadata, indent=2), encoding='utf-8')
+    print('COLLECTOR_STATES_OK', json.dumps(metadata), flush=True)

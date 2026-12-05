@@ -1,3 +1,4 @@
+#include "res://battle/board/board_projection.gdshaderinc"
 uniform sampler2D water_field : filter_nearest, repeat_disable;
 uniform bool water_enabled = true;
 uniform float clock = 0.;
@@ -19,7 +20,7 @@ float water_noise(vec2 p){
  return mix(mix(water_hash(i),water_hash(i+vec2(1,0)),f.x),mix(water_hash(i+vec2(0,1)),water_hash(i+vec2(1,1)),f.x),f.y);
 }
 vec3 shade_water_with_shore(vec3 land,vec2 pixel,vec2 uv,vec3 shore_sand,float shore_weight){
- vec2 fp=(pixel-vec2(128.,68.))/vec2(384.,192.);
+ vec2 fp=board_field_uv(pixel);
  if(!water_enabled || any(lessThan(fp,vec2(0.))) || any(greaterThanEqual(fp,vec2(1.)))) return land;
  vec3 field=texture(water_field,fp).rgb;
  float distance=field.g*24.;

@@ -1,4 +1,5 @@
 extends SceneTree
+const Board = preload("res://battle/board/board_state.gd")
 var failures := 0
 var output: String
 
@@ -56,7 +57,7 @@ func run() -> void:
 					for x in range(int(origin.x)-20,int(origin.x)+20):
 						if dry.get_pixel(x,y).is_equal_approx(wet.get_pixel(x,y)): continue
 						var world: Vector2 = scene.view.canvas_transform.affine_inverse()*Vector2(x+.5,y+.5)
-						var fp := Vector2i((world-Vector2(128,68)).floor())
+						var fp := Vector2i((world-Board.BOUNDS.position).floor())
 						if field.get_pixelv(fp).r < .5: dry_changes += 1
 						else: wet_changes += 1
 				check(dry_changes == 0, "Shore preserves dry body pixels: cell=%s dir=%s changed=%d" % [cell,dir,dry_changes])

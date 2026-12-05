@@ -2,6 +2,7 @@
 // https://godotshaders.com/shader/parallax-mapping-2/
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://battle/board/board_projection.gdshaderinc"
 // 捕获地面实际渲染结果，洞壁从本格纹理延伸，不使用统一棕色。
 uniform sampler2D ground_screen : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D pit_cells : filter_nearest, repeat_disable;
@@ -20,8 +21,7 @@ vec2 to_polar(vec2 uv){
 float overlay(float a,float b){return mix(2.0*a*b,1.0-2.0*(1.0-a)*(1.0-b),step(0.5,a));}
 void fragment(){
  vec2 pixel=floor(world_pos)+0.5;
- vec2 d=pixel-vec2(320.0,80.0);
- vec2 cell=vec2(d.x/24.0+d.y/12.0,-d.x/24.0+d.y/12.0)*0.5;
+ vec2 cell=board_cell(pixel);
  vec2 tile=floor(cell+0.5);
  vec2 uv=(cell-tile)/0.88+0.5;
  float inside=step(0.0,tile.x)*step(0.0,tile.y)*(1.0-step(8.0,tile.x))*(1.0-step(8.0,tile.y));
@@ -32,10 +32,14 @@ void fragment(){
  float rim_radius=0.78+(rim_noise-0.5)*0.08;
  float aperture=1.0-step(rim_radius,radius);
  float value=0.0;
+ // Vertical depth projected into logical tile coordinates scales with cot(elevation).
+ // 0.62 was the authored layer displacement at the original 30-degree camera.
+ float sine=BOARD_HALF_TILE.y/BOARD_HALF_TILE.x;
+ float layer_offset=0.62*sqrt(1.0-sine*sine)/(sine*sqrt(3.0));
  for(int i=0;i<layers;i++){
   float t=float(i)/float(layers);
   // 固定等轴镜头：两逻辑轴的相同偏移投影为竖向深度。
-  vec2 layer_uv=uv+vec2(0.62)*t*depth_amount;
+  vec2 layer_uv=uv+vec2(layer_offset)*t*depth_amount;
   float circle=clamp((length(layer_uv*2.0-1.0)-0.2)/0.8,0.0,1.0);
   vec2 noise_uv=to_polar(layer_uv);
   noise_uv.y+=clock*flow_speed;

@@ -13,13 +13,14 @@ static func damage_cells(weapon: String, origin: Vector2i, aim: Vector2i) -> Arr
 			if Board.inside(cell): result.append(cell)
 	return result
 
-static func push_directions(weapon: String, origin: Vector2i, aim: Vector2i) -> Dictionary:
+static func push_directions(weapon: String, origin: Vector2i, aim: Vector2i, pull := false) -> Dictionary:
 	var effects := {}
+	var multiplier := -1 if pull else 1
 	if weapon == "weapon_staff":
-		for direction in DIRECTIONS:
-			if Board.inside(aim+direction): effects[aim+direction] = direction
+		for direction: Vector2i in DIRECTIONS:
+			if Board.inside(aim+direction): effects[aim+direction] = direction * multiplier
 	else:
-		for cell in damage_cells(weapon,origin,aim): effects[cell] = (aim-origin).sign()
+		for cell in damage_cells(weapon,origin,aim): effects[cell] = (aim-origin).sign() * multiplier
 	return effects
 
 static func selection_cells(weapon: String, origin: Vector2i, state: Resource, occupied: Array[Vector2i]) -> Array[Vector2i]:

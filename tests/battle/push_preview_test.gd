@@ -91,7 +91,9 @@ func run() -> void:
 		await shot("direction-%d-%d" % [direction.x,direction.y])
 		world.state.set_cell(target+direction,{"obstacle":"rock"})
 		aim(target)
-		check(not ghost.visible and ui.push_overlay.markers[0].visible, "Collision replaces ghost with icon immediately")
+		var contact: Vector2 = Board.to_world(Vector2(target) + Vector2(direction) * 0.5)
+		check(ghost.visible and ghost.visual_root.global_position.is_equal_approx(contact), "Blocked ghost stops at the shared edge")
+		check(ui.push_overlay.markers[0].visible and ui.push_overlay.markers[0].get_rect().get_center().is_equal_approx(contact), "Collision icon marks that same edge")
 		check(ui.push_overlay.markers[0].text == "💥", "User requested collision glyph")
 		await shot("collision-%d-%d" % [direction.x,direction.y])
 		world.state.set_cell(target+direction,{"obstacle":""})
@@ -112,7 +114,7 @@ func run() -> void:
 	click.pressed = true
 	click.position = ui._screen_point(Board.to_world(Vector2(center)))
 	ui._input(click)
-	check(not ui.targeting and not ui.push_overlay.entries.is_empty() and ui.push_overlay.markers[0].visible, "Confirmed attack keeps locked collision preview through execution")
+	check(not ui.targeting and ui.push_overlay.entries.is_empty() and not ui.push_overlay.markers[0].visible, "Pressing confirm clears the predicted collision synchronously")
 	check(ui.enemy.position == Board.to_world(Vector2(3,2)) and ui.enemy_health == 3, "Preview does not execute movement or damage")
 	var extras: Array[Node2D] = []
 	var actual_units := {}
@@ -135,9 +137,11 @@ func run() -> void:
 	for unit in extras: unit.hide()
 	ui.push_overlay.clear()
 	var arrow_cells := [Vector2i(2,2),Vector2i(5,2),Vector2i(2,5),Vector2i(5,5)]
+	var directions := {}
 	for i in range(4):
-		ui.push_overlay.entries.append({"cell":arrow_cells[i], "direction":Prediction.Weapons.DIRECTIONS[i]})
-	ui.push_overlay.queue_redraw()
+		directions[arrow_cells[i]] = Prediction.Weapons.DIRECTIONS[i]
+	var no_units: Array[Dictionary] = []
+	ui.push_overlay.update_preview(no_units, directions)
 	await shot("four-arrows-ground")
 	# 真实 GPU 像素 alpha 检查，避免 shader 吞掉 CanvasItem.modulate。
 	var viewport := SubViewport.new()

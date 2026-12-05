@@ -1,0 +1,14 @@
+{
+  "eirvanna": {
+    "row": 0, "disc": ["#a7b4bb", "#dedfdf", "#bcbcbc", "#717f87", "#424042"],
+    "arc": "#a7b4bb", "panel": "#362e2b", "ink": "#f0eded", "button": "#47505f"
+  },
+  "elf": {
+    "row": 1, "disc": ["#de1600", "#fff8e8", "#e0826e", "#793f34", "#352e35"],
+    "arc": "#de1600", "panel": "#2a231e", "ink": "#fff8e8", "button": "#6e312b"
+  },
+  "druid": {
+    "row": 2, "disc": ["#e8d9b0", "#f4f6e9", "#d4bb83", "#a89b8b", "#463d52"],
+    "arc": "#d4bb83", "panel": "#f4f6e9", "ink": "#463d52", "button": "#e8d9b0"
+  }
+}

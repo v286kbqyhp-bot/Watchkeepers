@@ -1,0 +1,298 @@
+{
+  "build": "Into the Breach 1.2.93, Steam macOS, arm64 unslid VM addresses",
+  "date": "2026-12-04",
+  "source": {
+    "rea_id": "ev_ace4edbb4a6b5acafa7c68ec19f5e8bbf2cc6ed96c912bdc61f741f6b53e03ba",
+    "native_sha256": "51491f0dca4c547173f7244fe60a902e108acc98f5343720beba57a6d34e9561",
+    "native_summary": "../itb-enemies-20261201/rea-macho.json",
+    "script_root": "Into the Breach.app/Contents/Resources/scripts",
+    "script_sha256": {
+      "animations.lua": "dca3e7033f710a1875d9a24efc77bba9ea76d5723d92baaca0ea6ab245a37706",
+      "rumble.lua": "e23f97152f03fef2ed74e1f3299d2f58c8ab7c0a3e9f0eb49e27009cfe0e7801",
+      "pawns.lua": "e999b8d98526c1e36f4746dd65b9d9e7ee3ca0b22029ed391d5b71fda49dc239",
+      "missions/missions.lua": "505c02a8668ba2e39d868f95051ede81c6cc1611f1e409219b6caa4fbe1d0257",
+      "text_tooltips.lua": "cd5f3a0e37c0094e0e73d86130a8aacd99882a8e436a46447162bff3da630d00"
+    }
+  },
+  "slots": [
+    [
+      "0x1004f1de0",
+      "0x10005560c",
+      "battle vtable +136 forwards to board IsBusy"
+    ],
+    [
+      "0x1004fd5f8",
+      "0x100129cb4",
+      "board vtable +256; Board:IsBusy binding pair (256,1) at 0x100461f70"
+    ],
+    [
+      "0x1005029d0",
+      "0x10028c5ec",
+      "pawn vtable +24 startup"
+    ]
+  ],
+  "findings": [
+    {
+      "id": "opening",
+      "detail": "Mission BaseStart creates the ordinary opening cohort (Lua 594–614). Before opening input, battle initialization calls SetBoard/SpawnQueued. At board turn 0 this discards the yet-to-announce tile list and immediately processes the whole cohort with both pacing arguments false. Actual occupancy is installed for the whole opening cohort before interactive deployment; the normal one-turn tactical chance to block does not apply to them. No serial per-opening-hole delay is taken.",
+      "pcs": [
+        "0x10003d05c",
+        "0x10003d078",
+        "0x100040a34",
+        "0x1001325cc",
+        "0x1001298d4",
+        "0x1001298d8",
+        "0x100129948",
+        "0x100129954",
+        "0x100129960",
+        "0x100129974",
+        "0x100129978",
+        "0x100124304",
+        "0x100124350",
+        "0x100124438",
+        "0x100040a50"
+      ]
+    },
+    {
+      "id": "deployment",
+      "detail": "Normal initial state 4 switches to interactive deployment state 3 once Board:IsBusy is false; the deployment input handler requires state 3. There is no player input between queueing and synchronously installing the opening pawns. No standalone 1.5s deployment input lock can be read from the sprite timing. The precise input frame relative to a concurrent individual sprite update was not measured.",
+      "pcs": [
+        "0x100040a38",
+        "0x100040a48",
+        "0x100040a50",
+        "0x10004bf10",
+        "0x10004bf1c",
+        "0x10004bf20",
+        "0x10004bf28",
+        "0x10004bf70",
+        "0x10004bf78",
+        "0x10005560c",
+        "0x100055614",
+        "0x100129cb4",
+        "0x100129dd4",
+        "0x100049e78",
+        "0x100049e7c",
+        "0x1000414c4"
+      ]
+    },
+    {
+      "id": "warning-display",
+      "detail": "Ordinary new reinforcement holes are scheduled after planning and ahead of the next player turn. The tile announcement list takes last entry first. Showing each normal marker starts the tile intro, issues emerge_warning audio and may issue a warning alert/dialog, then requests a 1.0s board-action delay. While the tile flag is present, draw the intro if active and unfinished, otherwise draw the loop. A pawn can be moved onto a warned cell during that player turn. The permanent warning loop and one-off intro are independent of the queued unit object; no species sprite is displayed by this tile renderer.",
+      "pcs": [
+        "0x10004afec",
+        "0x10004b008",
+        "0x10004b074",
+        "0x10012a3a4",
+        "0x10012a3cc",
+        "0x10012a6d0",
+        "0x10012a6d8",
+        "0x10012a6dc",
+        "0x10012a6e8",
+        "0x10012a6f0",
+        "0x1003496b8",
+        "0x1003496c4",
+        "0x1003496ec",
+        "0x1003496f8",
+        "0x100364958",
+        "0x100364964",
+        "0x100364984",
+        "0x1003649d4",
+        "0x10035c67c",
+        "0x10035c684",
+        "0x10035c698",
+        "0x10035c6a8",
+        "0x10035c6bc"
+      ]
+    },
+    {
+      "id": "unit-sheet",
+      "detail": "Pawn art names combine base name and e (native slot 3 of 9, +864, 288 bytes/slot); standard queued Vek primes this one-shot. Pawn render selects this slot while it is active, and native update advances and deactivates it on completion. Its internal cracks and progressively exposed body are baked into the unit's own movie. No generic pre-existing idle image is simply translated and no separate named smoke-particle emission was seen in this ordinary success path. Initial and reinforcement use the configured species sheets. With smoke already on the tile its terrain rendering is separate.",
+      "pcs": [
+        "0x100270484",
+        "0x10027048c",
+        "0x100270558",
+        "0x1002705cc",
+        "0x1002705d8",
+        "0x1002705e0",
+        "0x100128924",
+        "0x100128944",
+        "0x1002844d4",
+        "0x1002844e0",
+        "0x10027a44c",
+        "0x10027a454",
+        "0x10027a45c",
+        "0x10027d9e0",
+        "0x10027d9ec",
+        "0x10027d9f8",
+        "0x10027da04",
+        "0x10027da0c"
+      ]
+    },
+    {
+      "id": "success-block",
+      "detail": "When free, add the original pending unit at the cell and immediately switch off the independently rendered tile warning. Later emergence successes request 1.0s board delay and, if supported/enabled, haptic feedback via rumble.lua:5,19 (intensity .2, 900ms); these are independent of nominal unit sprite duration 1.50s. A blocked ordinary hole instead alerts/sounds, does base damage subject to special effects, and keeps the warning and pending pawn; no success sprite is added on top of the blocker.",
+      "pcs": [
+        "0x100124208",
+        "0x100124214",
+        "0x100124264",
+        "0x1001242e4",
+        "0x100124304",
+        "0x100124344",
+        "0x10012434c",
+        "0x100124350",
+        "0x100124358",
+        "0x100124370",
+        "0x100303634",
+        "0x100124438",
+        "0x10012443c",
+        "0x100124444",
+        "0x10012469c",
+        "0x1001246b0",
+        "0x10012a83c",
+        "0x10012a844",
+        "0x10012a868"
+      ]
+    }
+  ],
+  "art": {
+    "regular_package": "resource.dat in the installed Resources folder; parsed in memory without writing or transferring image/sound assets",
+    "lua_refs": [
+      "animations.lua:449-465,1142-1150,1382-1392,1456-1459",
+      "pawns.lua:657-663,688-695,925-931",
+      "rumble.lua:5,19",
+      "text_tooltips.lua:35,90"
+    ],
+    "warning": {
+      "intro_frames": 4,
+      "seconds_per_frame": 0.1,
+      "loop_frames": 6,
+      "offset": [
+        -27,
+        0
+      ],
+      "tile_ink_pixels_per_intro_frame": [
+        37,
+        126,
+        200,
+        312
+      ]
+    },
+    "body": {
+      "frames": 10,
+      "seconds_per_frame": 0.15,
+      "loop": false,
+      "sound_event": "/enemy/shared/crawl_out",
+      "scorpion": {
+        "anchor_offset": [
+          -24,
+          -1
+        ],
+        "first_body_colour_frame_0_based": 2,
+        "approx_seconds": 0.3
+      },
+      "firefly": {
+        "anchor_offset": [
+          -23,
+          -2
+        ],
+        "first_body_colour_frame_0_based": 2,
+        "approx_seconds": 0.3
+      },
+      "hornet": {
+        "anchor_offset": [
+          -22,
+          -12
+        ],
+        "first_body_colour_frame_0_based": 4,
+        "approx_seconds": 0.6
+      }
+    },
+    "image_evidence": "Each ordinary grade sheet's zero-based first frame has precisely the same 37-pixel nontransparent silhouette as the warning intro after normalizing the anchor. The first two Scorpion and Firefly frames and first four Hornet frames contain no colour from that unit's ordinary idle appearance. Distinct chromatic body colours then appear and increase. Earth opening remains in the same species sheet on later frames. This supports independent ground warning, followed by a baked emergence animation, with different emergence pacing by species.",
+    "scope": "Static source, unit-sheet pixel measurements and arm64 state flow. No live in-game recording, mixer measurement or captures. Intro and body seconds are nominal configured values; fast modes, pauses and concurrent actions can affect the observed wall clock.",
+    "frame_measurements": {
+      "img/combat/emerge_intro.png": {
+        "sha256": "fbe870254eca90f27d6409e1e64e96060347d90514aa1d4927450de562014a39",
+        "nontransparent_pixels": [
+          37,
+          126,
+          200,
+          312
+        ]
+      },
+      "img/combat/emerge_loop.png": {
+        "sha256": "9c1fa7970ce0bbcb63e3716ccb71094337fe9ddbbcc2bbfcfd91687ca2be343d",
+        "nontransparent_pixels": [
+          347,
+          343,
+          349,
+          352,
+          339,
+          349
+        ]
+      },
+      "img/units/aliens/firefly_emerge.png": {
+        "sha256": "d2c5c075b590d6b0046b66d0e4c638922f8731a8d2f8361c2687f26883fdd597",
+        "nontransparent_pixels": [
+          37,
+          105,
+          184,
+          258,
+          372,
+          432,
+          479,
+          539,
+          652,
+          712
+        ]
+      },
+      "img/units/aliens/scorpion_emerge.png": {
+        "sha256": "42a75805a29f45d6b5219567b579c04d04df858dacf1755ac39744ab0e5a4e2c",
+        "nontransparent_pixels": [
+          37,
+          106,
+          240,
+          285,
+          356,
+          446,
+          483,
+          499,
+          717,
+          715
+        ]
+      },
+      "img/units/aliens/hornet_emerge.png": {
+        "sha256": "efb080f74865b12270b257323952e1a6c465787b8fc93a19fc0b5535f4064c24",
+        "nontransparent_pixels": [
+          37,
+          106,
+          155,
+          155,
+          285,
+          296,
+          404,
+          477,
+          631,
+          789
+        ]
+      },
+      "img/units/aliens/firefly.png": {
+        "sha256": "55f9a96862f98eed001270572a2345461657f64b867331dfe3791fa44e592985",
+        "nontransparent_pixels": [
+          638
+        ]
+      },
+      "img/units/aliens/hornet.png": {
+        "sha256": "f36344ae0e8d721155219770716db46f4ed7e8f04b8fb959d479ab6ff27a7d0b",
+        "nontransparent_pixels": [
+          591
+        ]
+      },
+      "img/units/aliens/scorpion.png": {
+        "sha256": "c260fbbf3db1cbe6e1d749278501d1e29132a5a08d8f4cda1f830072023f4bab",
+        "nontransparent_pixels": [
+          657
+        ]
+      }
+    }
+  }
+}

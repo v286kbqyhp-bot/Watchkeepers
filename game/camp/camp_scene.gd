@@ -7,6 +7,7 @@ signal expedition_started(party_snapshot: Array)
 signal returned_from_shop(balance_g: int)
 signal returned_from_forge(balance_g: int, coins: int)
 
+const Types = preload("res://art/ui/ui_type.gd")
 const JuiceButton = preload("res://camp/camp_nav_button.gd")
 const DayCycle := preload("res://camp/camp_day_cycle.gd")
 const EXPEDITION_SCRIPT := preload("res://camp/expedition.gd")
@@ -18,32 +19,42 @@ const CREST_EMPTY_TEX := preload("res://art/crests/template_disc_color.png")
 const SHOP_SCENE_PATH := "res://shop/shop_scene.tscn"
 const FORGE_SCENE_PATH := "res://forge/forge_scene.tscn"
 const BATTLE_SCENE_PATH := "res://battle/battle_scene.tscn"
+const LevelData = preload("res://levels/level_data.gd")
+const IslandCampaign = preload("res://camp/island_campaign.gd")
+const Rewards = preload("res://levels/mission_rewards.gd")
 
 const DESIGN_SIZE := Vector2(1280.0, 720.0)
 const BASE_WORLD_SIZE := Vector2(640.0, 360.0)
 
-const COL_CANVAS := Color("#2a231e")
+const PALETTE := preload("res://camp/camp_palette.gd")
+const COL_CANVAS := PALETTE.CANVAS
 const COL_SURFACE_COUNTER := Color(0.095, 0.125, 0.09, 0.97)
-const COL_SURFACE_BAY := Color("#252d23")
-const COL_WALNUT_FACE := Color("#323d2e")
-const COL_WALNUT_BASE := Color("#141c15")
-const COL_BRASS_BORDER := Color("#8a9271")
-const COL_BRASS_SUBTLE := Color("#59644e")
-const COL_TEXT_PRIMARY := Color("#fff8e8")
-const COL_TEXT_SECONDARY := Color("#e3d2b6")
-const COL_HERO_FACE := Color("#837343")
-const COL_HERO_BASE := Color("#403b26")
-const COL_HERO_BORDER := Color("#d6c38b")
+const COL_SURFACE_BAY := PALETTE.SURFACE_BAY
+const COL_WALNUT_FACE := PALETTE.WALNUT_FACE
+const COL_WALNUT_BASE := PALETTE.WALNUT_BASE
+const COL_BRASS_BORDER := PALETTE.BRASS_BORDER
+const COL_BRASS_SUBTLE := PALETTE.BRASS_SUBTLE
+const COL_TEXT_PRIMARY := PALETTE.TEXT_PRIMARY
+const COL_TEXT_SECONDARY := PALETTE.TEXT_SECONDARY
+const COL_HERO_FACE := PALETTE.HERO_FACE
+const COL_HERO_BASE := PALETTE.HERO_BASE
+const COL_HERO_BORDER := PALETTE.HERO_BORDER
 const COL_SHOP_FACE := Color("#2d698a")
 const COL_SHOP_BASE := Color("#193e52")
 const COL_SHOP_BORDER := Color("#82c3e0")
-const COL_WARN_FACE := Color("#6e312b")
-const COL_WARN_BORDER := Color("#e0826e")
+const COL_WARN_FACE := PALETTE.WARN_FACE
+const COL_WARN_BORDER := PALETTE.WARN_BORDER
 const COL_READY_FACE := Color("#31593a")
 const COL_READY_BORDER := Color("#84c992")
 
 ## 当前营地阶段（1 起算，用于按 EconomyConfig 计算税额与商店报价）
 @export var camp_stage: int = 1
+## 指定文件可单独审阅一关；留空时按首岛五次出征的顺序进入。
+@export var expedition_level: LevelData
+var campaign := IslandCampaign.new()
+var _departure_balance := 0
+var _battle_receipt := {}
+var unpaid_tax_g := 0
 ## 当前水晶粉尘余额（单位：g，试算初值）
 @export var dust_balance_g: int = 24
 ## 当前升级硬币数量（单位：枚，用于铁匠铺强化试算）
@@ -52,18 +63,16 @@ const COL_READY_BORDER := Color("#84c992")
 @export_range(0.0, 18.0, 0.5) var parallax_strength_px: float = 0.0
 
 
-class WaveFloatEffect extends RichTextEffect:
-	var bbcode := "juice_wave"
-
-	func _process_custom_fx(char_fx: CharFXTransform) -> bool:
-		char_fx.offset.y += sin(char_fx.elapsed_time * 3.8 + char_fx.relative_index * 0.9) * 2.2
-		return true
+const WaveFloatEffect := preload("res://art/ui/float_text_effect.gd")
+const CurrencyAmount := preload("res://art/currency/currency_amount.gd")
+const DescriptionTitle := preload("res://art/ui/description_title.gd")
 
 
+const UnitCatalog = preload("res://battle/units/unit_catalog.gd")
 const CHARACTER_META := {
-	"ranger_1": {"name": "守望者·艾琳", "short": "艾琳", "role": "法杖 · 远程", "template":"eirvanna"},
-	"ranger_2": {"name": "守望者·凯尔", "short": "凯尔", "role": "长弓 · 远程", "template":"elf"},
-	"ranger_3": {"name": "守望者·布兰", "short": "布兰", "role": "近战 · 先锋", "template":"druid"},
+	"ranger_1": {"name": UnitCatalog.EIRVANNA_NAME, "short": UnitCatalog.EIRVANNA_NAME, "role": "法杖 · 远程", "template":"eirvanna"},
+	"ranger_2": {"name": "凯尔", "short": "凯尔", "role": "长弓 · 远程", "template":"elf"},
+	"ranger_3": {"name": "布兰", "short": "布兰", "role": "近战 · 先锋", "template":"druid"},
 }
 
 const WEAPON_NAMES := {
@@ -124,8 +133,8 @@ var font_bold: Font
 var font_regular: Font
 
 var stage_label: Label
-var dust_label: Label
-var coin_label: Label
+var dust_amount: CurrencyAmount
+var coin_amount: CurrencyAmount
 var tax_label: Label
 var toast_label: Label
 var toast_panel: PanelContainer
@@ -247,14 +256,11 @@ func _fit_viewport() -> void:
 				day_cycle.sync_light_projection()
 
 	if is_instance_valid(ui_stage):
-		# 小窗口保持字号与点击尺寸，宽屏才放大；不再把整套 UI 缩成细字。
-		var ui_scale := maxf(1.0, minf(avail.x / DESIGN_SIZE.x, avail.y / DESIGN_SIZE.y))
-		ui_stage.scale = Vector2.ONE * ui_scale
-		ui_stage.size = avail / ui_scale
+		ui_stage.size = avail
 		ui_stage.position = Vector2.ZERO
 		var extent := ui_stage.size
 		header.position = Vector2(28, 20)
-		wallet.position = Vector2(extent.x - wallet.size.x - 28, 20)
+		_place_wallet()
 		nav_backdrop.position = Vector2(0, extent.y - 94)
 		nav_backdrop.size = Vector2(extent.x, 94)
 		var secondary_width := minf(164, (extent.x - 64 - 164 - 32 - 36) / 4.0)
@@ -285,58 +291,9 @@ func _layout_modal() -> void:
 		bay_hosts.vertical = not wide
 
 
-func _make_crystal_icon(sz: float, col := Color("#5fe4f7")) -> Control:
-	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(sz, sz)
-	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var poly := Polygon2D.new()
-	var c := sz * 0.5
-	var r := sz * 0.44
-	poly.polygon = PackedVector2Array([
-		Vector2(c, c - r),
-		Vector2(c + r * 0.72, c - r * 0.15),
-		Vector2(c + r * 0.42, c + r * 0.85),
-		Vector2(c - r * 0.42, c + r * 0.85),
-		Vector2(c - r * 0.72, c - r * 0.15),
-	])
-	poly.color = col
-	holder.add_child(poly)
-	var facet := Polygon2D.new()
-	facet.polygon = PackedVector2Array([
-		Vector2(c, c - r * 0.92),
-		Vector2(c + r * 0.30, c - r * 0.10),
-		Vector2(c, c + r * 0.45),
-		Vector2(c - r * 0.35, c - r * 0.12),
-	])
-	facet.color = Color(0.86, 0.99, 1.0, 0.82)
-	holder.add_child(facet)
-	return holder
-
-
-func _make_coin_icon(sz: float) -> Control:
-	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(sz, sz)
-	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var outer := Polygon2D.new()
-	var inner := Polygon2D.new()
-	var pts_o := PackedVector2Array()
-	var pts_i := PackedVector2Array()
-	var c := sz * 0.5
-	for i in range(8):
-		var a := TAU * float(i) / 8.0 + PI / 8.0
-		pts_o.append(Vector2(c + cos(a) * sz * 0.43, c + sin(a) * sz * 0.43))
-		pts_i.append(Vector2(c + cos(a) * sz * 0.23, c + sin(a) * sz * 0.23))
-	outer.polygon = pts_o
-	outer.color = Color("#e0a943")
-	inner.polygon = pts_i
-	inner.color = Color("#fff0b3")
-	holder.add_child(outer)
-	holder.add_child(inner)
-	return holder
+func _place_wallet() -> void:
+	wallet.reset_size()
+	wallet.position = Vector2(ui_stage.size.x - wallet.size.x - 28, 20)
 
 
 func _build_or_bind_ui_layer() -> void:
@@ -356,19 +313,19 @@ func _build_or_bind_ui_layer() -> void:
 	header.size = Vector2(360, 52)
 	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_stage.add_child(header)
-	var title := _make_label("守望营地", 24, COL_TEXT_PRIMARY, true)
+	var title := _make_label("守望营地", Types.HEADING, COL_TEXT_PRIMARY, true)
 	title.position = Vector2(0, 0)
 	header.add_child(title)
-	stage_label = _make_label("", 18, COL_TEXT_SECONDARY)
+	stage_label = _make_label("", Types.EMPHASIS, COL_TEXT_SECONDARY)
 	stage_label.position = Vector2(124, 4)
 	header.add_child(stage_label)
-	tax_label = _make_label("", 12, COL_TEXT_SECONDARY)
+	tax_label = _make_label("", Types.CAPTION, COL_TEXT_SECONDARY)
 	tax_label.position = Vector2(0, 34)
 	header.add_child(tax_label)
 
 	wallet = PanelContainer.new()
 	wallet.name = "BalancePlaque"
-	wallet.custom_minimum_size = Vector2(286, 52)
+	wallet.custom_minimum_size.y = 52
 	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wallet.add_theme_stylebox_override("panel", _make_surface_box(Color(0.08, 0.11, 0.08, 0.90), COL_BRASS_SUBTLE, 1, 0, 16, 8, false))
 	ui_stage.add_child(wallet)
@@ -376,22 +333,19 @@ func _build_or_bind_ui_layer() -> void:
 	money_row.add_theme_constant_override("separation", 10)
 	money_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wallet.add_child(money_row)
-	money_row.add_child(_make_crystal_icon(16))
-	money_row.add_child(_make_label("粉尘", 12, COL_TEXT_SECONDARY))
-	dust_label = _make_label("", 24, Color("#b1d8ce"))
-	money_row.add_child(dust_label)
+	dust_amount = CurrencyAmount.new(&"dust", 32, 24, PALETTE.DUST_TEXT, 3)
+	coin_amount = CurrencyAmount.new(&"coin", 32, 24, PALETTE.COIN_TEXT, 2)
+	money_row.add_child(dust_amount)
 	money_row.add_child(_make_vsep())
-	money_row.add_child(_make_coin_icon(16))
-	money_row.add_child(_make_label("硬币", 12, COL_TEXT_SECONDARY))
-	coin_label = _make_label("", 24, Color("#e3cb91"))
-	money_row.add_child(coin_label)
+	money_row.add_child(coin_amount)
+	wallet.minimum_size_changed.connect(_place_wallet)
 
 	toast_panel = PanelContainer.new()
 	toast_panel.visible = false
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_panel.add_theme_stylebox_override("panel", _make_surface_box(COL_SURFACE_COUNTER, COL_BRASS_SUBTLE, 1, 0, 16, 10, false))
 	ui_stage.add_child(toast_panel)
-	toast_label = _make_label("", 18, COL_TEXT_PRIMARY)
+	toast_label = _make_label("", Types.EMPHASIS, COL_TEXT_PRIMARY)
 	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_panel.add_child(toast_label)
@@ -408,7 +362,7 @@ func _build_or_bind_ui_layer() -> void:
 		btn.depth_px = 3
 		btn.corner_px = 2
 		btn.set_colors(COL_WALNUT_FACE, COL_WALNUT_BASE, COL_TEXT_PRIMARY, COL_BRASS_SUBTLE)
-		var caption := _make_label(spec[1], 24, COL_TEXT_PRIMARY, true)
+		var caption := _make_label(spec[1], Types.HEADING, COL_TEXT_PRIMARY, true)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		btn.get_content_root().add_child(caption)
@@ -436,11 +390,11 @@ func _build_or_bind_ui_layer() -> void:
 	deploy_big_rtl.position = Vector2(0, 6)
 	deploy_big_rtl.size = Vector2(164, 32)
 	deploy_big_rtl.add_theme_font_override("normal_font", font_bold)
-	deploy_big_rtl.add_theme_font_size_override("normal_font_size", 24)
+	deploy_big_rtl.add_theme_font_size_override("normal_font_size", Types.HEADING)
 	deploy_big_rtl.add_theme_color_override("default_color", COL_TEXT_PRIMARY)
-	deploy_big_rtl.install_effect(WaveFloatEffect.new())
+	deploy_big_rtl.install_effect(WaveFloatEffect.new(2.2))
 	deploy_btn.get_content_root().add_child(deploy_big_rtl)
-	deploy_sub_lbl = _make_label("", 12, COL_TEXT_PRIMARY)
+	deploy_sub_lbl = _make_label("", Types.CAPTION, COL_TEXT_PRIMARY)
 	deploy_sub_lbl.position = Vector2(0, 37)
 	deploy_sub_lbl.size = Vector2(164, 18)
 	deploy_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -544,7 +498,7 @@ func _build_guardian_bays_once() -> void:
 		name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		info_col.add_child(name_row)
 
-		var name_lbl := _make_label(String(meta.name), 16, COL_TEXT_PRIMARY, true)
+		var name_lbl := _make_label(String(meta.name), Types.BODY, COL_TEXT_PRIMARY, true)
 		name_row.add_child(name_lbl)
 
 		var sel_btn := JuiceButton.new()
@@ -552,7 +506,7 @@ func _build_guardian_bays_once() -> void:
 		sel_btn.size = Vector2(68.0, 24.0)
 		sel_btn.depth_px = 2.0
 		sel_btn.corner_px = 3
-		var sel_lbl := _make_label("就绪", 12, COL_TEXT_PRIMARY, false)
+		var sel_lbl := _make_label("就绪", Types.CAPTION, COL_TEXT_PRIMARY, false)
 		sel_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		sel_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		sel_btn.get_content_root().add_child(sel_lbl)
@@ -562,7 +516,7 @@ func _build_guardian_bays_once() -> void:
 		)
 		name_row.add_child(sel_btn)
 
-		info_col.add_child(_make_label(String(meta.role), 12, COL_TEXT_SECONDARY, false))
+		info_col.add_child(_make_label(String(meta.role), Types.CAPTION, COL_TEXT_SECONDARY, false))
 
 		var bar := HBoxContainer.new()
 		bar.add_theme_constant_override("separation", 6)
@@ -575,7 +529,7 @@ func _build_guardian_bays_once() -> void:
 		w_btn.size = Vector2(126.0, 32.0)
 		w_btn.depth_px = 3.0
 		w_btn.corner_px = 3
-		var w_lbl := _make_label("", 13, COL_TEXT_PRIMARY, false)
+		var w_lbl := _make_label("", Types.CAPTION, COL_TEXT_PRIMARY, false)
 		w_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		w_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		w_btn.get_content_root().add_child(w_lbl)
@@ -588,7 +542,7 @@ func _build_guardian_bays_once() -> void:
 		c_btn.size = Vector2(126.0, 32.0)
 		c_btn.depth_px = 3.0
 		c_btn.corner_px = 3
-		var c_lbl := _make_label("", 13, COL_TEXT_PRIMARY, false)
+		var c_lbl := _make_label("", Types.CAPTION, COL_TEXT_PRIMARY, false)
 		c_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		c_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		c_btn.get_content_root().add_child(c_lbl)
@@ -700,12 +654,15 @@ func _gui_input(event: InputEvent) -> void:
 func _refresh_all() -> void:
 	if stage_label == null:
 		return
-	stage_label.text = "第 %d 阶段" % camp_stage
-	dust_label.text = "%d g" % dust_balance_g
-	coin_label.text = "%d" % upgrade_coins
+	var destination: Resource = _destination()
+	stage_label.text = LevelData.numbered_title(destination.level_number) if destination else "首岛五关已结束"
+	stage_label.tooltip_text = destination.mission.briefing() if destination and destination.mission else ""
+	dust_amount.set_amount(dust_balance_g)
+	coin_amount.set_amount(upgrade_coins)
 	var tax_g: int = ECONOMY.tax_g(camp_stage)
 	var interest_g: int = ECONOMY.interest_g(dust_balance_g)
 	tax_label.text = "下次税额 %d g  ·  预计利息 +%d g" % [tax_g, interest_g]
+	if unpaid_tax_g > 0: tax_label.text = "本次税款尚缺 %d g" % unpaid_tax_g
 
 	if blacksmith_lbl != null:
 		blacksmith_lbl.text = "铁匠锻造 (%d 枚)" % upgrade_coins
@@ -754,6 +711,17 @@ func recruit_character(template: String) -> bool:
 func _refresh_deploy_button() -> void:
 	if deploy_big_rtl == null or deploy_sub_lbl == null:
 		return
+	var destination: Resource = _destination()
+	deploy_btn.set_disabled_state(destination == null and unpaid_tax_g == 0)
+	if unpaid_tax_g > 0:
+		deploy_big_rtl.text = "[center]补缴税款[/center]"
+		deploy_sub_lbl.text = "尚缺 %d g" % unpaid_tax_g
+		return
+	if destination == null:
+		deploy_big_rtl.text = "[center]出征结束[/center]"
+		deploy_sub_lbl.text = "首岛共 5 关"
+		return
+	deploy_btn.tooltip_text = stage_label.tooltip_text
 	var ids := _selected_depart_ids()
 	if ids.is_empty():
 		deploy_big_rtl.text = "[center]出 发[/center]"
@@ -773,17 +741,29 @@ func _refresh_deploy_button() -> void:
 
 
 func attempt_depart() -> Error:
+	var destination: Resource = _destination()
+	if not active_subscene_kind.is_empty(): return ERR_BUSY
+	if unpaid_tax_g > 0:
+		open_modal("settle_tax")
+		return ERR_UNAVAILABLE
+	if destination == null: return ERR_UNAVAILABLE
+	var errors: PackedStringArray = destination.validation_errors()
+	if not errors.is_empty():
+		_show_toast("关卡无法出征：" + errors[0])
+		return ERR_INVALID_DATA
 	var ids := _selected_depart_ids()
 	var err: Error = expedition.depart(ids)
 	if err != OK:
 		if deploy_btn != null and deploy_btn.has_method("trigger_shake"):
 			deploy_btn.trigger_shake()
 		if ids.is_empty():
-			_show_toast("请至少保留 1 名守望者设为「出战」。")
+			_show_toast("请至少选择 1 名出战队员。")
 		else:
 			_show_toast("出征未就绪：请在「装备」中补齐纹章或调整出战成员；遗失的纹章可到「商店」赎回。")
 		return err
 	var snap: Array = expedition.party_snapshot()
+	_departure_balance = dust_balance_g
+	_battle_receipt.clear()
 	expedition_started.emit(snap)
 	_open_subscene(BATTLE_SCENE_PATH, "battle")
 	if is_instance_valid(active_subscene) and active_subscene.has_method("apply_party_loadout"):
@@ -846,7 +826,9 @@ func _open_subscene(scene_path: String, kind: String) -> void:
 		_show_toast("加载场景失败：%s" % scene_path)
 		return
 	var inst := packed.instantiate()
-	if kind == "shop":
+	if kind == "battle":
+		inst.set("level", _destination())
+	elif kind == "shop":
 		inst.set("shop_stage", camp_stage)
 		inst.set("initial_balance_g", dust_balance_g)
 		inst.set("show_redemption_entry", true)
@@ -859,13 +841,14 @@ func _open_subscene(scene_path: String, kind: String) -> void:
 				forge_state.owned_weapons.append(wid)
 				forge_state._ensure_weapon_initialized(wid)
 		inst.call("bind_state", forge_state)
+		var camp_grade := get_node("03c_CampLens/Grade") as ColorRect
+		inst.call("bind_camp_lighting", camp_grade.material)
 	subscene_host.add_child(inst)
 	active_subscene = inst
 	active_subscene_kind = kind
 	subscene_host.visible = true
 	ui_stage.visible = false
 	get_node("CampWorld/04_ForegroundCliffBlur/MysteryShadowSlot").animation_paused = true
-
 	if kind == "shop":
 		if inst.has_signal("item_purchased"):
 			inst.connect("item_purchased", _on_shop_item_purchased)
@@ -879,6 +862,11 @@ func _open_subscene(scene_path: String, kind: String) -> void:
 			inst.connect("return_to_camp_requested", close_subscene)
 		return
 
+	if kind == "battle":
+		inst.battle_ui_created.connect(_bind_expedition_hud)
+		_bind_expedition_hud(inst.get_node("AttackInteraction"))
+		return
+
 	var back_btn := JuiceButton.new()
 	back_btn.name = "ReturnToCampButton"
 	back_btn.position = Vector2(22.0, 14.0)
@@ -886,16 +874,102 @@ func _open_subscene(scene_path: String, kind: String) -> void:
 	back_btn.depth_px = 4.0
 	back_btn.corner_px = 4
 	back_btn.set_colors(COL_WALNUT_FACE, COL_WALNUT_BASE, COL_TEXT_PRIMARY, COL_BRASS_BORDER)
-	var b_lbl := _make_label("返回营地", 17, COL_TEXT_PRIMARY, true)
+	var b_lbl := _make_label("返回营地", Types.BODY, COL_TEXT_PRIMARY, true)
 	b_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back_btn.get_content_root().add_child(b_lbl)
 	back_btn.pressed.connect(close_subscene)
-	subscene_host.add_child(back_btn)
+	inst.get_node("UIStage").add_child(back_btn)
 
+
+func _destination() -> Resource:
+	return expedition_level if expedition_level != null else campaign.destination()
+
+func _bind_expedition_hud(battle_ui: Control) -> void:
+	if battle_ui.host.level.mission != null:
+		battle_ui.expedition_receipt = _expedition_receipt.bind(battle_ui)
+	if "preferences_path" in self: battle_ui.turn_hud.preferences_path = get("preferences_path")
+	battle_ui.add_return_button("ReturnToCampButton", "返回营地", close_subscene, true)
+
+func _expedition_receipt(ui: Control) -> Dictionary:
+	if _battle_receipt.is_empty():
+		_battle_receipt = campaign.receipt(ui, _departure_balance, owned_weapons + unlocked_blueprints)
+		var names := PackedStringArray()
+		for cid in _lost_party(ui):
+			var crest: Variant = expedition.loadout(cid).get("crest")
+			if crest in owned_crests:
+				names.append("%s的%s" % [CHARACTER_META[cid].short, crest_names.get(crest, crest)])
+		_battle_receipt["lost_crests"] = names
+	return _battle_receipt
+
+func _lost_party(ui: Control) -> Array[String]:
+	var lost: Array[String] = ui.combat.fallen_party.duplicate()
+	if ui.goblin_phase.is_finished():
+		for data: Dictionary in ui.roster.records.values():
+			if data.kind == "player" and data.health <= 0 and data.has("party_id"): lost.append(data.party_id)
+	return lost
+
+func _return_expedition(battle: Control) -> void:
+	var lost := _lost_party(battle.get_node("AttackInteraction"))
+	expedition.return_to_camp()
+	var losses := PackedStringArray()
+	for cid in lost:
+		var crest: Variant = expedition.loadout(cid).get("crest")
+		if crest == null or crest not in owned_crests: continue
+		var crest_name := String(crest_names.get(crest, crest))
+		losses.append("%s的%s" % [CHARACTER_META[cid].short, crest_name])
+		owned_crests.erase(crest)
+		redeemable_crests.append({"id":crest, "name":crest_name, "owner":cid,
+			"price_key":"legendary_crest" if String(crest).begins_with("crest_sky") else "common_crest"})
+	if not losses.is_empty(): _rebuild_expedition_preserving_loadouts()
+	var message := "已返回营地。"
+	if not _battle_receipt.is_empty():
+		var r := _battle_receipt
+		var balance: int = dust_balance_g + ECONOMY.net_crystals(r)
+		unpaid_tax_g = maxi(0, -balance)
+		dust_balance_g = maxi(0, balance)
+		upgrade_coins += r.coins
+		for id in r.runes: forge_state.add_inventory_rune(id)
+		for id: String in r.rewards:
+			var weapon := Rewards.blueprint_weapon(id)
+			if not weapon.is_empty():
+				forge_state.unlock_blueprint(weapon)
+				if not unlocked_blueprints.has(weapon): unlocked_blueprints.append(weapon)
+		for i in int(r.rewards.get(Rewards.CREST, 0)):
+			_add_common_crest(Rewards.title(Rewards.CREST))
+		if r.rewards.has(Rewards.CREST): _rebuild_expedition_preserving_loadouts()
+		message = IslandCampaign.receipt_text(r)
+		if unpaid_tax_g > 0: message += "\n税款尚缺 %d g，可出售物品补缴。" % unpaid_tax_g
+		_battle_receipt = {}
+		if expedition_level == null:
+			campaign.index += 1
+			if campaign.index == 1:
+				_meet_companions()
+				message += "\n精灵与德鲁伊已到营地，第二关可与两人同行。"
+			if campaign.destination() != null: camp_stage = campaign.destination().level_number
+			else: message += "\n首岛五关已结束。"
+		forge_state.dust_g = dust_balance_g
+		forge_state.coins = upgrade_coins
+		forge_state.stage = camp_stage
+	if not losses.is_empty(): message += "\n%s已交拾荒队，可在商店赎回。" % "、".join(losses)
+	_show_toast(message)
+
+func _meet_companions() -> void:
+	recruit_character("elf")
+	recruit_character("druid")
+	var crest := "crest_common_druid"
+	if crest_names.has(crest): return
+	crest_names[crest] = "普通纹章（德鲁伊）"
+	owned_crests.append(crest)
+	_rebuild_expedition_preserving_loadouts()
+	if expedition.loadout("ranger_3").crest == null: expedition.equip("ranger_3", "crest", crest)
+	if expedition.loadout("ranger_3").weapon == null:
+		for weapon in owned_weapons:
+			if expedition.equip("ranger_3", "weapon", weapon) == OK: break
 
 func close_subscene() -> void:
 	var was_kind := active_subscene_kind
+	var previous := active_subscene
 	for c in subscene_host.get_children():
 		c.queue_free()
 	active_subscene = null
@@ -905,8 +979,7 @@ func close_subscene() -> void:
 	get_node("CampWorld/04_ForegroundCliffBlur/MysteryShadowSlot").animation_paused = false
 	_close_modal()
 	if was_kind == "battle" and not expedition.party_snapshot().is_empty():
-		expedition.return_to_camp()
-		_show_toast("已从战场返回守望营地。")
+		_return_expedition(previous)
 	elif was_kind == "shop":
 		returned_from_shop.emit(dust_balance_g)
 	elif was_kind == "forge":
@@ -919,13 +992,19 @@ func _on_shop_item_purchased(_slot: int, item: Dictionary, cost_g: int) -> void:
 	dust_balance_g = maxi(0, dust_balance_g - cost_g)
 	var p_key := String(item.get("price_key", ""))
 	if p_key == "common_crest":
-		var new_id := "crest_bought_%d" % (owned_crests.size() + 1)
-		owned_crests.append(new_id)
-		crest_names[new_id] = "%s #%d" % [String(item.get("name", "普通纹章")), owned_crests.size()]
+		_add_common_crest(String(item.get("name", "普通纹章")))
 		_rebuild_expedition_preserving_loadouts()
 	elif p_key == "rune" and forge_state != null:
 		forge_state.add_inventory_rune(String(item.get("id", "")))
 	_refresh_all()
+
+
+func _add_common_crest(item_name: String) -> void:
+	var serial := owned_crests.size() + 1
+	while crest_names.has("crest_bought_%d" % serial): serial += 1
+	var new_id := "crest_bought_%d" % serial
+	owned_crests.append(new_id)
+	crest_names[new_id] = "%s #%d" % [item_name, owned_crests.size()]
 
 
 func _on_shop_refreshed(cost_g: int) -> void:
@@ -959,7 +1038,7 @@ func open_modal(kind: String) -> void:
 	move_child(modal_host, get_child_count() - 1)
 	if is_instance_valid(active_subscene):
 		active_subscene.process_mode = Node.PROCESS_MODE_DISABLED
-		var back := subscene_host.get_node_or_null("ReturnToCampButton") as Control
+		var back := active_subscene.get_node_or_null("UIStage/ReturnToCampButton") as Control
 		if back != null:
 			back.focus_mode = Control.FOCUS_NONE
 			back.set_process_input(false)
@@ -986,20 +1065,19 @@ func open_modal(kind: String) -> void:
 	vbox.add_theme_constant_override("separation", 16)
 	scroll.add_child(vbox)
 
-	var titles := {"squad": "装备 · 背包", "blacksmith": "锻造炉", "scavenger": "商店 · 赎回", "catalog": "图鉴"}
+	var titles := {"squad": "装备 · 背包", "blacksmith": "锻造炉", "scavenger": "商店 · 赎回", "catalog": "图鉴", "settle_tax":"补缴出征税"}
 	var hdr := HBoxContainer.new()
 	outer.add_child(hdr)
 	outer.add_child(scroll)
-	var title_lbl := _make_label(String(titles.get(kind, "营地设施")), 22, COL_TEXT_PRIMARY, true)
+	var title_lbl := _make_label(String(titles.get(kind, "营地设施")), Types.HEADING, COL_TEXT_PRIMARY, true)
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(title_lbl)
 
 	if kind == "blacksmith":
-		var coin_row := HBoxContainer.new()
-		coin_row.add_theme_constant_override("separation", 6)
-		coin_row.add_child(_make_coin_icon(16.0))
-		coin_row.add_child(_make_label("可用升级硬币：%d 枚（每次锻造消耗 1 枚）" % upgrade_coins, 14, COL_TEXT_SECONDARY, false))
-		vbox.add_child(coin_row)
+		var available := CurrencyAmount.new(&"coin", 16, 18, PALETTE.COIN_TEXT)
+		available.alignment = BoxContainer.ALIGNMENT_BEGIN
+		available.set_amount(upgrade_coins)
+		vbox.add_child(available)
 
 		for wid in owned_weapons:
 			var row_panel := PanelContainer.new()
@@ -1009,12 +1087,15 @@ func open_modal(kind: String) -> void:
 			row.add_theme_constant_override("separation", 12)
 			row_panel.add_child(row)
 			var lv: int = int(weapon_levels.get(wid, 1))
-			var w_lbl := _make_label("%s   Lv.%d" % [WEAPON_NAMES.get(wid, wid), lv], 16, COL_TEXT_PRIMARY, true)
+			var w_lbl := _make_label("%s   Lv.%d" % [WEAPON_NAMES.get(wid, wid), lv], Types.BODY, COL_TEXT_PRIMARY, true)
 			w_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(w_lbl)
 
+			var price := CurrencyAmount.new(&"coin", 16, 16, PALETTE.COIN_TEXT)
+			price.set_amount(1)
+			row.add_child(price)
 			var up_btn := Button.new()
-			up_btn.text = "消耗 1 硬币强化"
+			up_btn.text = "强化"
 			up_btn.disabled = upgrade_coins < 1
 			_style_modal_button(up_btn, COL_HERO_FACE, COL_HERO_BORDER)
 			up_btn.pressed.connect(func():
@@ -1028,11 +1109,13 @@ func open_modal(kind: String) -> void:
 			)
 			row.add_child(up_btn)
 
+	elif kind == "settle_tax":
+		_build_tax_sale(vbox)
 	elif kind == "scavenger":
 		if redeemable_crests.is_empty():
-			vbox.add_child(_make_label("当前没有战损遗失的纹章可供赎回。", 15, COL_TEXT_SECONDARY, false))
+			vbox.add_child(_make_label("当前没有战损遗失的纹章可供赎回。", Types.BODY, COL_TEXT_SECONDARY, false))
 		else:
-			vbox.add_child(_make_label("上场战斗遗失的纹章可按当前商店价 1.1 倍赎回：", 14, COL_TEXT_SECONDARY, false))
+			vbox.add_child(_make_label("上场战斗遗失的纹章可按当前商店价 1.1 倍赎回：", Types.CAPTION, COL_TEXT_SECONDARY, false))
 			for i in range(redeemable_crests.size()):
 				var entry: Dictionary = redeemable_crests[i]
 				var base_price: int = ECONOMY.price_g(String(entry.price_key), camp_stage)
@@ -1053,9 +1136,12 @@ func open_modal(kind: String) -> void:
 				icon_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				row.add_child(icon_tr)
 
-				var info_lbl := _make_label("%s   (%d g)" % [entry.name, redeem_price], 16, COL_TEXT_PRIMARY, true)
+				var info_lbl := _make_label(entry.name, Types.BODY, COL_TEXT_PRIMARY, true)
 				info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				row.add_child(info_lbl)
+				var price := CurrencyAmount.new(&"dust", 16, 16, PALETTE.DUST_TEXT)
+				price.set_amount(redeem_price)
+				row.add_child(price)
 
 				var r_btn := Button.new()
 				r_btn.text = "赎回纹章"
@@ -1094,6 +1180,50 @@ func open_modal(kind: String) -> void:
 	close_btn.grab_focus()
 
 
+func _build_tax_sale(list: VBoxContainer) -> void:
+	list.add_child(_make_label("本次税款尚缺 %d g。选择要出售的物品，超出税差的粉尘归入余额。" % unpaid_tax_g, Types.BODY, COL_TEXT_PRIMARY))
+	for item: Dictionary in forge_state.rune_inventory:
+		var definition: Dictionary = IslandCampaign.Forge.get_rune(item.rune_id)
+		var price: int = ECONOMY.resale_g(ECONOMY.price_g("rune", camp_stage)) + int(item.rune_id == "rune_value")
+		_add_tax_sale(list, "rune", item.uid, definition.name, price)
+	for id in owned_crests:
+		var category := "legendary_crest" if id.begins_with("crest_sky") else "common_crest"
+		_add_tax_sale(list, "crest", id, crest_names.get(id, id), ECONOMY.resale_g(ECONOMY.price_g(category, camp_stage)))
+	for id in owned_weapons:
+		_add_tax_sale(list, "weapon", id, WEAPON_NAMES[id], forge_state.weapon_resale_value_g(id))
+	if list.get_child_count() == 1:
+		list.add_child(_make_label("物品已售尽，本次出征结束。", Types.BODY, COL_TEXT_PRIMARY))
+
+func _add_tax_sale(list: VBoxContainer, slot: String, id: String, item_name: String, value: int) -> void:
+	var button := Button.new()
+	button.text = "出售%s　+%d g" % [item_name, value]
+	_style_modal_button(button, COL_SHOP_FACE, COL_SHOP_BORDER)
+	list.add_child(button)
+	button.pressed.connect(func():
+		if unpaid_tax_g <= 0: return
+		match slot:
+			"rune":
+				var index: int = forge_state.find_inventory_index(id)
+				if index < 0: return
+				forge_state.rune_inventory.remove_at(index)
+			"crest":
+				if id not in owned_crests: return
+				owned_crests.erase(id)
+			"weapon":
+				if id not in owned_weapons: return
+				owned_weapons.erase(id)
+				forge_state.owned_weapons.erase(id)
+		_rebuild_expedition_preserving_loadouts()
+		var paid := mini(unpaid_tax_g, value)
+		unpaid_tax_g -= paid
+		dust_balance_g += value - paid
+		forge_state.dust_g = dust_balance_g
+		_refresh_all()
+		_close_modal()
+		if unpaid_tax_g > 0: open_modal("settle_tax")
+		else: _show_toast("本次出征税已缴清。")
+	)
+
 func redeem_crest(crest_id: String) -> bool:
 	for i in redeemable_crests.size():
 		var entry: Dictionary = redeemable_crests[i]
@@ -1104,7 +1234,9 @@ func redeem_crest(crest_id: String) -> bool:
 		redeemable_crests.remove_at(i)
 		if not owned_crests.has(crest_id): owned_crests.append(crest_id)
 		_rebuild_expedition_preserving_loadouts()
-		for cid in character_ids:
+		var owner: String = entry.get("owner", "")
+		var candidates: Array = [owner] if owner in character_ids else character_ids
+		for cid in candidates:
 			if expedition.loadout(cid).get("crest", null) == null:
 				expedition.equip(cid, "crest", crest_id)
 				break
@@ -1121,7 +1253,7 @@ func _build_catalog(parent: VBoxContainer) -> void:
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs.custom_minimum_size = Vector2(0, 360)
 	tabs.add_theme_font_override("font", font_regular)
-	tabs.add_theme_font_size_override("font_size", 18)
+	tabs.add_theme_font_size_override("font_size", Types.EMPHASIS)
 	parent.add_child(tabs)
 	var shop_data := preload("res://shop/shop_scene.gd")
 	var groups := {"武器": [], "纹章": shop_data.CREST_POOL, "符文": shop_data.RUNE_POOL}
@@ -1133,17 +1265,23 @@ func _build_catalog(parent: VBoxContainer) -> void:
 		list.add_theme_constant_override("separation", 16)
 		tabs.add_child(list)
 		for entry in groups[category]:
-			list.add_child(_make_label(String(entry.name), 18, COL_TEXT_PRIMARY, true))
-			if not String(entry.get("desc", "")).is_empty():
-				var description := _make_label(entry.desc, 14, COL_TEXT_SECONDARY)
-				description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				list.add_child(description)
+			if String(entry.get("desc", "")).is_empty():
+				list.add_child(_make_label(String(entry.name), Types.EMPHASIS, COL_TEXT_PRIMARY, true))
+				continue
+			var title := DescriptionTitle.new(String(entry.name), 18, COL_TEXT_PRIMARY, font_bold)
+			title.add_theme_color_override("font_shadow_color", Color(0.06, 0.05, 0.04, 0.72))
+			title.add_theme_constant_override("shadow_offset_x", 0)
+			title.add_theme_constant_override("shadow_offset_y", 2)
+			list.add_child(title)
+			var description := _make_label(entry.desc, Types.CAPTION, COL_TEXT_SECONDARY)
+			description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			list.add_child(description)
 
 
 func _close_modal() -> void:
 	if is_instance_valid(active_subscene):
 		active_subscene.process_mode = Node.PROCESS_MODE_INHERIT
-		var back := subscene_host.get_node_or_null("ReturnToCampButton") as Control
+		var back := active_subscene.get_node_or_null("UIStage/ReturnToCampButton") as Control
 		if back != null: back.focus_mode = Control.FOCUS_ALL
 	bay_widgets.clear()
 	bay_hosts = null
@@ -1256,7 +1394,7 @@ func _make_surface_box(bg: Color, border: Color, border_w: int, corner: int, pad
 
 func _style_modal_button(btn: Button, face: Color, border: Color) -> void:
 	btn.add_theme_font_override("font", font_bold)
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_font_size_override("font_size", Types.BODY)
 	btn.add_theme_color_override("font_color", COL_TEXT_PRIMARY)
 	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
 	btn.add_theme_color_override("font_disabled_color", Color(0.65, 0.59, 0.54, 0.6))

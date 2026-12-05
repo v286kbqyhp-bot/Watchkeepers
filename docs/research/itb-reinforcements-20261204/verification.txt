@@ -1,0 +1,44 @@
+本文件保留橙色静态标记版本的验收记录。土褐色地裂与出土动画的当前结果见同目录 motion-verification.txt。
+
+2026-12-04 · macOS arm64 · Godot 4.7.2.stable.official.ed1daf0bf · Compatibility / Apple M5
+Git 基线 1b861de45f82d81dd6f76a4c699c98c21172dc8f 加本地工作区修改。
+部署与同窗口测试使用图形设备。增援测试用真实 GUI 按下、跨帧松开推进试玩。
+原生窗口输入用例曾偶发漏掉按钮松开。部署测试现用独立渲染输入视口驱动相同控件，保留完整跨帧输入与游戏像素读回。
+
+部署（真实帧率）  Deployment opening failures=0
+部署（固定 60 fps）  Deployment opening failures=0
+部署（独立重开）  Deployment opening failures=0
+增援与选址（真实帧率）  Goblin reinforcement failures=0
+增援与选址（固定 60 fps）  Goblin reinforcement failures=0
+同窗口试玩、双弓手、洞口像素  Inline playtest failures=0
+Two archers: arrows=[[(5, 4), (4, 4)], [(4, 5), (4, 4)]] hp=[3, 3] collector=0 round=2
+选站和选招  Goblin planner failures=0
+目标优先级  Goblin priority failures=0
+预告与回合  Goblin phase failures=0
+友方挡箭阵型  Goblin fireline failures=0
+攻击结算  Combat resolution failures=0
+沙尘  Sand attack rules failures=0
+结束回合按钮  End turn button failures=0
+射箭地精  Goblin archer failures=0
+关卡加载与隔离  Level pipeline failures=0
+可见攻击预告  Enemy intent visibility failures=0
+营地出征  Expedition test failures: 0
+
+SHA-256（仓库相对路径，已比对验收副本）
+593dc19576f4ac38be2d1ecfc1bd5c1ca23e2efa51cd809894797a29525bc53f  game/battle/ai/goblin_reinforcements.gd
+8c35c300be44fb25fb223810df6ccd0839644243e70f75f1bccf6e17f5501f15  game/battle/ai/goblin_phase.gd
+b7fac249bbdc083d4141e866d907dfb85fb3208af5fed70e3a6b4f64398be764  game/battle/ai/goblin_planner.gd
+1d0f5ef53c81a965637fbdb0660ea8acf83d0c0e998acbb926245f72e3e7dac8  game/battle/ai/goblin_positioning.gd
+87728ad49ee518761409abec378420adf88c4a389279591b92a251c1a2e1a1a6  game/battle/units/battle_combat.gd
+efed9dd227e2792159607a6b681cab384959bfded0bf410f0efdd87779152c78  game/battle/units/deployment_controller.gd
+c70e8fee893feebc43544b5e66f7eeef04a8a59c17ae06ce90521f07c37da34d  game/battle/presentation/pixel_world_view.gd
+89b5d26c25ef333d662c2f4e0b7b58d57305d823af050cb0b87ef2feee71c109  game/battle/presentation/attack_interaction.gd
+44968caa80f950997044b3c9c9d5f67537d3aefa1ddd8376d7a824ad84d4a364  game/level_editor/level_editor.gd
+fa6ffdbebff363216eeffbf92c480afd22ecefe785c7c47f4cd589d2cc737761  game/battle/art/ui/goblin_emerge.png
+c4786164789c891f8e1a44c02e88593bd5e34dc10fc5b905a3daabd1e8d83213  tests/battle/goblin_reinforcement_test.gd
+51ebab11f7c4101ee3488214b6aa6d72871c0caff88a98cfcb2754a987fed03b  tests/battle/deployment_opening_test.gd
+8a044e5e3641d3d5192ffba7bf3e3e7a34a3d8ffde8eeea8b4508d08e1ca20b6  tests/battle/inline_playtest_test.gd
+1b0cf6b4d0792ff97a5e5433d0c66ef073680b3fa7ee2c3e645127f1920f8d22  tests/battle/goblin_planner_test.gd
+dbdd6822660dedfce2a963bd08b78cd475f3bdba55aa7cdca189e5e0432f0f01  docs/art/battle/marker_goblin_emerge.pxo
+10f9ff35cb638291af5659b930583f62a8cd666df240083ecb41f9e47d59e16f  docs/research/itb-reinforcements-20261204/deployment-18.png
+9601441b99e786220305eb83f7d80fe2d9799c7aa549f027ede4c52db9092e64  docs/research/itb-reinforcements-20261204/reinforcements.png

@@ -40,11 +40,13 @@ func _run() -> void:
 	await _wait_frames(2)
 
 	# 1. 核对经济显示
-	if not ("24 g" in camp.dust_label.text and "10 g" in camp.tax_label.text and "+4 g" in camp.tax_label.text):
-		printerr("FAIL: unexpected economy text: ", camp.dust_label.text, " | ", camp.tax_label.text)
+	if not (camp.dust_amount.digits.get_parsed_text() == "24" and "10 g" in camp.tax_label.text and "+4 g" in camp.tax_label.text):
+		printerr("FAIL: unexpected economy text: ", camp.dust_amount.digits.get_parsed_text(), " | ", camp.tax_label.text)
 		failures += 1
 
-	var out_dir := ProjectSettings.globalize_path("res://../docs/art/camp")
+	var out_dir := OS.get_environment("CAMP_CAPTURE_DIR")
+	if out_dir.is_empty():
+		out_dir = ProjectSettings.globalize_path("res://../docs/art/camp")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 
 	# 额外回归验证 1150×647（Godot 内嵌调试窗口典型非整数倍率尺寸），确保森林背景与人物跟底部槽位严丝合缝无断层

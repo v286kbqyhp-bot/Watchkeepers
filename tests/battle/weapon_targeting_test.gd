@@ -41,7 +41,7 @@ func run() -> void:
 	check(Vector2i(4,3) not in staff and Vector2i(5,3) in staff and Vector2i(7,3) in staff,"Staff min2 max4 crosses blockers")
 	check(Vector2i(5,5) not in staff,"Staff no diagonals")
 	root.size = Vector2i(1280,720)
-	var scene = load("res://level_editor/level_editor.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	var ui = scene.get_node("AttackInteraction")
@@ -53,7 +53,8 @@ func run() -> void:
 	Input.warp_mouse(ui._screen_point(Board.to_world(Vector2(cell))))
 	await settle()
 	check(ui.attack_overlay.show_corners and ui.attack_overlay.hovered == cell,"Legal empty cell gets corner frame")
-	var folder := ProjectSettings.globalize_path("res://../docs/art/battle/weapon-ranges")
+	var folder := OS.get_environment("WEAPON_RANGE_CAPTURE_DIR")
+	if folder.is_empty(): folder = ProjectSettings.globalize_path("res://../docs/art/battle/weapon-ranges")
 	DirAccess.make_dir_recursive_absolute(folder)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(folder+"/sword-corners.png")
@@ -63,7 +64,7 @@ func run() -> void:
 	await create_timer(.3).timeout
 	ui.begin_attack()
 	for index in range(4):
-		ui.get_node("LevelEditorPanel").weapon_picker.item_selected.emit(index)
+		ui.set_weapon(Rules.IDS[index])
 		await settle()
 		check(ui.weapon_id == Rules.IDS[index],"Weapon picker updates rules")
 		Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
@@ -83,10 +84,15 @@ func run() -> void:
 	await click_at(ui._screen_point(ui.enemy.position+Vector2(18,0)))
 	check(not ui.targeting and ui.last_attack_cell == Board.from_world(ui.enemy.position),"Enemy cell edge click confirms target")
 	while ui.combat.busy: await process_frame
+	ui.reset_actions() # 独立试验下一把武器选取空格。
+	await click_at(ui._screen_point(ui.actor.position + Vector2(0,-9)))
 	ui.begin_attack()
 	ui.set_weapon("weapon_sword")
 	await click_at(ui._screen_point(Board.to_world(Vector2(cell))))
 	check(not ui.targeting and ui.last_attack_cell == cell and ui.source_cell == Vector2i(1,4),"Selecting empty attack cell never moves player")
+	while ui.combat.busy: await process_frame
+	ui.reset_actions()
+	await click_at(ui._screen_point(ui.actor.position + Vector2(0,-9)))
 	ui.set_weapon("weapon_staff")
 	ui.begin_attack()
 	Input.warp_mouse(ui._screen_point(Board.to_world(Vector2(1,1))))

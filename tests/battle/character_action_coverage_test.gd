@@ -29,16 +29,15 @@ func run() -> void:
 		{"template":"eirvanna","cell":Vector2i(5,2)},
 		{"template":"goblin_raider","cell":Vector2i(2,5)},
 		{"template":"dragon","cell":Vector2i(5,5)}])
-	scene = load("res://level_editor/level_editor.tscn").instantiate(); scene.level = level
+	scene = load("res://battle/battle_scene.tscn").instantiate(); scene.level = level
 	root.add_child(scene); await settle()
 	check(scene.load_errors.is_empty(),"Character test level loads: "+str(scene.load_errors))
-	if scene.interaction == null:
+	if scene.get_node_or_null("AttackInteraction") == null:
 		quit(1)
 		return
-	ui = scene.interaction; ui.set_process(false)
+	ui = scene.get_node_or_null("AttackInteraction"); ui.set_process(false)
 	var world = scene.view.get_child(0)
-	check(scene.editor_panel.unit_buttons.has("dragon"),"Flying enemy has an existing-art palette icon")
-	scene.editor_panel.hide()
+	check(not ui.has_node("LevelEditorPanel"),"Character actions run in formal battle")
 	for unit in ui.roster.records: unit.set_process(false)
 	for air in [false,true]:
 		for unit in ui.roster.records:
@@ -84,18 +83,17 @@ func run() -> void:
 				await shot(unit.character_id+"-"+key+"-release")
 				unit._process(10.0); unit._process(.1)
 				check(calls.impact == 1 and calls.finish == 1 and unit.anim_state == "idle","Attack completes and restores idle once")
-			if unit.character_id != "dragon":
-				var reactions: Array[String] = []
-				for i in range(2):
-					unit.play_reaction(false); reactions.append(unit.clip_name); unit._process(.22)
-					check(unit.reaction_remaining() > 0,"Reaction participates in battle lock")
-					await shot(unit.character_id+"-"+unit.clip_name)
-					unit._process(10.0)
-				if unit.character_id != "eirvanna": check(reactions[0] != reactions[1],"Both supplied reactions are reachable without changing damage")
-				unit.play_reaction(true); unit._process(10.0)
-				check(unit.clip_hold and unit.sprite.frame == unit.clips[unit.clip_name].frames.size()-1,"Holds authored defeat ending")
+			var reactions: Array[String] = []
+			for i in range(2):
+				unit.play_reaction(false); reactions.append(unit.clip_name); unit._process(.22)
+				check(unit.reaction_remaining() > 0,"Reaction participates in battle lock")
 				await shot(unit.character_id+"-"+unit.clip_name)
-				ui.roster.edit(unit,"health",3)
+				unit._process(10.0)
+			if unit.clips.has(unit._variant_clip("hit_head")): check(reactions[0] != reactions[1],"Both supplied reactions are reachable without changing damage")
+			unit.play_reaction(true); unit._process(10.0)
+			check(unit.clip_hold and unit.sprite.frame == unit.clips[unit.clip_name].frames.size()-1,"Holds authored defeat ending")
+			await shot(unit.character_id+"-"+unit.clip_name)
+			ui.roster.edit(unit,"health",3)
 	# Airborne rendering must not execute water sinking; ground druid still does.
 	var druid = ui.roster.unit_at(Vector2i(3,2))
 	world.state.set_cell(Vector2i(3,2),{"surface":"water"})
@@ -129,14 +127,18 @@ func run() -> void:
 	await shot("dragon-intent")
 	await ui.goblin_phase.resolve_attacks()
 	check(not ui.combat.busy and ui.goblin_phase.phase == "round_complete","Enemy phase completes dragon attack")
-	var snapshot: Resource = scene.capture_level()
+	var snapshot := Level.new()
+	snapshot.units = ui.roster.serialize_entries()
+	snapshot.cells = world.state.cells.duplicate(true)
 	check(snapshot.validation_errors().is_empty(),"All characters serialize with valid templates")
-	scene.playtest(); await settle()
-	var runtime = scene.playtest_scene.get_node("AttackInteraction")
+	var replay = load("res://battle/battle_scene.tscn").instantiate()
+	replay.level = snapshot
+	scene.free()
+	root.add_child(replay); await settle()
+	var runtime = replay.get_node("AttackInteraction")
 	var found := false
 	for unit in runtime.roster.records:
 		if unit.character_id == "dragon": found = unit.airborne
-	check(found,"Same-window playtest restores airborne enemy")
-	scene.stop_playtest(); await settle()
+	check(found,"Independent battle restores airborne enemy")
 	print("Character action coverage failures=",failures)
 	quit(1 if failures else 0)

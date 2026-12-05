@@ -1,4 +1,4 @@
-# Watchkeepers · 守望者们
+# WATCHKEEPERS · 守望者
 
 **A single-player, turn-based tactical game about protecting crystal collectors and preparing for the next expedition.**
 
@@ -33,11 +33,11 @@ These describe the game's direction; the complete loop is still under developmen
 
 The current main branch contains the camp scene, shared battlefield and terrain effects, movement and weapon targeting, combat resolution, crystal collector working/damaged/destroyed visuals, basic goblin planning and attack telegraphs, party deployment, a level editor with in-window playtesting, economy calculations, shop and forge systems, equipment integration, and dedicated tests.
 
-The full encounter progression, wave system, victory/defeat flow, and complete expedition loop remain unfinished. Individual art and interaction reviews are documented separately; inclusion in the repository does not mean every feature has completed final acceptance.
+The camp runs five consecutive first-island missions. The two companions join after the first expedition, and the last two missions introduce earthquake chasms. Each map also opens independently in the level editor. [Mission review and screenshots](docs/reviews/first-island/README.md)
 
 Target platforms are **Windows PC and macOS**. This is a development target, not a claim that a release has passed complete testing on both platforms.
 
-### Run the published prototype
+### Run the game
 
 Install Git, Git LFS, and Godot 4.7.2 Standard, then clone with the large assets:
 
@@ -48,9 +48,9 @@ cd Watchkeepers
 git lfs pull
 ```
 
-Import `game/project.godot` in Godot, let resource importing finish, and press **F5**. The main scene is `game/camp/camp_scene.tscn`; expeditions enter the battle deployment flow. The standalone battle scene is `game/battle/battle_scene.tscn`. The repository contains large art source files; a ZIP download or an incomplete LFS checkout may not include usable asset contents.
+Import `game/project.godot` in Godot, let resource importing finish, and press **F5**. On the pixel-art poster, **新游戏** follows the golden capital into the opening comic. Click or press Enter to reveal the two comic pages panel by panel; each panel stays in its original position. Dialogue types with sparse character sounds, while captions appear immediately. The prologue enters first-mission deployment directly. **继续** loads the last camp checkpoint directly. Press **Esc** in the camp to return to the title. The standalone battle scene is `game/battle/battle_scene.tscn`. The repository contains large art source files; a ZIP download or an incomplete LFS checkout may not include usable asset contents.
 
-Open `game/level_editor/level_editor.tscn` and press **F6** to edit a level and playtest it in the same window. Additional standalone scenes include `game/shop/shop_scene.tscn` and `game/runes/catalog_preview.tscn`.
+With `game/level_editor/level_editor.tscn` active, **F5** or **F6** opens the first level in the editor. Select a wave on the right, place enemies on the board, then save or playtest in the same window. Additional standalone scenes include `game/shop/shop_scene.tscn` and `game/runes/catalog_preview.tscn`.
 
 ### Roadmap and planned Devin work
 
@@ -92,7 +92,7 @@ The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with 
 
 ### 游戏介绍
 
-《Watchkeepers · 守望者们》是一款独立开发的 Game Jam 战棋项目，使用 **Godot 4.7.2 标准版与 GDScript**。玩家率领小队深入地精领地，在 8×8 棋盘上保护水晶采集器，并将资源带回营地。游戏围绕站位、地形、武器搭配与敌方意图预判展开。
+《WATCHKEEPERS · 守望者》是一款独立开发的 Game Jam 战棋项目，使用 **Godot 4.7.2 标准版与 GDScript**。玩家率领小队深入地精领地，在 8×8 棋盘上保护水晶采集器，并将资源带回营地。游戏围绕站位、地形、武器搭配与敌方意图预判展开。
 
 视觉采用像素表现，角色与动画使用 3D 制作后转为 2D 的流程。规划中的核心循环为：
 
@@ -115,17 +115,17 @@ The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with 
 
 当前 main 包含营地场景、统一战场与地形效果、移动及武器选格、伤害结算、采集器工作／受损／摧毁三态表现、基础地精规划与攻击预告、开局部署、同窗口试玩的关卡编辑器、经济计算、商店与锻造系统、装备联动及专项测试。
 
-完整相遇流程、波次、胜负结算与出征循环仍待完成。具体美术与交互的审阅状态分别记录，文件纳入仓库不代表每项功能都已通过最终验收。
+营地可连续体验首岛五关。首战回营后两位同伴加入，最后两关引入地震断层。每关均可在关卡编辑器独立打开、修改与试玩。[首岛五关审查清单与实机画面](docs/reviews/first-island/README.md)
 
 目标平台为 **Windows PC 与 macOS**。这是开发目标，不代表已经完成双平台发行验收。
 
-### 运行已上传原型
+### 运行游戏
 
 安装 Git、Git LFS 和 Godot 4.7.2 标准版，按上方英文部分的克隆命令下载项目并执行 `git lfs pull`。
 
-在 Godot 中导入 `game/project.godot`，等待资源导入完成后按 **F5**。主入口是营地 `game/camp/camp_scene.tscn`，出征后进入战场部署流程；独立战斗场景为 `game/battle/battle_scene.tscn`。仓库包含较大的美术源文件，直接下载 ZIP 或未完整拉取 LFS 可能拿不到可用的资源内容。
+在 Godot 中导入 `game/project.godot`，等待资源导入完成后按 **F5**。在像素海报上选「新游戏」，镜头从金色王都进入《御前会议》。点击画面或按 Enter 逐格展开两页漫画，已出现的格子保留在原稿位置。对白和内心独白逐字显示并间隔轻响，地点和人物介绍直接显示。两页播完直接进入第一关部署。选「继续」直接读取上次的营地进度。营地主界面按 **Esc** 可回标题页。独立战斗场景为 `game/battle/battle_scene.tscn`。仓库包含较大的美术源文件，直接下载 ZIP 或未完整拉取 LFS 可能拿不到可用的资源内容。
 
-打开 `game/level_editor/level_editor.tscn` 按 **F6**，可编辑关卡并在当前窗口试玩。也可打开 `game/shop/shop_scene.tscn` 或 `game/runes/catalog_preview.tscn`，按 **F6** 分别运行商店与符文预览。
+选中 `game/level_editor/level_editor.tscn` 按 **F5** 或 **F6**，直接编辑第一关。在右侧「出怪波次」切换开场和各轮增援，点敌人图标、点出生格，再点「保存」或「试运行」。也可打开 `game/shop/shop_scene.tscn` 或 `game/runes/catalog_preview.tscn`，按 **F6** 分别运行商店与符文预览。
 
 ### 路线图与 Devin 协作需求
 

@@ -23,6 +23,6 @@ func _draw() -> void:
 	var fill_alpha := pulse * 0.18 # 不透明度在 0%～18% 之间变化，峰值沿用最初静态效果。
 	for cell in (valid_cells if use_valid_cells else state.flag_cells("deployable")):
 		var center: Vector2 = Board.to_world(Vector2(cell))
-		var points := PackedVector2Array([center+Vector2(0,-12),center+Vector2(24,0),center+Vector2(0,12),center+Vector2(-24,0)])
+		var points := Board.diamond(center)
 		var active: bool = cell == hovered
 		draw_colored_polygon(points,Color(.22,.92,.44,.30 if active else fill_alpha))

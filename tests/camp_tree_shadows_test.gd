@@ -80,6 +80,8 @@ func run() -> void:
 		for rect in [Rect2i(camp.nav_buttons[0].get_global_rect()).grow(-8), Rect2i(1020, 325, 42, 65), Rect2i(580, 393, 11, 13)]:
 			check(with_shadows.get_region(rect).get_data() == without.get_region(rect).get_data(), "树影位于角色、前景及导航下方 " + str(rect))
 
+	await check_stage_casters()
+	await check_sunlit_ground()
 	var row: Node2D = world.get_node("02_MidForestLayers/MidTrees_RowA")
 	var tile_one: Sprite2D = row.get_node("Tile_1")
 	var shadow_one: MultiMeshInstance2D = shadows.get_node("MidTrees_RowA")
@@ -108,6 +110,13 @@ func run() -> void:
 		var foot := right_tree.to_global(Vector2(21.5, 0.0))
 		var patch := Rect2i(Vector2i(foot) + Vector2i(8, 1), Vector2i(35, 10))
 		check(normal.get_region(patch).get_data() != no_shadows.get_region(patch).get_data(), "裁幅后树影仍从右树根起投 " + str(dims))
+		if dims == Vector2i(800, 600):
+			var near_layer := world.get_node("03b_NearForestAndLight") as Node2D
+			near_layer.position.x += 8.0
+			cycle.sync_light_projection()
+			await check_sunlit_ground()
+			near_layer.position.x -= 8.0
+			cycle.sync_light_projection()
 	root.size = Vector2i(1280, 720)
 	await capture()
 
@@ -137,10 +146,10 @@ func run() -> void:
 			count += 1
 			check(batch.texture == tile.get("texture"), "投影复用树的原图 " + str(tile.name))
 			await check_roots(source, tile, batch, i, ROWS[path])
-	check(shadows.get_child_count() == ROWS.size(), "覆盖全部绘制批次")
+	check(shadows.get_child_count() == ROWS.size() + 1, "包含八个树木批次和营地物件")
 	if not output.is_empty():
 		FileAccess.open(output.path_join("roots.json"), FileAccess.WRITE).store_string(JSON.stringify(records, "  "))
-	print("Camp tree shadows: ", shadows.get_child_count(), " batches, ", count, " instances, ", roots_checked, " root samples, failures=", failures)
+	print("Camp tree shadows: ", ROWS.size(), " tree batches, ", count, " instances, ", roots_checked, " root samples, failures=", failures)
 	quit(failures)
 
 func check_left_trees(batch: MultiMeshInstance2D, original_art: Texture2D, masks: Dictionary, normal: Image, phase: String) -> void:
@@ -158,10 +167,91 @@ func check_left_trees(batch: MultiMeshInstance2D, original_art: Texture2D, masks
 					hits += 1
 		var label := "%s %s %s" % [id, phase, normal.get_size()]
 		print("Left visible meadow on 2px grid ", label, ": ", hits)
-		if phase == "night":
-			check(hits == 0, "夜间远离篝火的左树收回日影 " + label)
-		else:
-			check(hits >= 24, "只移除这棵树的投影时，导航以上的实景草地应明显变亮 " + label)
+		# 正常镜头中这两棵树的根在导航之后。另将两棵树移入镜头逐一测量影尖。
+		check(hits == 0, "近树的影子不能从底栏后面倒伸进前方可见草地 " + label)
+
+func check_stage_casters() -> void:
+	var stage := shadows.get_node("StageCasters")
+	check(stage.get_child_count() == 6, "队员、两株灌木和石圈都有投影")
+	for template: String in ["elf", "druid"]:
+		var id := "ranger_2" if template == "elf" else "ranger_3"
+		var sprite: Sprite2D = camp.hero_sprites[id]
+		var batch: MultiMeshInstance2D = stage.get_node(String(sprite.name))
+		check(is_zero_approx(batch.multimesh.get_instance_transform_2d(0).determinant()), "未招募角色没有影子 " + id)
+		camp.recruit_character(template)
+	for hero: Sprite2D in camp.hero_sprites.values():
+		var batch: MultiMeshInstance2D = stage.get_node(String(hero.name))
+		check(batch.texture == hero.texture and (batch.global_transform * batch.multimesh.get_instance_transform_2d(0)).is_equal_approx(hero.global_transform), "轮廓使用角色本身的纹理和落脚位置")
+		for frame in hero.hframes * hero.vframes:
+			hero.frame = frame
+			var data := batch.multimesh.get_instance_custom_data(0)
+			var uv := Vector2(hero.frame_coords) / Vector2(hero.hframes, hero.vframes)
+			check(Vector2(data.r, data.g).distance_to(uv) < 0.002, "投影跟随 %s 第 %d 帧" % [hero.name, frame])
+		hero.frame = 0
+	var white_robe: Sprite2D = camp.hero_sprites.ranger_1
+	var robe_shadow := stage.get_node(String(white_robe.name)) as MultiMeshInstance2D
+	cycle.set_hour(16.5)
+	var floor_patch := Rect2i(Vector2i(white_robe.global_position) + Vector2i(6, 4), Vector2i(235, 45))
+	for visible_cast in [true, false]:
+		robe_shadow.visible = visible_cast
+		var first := (await capture()).get_region(floor_patch).get_data()
+		var moved := false
+		for frame in [2, 5, 8]:
+			white_robe.frame = frame
+			var posed := (await capture()).get_region(floor_patch).get_data()
+			moved = moved or posed != first
+		check(moved == visible_cast, "身体动作改变脚前草地上的轮廓，只在实际绘制投影时生效")
+		white_robe.frame = 0
+	robe_shadow.show()
+	cycle.set_hour(22.5)
+	var lit := await capture()
+	stage.get_node("FirePitBase").hide()
+	check((await capture()).get_data() == lit.get_data(), "石圈不会被自己的火焰投出长影")
+	stage.get_node("FirePitBase").show()
+	stage.get_node("Hero_ranger_1").hide()
+	var without := await capture()
+	stage.get_node("Hero_ranger_1").show()
+	var foot: Vector2 = camp.hero_sprites.ranger_1.global_position
+	var center := shadow_centroid(lit, without, Rect2i(Vector2i(foot) - Vector2i(115, 55), Vector2i(230, 110)))
+	check(center.is_finite() and (center - foot).dot(foot - cycle.hearth.global_position) > 0.0, "夜里白袍女的可见投影背向篝火")
+
+func check_sunlit_ground() -> void:
+	var tile: Sprite2D = cycle.main_beam.get_node("Tile_1")
+	var art := tile.texture.get_image()
+	var dark := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
+	var closed := ImageTexture.create_from_image(dark)
+	var meadow := Rect2i(world.global_transform * Rect2(0, 155, 640, 153)).intersection(Rect2i(Vector2i.ZERO, root.size))
+	var bottom := mini(meadow.end.y, int(camp.nav_backdrop.get_global_rect().position.y))
+	for hour: float in [7.5, 16.5]:
+		cycle.set_hour(hour)
+		var lit := await capture()
+		shadows.shade.set_shader_parameter("sun_mask", closed)
+		var without := await capture()
+		shadows.shade.set_shader_parameter("sun_mask", tile.texture)
+		var hits := 0
+		var outside := 0
+		for y in range(meadow.position.y, bottom, 2):
+			for x in range(meadow.position.x, meadow.end.x, 2):
+				if without.get_pixel(x,y).g8 - lit.get_pixel(x,y).g8 < 5:
+					continue
+				hits += 1
+				var p := Vector2i(tile.to_local(Vector2(x + 0.5, y + 0.5)).floor())
+				if not Rect2i(Vector2i.ZERO, art.get_size()).has_point(p) or art.get_pixelv(p).a8 == 0:
+					outside += 1
+		check(hits > 100 and outside == 0, "实际日影落在可见主光束透光范围内 %s / %d / 越界 %d" % [hour, hits, outside])
+		print("Sunlit ground ", root.size, " ", hour, ": ", hits, " samples, ", outside, " outside shafts")
+
+func shadow_centroid(shaded: Image, clear: Image, region: Rect2i) -> Vector2:
+	var moment := Vector2.ZERO
+	var weight := 0.0
+	var area := region.intersection(Rect2i(Vector2i.ZERO, shaded.get_size()))
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			var delta := clear.get_pixel(x, y).g8 - shaded.get_pixel(x, y).g8
+			if delta > 2:
+				moment += Vector2(x + 0.5, y + 0.5) * delta
+				weight += delta
+	return moment / weight if weight > 0.0 else Vector2.INF
 
 func check_roots(source: Node2D, tile: Node2D, batch: MultiMeshInstance2D, slot: int, xs: Array) -> void:
 	var stage_tree := source == tile
@@ -204,25 +294,64 @@ func check_roots(source: Node2D, tile: Node2D, batch: MultiMeshInstance2D, slot:
 		roots_checked += 1
 	records[id] = samples
 	if stage_tree:
-		await check_cast_direction(tile.to_global(origin + Vector2(mid + 0.5, base)), batch.name)
+		await check_shadow_ray(tile, origin, batch, int(mid), base)
+		await check_fire_direction(tile.to_global(origin + Vector2(mid + 0.5, base)), batch.name)
+	elif source.name == &"NearForegroundTrees" and slot == 1:
+		for x in [268, 365]:
+			await check_shadow_ray(tile, origin, batch, x, base)
 	batch.hide()
 
-func check_cast_direction(foot: Vector2, id: String) -> void:
-	var offsets := []
-	var area := Rect2i(Vector2i(foot.floor()) + Vector2i(-160, -78), Vector2i(320, 78))
+func check_shadow_ray(tile: Node2D, origin: Vector2, batch: MultiMeshInstance2D, x: int, base: int) -> void:
+	# 白底均匀受光。仅留下原树干上距根约 36 纹素的一小块，直接量出它的投影。
+	var original := batch.texture
+	var art := original.get_image()
+	art.convert(Image.FORMAT_RGBA8)
+	var patch := Rect2i(x - 3, base - 40, 7, 8)
+	var marker := Image.create_empty(art.get_width(), art.get_height(), false, Image.FORMAT_RGBA8)
+	marker.blit_rect(art, patch, patch.position)
+	batch.texture = ImageTexture.create_from_image(marker)
+	var white := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
+	white.fill(Color.WHITE)
+	shadows.shade.set_shader_parameter("sun_mask", ImageTexture.create_from_image(white))
+	var source := tile.to_global(origin + Vector2(patch.get_center()))
+	var foot := tile.to_global(origin + Vector2(x, base))
+	var area := Rect2i(Vector2i(foot) - Vector2i(230, 30), Vector2i(460, 95))
+	var beam: Sprite2D = cycle.main_beam.get_node("Tile_1")
+	var beam_art := beam.texture.get_image()
+	var top_edge := beam_edge(beam_art, 500)
+	var bottom_edge := beam_edge(beam_art, 540)
+	cycle.hearth.enabled = false
+	cycle.set_hour(22.5)
+	var contact := await capture()
 	for hour: float in [7.5, 12.0, 16.5]:
 		cycle.set_hour(hour)
-		var image := await capture()
-		var weights := 0.0
-		var delta := 0.0
-		for y in range(area.position.y, area.end.y):
-			for x in range(area.position.x, area.end.x):
-				var shade := maxi(BACKDROP.r8 - image.get_pixel(x, y).r8 - 3, 0)
-				weights += shade
-				delta += (x + 0.5 - foot.x) * shade
-		check(weights > 50.0, "%s 实际方向影 %s" % [id, hour])
-		offsets.append(delta / maxf(weights, 1.0))
-	check(offsets[0] < -10 and absf(offsets[1]) < 16 and offsets[2] > 10, "%s 晨西、午短、暮东 %s" % [id, offsets])
+		var point := shadow_centroid(await capture(), contact, area)
+		var label := "%s x=%d 时刻=%s" % [batch.name, x, hour]
+		if hour == 12.0:
+			check(not point.is_finite(), "正午直立树干的标记收回根部 " + label)
+			continue
+		check(point.is_finite(), "树干标记在草地上有实际投影 " + label)
+		if not point.is_finite():
+			continue
+		var ray := (beam.to_global(bottom_edge) - beam.to_global(top_edge)).normalized()
+		var error := absf(ray.cross(point - source))
+		print("Shadow ray ", label, " error_px=", snappedf(error, 0.01))
+		check(error < 3.0 and ray.dot(point - source) > 0.0, "原树干到影尖沿实景光束 %s / 误差 %.2f 像素" % [label, error])
+		check(point.y > foot.y and (point.x - foot.x) * signf(hour - 12.0) > 10.0, "落点在树根的前方背光侧 " + label)
+	shadows.shade.set_shader_parameter("sun_mask", cycle.sun.texture)
+	batch.texture = original
+
+func beam_edge(art: Image, y: int) -> Vector2:
+	var peak := 0
+	for x in art.get_width():
+		peak = maxi(peak, art.get_pixel(x, y).a8)
+	for x in art.get_width():
+		if peak > 0 and 2 * art.get_pixel(x, y).a8 >= peak:
+			return Vector2(x, y)
+	check(false, "原图测量行应穿过可见亮带")
+	return Vector2.ZERO
+
+func check_fire_direction(foot: Vector2, id: String) -> void:
 	cycle.hearth.enabled = false
 	cycle.set_hour(22.5)
 	var no_fire := await capture()

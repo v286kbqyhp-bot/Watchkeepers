@@ -64,6 +64,9 @@ func portrait(id: String, pos: Vector2i, width_: int, silhouette: Array) -> void
 	var shape := []
 	for p in data.silhouette: shape.append([pos.x+p[0]*target.x/data.source_size[0],pos.y+p[1]*target.y/data.source_size[1]])
 	poly(base,shape,Color(data.base))
+	var source_bounds := Rect2i(pos, target)
+	if not source_bounds.encloses(base.get_used_rect()):
+		failures.append(id + " paint extends beyond the author's original portrait")
 	add_layer(id + "／服装底色",base)
 	for part in data.parts:
 		var paint := blank()

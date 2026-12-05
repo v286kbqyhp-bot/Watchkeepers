@@ -1,0 +1,44 @@
+{
+  "clips": [
+    {
+      "ortho_scale": 3.2,
+      "preserve_engine": true,
+      "camera_lift": 0.4,
+      "job": [
+        "dragon",
+        "hit",
+        "regina-european-dragon",
+        "dragon-hit-low-memory-review.blend",
+        "Dragon - Hit recoil",
+        1,
+        80,
+        2,
+        -1
+      ],
+      "sha256": "b747aa9d79d593a7df65a0517b348d274663948c8bd352be97b9165f35bcfc90",
+      "loop": false,
+      "transform": "Battle 80px, 48x36 isometric board, ortho 3.2, camera lift 0.4, front/back + mirror; original Workbench textures and lighting; QA ground excluded",
+      "approval": "Selected by author 2026-12-04: 用这套后仰和倒地"
+    },
+    {
+      "ortho_scale": 3.2,
+      "preserve_engine": true,
+      "camera_lift": 0.4,
+      "job": [
+        "dragon",
+        "defeat",
+        "regina-european-dragon",
+        "dragon-death-low-memory-review.blend",
+        "Dragon - Lose flight and death",
+        1,
+        100,
+        2,
+        -1
+      ],
+      "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+      "loop": false,
+      "transform": "Battle 80px, 48x36 isometric board, ortho 3.2, camera lift 0.4, front/back + mirror; original Workbench textures and lighting; QA ground excluded",
+      "approval": "Selected by author 2026-12-04: 用这套后仰和倒地"
+    }
+  ]
+}

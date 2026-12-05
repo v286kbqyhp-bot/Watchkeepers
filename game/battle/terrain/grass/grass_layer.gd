@@ -1,5 +1,6 @@
 extends Node2D
 ## 只渲染给定格子的草和燃烧；不拥有地图、角色、输入或战斗规则。
+const Board = preload("res://battle/board/board_state.gd")
 var cells: Array[Vector2i] = []
 var burning_cells: Array[Vector2i] = []
 var grass_manager: Node2D
@@ -13,10 +14,9 @@ var flame_layer: Node2D
 var burn_progress := 0.0
 var burn_clock := 0.0
 
-func to_world(c: Vector2) -> Vector2:
-	return Vector2(320,80)+Vector2((c.x-c.y)*24,(c.x+c.y)*12)
-
 func _ready() -> void:
+	# 草叶在洞口(-5)上方。叶尖火光相对提高两层，仍低于地面预告(-1)与采集器(0)。
+	z_index = -4
 	planting_tiles = _make_planting_map()
 	add_child(planting_tiles)
 	grass_manager = preload("res://addons/dynamic_2d_grass/scripts/GrassChunkManager2D.gd").new()
@@ -35,7 +35,7 @@ func _ready() -> void:
 	effect_camera = Camera2D.new()
 	effect_camera.name = "GrassCoverageCamera"
 	effect_camera.enabled = false # 仅供原版交互遮罩定位，不接管现有等轴画面。
-	effect_camera.position = Vector2(320,164)
+	effect_camera.position = Board.CENTER
 	add_child(effect_camera)
 	effect_manager = preload("res://addons/dynamic_2d_grass/scripts/GrassEffectManager2D.gd").new()
 	effect_manager.name = "OriginalGrassEffectManager"
@@ -75,7 +75,10 @@ func _make_planting_map() -> TileMapLayer:
 	tiles.set_custom_data_layer_name(0,"is_grass")
 	tiles.set_custom_data_layer_type(0,TYPE_BOOL)
 	tiles.add_navigation_layer()
-	var image := Image.create(256,256,false,Image.FORMAT_RGBA8)
+	var first := Vector2i((Board.BOUNDS.position / 16.0).floor())
+	var end := Vector2i((Board.BOUNDS.end / 16.0).ceil())
+	var rows := ceili(float((end - first).x * (end - first).y) / 16.0)
+	var image := Image.create(256,16 * rows,false,Image.FORMAT_RGBA8)
 	image.fill(Color.TRANSPARENT)
 	var atlas := TileSetAtlasSource.new()
 	atlas.texture = ImageTexture.create_from_image(image)
@@ -84,15 +87,14 @@ func _make_planting_map() -> TileMapLayer:
 	map.tile_set = tiles
 	map.navigation_enabled = false
 	var tile_index := 0
-	for y in range(4,18):
-		for x in range(8,33):
+	for y in range(first.y,end.y):
+		for x in range(first.x,end.x):
 			var center := Vector2(x*16+8,y*16+8)
 			var box := PackedVector2Array([center+Vector2(-8,-8),center+Vector2(8,-8),center+Vector2(8,8),center+Vector2(-8,8)])
 			var vertices := PackedVector2Array()
 			var polygons: Array[PackedInt32Array] = []
 			for c in cells:
-				var origin := to_world(Vector2(c))
-				var diamond := PackedVector2Array([origin+Vector2(0,-12),origin+Vector2(24,0),origin+Vector2(0,12),origin+Vector2(-24,0)])
+				var diamond := Board.diamond(Board.to_world(Vector2(c)))
 				for cut in Geometry2D.intersect_polygons(box,diamond):
 					var indices := PackedInt32Array()
 					for v in cut:

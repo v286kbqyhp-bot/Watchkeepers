@@ -8,6 +8,7 @@ const Board = preload("res://battle/board/board_state.gd")
 const SHADER_PATH := "res://weapons/staff_pixel_preview/staff_pixel.gdshader"
 const WATER_MASK_SHADER := preload("res://battle/terrain/water/contact_water_mask.gdshader")
 const FX_SCRIPT := preload("res://weapons/staff_pixel_preview/staff_fx_overlay.gd")
+const SPELL_IMPACT_PHASE := 0.52 # 弹体到达落点、爆发开始的同一时刻。
 const ASSET_DIR := "res://battle/art/units/elf_staff"
 
 # 兼容 attack_placeholder 接口
@@ -42,7 +43,6 @@ var tex_walk := {}
 var visual_root: Node2D
 var flip_root: Node2D
 var shadow_node: Node2D
-var select_ring: Node2D
 var sprite: Sprite2D
 var mat_atk: ShaderMaterial
 var mat_walk: ShaderMaterial
@@ -123,11 +123,6 @@ func _build_nodes() -> void:
 	visual_root = Node2D.new()
 	visual_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(visual_root)
-
-	select_ring = Node2D.new()
-	select_ring.z_index = 0
-	select_ring.draw.connect(_draw_select_ring)
-	visual_root.add_child(select_ring)
 
 	shadow_node = Node2D.new()
 	shadow_node.z_index = 0
@@ -413,7 +408,7 @@ func _process(delta: float) -> void:
 	if spell_active:
 		var previous_spell_t := spell_t
 		spell_t += delta * 1.45
-		if previous_spell_t < 0.52 and spell_t >= 0.52: spell_impact.emit()
+		if previous_spell_t < SPELL_IMPACT_PHASE and spell_t >= SPELL_IMPACT_PHASE: spell_impact.emit()
 		if spell_t >= 1.0:
 			spell_active = false
 		spell_fx.queue_redraw()
@@ -421,7 +416,6 @@ func _process(delta: float) -> void:
 	if anim_state != "walk":
 		_sync_staff_fx()
 
-	select_ring.queue_redraw()
 	shadow_node.queue_redraw()
 	water_ripple_node.queue_redraw()
 
@@ -473,16 +467,6 @@ func _sync_staff_fx() -> void:
 	front_fx.update_state(c, charge, flash, phase, elapsed, fx_enabled, trail)
 
 
-func _draw_select_ring() -> void:
-	if not selected or ghost_mode:
-		return
-	select_ring.draw_polyline(
-		PackedVector2Array([Vector2(0, -6), Vector2(15, 0), Vector2(0, 6), Vector2(-15, 0), Vector2(0, -6)]),
-		Color(0.70, 0.90, 1.0, 0.92),
-		1.0
-	)
-
-
 func _draw_shadow() -> void:
 	var dry := clampf(1.0 - water_immersion, 0.0, 1.0)
 	if dry <= 0.02 or ghost_mode:
@@ -516,13 +500,13 @@ func _draw_water_ripples() -> void:
 				continue
 			var next := float(i + 1) / 18.0 * TAU
 			var rx := 3.8 + sin(angle * 3.0 + water_clock * 2.0) * 0.3
-			var a := (leg_c + Vector2(cos(angle) * rx, sin(angle) * 1.6)).round()
-			var b := (leg_c + Vector2(cos(next) * rx, sin(next) * 1.6)).round()
+			var a := (leg_c + Vector2(cos(angle) * rx, sin(angle) * 3.2 * Board.SLOPE)).round()
+			var b := (leg_c + Vector2(cos(next) * rx, sin(next) * 3.2 * Board.SLOPE)).round()
 			water_ripple_node.draw_line(a, b, Color(0.88, 0.97, 0.94, water_immersion * 0.88), 1.0)
 		for ring in range(2):
 			var phase := fposmod(water_clock * 0.62 + float(ring) * 0.5 + leg_offset, 1.0)
 			var rx := 4.8 + phase * 6.8
-			var ry := rx * 0.42
+			var ry := rx * 0.84 * Board.SLOPE
 			for i in range(18):
 				if i % 4 == ring:
 					continue
@@ -541,8 +525,8 @@ func _draw_spell_fx() -> void:
 	var start_l := spell_start_world - position
 	var end_l := spell_target_world - position
 
-	if spell_t < 0.52:
-		var u := spell_t / 0.52
+	if spell_t < SPELL_IMPACT_PHASE:
+		var u := spell_t / SPELL_IMPACT_PHASE
 		var arc_h := 22.0
 		var pos := start_l.lerp(end_l, u) + Vector2(0.0, -sin(u * PI) * arc_h)
 		for s in range(1, 7):
@@ -558,11 +542,11 @@ func _draw_spell_fx() -> void:
 		_draw_px_diamond(c, 3, Color(0.68, 0.34, 1.0, 0.96))
 		_draw_px_diamond(c, 1, Color(1.0, 0.96, 1.0, 1.0))
 	else:
-		var iu := (spell_t - 0.52) / 0.48
+		var iu := (spell_t - SPELL_IMPACT_PHASE) / (1.0 - SPELL_IMPACT_PHASE)
 		var fade := clampf(1.0 - pow(iu, 1.3), 0.0, 1.0)
 		var hit := end_l.floor()
 		var rx := 6.0 + iu * 16.0
-		var ry := rx * 0.5
+		var ry := rx * Board.SLOPE
 		for i in range(28):
 			if i % 4 == 3:
 				continue

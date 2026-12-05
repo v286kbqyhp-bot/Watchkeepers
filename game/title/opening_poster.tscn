@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://title/opening_poster.gd" id="script"]
+[ext_resource type="Shader" path="res://title/art/transition_ink.gdshader" id="ink"]
+[ext_resource type="Texture2D" path="res://title/art/elf.png" id="elf"]
+[ext_resource type="Texture2D" path="res://title/art/druid.png" id="druid"]
+[ext_resource type="Texture2D" path="res://title/art/gold.png" id="gold"]
+[ext_resource type="Texture2D" path="res://title/art/wash.png" id="wash"]
+[ext_resource type="Texture2D" path="res://title/art/wordmark.png" id="wordmark"]
+[ext_resource type="Texture2D" path="res://title/art/commands.png" id="commands"]
+[ext_resource type="Texture2D" path="res://title/art/council-city.png" id="city"]
+[ext_resource type="Texture2D" path="res://title/art/council-caption-frame.png" id="caption"]
+[ext_resource type="Texture2D" path="res://title/art/council-2.png" id="panel2"]
+[ext_resource type="Texture2D" path="res://title/art/council-3.png" id="panel3"]
+[ext_resource type="Texture2D" path="res://title/art/council-4.png" id="panel4"]
+[ext_resource type="Texture2D" path="res://title/art/council-baron.png" id="baron"]
+[ext_resource type="Texture2D" path="res://title/art/council-baron-speech.png" id="baron_speech"]
+[ext_resource type="FontFile" path="res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf" id="font"]
+
+[sub_resource type="ShaderMaterial" id="portrait_ink"]
+resource_local_to_scene = true
+shader = ExtResource("ink")
+shader_parameter/page_ink = ExtResource("city")
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[node name="OpeningPoster" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+clip_contents = true
+texture_filter = 1
+color = Color(0.97255, 0.92549, 0.82745, 1)
+script = ExtResource("script")
+
+[node name="Board" type="Node2D" parent="."]
+
+[node name="Portraits" type="Node2D" parent="Board"]
+
+[node name="Elf" type="Sprite2D" parent="Board/Portraits"]
+scale = Vector2(3, 3)
+texture = ExtResource("elf")
+centered = false
+
+[node name="Druid" type="Sprite2D" parent="Board/Portraits"]
+scale = Vector2(3, 3)
+texture = ExtResource("druid")
+centered = false
+
+[node name="Gold" type="Sprite2D" parent="Board/Portraits"]
+scale = Vector2(3, 3)
+material = SubResource("portrait_ink")
+texture = ExtResource("gold")
+centered = false
+
+[node name="Wash" type="Sprite2D" parent="Board/Portraits"]
+scale = Vector2(3, 3)
+texture = ExtResource("wash")
+centered = false
+
+[node name="Wordmark" type="Sprite2D" parent="Board/Portraits"]
+position = Vector2(249, 453)
+texture = ExtResource("wordmark")
+centered = false
+
+[node name="MenuInk" type="Sprite2D" parent="Board/Portraits"]
+position = Vector2(424, 212)
+texture = ExtResource("commands")
+region_enabled = true
+region_rect = Rect2(0, 0, 112, 116)
+centered = false
+
+[node name="Comic" type="Node2D" parent="Board"]
+visible = false
+
+[node name="City" type="Sprite2D" parent="Board/Comic"]
+texture = ExtResource("city")
+centered = false
+
+[node name="FrameAndCaption" type="Sprite2D" parent="Board/Comic"]
+texture = ExtResource("caption")
+centered = false
+
+[node name="Panel2" type="Sprite2D" parent="Board/Comic"]
+texture = ExtResource("panel2")
+centered = false
+visible = false
+
+[node name="Panel3" type="Sprite2D" parent="Board/Comic"]
+texture = ExtResource("panel3")
+centered = false
+visible = false
+
+[node name="Panel4" type="Sprite2D" parent="Board/Comic"]
+texture = ExtResource("panel4")
+centered = false
+visible = false
+
+[node name="Baron" type="Sprite2D" parent="Board/Comic"]
+visible = false
+position = Vector2(491, 315)
+texture = ExtResource("baron")
+region_enabled = true
+region_rect = Rect2(0, 0, 177, 187)
+centered = false
+
+[node name="BaronSpeech" type="Sprite2D" parent="Board/Comic"]
+visible = false
+position = Vector2(371, 382)
+texture = ExtResource("baron_speech")
+centered = false
+
+[node name="NextHint" type="Label" parent="Board/Comic"]
+visible = false
+offset_left = 338.0
+offset_top = 511.0
+offset_right = 676.0
+offset_bottom = 533.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.16, 0.23, 0.19, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+text = ""
+
+[node name="ReadPage" type="Button" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")

@@ -1,5 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://battle/presentation/silhouette_outline.gdshaderinc"
 
 // 与颜色图集逐帧配准；遮罩已包含前方金属和玻璃的遮挡。
 uniform sampler2D crystal_mask : filter_nearest, repeat_disable;
@@ -10,6 +11,7 @@ uniform float glow_strength : hint_range(0.0, 2.0) = 1.0;
 uniform float animation_time = 0.0;
 uniform vec2 atlas_grid = vec2(6.0, 4.0);
 uniform float damage_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 transfer_light : source_color = vec4(0.0);
 varying vec4 sprite_tint;
 
 void vertex() {
@@ -49,5 +51,7 @@ void fragment() {
 	float added_alpha = halo * (1.0 - base.a);
 	float alpha = base.a + added_alpha;
 	vec3 rgb = (crystal_color * base.a + glow_color.rgb * added_alpha) / max(alpha, 0.0001);
-	COLOR = vec4(rgb, alpha) * sprite_tint;
+	vec4 surface_color = outline_silhouette(EDGE_COVERAGE(frame_min,frame_max), base.a, vec4(rgb, alpha));
+	surface_color.rgb = mix(surface_color.rgb, transfer_light.rgb, transfer_light.a);
+	COLOR = surface_color * sprite_tint;
 }

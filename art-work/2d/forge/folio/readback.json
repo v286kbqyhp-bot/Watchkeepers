@@ -1,0 +1,68 @@
+{
+  "application": "Pixelorama 1.2.4",
+  "cell": [
+    64,
+    24
+  ],
+  "columns": [
+    "normal",
+    "hover",
+    "pressed",
+    "disabled",
+    "selected",
+    "focus"
+  ],
+  "documents": {
+    "forge-controls": {
+      "canvas": [
+        384,
+        360
+      ],
+      "layers": [
+        "边框 · 四角镜像与单像素墨线",
+        "底色 · 纸、苔布、铜与封蜡",
+        "标记 · 进退箭头与页内线",
+        "焦点 · 四角内框"
+      ],
+      "png_sha256": "0dfb242c770ec860a59864badc0411d0e4c03090de68c56bf3bdf890c0fc208e",
+      "pxo_sha256": "8a246f4133f7102f2975d2e013998033bbf39d5c824927fe8f4c053b600774ed"
+    },
+    "forge-folio": {
+      "canvas": [
+        512,
+        320
+      ],
+      "layers": [
+        "封皮 · 苔绿皮革与外轮廓",
+        "包角 · 黄铜、铆钉与皮边缝线",
+        "书口 · 装订厚度与逐叠纸边",
+        "双页 · 暖米原纸与纸面起伏",
+        "纸纹 · 细纤维、卷角与磨痕",
+        "页眉与页脚 · 植纹墨线",
+        "书脊 · 线装针脚与书签"
+      ],
+      "png_sha256": "a8c22e4c9c96172df3350f22dfcec3ba5ee55180f6ee3c97a614b9f715238e6f",
+      "pxo_sha256": "f9152f1d9ef67b37f5911c1e4ea50e9a3cbce5e6921738df48c2f8986c496823"
+    }
+  },
+  "errors": [],
+  "export_zoom": 1,
+  "fold_x": 278,
+  "rows": [
+    "brass",
+    "leather",
+    "clasp",
+    "wax",
+    "bookmark",
+    "annotation",
+    "entry",
+    "banner",
+    "receipt",
+    "hud",
+    "rule",
+    "socket",
+    "mark",
+    "focus",
+    "navigation"
+  ]
+}

@@ -64,6 +64,15 @@ func run() -> void:
 	var point := aim(Vector2i(4,4))
 	check(ui.attack_power_hint(point).text == "1","Unit target uses attacker's power even on wet terrain")
 	await capture("unit-target",point)
+	for cell: Vector2i in [Vector2i(0,4), Vector2i(1,3), Vector2i(1,5), Vector2i(4,4)]:
+		var cursor := aim(cell)
+		var path: PackedVector2Array = ui._attack_curve_points(cursor)
+		var lane: Vector2 = cursor - ui._screen_point(ui.actor.position)
+		check(path.size() == 3, "Aiming the longbow at %s produces a ribbon" % cell)
+		if path.size() != 3: continue
+		check(path[1].is_equal_approx(path[0].lerp(path[2], .5)), "Longbow ribbon is straight")
+		check((path[2] - path[0]).is_equal_approx(lane), "Longbow aim follows the projected firing lane to %s" % cell)
+		check(ui.Board.from_world(ui._world_point(path[2])) == cell, "Longbow arrowhead lies inside the aimed tile")
 	ui.roster.edit(ui.actor,"attack_power",12)
 	check(ui.attack_power_hint(point).text == "12" and ui.attack_description().contains("12"),"Live instance edit updates both arrow and description")
 	await capture("power-12",point)
@@ -78,11 +87,14 @@ func run() -> void:
 		point = aim(Vector2i(3,4) if weapon == "weapon_staff" else Vector2i(2,4))
 		check(not ui.attack_power_hint(point).is_empty(),"All four weapons use the existing valid selection rules")
 		check(ui.attack_power_hint(point).text == str(ui.current_attack_power()),"Weapon changes update power")
+		if weapon != "weapon_bow":
+			var path: PackedVector2Array = ui._attack_curve_points(point)
+			check(path[1].y < path[0].lerp(path[2], .5).y, "Switching to %s restores its arched ribbon" % weapon)
 	ui.set_weapon("weapon_bow")
 	point = aim(Vector2i(4,4))
-	ui.lock_clock = 1.7
+	ui.lock_clock = .65
 	check(ui.attack_power_hint(point).color.a < 1.,"Number fades with locked arrow")
-	ui.lock_clock = 2.2
+	ui.lock_clock = .8
 	check(ui.attack_power_hint(point).is_empty(),"Hidden arrow has no floating number")
 	ui.lock_clock = 0.
 	ui.unit_hover_mouse_inside = false

@@ -22,8 +22,8 @@ func run() -> void:
 	for y in range(first.get_height()):
 		for x in range(first.get_width()):
 			var p: Vector2 = scene.view.canvas_transform.affine_inverse()*Vector2(x+.5,y+.5)
-			var m := Vector2i(p.floor())-Vector2i(128,68)
-			if m.x < 0 or m.y < 0 or m.x >= 384 or m.y >= 192:
+			var m := Vector2i(p.floor())-Vector2i(Board.BOUNDS.position)
+			if not Rect2i(Vector2i.ZERO,mask.get_size()).has_point(m):
 				continue
 			if mask.get_pixelv(m).r > .5 and first.get_pixel(x,y) != second.get_pixel(x,y):
 				changed += 1
@@ -52,8 +52,8 @@ func run() -> void:
 				if frame.get_pixel(x,y).a < .01:
 					continue
 				visible_pixels += 1
-				var m := Vector2i(x-128,y-68)
-				assert(m.x >= 0 and m.y >= 0 and m.x < 384 and m.y < 192)
+				var m := Vector2i(x,y) - Vector2i(Board.BOUNDS.position)
+				assert(Rect2i(Vector2i.ZERO,mask.get_size()).has_point(m))
 				assert(mask.get_pixelv(m).r > .5,"Ripple leaked onto land")
 	assert(visible_pixels > 20,"Mask must not hide every ripple")
 	print("Water motion/mask passed: changed water pixels=",changed,", clipped ripple pixels=",visible_pixels)

@@ -226,3 +226,5 @@ art-library/sources/3d/animations/quaternius-ual1-standard/Universal[[:space:]]A
 art-library/sources/3d/animations/quaternius-ual2-standard/Universal[[:space:]]Animation[[:space:]]Library[[:space:]]2\[Standard\].zip filter=lfs diff=lfs merge=lfs -text
 art-library/sources/3d/characters/eirvanna/original/source/EIRVANNA[[:space:]][[:space:]]The[[:space:]]Ivory[[:space:]]Frost[[:space:]]Oracle.glb filter=lfs diff=lfs merge=lfs -text
 art-library/sources/3d/characters/aelthorys/original/source/AELTHORYS[[:space:]][[:space:]]The[[:space:]]Ivory[[:space:]]Dawnwarden.glb filter=lfs diff=lfs merge=lfs -text
+art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-carry-review.blend filter=lfs diff=lfs merge=lfs -text
+art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-idle-review.blend filter=lfs diff=lfs merge=lfs -text

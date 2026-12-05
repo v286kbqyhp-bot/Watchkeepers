@@ -1,5 +1,6 @@
 extends Node2D
 ## Shared, continuous fog layer. State survives unit departure; no lifetime timer.
+const Board = preload("res://battle/board/board_state.gd")
 const RISE_SECONDS := 1.6
 var ages: Dictionary = {}
 var clock := 0.0
@@ -26,7 +27,8 @@ func _ready() -> void:
 	fog_material.set_shader_parameter("noise_tex",texture)
 	fog_material.set_shader_parameter("dust_cells",data_texture)
 	var plane := Polygon2D.new()
-	plane.polygon = PackedVector2Array([Vector2(100,20),Vector2(540,20),Vector2(540,290),Vector2(100,290)])
+	var bounds := Board.BOUNDS.grow(42.0)
+	plane.polygon = PackedVector2Array([bounds.position,Vector2(bounds.end.x,bounds.position.y),bounds.end,Vector2(bounds.position.x,bounds.end.y)])
 	plane.material = fog_material
 	add_child(plane)
 	visible = false

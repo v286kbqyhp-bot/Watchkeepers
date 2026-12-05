@@ -30,7 +30,7 @@
 [ext_resource type="Texture2D" path="res://camp/art/foreground/observer-turn-right.png" id="32_turn"]
 [ext_resource type="Texture2D" path="res://camp/art/foreground/observer-walking-right.png" id="33_exit"]
 [ext_resource type="Texture2D" path="res://camp/art/foreground/observer-walking.png" id="31_walk"]
-[ext_resource type="Shader" path="res://camp/camp_hd2d_lens.gdshader" id="30_lens"]
+[ext_resource type="Material" path="res://camp/camp_morning_lens.tres" id="30_lens"]
 [ext_resource type="Script" path="res://camp/camp_day_cycle.gd" id="34_cycle"]
 [ext_resource type="Script" path="res://camp/camp_meadow_grass.gd" id="35_grass"]
 [ext_resource type="Shader" path="res://camp/camp_distant_mist.gdshader" id="36_mist"]
@@ -47,27 +47,6 @@ shader = ExtResource("38_sky")
 resource_local_to_scene = true
 shader = ExtResource("36_mist")
 shader_parameter/cloud_noise = ExtResource("37_clouds")
-
-[sub_resource type="ShaderMaterial" id="CampLensMaterial"]
-resource_local_to_scene = true
-shader = ExtResource("30_lens")
-shader_parameter/ambient_color = Color(0.96, 0.9, 0.82, 1)
-shader_parameter/sun_color = Color(1, 0.9339, 0.8451, 1)
-shader_parameter/sun_strength = 0.24
-shader_parameter/shadow_tint = Color(0.6382, 0.7292, 0.9845, 1)
-shader_parameter/shadow_tint_strength = 0.405625
-shader_parameter/exposure_ev = 0.02
-shader_parameter/lift = 0.00409325
-shader_parameter/contrast = 1.05
-shader_parameter/saturation = 1.08375
-shader_parameter/bloom_threshold = 0.90
-shader_parameter/bloom_intensity = 0.16
-shader_parameter/bloom_tint = Color(1, 0.92, 0.78, 1)
-shader_parameter/dof_Focus_y = 0.60
-shader_parameter/dof_clear_band = 0.15
-shader_parameter/dof_max_blur_px = 2.6
-shader_parameter/vignette_strength = 0.16
-shader_parameter/godray_strength = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_538ua"]
 shader = ExtResource("2_on6ec")
@@ -530,6 +509,7 @@ texture = ExtResource("11_gkb62")
 offset = Vector2(0, -30)
 region_enabled = true
 region_rect = Rect2(271, 668, 79, 60)
+metadata/stage_shadow_base = 728
 
 [node name="GladeTrunk_Right" type="Polygon2D" parent="CampWorld/03_CampStage" unique_id=1503243727]
 light_mask = 6
@@ -550,6 +530,7 @@ texture = ExtResource("10_5dx5t")
 offset = Vector2(0, -10.5)
 region_enabled = true
 region_rect = Rect2(301, 708, 43, 21)
+metadata/stage_shadow_base = 729
 
 [node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/GladeLowBush_Right" unique_id=757381953]
 show_behind_parent = true
@@ -568,6 +549,7 @@ centered = false
 offset = Vector2(-40, -70)
 hframes = 5
 vframes = 2
+metadata/stage_shadow_base = 70
 
 [node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Hero_ranger_2" unique_id=1755473268]
 show_behind_parent = true
@@ -585,6 +567,7 @@ centered = false
 offset = Vector2(-40, -71)
 hframes = 5
 vframes = 2
+metadata/stage_shadow_base = 72
 
 [node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Hero_ranger_1" unique_id=1628349073]
 show_behind_parent = true
@@ -602,6 +585,7 @@ centered = false
 offset = Vector2(-40, -70)
 hframes = 5
 vframes = 2
+metadata/stage_shadow_base = 71
 
 [node name="FootShadow" type="Polygon2D" parent="CampWorld/03_CampStage/Hero_ranger_3" unique_id=635204925]
 show_behind_parent = true
@@ -634,6 +618,8 @@ texture_filter = 1
 scale = Vector2(0.56, 0.56)
 texture = ExtResource("20_35tv4")
 offset = Vector2(0, -9)
+metadata/stage_shadow_base = 31
+metadata/sun_shadow_only = true
 
 [node name="OrganicFlameMain" type="ColorRect" parent="CampWorld/03_CampStage/Campfire" unique_id=701423233]
 material = SubResource("ShaderMaterial_etyil")
@@ -778,7 +764,7 @@ z_index = 14
 copy_mode = 2
 
 [node name="Grade" type="ColorRect" parent="03c_CampLens"]
-material = SubResource("CampLensMaterial")
+material = ExtResource("30_lens")
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2

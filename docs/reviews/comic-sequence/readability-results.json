@@ -1,0 +1,149 @@
+{
+  "failures": 0,
+  "sizes": [
+    {
+      "font_pixels": 18,
+      "page": 0,
+      "panel": 0,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 19,
+      "page": 0,
+      "panel": 1,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 19,
+      "page": 0,
+      "panel": 1,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 16,
+      "page": 0,
+      "panel": 1,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 19,
+      "page": 0,
+      "panel": 2,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 19,
+      "page": 0,
+      "panel": 3,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 12,
+      "page": 1,
+      "panel": 0,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 11,
+      "page": 1,
+      "panel": 1,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 12,
+      "page": 1,
+      "panel": 1,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 12,
+      "page": 1,
+      "panel": 2,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 15,
+      "page": 1,
+      "panel": 2,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 17,
+      "page": 1,
+      "panel": 3,
+      "viewport": "(1280, 720)"
+    },
+    {
+      "font_pixels": 26,
+      "page": 0,
+      "panel": 0,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 28,
+      "page": 0,
+      "panel": 1,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 29,
+      "page": 0,
+      "panel": 1,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 24,
+      "page": 0,
+      "panel": 1,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 29,
+      "page": 0,
+      "panel": 2,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 29,
+      "page": 0,
+      "panel": 3,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 17,
+      "page": 1,
+      "panel": 0,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 17,
+      "page": 1,
+      "panel": 1,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 18,
+      "page": 1,
+      "panel": 1,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 17,
+      "page": 1,
+      "panel": 2,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 23,
+      "page": 1,
+      "panel": 2,
+      "viewport": "(1920, 1080)"
+    },
+    {
+      "font_pixels": 25,
+      "page": 1,
+      "panel": 3,
+      "viewport": "(1920, 1080)"
+    }
+  ]
+}

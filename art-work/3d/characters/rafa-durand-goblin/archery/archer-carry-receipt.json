@@ -1,0 +1,49 @@
+{
+  "source_bow": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-shoulder-refit-review.blend",
+  "source_bow_sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+  "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-carry-review.blend",
+  "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+  "adaptation": "Existing evaluated bow and string follow original hand_l; original body/cloth animations unchanged; sword hidden; no source files saved",
+  "clips": [
+    {
+      "key": "walk",
+      "scene": "Archer carry - walk",
+      "source": "art-work/3d/characters/rafa-durand-goblin/goblin-walk-review.blend",
+      "sha256": "3369ce200ec1c0c7ddb6d6f14a98ddfca50f054f3485d70861875c99affd07ff",
+      "frames": [
+        0,
+        39
+      ]
+    },
+    {
+      "key": "hit",
+      "scene": "Archer carry - hit",
+      "source": "art-work/3d/characters/rafa-durand-goblin/goblin-hit-review.blend",
+      "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+      "frames": [
+        24,
+        44
+      ]
+    },
+    {
+      "key": "hit_head",
+      "scene": "Archer carry - hit_head",
+      "source": "art-work/3d/characters/rafa-durand-goblin/goblin-hit-review.blend",
+      "sha256": "076f3ca0ce2d0200593fdee184aa0c3c97385d59702f2e4ba8322f646ac6959b",
+      "frames": [
+        99,
+        122
+      ]
+    },
+    {
+      "key": "defeat",
+      "scene": "Archer carry - defeat",
+      "source": "art-work/3d/characters/rafa-durand-goblin/goblin-defeat-review.blend",
+      "sha256": "36530e4e23a9e1878041af64806cb04b4a8c1b961845284698d1d3436e48c55f",
+      "frames": [
+        0,
+        96
+      ]
+    }
+  ]
+}

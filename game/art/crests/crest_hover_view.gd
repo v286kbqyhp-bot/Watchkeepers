@@ -6,7 +6,14 @@ const CREST_TEXTURE = preload("res://art/crests/crest_common_color.png")
 const CREST_MATERIAL = preload("res://art/crests/crest_common_glint.tres")
 
 ## 纹章彩图与扫光材质；每枚纹章可绑定独立资源，交互参数共享。
-@export var crest_texture: Texture2D = CREST_TEXTURE
+@export var crest_texture: Texture2D = CREST_TEXTURE:
+	set(value):
+		if value == crest_texture: return
+		crest_texture = value
+		if is_instance_valid(body):
+			body.texture = value
+			shadow.texture = value
+			_hit_image = value.get_image()
 @export var crest_material: ShaderMaterial = CREST_MATERIAL
 
 ## 悬停增加的缩放比例：0.05 表示 5%。

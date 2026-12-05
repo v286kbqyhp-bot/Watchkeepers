@@ -1,0 +1,140 @@
+[
+  {
+    "speaker": "baron",
+    "quick": [
+      "res://title/art/prologue/syllables/baron-quick-00.wav",
+      "res://title/art/prologue/syllables/baron-quick-01.wav",
+      "res://title/art/prologue/syllables/baron-quick-02.wav",
+      "res://title/art/prologue/syllables/baron-quick-03.wav",
+      "res://title/art/prologue/syllables/baron-quick-04.wav",
+      "res://title/art/prologue/syllables/baron-quick-05.wav",
+      "res://title/art/prologue/syllables/baron-quick-06.wav",
+      "res://title/art/prologue/syllables/baron-quick-07.wav"
+    ],
+    "emphasis": [
+      "res://title/art/prologue/syllables/baron-emphasis-00.wav",
+      "res://title/art/prologue/syllables/baron-emphasis-01.wav",
+      "res://title/art/prologue/syllables/baron-emphasis-02.wav"
+    ],
+    "ending": [
+      "res://title/art/prologue/syllables/baron-ending-00.wav",
+      "res://title/art/prologue/syllables/baron-ending-01.wav",
+      "res://title/art/prologue/syllables/baron-ending-02.wav"
+    ]
+  },
+  {
+    "speaker": "king",
+    "quick": [
+      "res://title/art/prologue/syllables/king-quick-00.wav",
+      "res://title/art/prologue/syllables/king-quick-01.wav",
+      "res://title/art/prologue/syllables/king-quick-02.wav",
+      "res://title/art/prologue/syllables/king-quick-03.wav",
+      "res://title/art/prologue/syllables/king-quick-04.wav",
+      "res://title/art/prologue/syllables/king-quick-05.wav",
+      "res://title/art/prologue/syllables/king-quick-06.wav",
+      "res://title/art/prologue/syllables/king-quick-07.wav"
+    ],
+    "emphasis": [
+      "res://title/art/prologue/syllables/king-emphasis-00.wav",
+      "res://title/art/prologue/syllables/king-emphasis-01.wav",
+      "res://title/art/prologue/syllables/king-emphasis-02.wav"
+    ],
+    "ending": [
+      "res://title/art/prologue/syllables/king-ending-00.wav",
+      "res://title/art/prologue/syllables/king-ending-01.wav",
+      "res://title/art/prologue/syllables/king-ending-02.wav"
+    ]
+  },
+  {
+    "speaker": "hiel",
+    "quick": [
+      "res://title/art/prologue/syllables/hiel-quick-00.wav",
+      "res://title/art/prologue/syllables/hiel-quick-01.wav",
+      "res://title/art/prologue/syllables/hiel-quick-02.wav",
+      "res://title/art/prologue/syllables/hiel-quick-03.wav",
+      "res://title/art/prologue/syllables/hiel-quick-04.wav",
+      "res://title/art/prologue/syllables/hiel-quick-05.wav",
+      "res://title/art/prologue/syllables/hiel-quick-06.wav",
+      "res://title/art/prologue/syllables/hiel-quick-07.wav"
+    ],
+    "emphasis": [
+      "res://title/art/prologue/syllables/hiel-emphasis-00.wav",
+      "res://title/art/prologue/syllables/hiel-emphasis-01.wav",
+      "res://title/art/prologue/syllables/hiel-emphasis-02.wav"
+    ],
+    "ending": [
+      "res://title/art/prologue/syllables/hiel-ending-00.wav",
+      "res://title/art/prologue/syllables/hiel-ending-01.wav",
+      "res://title/art/prologue/syllables/hiel-ending-02.wav"
+    ]
+  },
+  {
+    "speaker": "erin",
+    "quick": [
+      "res://title/art/prologue/syllables/erin-quick-00.wav",
+      "res://title/art/prologue/syllables/erin-quick-01.wav",
+      "res://title/art/prologue/syllables/erin-quick-02.wav",
+      "res://title/art/prologue/syllables/erin-quick-03.wav",
+      "res://title/art/prologue/syllables/erin-quick-04.wav",
+      "res://title/art/prologue/syllables/erin-quick-05.wav",
+      "res://title/art/prologue/syllables/erin-quick-06.wav",
+      "res://title/art/prologue/syllables/erin-quick-07.wav"
+    ],
+    "emphasis": [
+      "res://title/art/prologue/syllables/erin-emphasis-00.wav",
+      "res://title/art/prologue/syllables/erin-emphasis-01.wav",
+      "res://title/art/prologue/syllables/erin-emphasis-02.wav"
+    ],
+    "ending": [
+      "res://title/art/prologue/syllables/erin-ending-00.wav",
+      "res://title/art/prologue/syllables/erin-ending-01.wav",
+      "res://title/art/prologue/syllables/erin-ending-02.wav"
+    ]
+  },
+  {
+    "speaker": "elf",
+    "quick": [
+      "res://title/art/prologue/syllables/elf-quick-00.wav",
+      "res://title/art/prologue/syllables/elf-quick-01.wav",
+      "res://title/art/prologue/syllables/elf-quick-02.wav",
+      "res://title/art/prologue/syllables/elf-quick-03.wav",
+      "res://title/art/prologue/syllables/elf-quick-04.wav",
+      "res://title/art/prologue/syllables/elf-quick-05.wav",
+      "res://title/art/prologue/syllables/elf-quick-06.wav",
+      "res://title/art/prologue/syllables/elf-quick-07.wav"
+    ],
+    "emphasis": [
+      "res://title/art/prologue/syllables/elf-emphasis-00.wav",
+      "res://title/art/prologue/syllables/elf-emphasis-01.wav",
+      "res://title/art/prologue/syllables/elf-emphasis-02.wav"
+    ],
+    "ending": [
+      "res://title/art/prologue/syllables/elf-ending-00.wav",
+      "res://title/art/prologue/syllables/elf-ending-01.wav",
+      "res://title/art/prologue/syllables/elf-ending-02.wav"
+    ]
+  },
+  {
+    "speaker": "druid",
+    "quick": [
+      "res://title/art/prologue/syllables/druid-quick-00.wav",
+      "res://title/art/prologue/syllables/druid-quick-01.wav",
+      "res://title/art/prologue/syllables/druid-quick-02.wav",
+      "res://title/art/prologue/syllables/druid-quick-03.wav",
+      "res://title/art/prologue/syllables/druid-quick-04.wav",
+      "res://title/art/prologue/syllables/druid-quick-05.wav",
+      "res://title/art/prologue/syllables/druid-quick-06.wav",
+      "res://title/art/prologue/syllables/druid-quick-07.wav"
+    ],
+    "emphasis": [
+      "res://title/art/prologue/syllables/druid-emphasis-00.wav",
+      "res://title/art/prologue/syllables/druid-emphasis-01.wav",
+      "res://title/art/prologue/syllables/druid-emphasis-02.wav"
+    ],
+    "ending": [
+      "res://title/art/prologue/syllables/druid-ending-00.wav",
+      "res://title/art/prologue/syllables/druid-ending-01.wav",
+      "res://title/art/prologue/syllables/druid-ending-02.wav"
+    ]
+  }
+]

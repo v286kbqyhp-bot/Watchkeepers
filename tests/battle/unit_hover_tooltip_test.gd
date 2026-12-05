@@ -1,107 +1,194 @@
 extends SceneTree
+## 真实 SubViewport 指针事件：选人、改指地块、检查敌人、行动圆钮及固定资料的排版。
+const Battle = preload("res://battle/battle_scene.tscn")
+const Dossier = preload("res://battle/presentation/unit_hover_tooltip.gd")
+const Board = preload("res://battle/board/board_state.gd")
+var stage := SubViewport.new()
 var failures := 0
 var ui
-var scene
 
 func _initialize() -> void: run.call_deferred()
-func check(ok: bool, text: String) -> void:
+
+func check(ok: bool, message: String) -> void:
 	if not ok:
 		failures += 1
-		push_error(text)
-func move_mouse(point: Vector2) -> void:
-	Input.warp_mouse(point)
+		push_error(message)
+
+func frames(count := 5) -> void:
+	for i in count: await process_frame
+
+func hover(point: Vector2) -> void:
 	var event := InputEventMouseMotion.new()
 	event.position = point
 	event.global_position = point
-	Input.parse_input_event(event)
-func actor_point() -> Vector2:
-	return ui._screen_point(ui.actor.get_ui_head_position()+Vector2(0,16))
+	stage.push_input(event, true)
+
+func click(point: Vector2) -> void:
+	hover(point)
+	await frames(2)
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.global_position = point
+		event.pressed = pressed
+		stage.push_input(event, true)
+		await frames()
+
+func body(unit: Node2D) -> Vector2:
+	return ui._screen_point(unit.get_ui_head_position() + Vector2(0, 14))
+
+func exposed_cell() -> Vector2:
+	for cell in [Vector2i(4,2),Vector2i(5,3),Vector2i(2,2),Vector2i(5,5)]:
+		var point: Vector2 = ui._screen_point(Board.to_world(cell))
+		if ui._hover_target_at(point).get("kind") == "cell": return point
+	for y in Board.SIDE:
+		for x in Board.SIDE:
+			var point: Vector2 = ui._screen_point(Board.to_world(Vector2(x, y)))
+			if ui._hover_target_at(point).get("kind") == "cell": return point
+	check(false, "No exposed terrain at this viewport size")
+	return Vector2.ZERO
+
+func inspect_ground() -> void:
+	var deadline := Time.get_ticks_msec() + 2000
+	while Time.get_ticks_msec() < deadline:
+		hover(exposed_cell())
+		await frames(2)
+		if ui.terrain_panel.visible and ui.hover_key.begins_with("cell:"): return
+
 func shot(name: String) -> void:
-	await process_frame
+	if not OS.has_environment("BATTLE_DOSSIER_CAPTURE_DIR"): return
+	var path := OS.get_environment("BATTLE_DOSSIER_CAPTURE_DIR")
+	DirAccess.make_dir_recursive_absolute(path)
 	await RenderingServer.frame_post_draw
-	var folder := ProjectSettings.globalize_path("res://../docs/art/battle/unit-hover")
-	DirAccess.make_dir_recursive_absolute(folder)
-	root.get_texture().get_image().save_png(folder.path_join(name+".png"))
+	check(stage.get_texture().get_image().save_png(path.path_join(name + ".png")) == OK, "Save " + name)
+
 func run() -> void:
-	root.size = Vector2i(1280,720)
-	scene = load("res://battle/battle_scene.tscn").instantiate()
-	root.add_child(scene)
-	root.grab_focus()
-	await create_timer(.4).timeout
-	ui = scene.get_node("AttackInteraction")
-	ui.panel.hide()
-	move_mouse(Vector2(80,80))
-	await process_frame
-	move_mouse(actor_point())
-	await create_timer(.13).timeout
-	check(not ui.unit_tooltip.visible, "Brief pass does not show details")
-	await create_timer(.24).timeout
-	check(ui.unit_tooltip.visible and not ui.selected, "Hover shows details without click or selection")
-	check(ui.unit_tooltip.heading.text == "精灵", "Player name")
-	check(ui.unit_tooltip.values.size() == 3, "Only name plus three requested rows")
-	check(not ui.unit_tooltip.values.has("生命值"), "Health is omitted from tooltip")
-	check(ui.unit_tooltip.position.x > actor_point().x, "Tooltip opens to unit right")
-	await shot("player")
-	ui.actor_health = 2
-	ui.moves_left = 0
-	await process_frame
-	await process_frame
-	check(ui.unit_tooltip.values["剩余移动次数"].text == "0 次" and ui.actor_status_row.current_health == 2, "Movement refreshes in tooltip; health remains in overhead bar")
-	# 浮框所有控件都忽略鼠标；移到浮框自身即离开单位，不驻留。
-	move_mouse(ui.unit_tooltip.get_global_rect().get_center())
-	await process_frame
-	check(not ui.unit_tooltip.visible, "Moving to tooltip itself hides immediately")
-	move_mouse(actor_point())
-	await create_timer(.12).timeout
-	move_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
-	await create_timer(.22).timeout
-	check(not ui.unit_tooltip.visible, "Changing units restarts delay")
-	await create_timer(.15).timeout
-	check(ui.unit_tooltip.visible and ui.unit_tooltip.heading.text == "地精", "Enemy gets its own detail data")
-	check(ui.unit_tooltip.values["移动力"].text == "3", "Enemy movement reads the GM raider trial template")
-	await shot("enemy")
-	move_mouse(actor_point())
-	await create_timer(.35).timeout
-	for pressed in [true,false]:
-		var click := InputEventMouseButton.new()
-		click.button_index = MOUSE_BUTTON_LEFT
-		click.position = actor_point()
-		click.pressed = pressed
-		Input.parse_input_event(click)
-		await process_frame
-	check(ui.selected, "Tooltip does not block character selection")
-	await create_timer(.3).timeout
-	move_mouse(ui.attack_button.get_global_rect().get_center())
-	await process_frame
-	check(not ui.unit_tooltip.visible, "Action button hover clears unit tooltip")
-	ui.deselect_actor()
-	for dimensions in [Vector2i(800,600),Vector2i(1600,1000),Vector2i(1280,720)]:
-		root.size = dimensions
-		await create_timer(.35).timeout
-		move_mouse(Vector2(80,80))
-		await process_frame
-		move_mouse(actor_point())
-		await create_timer(.35).timeout
-		check(ui.unit_tooltip.visible, "Tooltip works after resize")
-		check(Rect2(Vector2.ZERO,Vector2(dimensions)).encloses(ui.unit_tooltip.get_global_rect()), "Tooltip stays inside viewport")
-		await shot("size-%d" % dimensions.x)
-	ui.move_actor_to_cell(Vector2i(7,0))
-	await create_timer(.1).timeout
-	move_mouse(actor_point())
-	await create_timer(.35).timeout
-	check(ui.unit_tooltip.visible and Rect2(Vector2.ZERO,Vector2(root.size)).encloses(ui.unit_tooltip.get_global_rect()), "Screen-edge unit tooltip remains readable")
-	ui.get_window().mouse_exited.emit()
-	await create_timer(.4).timeout
-	check(not ui.unit_tooltip.visible, "Window mouse exit cannot reopen on stale cursor position")
-	ui.get_window().mouse_entered.emit()
-	# 运动命中跟随视觉角色，不提前移到终点。
-	ui.move_actor_to_cell(Vector2i(3,3))
-	var start: Vector2i = ui.source_cell
-	ui.actor.position = ui.Board.to_world(Vector2(3,4))
-	var path: Array[Vector2i] = [start,Vector2i(3,4)]
-	ui.actor.walk_along_cells(path)
-	check(ui.actor.contains(ui.actor.get_ui_head_position()+Vector2(0,16)), "Moving body hit area tracks rendered position")
-	ui._clear_unit_hover()
-	check(not ui.unit_tooltip.visible and ui.unit_hover_time == 0, "Window leave resets hover")
-	print("Unit hover tooltip failures=",failures)
+	stage.size = Vector2i(1280,720)
+	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(stage)
+	var display := TextureRect.new()
+	display.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	display.texture = stage.get_texture()
+	root.add_child(display)
+	var battle = Battle.instantiate()
+	stage.add_child(battle)
+	stage.notify_mouse_entered()
+	await frames()
+	ui = battle.get_node("AttackInteraction")
+	var left: Dossier = ui.unit_tooltip
+	var right: Dossier = ui.terrain_panel
+	for id in ["eirvanna","elf","druid","goblin","goblin_archer","dragon"]:
+		check(ResourceLoader.exists("res://battle/art/units/portraits/%s.png" % id), "Imported Blender portrait " + id)
+	for dimensions in [Vector2i(640,360),Vector2i(800,600),Vector2i(1280,720)]:
+		stage.size = dimensions
+		await frames()
+		hover(body(ui.actor))
+		await create_timer(ui.unit_hover_delay + .1).timeout
+		check(left.visible and not left.column.is_visible_in_tree(), "An unselected player's card stays blank on hover")
+		if not ui.selected: await click(body(ui.actor))
+		check(ui.selected, "The dossier allows selecting the actor")
+		check(left.column.is_visible_in_tree() and left.portrait.texture.resource_path.ends_with("elf.png"), "Selecting reveals the player's own portrait")
+		await create_timer(.3).timeout
+		check(ui.action_arc.visible and ui.attack_button.visible, "Selection retains the foot action arc")
+		var unit_rect: Rect2 = left.get_global_rect()
+		check(not ui.info_panel.preview_slot.is_visible_in_tree() and not left.description.visible, "Unit card reserves the attack demonstration")
+		hover(exposed_cell())
+		await create_timer(ui.terrain_hover_delay * .3).timeout
+		check(left.is_visible_in_tree() and not right.visible, "Passing over a tile preserves the selected dossier")
+		await inspect_ground()
+		check(not left.visible and right.visible and ui.selected, "Ground replaces the unit card without dropping selection")
+		var tile_rect: Rect2 = right.get_global_rect()
+		check(is_equal_approx(unit_rect.end.y,tile_rect.end.y) and is_equal_approx(unit_rect.position.x,tile_rect.position.x), "Unit and terrain share the lower-left baseline")
+		for bounds in [unit_rect,tile_rect]:
+			check(Rect2(Vector2.ZERO, Vector2(dimensions)).encloses(bounds) and not bounds.intersects(ui.end_turn_button.get_global_rect()), "Dossier %s clears phase button %s at %s" % [bounds, ui.end_turn_button.get_global_rect(), dimensions])
+			check(not bounds.intersects(ui.turn_hud.mission_panel.get_global_rect()), "Mission and dossier have separate space")
+		for card in [left,right]:
+			check(card.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Fixed dossier does not consume board input")
+			check(card.get_theme_stylebox("panel").texture == card.Field.PAPER and card.description.get_theme_color("font_color") == card.Field.FADED, "Both dossiers use printed ink on the new sheet")
+		check(left.health.text == "3/3" and left._movement.text == "1" and left.status_box.visible and left._status_icons.get_child_count()==0, "Unit profile uses health, movement and live status")
+		check(left.equipment.text.contains("长剑") and not left.description.visible, "Equipment name appears without range prose")
+		await shot("terrain-%dx%d" % [dimensions.x, dimensions.y])
+		hover(body(ui.enemy))
+		await create_timer(ui.unit_hover_delay + .1).timeout
+		check(left.visible and not right.visible and left.heading.text == ui.roster.records[ui.actor].name, "Hovering another unit preserves the selected member")
+		check(ui.selected and is_equal_approx(left.get_global_rect().position.x, unit_rect.position.x), "Hover inspection retains the selected actor and dock edge")
+		await click(body(ui.enemy))
+		check(not ui.selected and ui.observed_enemy == ui.enemy and left.heading.text == ui.roster.records[ui.enemy].name, "Clicking an enemy explicitly switches the left profile")
+		check(left.portrait.texture != null and left.portrait.texture.resource_path.ends_with("goblin.png"), "The selected enemy uses its own portrait")
+		await inspect_ground()
+		check(ui.observed_enemy == ui.enemy and right.visible and not left.visible, "Reading terrain retains the observed enemy")
+		await click(body(ui.actor))
+		await create_timer(.3).timeout
+		hover(ui.attack_button.get_global_rect().get_center())
+		await frames(8)
+		check(not ui.info_panel.is_visible_in_tree() and not left.description.visible, "Attack hover opens no stock animation or range paragraph")
+		check(is_equal_approx(left.health.global_position.y,left.attributes.global_position.y) and is_equal_approx(left.health.global_position.y,left._movement.global_position.y) and left.health.global_position.x < left.attributes.global_position.x and left.attributes.global_position.x < left._movement.global_position.x, "All three numbers align in a horizontal row")
+		await shot("fixed-action-%dx%d" % [dimensions.x, dimensions.y])
+		await click(ui.attack_button.get_global_rect().get_center())
+		check(ui.targeting, "Foot attack control still enters aiming")
+		ui.cancel_attack()
+		ui.deselect_actor()
+		hover(Vector2.ZERO)
+		await frames()
+		check(left.visible and not left.column.is_visible_in_tree() and not right.visible, "Deselecting leaves the lower-left sheet blank")
+	await click(body(ui.actor))
+	await inspect_ground()
+	ui.roster.edit(ui.actor, "health", 2)
+	hover(Vector2.ZERO)
+	await frames()
+	check(left.health.text == "2/3", "Pinned living stats update in place")
+	ui.turn_hud.open_settings()
+	await frames()
+	check(not left.visible and not right.visible, "Settings temporarily clears battlefield dossiers")
+	ui.turn_hud.close_settings()
+	await frames()
+	check(left.visible, "Closing settings restores the current character")
+	battle.queue_free()
+	await frames()
+	await verify_deployment_docks()
+	print("Unit hover tooltip failures=", failures)
 	quit(failures)
+
+func verify_deployment_docks() -> void:
+	var camp = preload("res://camp/camp_scene.tscn").instantiate()
+	stage.add_child(camp)
+	await frames()
+	check(camp.attempt_depart() == OK, "Camp dispatch opens the first expedition")
+	await frames()
+	ui = camp.active_subscene.get_node("AttackInteraction")
+	await check_party_dock(1)
+	camp.queue_free()
+	await frames()
+	var level = preload("res://levels/level_data.gd").new()
+	level.units.assign([{"template":"eirvanna","cell":Vector2i(1,1)}, {"template":"elf","cell":Vector2i(1,3)}, {"template":"druid","cell":Vector2i(1,5)}, {"template":"goblin_archer","cell":Vector2i(5,3)}])
+	var editor = preload("res://level_editor/level_editor.tscn").instantiate()
+	editor.level = level
+	stage.add_child(editor)
+	await frames()
+	editor.playtest()
+	await frames()
+	ui = editor.playtest_scene.get_node("AttackInteraction")
+	await check_party_dock(3)
+	editor.queue_free()
+	await frames()
+
+func check_party_dock(party_size: int) -> void:
+	check(ui.is_deploying() and ui.deployment.units.size() == party_size, "Real deployment roster size %d" % party_size)
+	for dimensions in [Vector2i(640,360),Vector2i(800,600),Vector2i(1280,720)]:
+		stage.size = dimensions
+		await frames(8)
+		await inspect_ground()
+		check(ui.terrain_panel.visible and not ui.unit_tooltip.visible, "Pointing to a deployment tile inspects the terrain")
+		await click(ui.deployment.buttons[ui.deployment.selected_unit].get_global_rect().get_center())
+		await create_timer(ui.unit_hover_delay + .1).timeout
+		var left: Rect2 = ui.unit_tooltip.get_global_rect()
+		check(ui.unit_tooltip.visible and ui.unit_tooltip.portrait.texture != null, "Selected deployment member has a portrait")
+		check(left.position.y >= ui.turn_hud.settings_button.get_global_rect().end.y and left.end.y < ui.deployment.palette.get_global_rect().position.y and not left.intersects(ui.panel.get_global_rect()), "Deployment information clears the top commands, whole party roster and footer")
+		for button in ui.deployment.palette.get_children():
+			if button is Button and button.visible:
+				check(not left.intersects(button.get_global_rect()), "Dossier leaves player and redeploy buttons exposed")
+		await shot("deployment-%d-%dx%d" % [party_size, dimensions.x, dimensions.y])
+		var last: Node2D = ui.deployment.units.back()
+		await click(ui.deployment.buttons[last].get_global_rect().get_center())
+		check(ui.deployment.selected_unit == last and ui.unit_tooltip.heading.text == ui.roster.records[last].name, "Roster click changes the visible person")

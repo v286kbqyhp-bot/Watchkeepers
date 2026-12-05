@@ -67,6 +67,8 @@ func run() -> void:
 	root.size = Vector2i(1280, 720)
 	camp = CAMP.instantiate()
 	root.add_child(camp)
+	camp.recruit_character("elf")
+	camp.recruit_character("druid")
 	for i in 10:
 		await process_frame
 	camp.set_process(false)

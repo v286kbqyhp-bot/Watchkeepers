@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Round 1 planned=[[2, "(7, 4)", "(4, 4)", 6], [3, "(6, 4)", "(4, 4)", 6]] displayed=[[2, "(7, 4)", "(6, 4)"], [3, "(6, 4)", "(4, 4)"]]
+Natural editor round hp [front, collector]=[[3, 1], [2, 1], [2, 0]] next_round=2 phase=telegraph
+Editor reproduction failures=0

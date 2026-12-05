@@ -1,0 +1,174 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://levels/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://levels/island_mission.gd" id="2"]
+
+[sub_resource type="Resource" id="Resource_uliua"]
+script = ExtResource("2")
+opening_tip = "看红箭头保护采集器。瞄准地精背向裂纹的一格，把它推上裂纹，挡住增援。"
+enemy_pool = Array[String](["goblin_raider"])
+waves = PackedInt32Array()
+bonus_goals = PackedStringArray("protect_all")
+reward_runes = PackedStringArray("rune_tough", "rune_sharp")
+
+[resource]
+script = ExtResource("1")
+format_version = 2
+level_id = "island_01"
+display_name = "第一关"
+turn_limit = 3
+cells = {
+Vector2i(1, 0): {
+&"burning": false,
+&"collector": false,
+&"obstacle": "",
+&"sand_dust": false,
+"surface": "grass"
+},
+Vector2i(1, 6): {
+&"burning": false,
+&"collector": false,
+&"obstacle": "",
+&"sand_dust": false,
+"surface": "grass"
+},
+Vector2i(2, 0): {
+&"burning": false,
+&"collector": false,
+&"obstacle": "",
+&"sand_dust": false,
+"surface": "grass"
+},
+Vector2i(2, 2): {
+&"burning": false,
+"collector": true,
+&"collector_state": "working",
+&"obstacle": "",
+&"sand_dust": false,
+&"surface": "plain",
+&"terrain_health": 1
+},
+Vector2i(2, 6): {
+&"burning": false,
+&"collector": false,
+&"obstacle": "",
+&"sand_dust": false,
+"surface": "grass"
+},
+Vector2i(3, 4): {
+&"burning": false,
+"collector": true,
+&"collector_state": "working",
+&"obstacle": "",
+&"sand_dust": false,
+&"surface": "plain",
+&"terrain_health": 1
+},
+Vector2i(4, 1): {
+&"burning": false,
+&"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+&"surface": "plain",
+&"terrain_health": 2
+},
+Vector2i(4, 5): {
+&"burning": false,
+&"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+&"surface": "plain",
+&"terrain_health": 2
+},
+Vector2i(7, 4): {
+&"burning": false,
+&"collector": false,
+&"obstacle": "",
+&"sand_dust": false,
+"surface": "grass"
+},
+Vector2i(7, 5): {
+&"burning": false,
+&"collector": false,
+&"obstacle": "",
+&"sand_dust": false,
+"surface": "grass"
+}
+}
+units = Array[Dictionary]([{
+"attack_power": 1,
+"cell": Vector2i(5, 4),
+"collector_state": "working",
+"health": 3,
+"max_health": 3,
+"movement_power": 3,
+"moves_left": 1,
+"name": "基础地精",
+"skill_cooldown": 0,
+"statuses": Array[String]([]),
+"template": "goblin_raider",
+"unit_type": "陆地",
+"weapon": "weapon_sword"
+}])
+auto_fill_opening = false
+reinforcement_waves = Dictionary[int, Array]({
+2: Array[Dictionary]([{
+"attack_power": 1,
+"cell": Vector2i(6, 4),
+"collector_state": "working",
+"health": 3,
+"max_health": 3,
+"movement_power": 3,
+"moves_left": 1,
+"name": "基础地精",
+"skill_cooldown": 0,
+"statuses": Array[String]([]),
+"template": "goblin_raider",
+"unit_type": "陆地",
+"weapon": "weapon_sword"
+}]),
+3: []
+})
+player_party = Array[Dictionary]([{
+"attack_power": 1,
+"collector_state": "working",
+"enabled": true,
+"health": 2,
+"max_health": 2,
+"movement_power": 3,
+"moves_left": 1,
+"skill_cooldown": 0,
+"statuses": [],
+"template": "eirvanna",
+"unit_type": "陆地",
+"weapon": "weapon_staff"
+}, {
+"attack_power": 2,
+"collector_state": "working",
+"enabled": false,
+"health": 3,
+"max_health": 3,
+"movement_power": 3,
+"moves_left": 1,
+"name": "精灵",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "elf",
+"unit_type": "陆地",
+"weapon": "weapon_sword"
+}, {
+"attack_power": 1,
+"collector_state": "working",
+"enabled": false,
+"health": 3,
+"max_health": 3,
+"movement_power": 3,
+"moves_left": 1,
+"name": "德鲁伊",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "druid",
+"unit_type": "陆地",
+"weapon": "weapon_staff"
+}])
+mission = SubResource("Resource_uliua")

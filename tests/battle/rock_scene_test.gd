@@ -7,7 +7,8 @@ func run() -> void:
 	root.add_child(scene)
 	await create_timer(0.6).timeout
 	var world = scene.view.get_child(0)
-	assert(world.rocks.size() == 2)
+	var expected: int = 2 + world.state.surface_cells("stone").size()
+	assert(world.rocks.size() == expected)
 	assert(world.world_objects.y_sort_enabled)
 	var output := ProjectSettings.globalize_path("res://../docs/art/battle/stylized-station-rock")
 	await RenderingServer.frame_post_draw
@@ -15,11 +16,11 @@ func run() -> void:
 	assert(world.state.set_cell(Vector2i(2,0),{"obstacle":""}))
 	await process_frame
 	await process_frame
-	assert(world.rocks.size() == 1)
+	assert(world.rocks.size() == expected - 1)
 	assert(world.state.get_cell(Vector2i(2,0)).get("surface","plain") == "plain")
 	assert(world.state.set_cell(Vector2i(2,0),{"obstacle":"rock"}))
 	await process_frame
 	await process_frame
-	assert(world.rocks.size() == 2)
-	print("Rock scene: two independent views, add/remove restores ground, shared Y sort")
+	assert(world.rocks.size() == expected)
+	print("Rock scene: legacy and explicit rocks visible, add/remove restores ground, shared Y sort")
 	quit()

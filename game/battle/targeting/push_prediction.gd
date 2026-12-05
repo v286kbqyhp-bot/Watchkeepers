@@ -7,13 +7,7 @@ static func predict(weapon: String, origin: Vector2i, aim: Vector2i, state: Reso
 	var occupied: Array[Vector2i] = []
 	for cell: Vector2i in units: occupied.append(cell)
 	if aim not in Weapons.selection_cells(weapon, origin, state, occupied): return []
-	var effects := Weapons.push_directions(weapon,origin,aim)
-	if pull:
-		var pulled := {}
-		for cell: Vector2i in effects:
-			pulled[cell] = -effects[cell]
-		effects = pulled
-	return predict_effects(effects,state,units,fixed)
+	return predict_effects(Weapons.push_directions(weapon,origin,aim,pull),state,units,fixed)
 
 static func predict_effects(effects: Dictionary, state: Resource, units: Dictionary, fixed: Array[Vector2i] = []) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []

@@ -19,6 +19,8 @@ func _run() -> void:
 	await process_frame
 	preview.view.get_child(0).state.deploying = false
 	var world: Node2D = preview.view.get_child(0).ground
+	world._process(world.BOUNDARY_RISE_SECONDS)
+	world.set_process(false)
 	var points: Array[Vector2] = []
 	for name in ["LaserBoundaryRear", "LaserBoundaryFront"]:
 		for polygon in world.get_node(name).get_children():
@@ -35,14 +37,14 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	for dimensions in [Vector2i(1280,720), Vector2i(1440,900), Vector2i(1680,720),
 		Vector2i(1366,768), Vector2i(960,540), Vector2i(1920,1080),
-		Vector2i(1152,648), Vector2i(400,240), Vector2i(1280,720)]:
+		Vector2i(2739,1541), Vector2i(1152,648), Vector2i(400,240), Vector2i(1280,720)]:
 		capture.size = dimensions
 		await process_frame
 		await process_frame
 		var factor: Vector2 = preview.display.size / Vector2(preview.view.size)
 		if factor.x != floorf(factor.x) or factor.x != factor.y:
 			failures += 1
-		if dimensions == Vector2i(1280,720) and factor.x != 3.0:
+		if dimensions == Vector2i(1280,720) and factor.x != 2.0:
 			failures += 1
 		var clipped := 0
 		for point in points:

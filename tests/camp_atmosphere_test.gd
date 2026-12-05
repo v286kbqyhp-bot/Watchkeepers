@@ -73,6 +73,9 @@ func run() -> void:
 	for sprite in camp.hero_sprites.values():
 		sprite.frame = 0
 	check(is_equal_approx(cycle.hour, 7.5), "正式入口从清晨开始")
+	await capture("opening")
+	camp.recruit_character("elf")
+	camp.recruit_character("druid")
 	var morning := await capture("morning")
 	var dawn_beam_x := cycle.sun.global_position.x
 	cycle.set_hour(12.0)
@@ -210,7 +213,8 @@ func check_sun_path() -> void:
 	var west_shoulder := Rect2i(549, 382, 28, 66)
 	var east_shoulder := Rect2i(590, 382, 27, 66)
 	var foot: Polygon2D = cycle.world.get_node("03_CampStage/Hero_ranger_1/FootShadow")
-	var foot_x := (foot.get_parent() as Node2D).global_position.x
+	var caster := cycle.tree_shadows.get_node("StageCasters/Hero_ranger_1") as MultiMeshInstance2D
+	var feet := foot.global_position
 	for h: float in [7.5, 16.5]:
 		cycle.set_hour(h)
 		var morning_sign := 1.0 if h < 12.0 else -1.0
@@ -228,17 +232,23 @@ func check_sun_path() -> void:
 		east = mean_rgb(lit, east_shoulder).x - mean_rgb(no_key, east_shoulder).x
 		west = mean_rgb(lit, west_shoulder).x - mean_rgb(no_key, west_shoulder).x
 		check((east - west) * morning_sign > 1.5, "角色的迎光侧随太阳换边 " + str(h))
-		foot.hide()
+		cycle.hearth.enabled = false
+		cycle.set_hour(h)
+		var sunlight := await capture()
+		caster.hide()
 		var no_shadow := await capture()
-		foot.show()
-		var sum_x := 0.0
+		caster.show()
+		cycle.hearth.enabled = true
+		cycle.set_hour(h)
+		var sum := Vector2.ZERO
 		var count := 0
-		for y in range(455, 484):
-			for x in range(395, 495):
-				if no_shadow.get_pixel(x, y).g - lit.get_pixel(x, y).g > 3.0 / 255.0:
-					sum_x += x
+		for y in range(int(feet.y) - 10, int(feet.y) + 50):
+			for x in range(int(feet.x) - 220, int(feet.x) + 220):
+				if no_shadow.get_pixel(x, y).g8 - sunlight.get_pixel(x, y).g8 > 3:
+					sum += Vector2(x + 0.5, y + 0.5) - feet
 					count += 1
-		check(count > 25 and (foot_x - sum_x / maxf(count, 1)) * morning_sign > 2.0, "脚边真实影子落在背光侧 " + str(h))
+		var centroid := sum / maxi(count, 1)
+		check(count > 25 and centroid.x * morning_sign < -2.0 and centroid.y > 0.0, "人物轮廓投在脚底前方背光侧 %s / %s 像素 / %s" % [h, count, centroid])
 		for beam in cycle.shafts:
 			var axis := beam.to_global(Vector2(-1, 1)) - beam.global_position
 			check(axis.y > 0.0 and axis.x / axis.y * morning_sign < -1.0, "原始光束从相应一侧斜入 " + str(h))

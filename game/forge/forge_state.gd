@@ -57,10 +57,7 @@ func setup_inventory(weapons: Array, blueprints: Array, inventory_runes: Array) 
 
 	unlocked_blueprints.clear()
 	for bp in blueprints:
-		var bpid := String(bp)
-		if CATALOG.WEAPONS.has(bpid) and not unlocked_blueprints.has(bpid):
-			unlocked_blueprints.append(bpid)
-			_ensure_weapon_initialized(bpid)
+		unlock_blueprint(String(bp))
 
 	rune_inventory.clear()
 	for r in inventory_runes:
@@ -68,6 +65,12 @@ func setup_inventory(weapons: Array, blueprints: Array, inventory_runes: Array) 
 			add_inventory_rune(String(r.get("rune_id", r.get("id", ""))))
 		else:
 			add_inventory_rune(String(r))
+
+
+func unlock_blueprint(weapon_id: String) -> void:
+	if CATALOG.WEAPONS.has(weapon_id) and not unlocked_blueprints.has(weapon_id):
+		unlocked_blueprints.append(weapon_id)
+		_ensure_weapon_initialized(weapon_id)
 
 
 func _ensure_weapon_initialized(weapon_id: String) -> void:
@@ -189,17 +192,25 @@ func list_upgrade_options(weapon_id: String) -> Array[Dictionary]:
 		var up: Dictionary = raw_up
 		var uid := String(up.id)
 		var is_done := bool(up_map.get(uid, false))
+		var title := String(up.title)
+		if up.has("profile_stat"):
+			var stat := String(up.profile_stat)
+			var current := int(compute_weapon_combat_profile(weapon_id)[stat])
+			title += " %d" % current
+			if not is_done:
+				var projected := int(compute_weapon_combat_profile(weapon_id, uid)[stat])
+				title += " → %d" % projected
 		out.append({
 			"key": "weapon:" + uid,
 			"kind": "weapon",
 			"upgrade_id": uid,
 			"slot_index": -1,
-			"title": String(up.title),
+			"title": title,
 			"preview_before": String(up.get("preview_before", "")),
 			"preview_after": String(up.get("preview_after", "")),
 			"selected_before": String(up.get("selected_before", up.get("preview_before", ""))),
 			"selected_after": String(up.get("selected_after", up.get("preview_after", ""))),
-			"upgraded_desc": String(up.get("upgraded_desc", "已强化")),
+			"upgraded_desc": String(up.get("upgraded_desc", "")),
 			"coin_cost": int(up.get("coin_cost", 1)),
 			"upgraded": is_done,
 		})
@@ -389,13 +400,16 @@ func clear_rune_permanently(weapon_id: String, slot_idx: int) -> Error:
 	return OK
 
 
-## 汇总一把武器当前的完整战斗属性与符文词条（供锻造面板实时预览、营地配装与出征进入战斗共用）。
-func compute_weapon_combat_profile(weapon_id: String) -> Dictionary:
+## 汇总营地与战斗共用的装备属性。传入固有强化 ID 时，在副本上预览购买后的属性。
+func compute_weapon_combat_profile(weapon_id: String, preview_upgrade_id := "") -> Dictionary:
 	var w_def := CATALOG.get_weapon(weapon_id)
 	if w_def.is_empty():
 		return {}
 	_ensure_weapon_initialized(weapon_id)
 	var up_map: Dictionary = weapon_upgrades.get(weapon_id, {})
+	if not preview_upgrade_id.is_empty():
+		up_map = up_map.duplicate()
+		up_map[preview_upgrade_id] = true
 
 	var attack_power := int(w_def.get("base_attack", 1))
 	var hp_delta := 0

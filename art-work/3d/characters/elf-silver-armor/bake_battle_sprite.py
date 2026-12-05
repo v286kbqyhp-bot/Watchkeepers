@@ -4,11 +4,11 @@
 像素战棋精灵图集到 art-work/2d/characters/elf-silver-armor/battle-preview/
 与正式战斗单位美术目录 game/battle/art/units/elf_staff/：
   - Front (右下 +X，水平镜像=左下 +Y)：
-      elf_staff_front_albedo.png / elf_staff_front_data.png (48 帧, 8x6, 80x80)
-      elf_walk_front_albedo.png                             (16 帧, 4x4, 80x80)
+      elf_staff_front_albedo.png / elf_staff_front_data.png (24 帧, 6x4, 80x80)
+      elf_walk_front_albedo.png                             (12 帧, 4x3, 80x80)
   - Back  (右上 -Y，水平镜像=左上 -X)：
-      elf_staff_back_albedo.png  / elf_staff_back_data.png  (48 帧, 8x6, 80x80)
-      elf_walk_back_albedo.png                              (16 帧, 4x4, 80x80)
+      elf_staff_back_albedo.png  / elf_staff_back_data.png  (24 帧, 6x4, 80x80)
+      elf_walk_back_albedo.png                              (12 帧, 4x3, 80x80)
   - elf_staff_meta.json (前后双向 foot_px 与每帧 gem_px、动作段落与帧率)
 """
 
@@ -23,8 +23,8 @@ import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-OUT_WORK_DIR = os.path.join(REPO_ROOT, "art-work", "2d", "characters", "elf-silver-armor", "battle-preview")
-OUT_GAME_DIR = os.path.join(REPO_ROOT, "game", "battle", "art", "units", "elf_staff")
+OUT_WORK_DIR = os.environ.get("ELF_BAKE_OUT_WORK_DIR") or os.path.join(REPO_ROOT, "art-work", "2d", "characters", "elf-silver-armor", "battle-preview")
+OUT_GAME_DIR = os.environ.get("ELF_BAKE_OUT_GAME_DIR") or os.path.join(REPO_ROOT, "game", "battle", "art", "units", "elf_staff")
 
 os.makedirs(OUT_WORK_DIR, exist_ok=True)
 os.makedirs(OUT_GAME_DIR, exist_ok=True)
@@ -309,9 +309,8 @@ def stylize_attack_frame(body_hi: np.ndarray, gem_hi: np.ndarray, bounce_hi: np.
 
 def configure_scene_camera(scene, cam_obj, view_mode: str):
     """
-    配置 2:1 等轴测正交相机：
-      - 'front': 相机在 (-X, -Y, +Z)，角色(-Y朝向)朝向屏幕右下方 (+24, +12)，镜像即左下方 (-24, +12)
-      - 'back' : 相机在 (-X, +Y, +Z)，角色(-Y朝向)朝向屏幕右上方 (+24, -12)，镜像即左上方 (-24, -12)
+    配置 48×36 棋盘的正交相机。水平转角 45° 时，格边斜率等于俯角的正弦。
+    正、背面各导出一套图集，运行时镜像为其余两个朝向。
     """
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = RENDER_SIZE
@@ -327,8 +326,9 @@ def configure_scene_camera(scene, cam_obj, view_mode: str):
     scene.view_settings.exposure = 0.25
 
     dist = 6.0
-    horiz = dist * math.cos(math.atan(0.5))
-    elev = dist * math.sin(math.atan(0.5))
+    elevation = math.asin(18.0 / 24.0)
+    horiz = dist * math.cos(elevation)
+    elev = dist * math.sin(elevation)
 
     if view_mode == "front":
         target = mathutils.Vector((-0.06, -0.28, 0.94))

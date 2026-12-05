@@ -44,12 +44,20 @@ func run() -> void:
 	await capture("move-ghost")
 	Input.warp_mouse(ui.attack_button.get_global_rect().get_center())
 	await settle()
-	check(ui.info_panel.visible and ui.info_panel.heading.text.contains("攻击") and not ui.move_ghost.visible,"Attack hover shows description and hides ghost")
+	check(not ui.info_panel.visible and not ui.move_ghost.visible,"Attack hover hides the ghost and shows no generic weapon preview")
 	await capture("attack-info")
-	Input.warp_mouse(ui.action_balls[1].get_global_rect().get_center())
+	check(ui.action_balls == [ui.attack_button, ui.heal_button, ui.cancel_button] and not ui.skill_button.visible, "Basic heal is available without equipping a rune")
+	var forge := ForgeState.new()
+	forge.economy = preload("res://economy/prototype.tres")
+	forge.setup_inventory(["weapon_sword"], [], ["rune_xi"])
+	check(forge.install_rune("weapon_sword", 0, forge.rune_inventory[0].uid, true) == OK, "Install the pull rune through the forge")
+	ui.roster.apply_party_loadout([{"weapon":"weapon_sword", "forge_modifiers":forge.compute_weapon_combat_profile("weapon_sword")}])
 	await settle()
-	check(ui.info_panel.visible and ui.info_panel.content_key == "skill","Skill hover shows separate description")
-	Input.warp_mouse(ui.action_balls[2].get_global_rect().get_center())
+	check(ui.action_balls == [ui.attack_button, ui.heal_button, ui.skill_button, ui.cancel_button] and ui.skill_button.visible and ui.skill_button.disabled, "Only the equipped active rune contributes a fourth command")
+	Input.warp_mouse(ui.skill_button.get_global_rect().get_center())
+	await settle()
+	check(ui.info_panel.visible and ui.info_panel.content_key == "skill" and ui.info_panel.heading.get_parsed_text().contains("牵引"),"The equipped skill uses its own forge description")
+	Input.warp_mouse(ui.cancel_button.get_global_rect().get_center())
 	await settle()
 	check(not ui.info_panel.visible,"Cancel has no tooltip")
 	var invalid: Vector2 = ui._screen_point(ui.Board.to_world(Vector2(7,7)))
@@ -60,12 +68,10 @@ func run() -> void:
 	await click_at(invalid)
 	check(not ui.selected and not ui.targeting and not ui.attack_overlay.visible,"Invalid attack deselects")
 	await select_actor()
-	await click_at(ui.action_balls[1].get_global_rect().get_center())
-	check(ui.skill_targeting and not ui.move_overlay.visible,"Skill mode hides movement")
-	await click_at(target)
-	check(not ui.selected and not ui.skill_targeting,"Invalid skill deselects")
-	await select_actor()
+	await click_at(ui.skill_button.get_global_rect().get_center())
+	check(ui.action_notice.visible and ui.selected and not ui.targeting and ui.combat.can_attack(ui.actor),"Inspecting a skill without a resolver does not spend the turn")
 	ui.set_weapon("weapon_bow")
+	check(not ui.skill_button.visible and not ui.action_balls.has(ui.skill_button), "Switching away from that weapon immediately removes the skill")
 	ui.begin_attack()
 	Input.warp_mouse(target)
 	await settle()
@@ -73,24 +79,22 @@ func run() -> void:
 	await capture("purple-bow")
 	ui.cancel_attack()
 	await create_timer(.3).timeout
-	# 攻击与技能均收起；中途取消可恢复，隐藏期间不拦截命中。
-	for action in [0, 1]:
-		var center: Vector2 = ui.action_balls[action].get_global_rect().get_center()
-		var full_scale: float = ui.action_balls[action].scale.x
-		await click_at(center)
-		await create_timer(.06).timeout
-		check(ui.action_balls[action].visible and ui.action_balls[action].scale.x < full_scale, "Action shrinks before hiding")
-		check(ui._ball_at(center) == -1 and not ui.info_panel.visible, "Closing actions no longer intercept input or show tooltip")
-		await capture("action-shrinking-%d" % action)
-		await create_timer(.22).timeout
-		check(not ui.action_balls[action].visible and ui.actor_status_row.visible, "Actions disappear while health stays visible")
-		await capture("action-hidden-%d" % action)
-		var escape := InputEventKey.new()
-		escape.keycode = KEY_ESCAPE
-		escape.pressed = true
-		Input.parse_input_event(escape)
-		await create_timer(.3).timeout
-		check(ui.action_balls[action].visible and is_equal_approx(ui.action_balls[action].scale.x, full_scale), "Escape restores action buttons")
+	var center: Vector2 = ui.attack_button.get_global_rect().get_center()
+	var full_scale: float = ui.attack_button.scale.x
+	await click_at(center)
+	await create_timer(ui.attack_button.RELEASE_RISE_SECONDS + ui.ACTION_HIDE_SECONDS * .4).timeout
+	check(ui.attack_button.visible and ui.attack_button.scale.x < full_scale, "Action shrinks before hiding")
+	check(ui._ball_at(center) == -1 and not ui.info_panel.visible, "Closing controls no longer intercept input")
+	await capture("action-shrinking-0")
+	await create_timer(.22).timeout
+	check(not ui.attack_button.visible and ui.actor_status_row.visible, "Actions disappear while health stays visible")
+	await capture("action-hidden-0")
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	Input.parse_input_event(escape)
+	await create_timer(.3).timeout
+	check(ui.attack_button.visible and is_equal_approx(ui.attack_button.scale.x, full_scale), "Escape restores action buttons")
 	ui.begin_attack()
 	await create_timer(.06).timeout
 	ui.cancel_attack()

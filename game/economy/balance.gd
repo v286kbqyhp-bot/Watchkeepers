@@ -1,5 +1,7 @@
 extends Resource
 
+const Rewards = preload("res://levels/mission_rewards.gd")
+
 ## 营地经济规则。调数值时打开 prototype.tres；粉尘按整克结算。
 @export_group("采集与税收")
 ## 全保收入（g，试算）：第一阶段所有采集器都保住时，全队一趟共采到多少粉尘。
@@ -48,6 +50,29 @@ extends Resource
 @export var objective_coins: int = 1
 ## 地图额外宝箱奖励（枚，试算）：打开一只装有硬币的额外宝箱，基础发放多少枚强化硬币。
 @export var map_chest_coins: int = 1
+
+
+## 为一次战果生成账单。独立试玩没有离营钱包，仍可预览关卡自己的奖励。
+func battle_receipt(forecast: Dictionary, outcome: StringName, mission: Resource, goals: PackedStringArray, rng: RandomNumberGenerator, opening_balance := -1, known_weapons: Array = []) -> Dictionary:
+	var receipt := forecast.duplicate()
+	var rewards := {}
+	var goal_coins := goals.size() * objective_coins
+	if goal_coins > 0: rewards[Rewards.COIN] = goal_coins
+	var runes := PackedStringArray()
+	var pool: PackedStringArray = mission.available_rewards(known_weapons) if mission != null else PackedStringArray()
+	for draw in (victory_draws if outcome == &"victory" else defeat_draws):
+		if pool.is_empty(): break
+		var id := pool[rng.randi_range(0, pool.size() - 1)]
+		rewards[id] = int(rewards.get(id, 0)) + 1
+		if Rewards.Forge.RUNES.has(id): runes.append(id)
+		if not Rewards.blueprint_weapon(id).is_empty():
+			while pool.has(id): pool.remove_at(pool.find(id))
+	receipt.merge({"outcome": outcome, "goals": goals, "coins": int(rewards.get(Rewards.COIN, 0)), "rewards": rewards,
+		"runes": runes, "opening_balance": opening_balance, "interest": interest_g(maxi(0, opening_balance))})
+	return receipt
+
+static func net_crystals(receipt: Dictionary) -> int:
+	return receipt.harvest + receipt.interest - receipt.tax + int(receipt.rewards.get(Rewards.CRYSTAL, 0))
 
 
 ## 计算指定阶段的应缴税额，第一阶段直接使用基础税额。

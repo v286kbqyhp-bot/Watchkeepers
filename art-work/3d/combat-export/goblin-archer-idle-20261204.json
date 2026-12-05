@@ -1,0 +1,19 @@
+{
+  "clips": [
+    {
+      "job": [
+        "goblin_archer",
+        "idle",
+        "rafa-durand-goblin/archery",
+        "goblin-archer-idle-review.blend",
+        "Archer carry - idle",
+        0,
+        49,
+        3,
+        -1
+      ],
+      "sha256": "99960826645f7e7f501fece76d03bdf69511e40a2e357e99597e6b78e9975045",
+      "loop": true
+    }
+  ]
+}

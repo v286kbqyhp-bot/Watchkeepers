@@ -1,5 +1,6 @@
 shader_type canvas_item;
 render_mode blend_mix;
+#include "res://battle/board/board_projection.gdshaderinc"
 
 // 多通道烘焙数据图（与主图逐像素对齐，最近邻采样）：
 // R = 宝石可见遮罩（已扣除前方枯根遮挡）
@@ -32,11 +33,15 @@ uniform vec2 sheet_grid = vec2(6.0, 4.0);
 uniform vec2 frame_pixels = vec2(128.0, 128.0);
 // 烘焙外轮廓深色描边不透明度（0.0 隐藏描边，1.0 保留原始 1px 深色描边 RGB(26,20,36)）
 uniform float outline_opacity : hint_range(0.0, 1.0) = 1.0;
+uniform bool hit_flash = false;
+uniform vec4 transfer_light : source_color = vec4(0.0);
 
 // 涉水浸没参数（适配 unit_wading.gdshader 水线白带与小腿水下遮挡，默认 0 不影响非战场预览）
 uniform float water_immersion : hint_range(0.0, 1.0) = 0.0;
 uniform float water_calf_depth : hint_range(0.0, 16.0) = 5.5;
 uniform float water_foot_y = 61.0;
+// 同一脚底锚点用于出土时的地面裁切，单位本身仍使用当前动作图集。
+uniform float emerge_depth = 0.0;
 // 战场绑定实际水域；独立法杖预览默认不使用地图遮罩。
 uniform sampler2D water_field : filter_nearest, repeat_disable;
 uniform bool water_field_enabled = false;
@@ -52,7 +57,7 @@ void vertex() {
 float water_at_world(vec2 wp) {
 	if (!water_field_enabled) { return 1.0; }
 	vec2 pixel = floor(wp) + 0.5;
-	vec2 field_uv = (pixel - vec2(128.0, 68.0)) / vec2(384.0, 192.0);
+	vec2 field_uv = board_field_uv(pixel);
 	if (any(lessThan(field_uv, vec2(0.0))) || any(greaterThanEqual(field_uv, vec2(1.0)))) {
 		return 0.0;
 	}
@@ -86,6 +91,9 @@ void fragment() {
 	// 单帧内像素坐标（用于涉水裁切与切面扫光）
 	vec2 local_uv = fract(UV * sheet_grid);
 	vec2 px = floor(local_uv * frame_pixels);
+	if (emerge_depth > 0.0 && px.y + emerge_depth > floor(water_foot_y)) {
+		discard;
+	}
 
 	// 涉水小腿水下遮挡与水线白沫带：按该腿柱入水交界点采样水域，避免斜岸处脚尖穿过岸线冒出断节。
 	float water_foam = 0.0;
@@ -151,11 +159,15 @@ void fragment() {
 		}
 	}
 
+	if (hit_flash && !is_outline) {
+		out_col.rgb = vec3(1.0);
+	}
 	if (water_foam > 0.01) {
 		out_col.rgb = mix(out_col.rgb, vec3(0.88, 0.97, 0.94), water_foam * 0.92);
 	}
 	float luminance = dot(out_col.rgb, vec3(0.299, 0.587, 0.114));
 	out_col.rgb = mix(out_col.rgb, preview_tint.rgb * (0.45 + luminance * 0.55), preview_tint.a);
+	out_col.rgb = mix(out_col.rgb, transfer_light.rgb, transfer_light.a);
 	if (is_outline) {
 		out_col.a *= outline_opacity;
 	}

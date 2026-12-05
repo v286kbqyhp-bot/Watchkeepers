@@ -1,13 +1,10 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// 铁匠蓝图粉笔线稿着色器：读取武器像素固有色与法线贴图，在靛蓝图纸底布上提取 1px 外轮廓与内部法线折线，
-// 绘制手绘铁匠工程白/青粉笔线稿与斜向排线，彻底替代廉价的半透明纯色剪影。
+// 从原武器的轮廓和法线提取墨线。排线之间透出书页自己的底色与纸纹。
 uniform sampler2D normal_tex : filter_nearest, repeat_disable;
-uniform float reveal_progress : hint_range(0.0, 1.0) = 0.0;
-uniform vec3 chalk_bright : source_color = vec3(0.86, 0.95, 1.00);
-uniform vec3 chalk_mid : source_color = vec3(0.44, 0.72, 0.90);
-uniform vec3 fill_wash : source_color = vec3(0.15, 0.30, 0.46);
+uniform vec4 outline_ink : source_color = vec4(0.08, 0.11, 0.08, 1.0);
+uniform vec4 hatch_ink : source_color = vec4(0.25, 0.23, 0.15, 1.0);
 
 vec3 decode_n(vec3 c) {
 	return normalize(c * 2.0 - 1.0);
@@ -39,14 +36,11 @@ void fragment() {
 		}
 	}
 
-	// 像素坐标斜向工程排线（阴影面加密）
 	vec2 ipx = floor(UV / px);
 	float shade = clamp(dot(n_center, normalize(vec3(-0.45, 0.55, 0.70))), 0.0, 1.0);
-	float hatch = step(0.74, fract((ipx.x + ipx.y) * 0.25)) * (1.0 - smoothstep(0.25, 0.75, shade));
-
-	vec3 col = fill_wash * (0.72 + shade * 0.45);
-	col = mix(col, chalk_mid, clamp(hatch * 0.55 + crease * 0.75, 0.0, 1.0));
-	col = mix(col, chalk_bright, edge * 0.95);
-
-	COLOR = vec4(col, 0.94);
+	float hatch = 1.0 - step(1.0, mod(ipx.x + ipx.y, 5.0));
+	float crosshatch = (1.0 - step(1.0, mod(ipx.x - ipx.y, 7.0))) * (1.0 - smoothstep(0.15, 0.45, shade));
+	float ruled = max(hatch * mix(0.48, 0.20, shade), crosshatch * 0.4);
+	float structure = max(edge * 0.96, crease * 0.78);
+	COLOR = vec4(mix(hatch_ink.rgb, outline_ink.rgb, structure), pig.a * max(0.055, max(structure, ruled)));
 }

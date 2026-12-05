@@ -1,0 +1,132 @@
+{
+  "version": "Into the Breach 1.2.93 macOS",
+  "sha256": "51491f0dca4c547173f7244fe60a902e108acc98f5343720beba57a6d34e9561",
+  "rea_macho_id": "ev_ace4edbb4a6b5acafa7c68ec19f5e8bbf2cc6ed96c912bdc61f741f6b53e03ba",
+  "method": "本机同一 arm64 静态分析。地址为完整未滑动 Mach-O 虚拟地址。模板字段和具体技能另与同版完整随包脚本相核。",
+  "state": {
+    "init": {
+      "addresses": [
+        "0x1001feadc",
+        "0x1001feaec",
+        "0x1001feafc",
+        "0x1001feb08"
+      ],
+      "rule": "对象构造时 targetHistory、historyOrigin、priorityTarget 均为 (-1,-1)。读存档时 priorityTarget/targetHistory 缺省也为 (-1,-1)（0x100201fc8 / 0x10020200c）。"
+    },
+    "queue": {
+      "addresses": [
+        "0x1001ffdc8",
+        "0x1001ffe38",
+        "0x1001ffe4c",
+        "0x1001ffe50"
+      ],
+      "rule": "常规单武器成功使用时，队列先记本次 p2 和武器索引，history 随后从 piTarget、piOrigin 拷贝两格。武器索引为0但表内武器数不等于1时跳过 history 更新；其他普通索引、特殊索引50通过该条件。未选攻击的移动计划没有这次写入。"
+    },
+    "apply": {
+      "addresses": [
+        "0x10020188c",
+        "0x1002018b8",
+        "0x10020190c",
+        "0x100201944",
+        "0x100201968"
+      ],
+      "rule": "h = (-5 if p2==targetHistory else 0); if p2==priorityTarget: h=10; L=武器 GetTargetScore(p1,p2); A=1 if L>0 and h<0 and L<=-h else L+h。基础近战与萤火虫的 p2 均在相邻方向一格，飞弹实际首阻挡的命中格由效果另算。"
+    },
+    "clear": {
+      "addresses": [
+        "0x100200474",
+        "0x1002002f4",
+        "0x100200e18"
+      ],
+      "rule": "ClearQueued 和执行排队动作清的是 piQueuedShot / iQueuedSkill。两者都不清 targetHistory / priorityTarget。SetPriorityTarget 直接写世界格，Point(-1,-1) 清除；本版完整随包脚本的九处显式调用均在教程。"
+    },
+    "shift": {
+      "addresses": [
+        "0x1002013bc",
+        "0x1002013d4",
+        "0x100201404",
+        "0x10020144c",
+        "0x1002790a8",
+        "0x10027d974"
+      ],
+      "rule": "常规位移路径把 dx/dy 加到 piOrigin 和 piQueuedShot 并重建已锁武器效果。用于后续评分的 history 和任务 priority 保留原世界坐标。"
+    },
+    "off_board_after_push": {
+      "addresses": ["0x100201398", "0x1002013a4", "0x1002013a8", "0x1002013d4", "0x100201488", "0x100201498", "0x1002014ac", "0x100200448", "0x100200458", "0x10011d4c8"],
+      "rule": "普通推动先用棋盘的 Point 边界测试检查旧 piQueuedShot。前次平移后的相邻格已经越界，下一次位移就跳过这条记录。平移后越界走 Alert_Cleared，执行入口的有无预告查询也对同一格做边界判断。此回合再次移回棋盘内部不会恢复该攻击。"
+    },
+    "separate_special": {
+      "addresses": [
+        "0x10012c53c",
+        "0x100201998",
+        "0x100201aa0",
+        "0x100201ad0",
+        "0x100201af4",
+        "0x100201b04"
+      ],
+      "rule": "另有使用既往武器记录的特殊路径，匹配指定武器名后，如旧原点不同则按历史原点与当前原点的差修正 history，再触发武器。这个专用分支不在常规推动或新轮评分路径。"
+    }
+  },
+  "picker": {
+    "per_cell": {
+      "addresses": [
+        "0x1001bf4b8",
+        "0x1001bf4d8",
+        "0x1001bf524",
+        "0x1001bf608",
+        "0x1001bf700",
+        "0x1001bf710",
+        "0x1001bf720"
+      ],
+      "rule": "初始候选为 move=本格、target=(-1,-1)、A=0、P=本格位置分。枚举可用目标后若最高分>=1则在最高分的 p2 间抽一个并存为 A。不具备攻击条件/没有正分时仍保留 (本格,无攻击,0,P)。"
+    },
+    "position_gate": {
+      "addresses": [
+        "0x1001bf8fc",
+        "0x1001bf900",
+        "0x1001bf948",
+        "0x10006d05c",
+        "0x10006d068"
+      ],
+      "rule": "原生 GetMoveSpeed() 为0时位置 P=0，否则调用 ScorePositioning。"
+    },
+    "interior": {
+      "addresses": [
+        "0x100128c10",
+        "0x1001bf4e8",
+        "0x1001bf724",
+        "0x1001bf74c",
+        "0x1001bfcd8",
+        "0x1001bfcf8"
+      ],
+      "rule": "任意非边缘格有 A>=1 且 P>=0 会置标记。此后待评估的边缘格可短路，最后扫描也过滤已评的全部边缘格。P<-10 的项无条件剔除，P=-10 可入选。"
+    },
+    "best_and_backup": {
+      "addresses": [
+        "0x1001bf294",
+        "0x1001bfd0c",
+        "0x1001bfd64",
+        "0x1001bfe94",
+        "0x1001bfec4",
+        "0x1001bff28",
+        "0x1001bff8c",
+        "0x1001bffb4"
+      ],
+      "rule": "位置分一正一负时正者较好；其他先比较 A，再比较 P；A、P 同分入相同组。每次严格改进时只保存被其替换的前一优胜组，后到的普通劣项不会补入候补。优胜组随机一个；候补非空且 rand()%4==0 时不放回随机抽候补直到 A>=1、P>=0、x/y均非0/7，才替换主选；耗尽维持主选。"
+    },
+    "no_candidate": {
+      "addresses": [
+        "0x1001bfc68",
+        "0x1001bfc84",
+        "0x1001bfc88",
+        "0x1001bfca4",
+        "0x1001bfe7c",
+        "0x1001bffc4",
+        "0x1001fd500",
+        "0x1001fd514"
+      ],
+      "rule": "候选初始为空或全部被筛掉，选择器直接返回无效移动、无效攻击和 A=P=0。后续攻击阶段先校验 action 合法性；没有恢复或随机寻找目标的分支。项目可用就地无攻击表示哨兵。"
+    }
+  },
+  "scope": "限上述普通敌人计划和实际比较规则。未实机重演，也未把特殊重放/多武器分支移植成基本敌人的能力。"
+}

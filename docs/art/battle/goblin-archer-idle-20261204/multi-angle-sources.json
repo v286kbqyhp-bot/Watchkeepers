@@ -1,0 +1,26 @@
+[
+  {
+    "file": "goblin-archer-idle-review.blend",
+    "sha256": "99960826645f7e7f501fece76d03bdf69511e40a2e357e99597e6b78e9975045",
+    "scene": "Archer carry - idle",
+    "frames": [
+      0,
+      6,
+      12,
+      18,
+      25,
+      31,
+      37,
+      43,
+      49
+    ],
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front-oblique",
+      "back-oblique"
+    ]
+  }
+]

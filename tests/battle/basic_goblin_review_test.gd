@@ -13,7 +13,7 @@ func setup(entries: Array[Dictionary], cells: Dictionary = {}, editor := false) 
 	if is_instance_valid(scene): scene.queue_free(); await process_frame
 	var level := Level.new()
 	level.units.assign(entries); level.cells = cells
-	scene = load("res://level_editor/level_editor.tscn" if editor else "res://battle/battle_scene.tscn").instantiate()
+	scene = load("res://battle/battle_scene.tscn").instantiate()
 	scene.level = level; root.add_child(scene)
 	for i in range(4): await process_frame
 	ui = scene.get_node("AttackInteraction"); world = scene.view.get_child(0)
@@ -70,18 +70,18 @@ func run() -> void:
 	click(unit_point(ui.enemy))
 	await shot("enemy-range-open")
 	await setup([{"template":"elf","cell":Vector2i(6,5)},{"template":"goblin_raider","cell":Vector2i(1,3)}],{Vector2i(5,3):{"collector":true}},true)
-	check(scene.enemy_plan_button != null and scene.enemy_resolve_button.disabled,"GM exposes two-phase basic enemy test")
+	check(not ui.has_node("LevelEditorPanel"),"Combat review runs in formal battle, not editor")
 	enemy = ui.enemy
 	check(enemy.clips.has("walk"),"Existing goblin walk source is integrated")
-	scene.enemy_plan_button.pressed.emit()
+	ui.goblin_phase.plan()
 	check(ui.goblin_phase.busy and enemy.anim_state == "walk" and enemy._active_clip_name() == "walk","Planning plays actual walk atlas")
 	await drain(true)
 	check(ui.goblin_phase.phase == "telegraph" and Board.from_world(enemy.position) == Vector2i(4,3),"Basic enemy walks up to collector")
-	check(not scene.enemy_resolve_button.disabled and world.state.terrain_health(Vector2i(5,3)) == 1,"Waits for explicit attack resolution")
+	check(ui.goblin_phase.phase == "telegraph" and world.state.terrain_health(Vector2i(5,3)) == 1,"Waits for explicit attack resolution")
 	ui._refresh_collector_health_rows(Vector2(12,12),true)
 	check(ui.collector_health_rows[Vector2i(5,3)].visible,"Collector health appears under real enemy attack preview")
 	await shot("collector-telegraph")
-	scene.enemy_resolve_button.pressed.emit()
+	ui.goblin_phase.resolve_attacks()
 	check(enemy.clip_name == "sword" and world.state.terrain_health(Vector2i(5,3)) == 1,"Basic attack uses existing sword windup before damage")
 	await drain()
 	for i in range(3): await process_frame

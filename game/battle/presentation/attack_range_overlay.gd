@@ -6,7 +6,7 @@ var hovered := Vector2i(-1,-1)
 var show_corners := false
 func corners(cell: Vector2i) -> PackedVector2Array:
 	var p := Board.to_world(Vector2(cell))
-	return PackedVector2Array([p+Vector2(0,-12),p+Vector2(24,0),p+Vector2(0,12),p+Vector2(-24,0)])
+	return Board.diamond(p)
 func _draw() -> void:
 	for cell in cells:
 		draw_colored_polygon(corners(cell),Color(.65,.28,1.0,.36))

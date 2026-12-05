@@ -1,0 +1,95 @@
+[
+  {
+    "file": "goblin-archery-shoulder-refit-review.blend",
+    "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+    "scene": "Goblin - Archery shoulder revision",
+    "frames": [
+      0,
+      25,
+      70,
+      105,
+      110,
+      144
+    ],
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front-oblique",
+      "back-oblique"
+    ]
+  },
+  {
+    "file": "goblin-archer-carry-review.blend",
+    "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+    "scene": "Archer carry - defeat",
+    "frames": [
+      0,
+      48,
+      96
+    ],
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front-oblique",
+      "back-oblique"
+    ]
+  },
+  {
+    "file": "goblin-archer-carry-review.blend",
+    "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+    "scene": "Archer carry - hit",
+    "frames": [
+      24,
+      34,
+      44
+    ],
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front-oblique",
+      "back-oblique"
+    ]
+  },
+  {
+    "file": "goblin-archer-carry-review.blend",
+    "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+    "scene": "Archer carry - hit_head",
+    "frames": [
+      99,
+      110,
+      122
+    ],
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front-oblique",
+      "back-oblique"
+    ]
+  },
+  {
+    "file": "goblin-archer-carry-review.blend",
+    "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+    "scene": "Archer carry - walk",
+    "frames": [
+      0,
+      19,
+      39
+    ],
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "front-oblique",
+      "back-oblique"
+    ]
+  }
+]

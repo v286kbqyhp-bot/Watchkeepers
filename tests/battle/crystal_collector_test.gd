@@ -209,14 +209,17 @@ func run() -> void:
 		crop.save_png(output+"/game-frame-%02d.png"%i)
 	await check_states(scene,world,collector,cell)
 	var old_surface: String=world.state.get_cell(cell).get("surface","plain")
+	var old_deposit: Sprite2D = world.collector_deposits[cell]
 	roster.set_terrain_object(cell,"")
 	await settle()
 	check(not world.collectors.has(cell),"Removing collector removes occupied unit")
+	check(not world.collector_deposits.has(cell) and not is_instance_valid(old_deposit),"Removing collector terrain also removes its crystal deposit")
 	check(world.state.get_cell(cell).get("surface","plain")==old_surface,"Removal preserves terrain")
 	roster.set_terrain_object(cell,"collector")
 	await settle()
 	collector = world.collectors[cell]
 	await settle()
 	check(collector != null and world.collectors.get(cell) == collector,"Collector can be re-created without duplication")
+	check(world.collector_deposits[cell].position == collector.position,"Recreated terrain has one deposit at the collector foot")
 	print("Crystal collector failures=",failures)
 	quit(failures)

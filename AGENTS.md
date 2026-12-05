@@ -1,5 +1,57 @@
 # 仓库目的
 
+2026-12-05 采集格在部署时先露出半埋的青蓝矿晶。点「完成部署」后，采集器通过原光束落在矿晶所在的格心。撤离会重新露出矿晶，采集与结算仍按原格子记录。矿晶由《御前会议》原水晶层制作，可用 `tests/battle/battle_transfer_test.gd` 核对登场前后的实际像素。[采集格实机对照](docs/reviews/battle-transfer/README.md)
+
+2026-12-05 部署确认后，水晶采集器和出战角色用同一条光束时间线登场。细光从画面上方打到目标格，落地后逐渐变宽，光束后方的实体剪影同步长大，最后恢复原色。首轮敌方走位等待登场结束。胜败结算前倒放这条时间线，撤走完好的采集器和仍在棋盘上的全部友方，包含濒死队员。毁坏的采集器留下残骸。运行 `godot --fixed-fps 60 --path game --script ../tests/battle/battle_transfer_test.gd` 查看实机像素及时序。[回放与核对记录](docs/reviews/battle-transfer/README.md)
+
+2026-12-05 战斗胜败使用双剑标题牌和实底结算纸。撤离结束后落框震屏，采集器、金币堆、金冠三行依次入账，关卡奖励按物品图标和数量显示，回营按钮随结算完成出现。图形运行 `godot --fixed-fps 60 --path game --script ../tests/battle/battle_settlement_test.gd` 检查明暗背景不透底、逐行计数、图纸和道具实际入账。[实机图与回放](docs/reviews/battle-settlement/README.md)
+
+2026-12-05 战斗界面按作者分层稿布局。水晶条从左到右依次为黄色税款、绿色净收入、灰色未采集量。段内只显示数字，净收入带正号、未采集量带负号；每段太窄时收起自己的数字，悬停显示完整收支明细。攻序小字压在锻造炉原剑上，悬停显示结算顺序及敌人编号。回合使用加粗像素字。左下默认留空，点选单位后显示资料，同一地块连续悬停 0.75 秒才切换。选中角色的脚边保留圆钮。右下 R 重置本关卡并恢复开局阵容和地形，Z 撤回移动。营地战斗结算后回营。参见[实机与参考](docs/art/battle/field-hud-20261205/README.md)和[角色头像来源](docs/art/battle/unit-portraits-20261205/README.md)。
+
+2026-12-05 战斗圆钮在原位悬停弹大一次、蒙亮，按住时灰底下沉。攻击、治疗、牵引和取消都在原按钮内松开才响应，拖出松开取消。松手反馈与瞄准等指令同时开始。见[实机回放](docs/reviews/battle-command-colors/command-press.gif)。关卡编辑器的「总回合数」常驻右侧「出怪波次」上方，切换页签仍可调；缩短时标出已有敌人的越界波。用 `tests/battle/editor_waves_test.gd` 核对第二关副本的增减、保存重开与试玩。
+
+2026-12-05 岩石有两点耐久。直接命中、重击、一次推撞或一次堵洞各消耗一点，零伤害直击不扣。剩一点时保留原朝向和阻挡，在现有苔岩上显示裂纹；归零恢复普通地面。用 `tests/battle/combat_resolution_test.gd` 验证命中与碰撞，用图形版 `tests/battle/board_readability_test.gd` 核对四个朝向的实际裂纹像素。
+
+2026-12-05 攻击与受击按原图集帧率播放。玩家武器收回且效果命中后，同一帧开放「结束回合」。白袍女的法杖在第 129 源帧收回。若目标仍在倒地，这次点击立即确认一次，等受击和移除结束才轮到敌人。图形运行 `godot --fixed-fps 60 --path game --script ../tests/battle/hit_feedback_test.gd` 检查原速、顿帧和命中。用 `tests/battle/player_attack_end_turn_test.gd` 从首关试玩实际按下、持续四帧、松开，在推开与击倒两种情况下验证收招当帧可点。
+
+2026-12-05 战斗操作按当前人物换色。红毛精灵朱红、白袍女银灰、德鲁伊暖黄。圆钮、脚边弧线、行动说明、回合牌和底栏同步；禁用只灰掉图案。弧线只绘制角色色的一笔。圆钮直接在自己的局部矩形内画图集，保留上缘高光，下缘使用盘面色，无黑色外描边和投影。三名角色的攻击钮统一使用锻造炉的剑图标。悬停说明、瞄准与结算采用当前角色实际装备的剑、弓、杖或锤。图形运行 `tests/battle/party_command_colors_test.gd` 检查第二关三人切换与 2725×1533 嵌入视口中光标移到圆钮两侧时的实际像素。[角色实机对照](docs/reviews/battle-command-colors/README.md)
+
+2026-12-04 玩家指令的弧线从身体左侧绕过脚前，沿右下方收住，以行走或受推动画当帧的脚底定位。三个基础按钮占下弧，装备主动技能时向身体左侧增加第四个位置，指令顺序为攻击、治疗、装备技能、取消。小窗口按角色身高限制弧尖，血条与状态显示在头顶。仅圆钮接收指令点击。进入瞄准时整组收起，取消瞄准后恢复。用 `godot --path game --script ../tests/battle/action_ui_boundary_test.gd` 核对三种窗口的绕身位置、行走、裁切及间隙像素。[本作试玩截图](docs/art/battle/action-icon-references-20261204/body-command-arc.png)
+
+2026-12-04 首岛五关已接入营地和同窗试玩。关卡只按序号称呼为第一关、第二关、第三关、第四关、第五关。营地、战斗、编辑器和审查文档均使用这一命名。正式战果回营推进一关，中途退出可重试。首趟仅白袍女与基础地精，返回时精灵、德鲁伊携装加入。原地洞规则照旧。地震先预警，结束回合时先塌陷再结算敌方攻击。相邻塌格连成缺口，完整地块露出带纹理的岩土侧壁，深处为暗青灰。陆地不可走入，地面单位被推拉入格或脚下塌陷即退场，本场不可复活。空中单位可以飞越和停留。坠落的队员靠装备纹章返回，失去的纹章按已有拾荒队价格赎回。运行 `tests/battle/first_island_playtest_test.gd` 回放五场，`tests/battle/first_island_rules_test.gd` 检查陆空、退场、赎回及编辑器隔离。用图形版运行 `tests/battle/first_island_chasm_visual_test.gd` 检查左右剖面、共享边界和原地洞。[五关审查清单](docs/reviews/first-island/README.md)
+
+2026-12-04 敌我受击共用命中时机。三名玩家陆空的剑、弓、杖、锤，以及基础地精、地精射手和飞龙都使用同一段原色后仰与闪白。弓按原动作离弦帧进行直线结算，飞龙咆哮取第 29 源帧，法杖停在弹体到达后的第一帧爆发，战锤横排同时受击。飞龙已选定原工程的后仰与倒地。非致死命中显示第 11 源帧，致死显示第 25 源帧，闪白后分别恢复飞行或侧倒，倒地动作播完才移除。[飞龙与全部攻击实机验证](docs/art/battle/hit-feedback-20261204/README.md)
+
+2026-12-04 出剑与后仰同帧。精灵和普通地精在挥出的第 33 源帧命中，白袍女与德鲁伊的正式陆空下劈在第 84 源帧命中。剑命中当帧扣血，受伤者立即显示已有后仰／失衡姿势，保留原朝向。按 60 帧/秒，命中起 2 帧原色、同姿势 3 帧白影，随后恢复。受伤者的推动在第一个帧间隔到达顿帧位置，碰撞停在接触边。法杖仍以弹体抵达为准，纯推动沿原轨迹滑行。运行 `godot --fixed-fps 60 --path game --script ../tests/battle/hit_feedback_test.gd` 核对剑的首个挥出采样、后仰轮廓、闪白和清理。[实机原速与慢放](docs/art/battle/hit-feedback-20261204/README.md)
+
+2026-12-04 玩家每人每回合默认可攻击一次。确认合法目标时消费本轮机会并锁定移动。选人后依次显示攻击、治疗、装备技能、取消。没装主动技能时隐藏技能位置，余下三项居中。绿色十字为基础自疗，恢复最大生命的三分之一向上取整并封顶，共用本回合攻击机会，保留剩余移动。满血点灰钮仅提示「生命已满」，沙尘与濒死无法自疗。治疗后只显示剩余移动范围，操作按钮保持收起。四种武器使用锻造炉原图，保留纹章圆底的轮廓与边缘明暗，配色只作用于底盘。取消保留中央黑叉，圆底采用上方 12 月 5 日的角色配色。图标无文字。当前武器装配牵引符文时才显示对应技能图标，可查看说明，施放结算待接入。进入瞄准时武器图标转灰并收起，取消瞄准可恢复。地形禁攻时可以点击灰钮查看原因。出手后操作菜单保持关闭，同回合再点角色，只在血条上方播放一次「本回合已行动」像素飘字。用 `godot --path game --script ../tests/battle/inline_playtest_test.gd` 检查同窗试玩、四种图标的实际像素、按住与重按、队友目标、扣血与下一回合恢复。用 `tests/battle/action_feedback_test.gd` 检查锻造装备和技能显示。三单位成列只结算最前两人的单次碰撞，第三人保持原位和血量。用 `tests/battle/combat_resolution_test.gd` 检查四个推动方向。
+
+2026-12-04 地洞与攻击示意。陆地玩家可走过、停在地洞，亦可被推拉入坑。站在坑中存活、禁攻，移出恢复攻击资格。地面怪物寻路避开地洞，实际落入即死。空中单位可在洞上攻击。玩家长弓瞄准和地精射手预告沿棋盘行列显示直线红箭头，其余攻击用弧线。亮部伸展 0.45 秒，全周期 1.6 秒。地洞验证用 `tests/battle/player_action_preview_test.gd` 和 `combat_resolution_test.gd`。箭头验证用 `attack_power_hint_test.gd`、`goblin_archer_test.gd` 和 `enemy_intent_visibility_test.gd`。
+
+2026-12-04 推动、拉动与碰撞图标。瞄准时，空位显示黄色落点虚影。若会撞到单位、石头或采集器，虚影停在两格的接触边，边上显示 💥。取消、移开或按下确认即收起预演。实战中，身体抵达实际接触边的当帧再次显示 💥，持续 0.05 秒。棋盘边缘只回弹。法杖瞄准时四邻箭头指向推拉方向，中心只受直接伤害。运行 `godot --fixed-fps 60 --path game --script ../tests/battle/staff_hover_recoil_test.gd` 检查按下、弹体在途、两处同时碰撞与回弹期间的连续画面。[试玩原速录像](docs/art/battle/staff-hover-recoil-20261204/collision-contact-60fps.mp4)
+
+2026-12-04 战场正式视角为单格 48×36，关卡编辑器、试玩和正式战斗共用同一投影。普通地面只在少数内部共边上以本色画短痕，选格、部署和攻击提示继续由各自覆盖层绘制。草叶和叶尖火光在建筑下方。岩石、采集器保留一像素黑色外沿。用 `godot --path game --script ../tests/battle/board_readability_test.gd` 检查碎线位置、覆盖长度、草叶遮挡与外沿。用 `inline_playtest_test.gd`、`terrain_brush_test.gd` 复查真实入口点选与四角落笔。[当前视角与模型导出记录](docs/art/battle/high-board-20261204/README.md)。
+
+2026-12-04 敌方攻击预告和受击朝向。每轮公布预告时，淡红色全长箭头指明落点，亮部沿用玩家瞄准时的伸展、停留和淡出循环。预告的动画独立于鼠标、选人和攻序编号。玩家与地精受击、受推、被撞及倒地都使用命中前的朝向，攻击者出手时面向目标。运行 `tests/battle/enemy_intent_visibility_test.gd` 核对逐帧透明度和箭尖位置，`tests/battle/combat_resolution_test.gd` 核对普通背击、侧击、碰撞及致死时的朝向。 [实机动图](docs/art/battle/enemy-intent-visibility/preview-and-hit.gif)
+
+2026-12-04 关卡设计与胜负最新确认。编辑器的「关卡设计」可设「第几关」「总回合数」，并预览实际战斗进度牌。`LevelData.level_number` 和 `turn_limit` 随 .tres 保存，旧关默认第 1 关、4 回合。试玩、战场和营地绑定的关卡共用数据。剩余回合包含当前轮，末轮敌方攻击与受击动画结束后显示胜利，禁止再开下一轮。全队濒死或场上最后一台采集器被摧毁时提前结束。指针停留在「攻击顺序」入口时，向下展开纵向阶段浮框。多只敌人共用「敌方行动」的起止号，棋盘在每只待出手敌人所在格的躯干偏下处显示纯红像素序号，原生字高 14 像素，无描边。数字固定在格子上，转身、振翅或受推动画期间都保持静止。所有待出土洞口共用随后的一个顺位。移开立即清除浮框与棋盘编号。自动生成的开局敌人和新钻出的敌人首动时，原格打不到而有安全可走的位置便会移动。此处覆盖早先“出征无限回合、试玩固定四回合”的规则。新增图形验证 `godot --path game --script ../tests/battle/level_round_objective_test.gd`，预期 failures=0。 [实机记录](docs/art/battle/round-objective-20261204/README.md)
+
+2026-12-04 货币与说明框。金币使用选定的暖金圆币正面，水晶使用《御前会议》青蓝晶体。余额与报价只显示固定图标和逐位浮动的数字。悬停图标或数字可读用途。带说明的标题从左到右逐字起落，正文保持静止。运行 `godot --path game --script ../tests/currency_display_test.gd` 做真实悬停、交易和连续画面像素检查，可用 `CURRENCY_CAPTURE_DIR` 指定截图目录。[实机动图与素材](docs/art/currency-20261204/README.md)
+
+2026-12-04 编辑器与战斗分离（覆盖旧 GM 可退出编辑直接移动／攻击、单步预告与结算入口）：编辑器始终只编辑，隐藏或收起面板、Esc／右键结束画笔都不能开启战斗。无回合栏、移动提示、操作球、撤回移动和敌方单步按钮。白袍女、精灵、德鲁伊通过现有图标点选属性和“出战”勾选配置，不在地图放置；地图只放敌人和地形。LevelData v2 用无坐标的 `player_party` 保存三人配置，`units` 保存地图单位；v1 玩家属性迁入名单，原资源不覆盖，同模板旧副本只取第一份。试玩独立副本先部署所选角色，再敌方行动和玩家回合；返回编辑不回写。零人名单可保存，但试玩提示至少选一人。清空场景保留名单。验证 `godot --path game --script ../tests/battle/editor_party_test.gd`（真实 GUI／GPU），另回归 inline_playtest、level_pipeline、deployment_opening、end_turn_button、unit_palette_editor、gm_editor、terrain_brush、gm_font。详见 [编辑与出战名单](docs/art/battle/editor-party-20261204/README.md)。
+
+2026-12-04 旧石地可视阻挡修复：营地白袍女在 (1,1) 无法向左下 (1,2) 移动，原因是旧 `surface="stone"` 被规则阻挡却没有石头实体，不能误报为已攻击。`BoardState.terrain_kind` 将旧石地归为 rock，复用 2 点耐久及破坏；`BattleWorld._sync_rocks` 按统一地形类型显示现有石头。旧编码保留兼容，替换或打碎后同步清除，石头仍无血条。验证 `godot --path game --script ../tests/battle/legacy_stone_visibility_test.gd`，预期 failures=0；覆盖真实营地出发、截图部署位置、阻挡显示、两次伤害、破坏后点击进入。另回归 rock_scene、gm_editor、combat_resolution、terrain_structure。[原因与实测](docs/art/battle/legacy-stone-20261204/README.md)。
+
+2026-12-04 首轮预告与战斗操作。玩家部署时可看到原有敌人。确认部署后，敌人按顺序走位，最后一个走完时同帧显示攻击箭头、本轮增援裂纹并开放玩家操作。试玩的潜伏格复用路线 C 土褐色地裂与尘烟，每个洞独立伸展、保持、扬尘。回合末先结算攻击，空洞里的单位按自己的图集由地面逐帧钻出，堵住的洞再扬尘并保留下轮重试。右上角显示回合数。悬停「攻击顺序」在当前有效攻击者身上显示大红色像素编号，排序与结算共用。底栏「撤回移动」与 Z 共用当前角色的撤回判定。运行 `godot --path game --script ../tests/battle/goblin_emergence_visual_test.gd` 和 `godot --path game --script ../tests/battle/battle_turn_hud_test.gd`，均需图形渲染。[出土动画、操作及实测](docs/research/itb-reinforcements-20261204/README.md)
+
+2026-12-04 部署与增援。试玩和营地出征都从左上外排往里退一排，普通空图部署 `x=1～3、y=1～6` 共 18 格。过滤后至多剩两格才按原作扩列，绿色提示与落位共用结果。编辑器「试运行」使用普通首岛四回合动态增援。保留手摆开局，无敌人时自动生成三只。三个模板为基础地精、射箭地精、飞行龙，基数 2／3／2／0，地上活敌加地下名额上限 6。先结算旧攻击、再尝试出土，然后才移动并预告。堵洞扣 1 血，保留同洞同兵种，末轮撤掉未出土者。运行 `godot --headless --path game --script ../tests/battle/goblin_reinforcement_test.gd` 和图形回归 `deployment_opening_test.gd`、`inline_playtest_test.gd`。原作地址、地形例外与实机截图见[部署与增援记录](docs/research/itb-reinforcements-20261204/README.md)。
+
+2026-12-03 地精评分最新确认，覆盖下方旧的 5／6／7 分档、合击预测和确定性同分规则。基础地精、射箭地精、飞行龙沿用《陷阵之志》普通敌人的两阶段选招。任何活玩家 +5，正伤打活采集器 +5，正伤打普通同伴 −2，空格 0。每格先按候选占位重算旧预告，再独立比较位置分与攻击分。保留原作的历史瞄准格、任务优先格、同分随机与候补。玩家造成的挡箭结算实际友伤。运行 `godot --headless --path game --script ../tests/battle/goblin_fireline_test.gd` 验证七个阵型，预期 `Goblin fireline failures=0`。另回归 `goblin_planner_test.gd`、`goblin_priority_test.gd` 及 GPU 的 `inline_playtest_test.gd`。参见[当前评分表](docs/art/battle/deployment-sand-20261203/地精当前评分表.md)与[REA 核查及同窗口复测](docs/research/itb-friendly-fire-20261203/README.md)。
+
+2026-12-03 射箭地精已接入：新模板 `goblin_archer`，编辑器单位页第六个图标，沿用点击图标连续放置、选中后改属性、关卡保存／试玩流程；旧投石与蛮兵只保留兼容。数值先沿用基础地精的3血／3移动／1伤试算，可调。上下左右锁定一个方向，射到棋盘边缘、只命中第一个单位或石头／石地／采集器；相邻也可射，不贯穿、不推动、不附带束缚。`GoblinRules.attack_aim()` 是评分、预告、合击与命中共同的射线入口，目标离开或插入阻挡会更新命中格，单位转身不改变锁定方向。合击按四条攻击通路匹配，同侧远近单位不能互相穿透计伤。美术复用现有地精肩部修正版射箭工程；行走／受击／倒地保持原身体动作，只以现有弓替换剑，工程 `archery/goblin-archer-carry-review.blend`。新验证 `godot --path game --script ../tests/battle/goblin_archer_test.gd`，预期 `Goblin archer failures=0`；详情 `docs/art/battle/goblin-archer-20261203/README.md`。不代表荆棘束缚已完成。
+
+2026-12-03 黄色推动预演只在确认前瞄准有效目标格时显示。取消、离开有效格或确认攻击时立即收起虚影与箭头。碰撞图标采用上方 12 月 4 日的接触时序。`staff_effects_push_test.gd` 覆盖玩家与怪物混合目标的 24 种施法组合，并检查确认前后的箭头像素。
+
 2026-12-03 遮挡与脚底预告修正：单位根开启嵌套 Y 排序，让实际脚底 `visual_root` 与石头／采集器共用排序；身体、附着特效与水波使用相同 Z，内部前后由子节点顺序维持。不能用已提前更新的逻辑终点排序行走或推动中的单位。红格与地面感叹号位于地面上、角色与障碍物下（Z=-1），既有红色弧形来源箭头保留。GPU验证 `godot --path game --script ../tests/battle/world_depth_test.gd`，检查五类单位前后遮挡、绕石连续行走、推动、采集器、脚底预告及路径不穿石头，预期 `World depth failures=0`。
 
 2026-12-03 法杖／推动后续确认：三名玩家陆地和空中均复用原 `staff_fx_overlay.gd` 与奥术弹／落点爆发，动作图集的 impact 对法杖表示释放帧，伤害及推动在弹体到达时提交，不能换角色后只播身体。`staff_fx_anchors.json` 从现有图集紫晶像素提取锚点，更新法杖图集后用 `art-work/3d/combat-export/derive_staff_fx_anchors.py` 重建并核对源哈希。被推动者保持原朝向，包括受阻；边界只挡位移，不显示💥、不记碰撞、不附加伤害。瞄准落点显示四邻外推，确认后锁定原预测，持续到攻击／受击完成再清除，不因鼠标离开或操作球收起而消失。新验证 `godot --path game --script ../tests/battle/staff_effects_push_test.gd`，三角色×陆空×四方向共24种，预期failures=0。记录见 `docs/art/battle/staff-effects-push-20261203/README.md`。
@@ -37,7 +89,7 @@
 - `tests/` 放测试脚本、测试场景和测试专用数据。测试加载正式工程资源，正式场景和脚本只依赖游戏目录内的资源。
 - `game/art/` 保存跨系统复用的视觉资源与纯展示组件；`game/battle/art/` 保存战斗专用贴图、遮罩、图集及授权。二者不承载战斗规则或整场场景入口。
 - `game/battle/terrain/` 保存地形渲染脚本与 Shader；`presentation/` 负责像素视口与显示。正式入口为 `game/battle/battle_scene.tscn`，当前仍未接入完整护采回合规则。
-- 正式战斗 F5 使用 `game/battle/battle_scene.tscn`；编辑关卡打开 `game/level_editor/level_editor.tscn` 按 F6。关卡定义只维护 `game/levels/*.tres`（地形 + 初始单位属性），Battle 从 LevelData 构建独立运行副本；GM、文件读写与试览快捷键只在 level_editor。共用唯一 BattleWorld，禁止为地形／效果／测试复制 world。旧 terrain_scene.tscn 与 default_board.tres 仅保留兼容；旧专项预览在 tests/battle/archive/ 归档，正式运行不引用 tests/docs 或 level_editor。docs/art/ 保存来源与审阅记录，不是运行依赖。
+- F5 从 `game/title/title_screen.tscn` 进入标题页。「新游戏」从三人像素海报的王都进入《御前会议》，《御前会议》四格和《洛萨特宅邸》五格按原稿整页逐格出现并保留，两页读完或按 Esc 跳过后直接进入第一关部署。「继续」直接恢复营地存档。单独运行营地、战斗或编辑关卡时分别打开 `game/camp/camp_scene.tscn`、`game/battle/battle_scene.tscn` 或 `game/level_editor/level_editor.tscn` 按 F6。选中 `game/level_editor/level_editor.tscn` 时，工具栏运行项目（F5）与运行当前场景（F6）都打开第一关编辑器。右侧按波查看、放置和删除敌人，第一波为开场，第 N 波在第 N−1 回合末尝试出土。关卡定义维护在 `game/levels/` 及其首岛子目录（地形、初始单位、任务），Battle 从 LevelData 构建独立运行副本；GM、文件读写与试览快捷键只在 level_editor。共用唯一 BattleWorld，禁止为地形／效果／测试复制 world。旧 terrain_scene.tscn 与 default_board.tres 仅保留兼容；旧专项预览在 tests/battle/archive/ 归档，正式运行不引用 tests/docs 或 level_editor。docs/art/ 保存来源与审阅记录，不是运行依赖。
 - `D:/16days-art-review` 是 Git 工作区名，不是 art 资源目录。不得因工作区名判断模块归属。当前渲染层由 BattleWorld 组合地面、草/燃烧与部署覆盖组件，禁止恢复 base→water→sand→grass→burning 继承链；不得在地形渲染层新增伤害、回合、熄灭或蔓延规则。
 - `docs/design/` 保存作者 Obsidian 原稿的仓库快照。同步时保留文件名、空白设计稿和附件引用，核对内容。先确认最新版本，避免异端旧副本覆盖作者的新改动。参考手册用于研究《陷阵之志》；本作规则以作者策划为准。
 - `docs/requirements.md` 记录参赛要求和双端分工。Godot 缓存及本机导出成品留在版本库外。
@@ -82,6 +134,10 @@
 
 ## 从仓库根目录验证
 
+标题页用 `godot --path game --fixed-fps 60 --script ../tests/title_screen_test.gd` 验证。测试用独立临时存档，核对确认稿像素、四种窗口下的居中菜单、王都塔尖转场、漫画逐格阅读、真实设置菜单、首战回营后的续读、新开覆盖与退出。可通过 `TITLE_CAPTURE_DIR` 保存当前版本画面。
+
+战斗移动与武器说明用 `godot --path game --script ../tests/battle/player_action_preview_test.gd` 验证。选中友军或查看敌人时，脚下的蓝色地格与绿色移动格共用棋盘投影和悬停填充透明度。行走时以当帧脚底所在格为准。夹道中，玩家可穿过队友到达空格，敌人挡路。攻击说明跟随当前单位的攻击力、推拉、满血增伤和采集器保护。运行 `godot --path game --script ../tests/battle/action_ui_boundary_test.gd` 检查三种窗口下操作球和说明面板的位置。两项预期均为 `failures=0`。
+
 以下命令假设 Godot 4.7.2 标准版在终端中的命令名为 godot。也可用本机 Godot 可执行文件的路径替换它。
 
 ```sh
@@ -109,6 +165,7 @@ godot --path game --script ../tests/crest_hover_test.gd
 
 
 商店场景回归：`godot --headless --path game --script ../tests/shop_scene_test.gd`，检查正式 `game/shop/shop_scene.tscn` 货品加载、经济表报价、锁定、刷新、购买信号及余额不足保护。预期 `Shop scene test failures: 0`。
+图形运行 `godot --path game --script ../tests/camp_foreground_ui_test.gd`，从营地点击商店，核对游戏窗口尺寸与标题，以及 800×600、1440×720 下柜台、按钮和留边的实际画面。[最大化窗口实拍](docs/reviews/shop-window/maximized.png)
 攻击交互样稿也复用唯一入口，由 `show_attack_interaction` 开关控制，不能复制新预览。真实输入验证：`godot --path game --script ../tests/battle/attack_interaction_test.gd`，预期 `Attack interaction failures=0`。
 
 
@@ -252,9 +309,27 @@ godot --path game --script ../tests/crest_hover_test.gd
 
 2026-12-02 营地前景以作者最后指定的普通圆顶封闭帽兜为准。人物四段动画全程纯黑，帽顶与肩领表现转向。保留 120 秒停留、右下离场、20 秒场外间隔。现有 camp_foreground_perspective_test.gd 检查圆顶帽形、两肩先收再展、45 帧转身衔接 60 帧步态和离场边缘，camp_atmosphere_test.gd 加验精灵各帧都压在相邻树干之前。[当前营地实录与同帧遮挡](docs/art/camp/round-hood/README.md)。
 
-营地树影验证使用实际 GPU 运行 `godot --path game --script ../tests/camp_tree_shadows_test.gd`，预期 `failures=0`。覆盖五层树林的全部平铺实例、三棵独立树、晨昏方向、夜间篝火和树层视差。左边缘的细树及近景粗树还须在正常游戏机位逐棵开关投影，检查底栏上方草地的实拍差异。来源与检查记录见 [营地树影](docs/art/camp/tree-shadows/README.md)。
+营地树影验证使用实际 GPU 运行 `godot --path game --script ../tests/camp_tree_shadows_test.gd`，预期 `failures=0`。覆盖五层树林的全部平铺实例、三棵独立树、队员当前姿势、篝火和视差。日影须从物体轮廓沿可见光束落到受光草地，清晨在根部左前方，午后在右前方。正常机位中左边缘两棵近树的根位于底栏后，逐棵关闭投影时，底栏上方应没有反向长影。另在树根可见的机位核对实际落点。来源与实拍见[营地树影](docs/art/camp/tree-shadows/README.md)。
 
 
 2026-12-03 角色动作补接：按作者“已有动作可以接入”和“龙作为飞行近战敌人”的要求，补接25段图集。精灵relaxed悬浮包；德鲁伊ground/air变体、fast下劈、backward受击、legs-fixed倒地；地精待机/头部受击；白袍女回归保留静止悬浮移动。龙为dragon模板，3血/3移动/1伤害临时调试值，空中相邻单格咆哮，第29源帧(24fps)命中、不推动，共用敌方AI/预告/回合；没有受击/死亡素材，不冒用人形动画。胸/头受击轮换仅显示，不加伤害规则。图标复用对应待机图集，编辑页现5个单位图标。新增 `godot --path game --script ../tests/battle/character_action_coverage_test.gd`，预期 `Character action coverage failures=0`；本轮13项回归0失败，50张图集无空帧/人工描边且龙翅膀无裁切。来源、SHA、实机画面和原生Blender交接见 `docs/art/battle/action-coverage-20261203/README.md`。原模型/绑定/Action不改；地精弓箭、荆棘施法与素材、战锤替换适配、白袍女同步新剑轨迹、龙受击/死亡仍缺。战锤模型与复用剑动作已经明确，不再误报“未选定”；相关决定在review-tools/hammer-motion-decision.json与enemy-action-decisions-20261202.json。未Windows验收、未提交推送。
 
-2026-12-03 武器锻造界面与全链路逻辑：按作者要求重做 `game/forge/forge_scene.tscn`（`forge_catalog.gd`、`forge_state.gd`、`forge_workshop_stage.gd`、`forge_weapon_pedestal.gd`、`forge_scene.gd`），对齐营地／商店的方舟像素12px暗胡桃木与锻铁黄铜UI风格，加入按钮弹性抬升、波浪字、滚动计数器、三锤敲击铁砧赤刃与像素火星动画。左侧工坊与武器展台使用仓库既有3D模型的最近邻像素化实时渲染（KayKit `building_blacksmith_red.gltf` CC0、Bruno Simon `bruno_anvil_grinder.glb` MIT、四把既有3D武器及 `game/runes/types/` 五枚3D晶石符文，轻量化工程见 `art-work/3d/forge/`，随包许可见 `game/forge/art/SOURCE_LICENSE.md`，未自造新美术资产）。单价与提醒线统一调用 `game/economy/prototype.tres`；武器强化、新武器制作、晶石装拆退币及词条机制（攻击／生命／移动加成、法杖免伤友方采集器、锋锐增伤、坚韧拉近替代推远、刚毅碰撞免伤、烈焰灼烧、价值符文出售加成、天空纹章空中单位）已打通 `camp_scene.gd` → `expedition.gd` → `battle_scene.tscn`（`battle_unit_roster.gd`、`battle_combat.gd`、`push_prediction.gd`）。验证：`godot --path game --script ../tests/forge_scene_test.gd`（GPU出7张截图与四分辨率检查）及 `--headless`，预期 `Forge scene test failures: 0`；另回归 `expedition_test`、`economy_test`、`shop_scene_test`、`camp_scene_test`、`camp_foreground_ui_test`、`combat_resolution_test`、`push_preview_test`、`staff_push_regression_test` 全部0失败。Mac / Godot 4.7.2 Compatibility / 基于1c822b9f未提交工作区，未Windows验收、未提交推送；详见 `docs/art/forge/README.md`。
+2026-12-03 锻造炉展示后续确认。作者要求撤下商店柜，同时去掉卡牌，只保留《小丑牌》式动效。武器、图纸和符文直接显示项目已有像素图，名称固定。悬停抬起并随鼠标轻转，按下压缩，松手选中。空槽和库存符文按原方式点选，确认才付款。左侧石炉和铁砧的首锤触发余额反馈。正式营地通过 `bind_state` 传入同一 ForgeState。界面、物件和工坊分别位于 `game/forge/forge_scene.gd`、`forge_item.gd` 和 `forge_background.gd`。运行 `godot --path game --script ../tests/forge_scene_test.gd` 生成十三张截图并验证五种分辨率、物件与标签的独立运动、键鼠选择和营地到战斗的结算，预期 `Forge scene test failures: 0`。加 `--headless` 可验流程，加 `-- --review` 可交互审阅。作者随后选定《夜勤人》铁匠铺的浅色纸面并同意接入营地，要求美术和颜色沿用本作。暖米纸面、林地绿和土金优先读取共用的 `game/camp/camp_palette.gd`。入炉时通过 `bind_camp_lighting` 复制营地昼夜镜头，只给炉房调色。回放、同机位对照和参考见 `docs/art/forge/README.md`。
+
+作者随后指定在 Pixelorama 制作摊开的锻造手册，并要求逐项设计控件。当前书本和控件的可编辑原稿在 `art-work/2d/forge/folio/`，运行时从 `game/forge/art/folio/` 取图。左页陈列物件，右页显示配方。强化与制作用黄铜扣，返回与次操作用缝线皮扣，模式切换用布书签，永久清除的最终确认用封蜡。此绘制授权限于锻造手册。
+
+2026-12-04，作者用手稿更新为右侧单封皮配方页、左侧散纸。武器签和侧签夹在两层纸之间，签面单色，选中只换底色。符文读取原石的正面刻印。斜剑整枚沿剑脊镜像，长弓与锤柄使用胡桃棕，锤头使用中性铁灰。生命值强化单行显示实际变化，长弓为「生命值 2 → 3」。用 `godot --headless --path game --script ../tests/forge_pixel_art_test.gd` 检查 15 个武器和功能图标区域的外轮廓、溢出、对称与材质色阶，预期 `Forge pixel art failures=0`。营地实机、窄窗与支付仍由 `forge_scene_test.gd` 验证。[当前原稿与实机](docs/art/forge/README.md)。
+
+2026-12-04，作者更新锻造书页交互。左侧页签为「升级」「制作」，顶部在当前页签内选择武器。点击武器槽，在中页下缘滑出方格背包。拖放按实例 UID 识别，成功扣费后在目标槽播放金色落印。点选空槽和库存实例仍可在右页确认。点已装备的符文直接显示完整拆卸与永久清除，沿用既有退款与低储备确认。运行 `godot --path game --script ../tests/forge_scene_test.gd -- --drawer` 单独检查真实鼠标拖放、重复实例、费用、取消、落印、空背包和窗口适配，预期 `Forge rune backpack failures: 0`。
+
+2026-12-04，作者选用商店晶石外观，要求带刻印的一面正对观众。手册中的装备槽、背包、拖动影像、强化行、详情与装备闪光均使用同一商店符石的正交正面取帧。空槽保留已有槽框。武器与槽位之间留出纸面，装备时只有晶石自身回弹并闪金。运行 `godot --path game --script ../tests/forge_scene_test.gd -- --stones` 从真实商店与锻造炉取图，并检查五枚符石在拖动中的刻印方向，预期 `Forge shop stone faces failures: 0`。用 `godot --path game --script ../art-work/2d/forge/bake_rune_icons.gd -- --check` 核对正面 PNG 与当前商店原模型。
+
+2026-12-04 锻造控件后续确认。返回键、武器效果、钱包与强化选框统一切角，框体按原尺寸切片，四边各保留八像素。只用一层外轮廓，选框水平和垂直均镜像。粉尘和硬币在 Pixelorama 重绘，钱包与价格读取同一 16 × 16 原格。源图与实机分别由上述两项测试核对。[控件实机对照](docs/art/forge/22-controls.png)。
+
+
+2026-12-04 头顶UI与射箭地精待机：血条18×4，状态图标12×12、中心间距10；悬停命中与说明锚点共用尺寸。射箭地精idle由静态持弓帧补为现有地精呼吸动作，独立适配工程archery/goblin-archer-idle-review.blend，30fps 0～49帧，正式18帧/10.8fps循环。移动／射箭／受击后恢复，预演虚影仍静止。验证 `godot --path game --script ../tests/battle/goblin_archer_idle_test.gd`、status_icons_test.gd、hover_context_test.gd，均failures=0；来源、Blender实机播放和六角度记录见docs/art/battle/goblin-archer-idle-20261204/README.md。
+
+
+2026-12-04 光幕启动：运行正式战斗及每次编辑器试玩，原光幕从地面升起0.9秒并出现上射束头／拖尾，随后保持原随机上射周期；部署到战斗不重播，编辑草稿仍隐藏。复用现有laser_boundary.gdshader，不新建视觉资产。运行 `godot --path game --script ../tests/battle/boundary_startup_test.gd` 验证实际GPU升起帧、向上移动像素与两次试玩，另回归boundary_viewport_test.gd、inline_playtest_test.gd。来源与结果见docs/art/battle/boundary-startup-20261204/README.md。
+
+2026-12-04 营地开局移动专项核查：`godot --path game --script ../tests/battle/camp_opening_movement_test.gd` 真实GUI连续两次营地出发、部署与左下移动。隔离敌人随机占位后failures=0；当前未复现“刚部署就已攻击”，不能声称已修复该现场。截图的GM编辑入口与本机旧嵌入进程是待复核运行版本线索，记录见docs/art/battle/camp-opening-movement-20261204/README.md。

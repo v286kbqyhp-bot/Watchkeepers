@@ -1,0 +1,52 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://levels/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://levels/island_mission.gd" id="2"]
+
+[sub_resource type="Resource" id="Mission"]
+script = ExtResource("2")
+opening_tip = "精灵与德鲁伊已会合。让长弓守住一条直线，另外两人分别照看河道两侧。"
+enemy_pool = Array[String](["goblin_raider"])
+bonus_goals = PackedStringArray("all_standing")
+reward_runes = PackedStringArray("rune_tough", "rune_sharp", "rune_value")
+
+[resource]
+script = ExtResource("1")
+format_version = 2
+level_id = "island_02"
+level_number = 2
+turn_limit = 3
+mission = SubResource("Mission")
+auto_fill_opening = false
+reinforcement_waves = {
+2: [{"cell": Vector2i(7, 3), "template": "goblin_raider"}],
+3: [{"cell": Vector2i(6, 3), "template": "goblin_raider"}]
+}
+cells = {
+Vector2i(5, 0): {"surface": "water"},
+Vector2i(6, 0): {"surface": "water"},
+Vector2i(2, 1): {"surface": "grass"},
+Vector2i(5, 1): {"surface": "water"},
+Vector2i(6, 1): {"surface": "water"},
+Vector2i(2, 2): {"collector": true},
+Vector2i(5, 2): {"surface": "water"},
+Vector2i(4, 3): {"obstacle": "rock"},
+Vector2i(3, 4): {"surface": "water"},
+Vector2i(4, 4): {"surface": "water"},
+Vector2i(6, 4): {"collector": true},
+Vector2i(2, 5): {"collector": true},
+Vector2i(4, 5): {"surface": "water"},
+Vector2i(2, 6): {"surface": "grass"},
+Vector2i(4, 6): {"surface": "water"},
+Vector2i(4, 7): {"surface": "water"},
+Vector2i(5, 7): {"surface": "water"}
+}
+units = Array[Dictionary]([
+{"cell": Vector2i(5, 2), "template": "goblin_raider"},
+{"cell": Vector2i(6, 5), "template": "goblin_raider"}
+])
+player_party = Array[Dictionary]([
+{"template": "eirvanna", "enabled": true, "weapon": "weapon_staff", "health": 2, "max_health": 2},
+{"template": "elf", "enabled": true, "unit_type": "空中", "weapon": "weapon_bow", "max_health": 2, "health": 2, "attack_power": 1},
+{"template": "druid", "enabled": true, "weapon": "weapon_sword", "attack_power": 2}
+])

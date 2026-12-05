@@ -104,9 +104,9 @@ func shader_file(path: String) -> Shader:
 
 
 func _ready() -> void:
-	get_window().size = Vector2i(1280, 720)
-	get_window().title = "商店 · 材质层次与暖烛光氛围优化审阅"
-	RenderingServer.set_default_clear_color(Color("#120d11"))
+	if get_parent() == get_tree().root:
+		get_window().title = "商店 · 材质层次与暖烛光氛围优化审阅"
+		RenderingServer.set_default_clear_color(Color("#120d11"))
 	layout = JSON.parse_string(FileAccess.get_file_as_string(BASE + "/layout.json"))
 	noise.seed = 6131
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
@@ -151,12 +151,17 @@ func _ready() -> void:
 	preview.texture = stage.get_texture()
 	add_child(preview)
 	fit_preview()
-	get_viewport().size_changed.connect(fit_preview)
+	var host := get_parent() as Control
+	if host:
+		host.resized.connect(fit_preview)
+	else:
+		get_viewport().size_changed.connect(fit_preview)
 	set_time(0.0)
 
 
 func fit_preview() -> void:
-	var view_size := get_viewport().get_visible_rect().size
+	var host := get_parent() as Control
+	var view_size := host.size if host else get_viewport_rect().size
 	if view_size.x <= 0.0 or view_size.y <= 0.0:
 		return
 	var factor := minf(view_size.x / float(NATIVE.x), view_size.y / float(NATIVE.y))

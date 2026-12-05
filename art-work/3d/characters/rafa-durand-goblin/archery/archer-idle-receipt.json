@@ -1,0 +1,19 @@
+{
+  "source_bow": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-shoulder-refit-review.blend",
+  "source_bow_sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+  "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-idle-review.blend",
+  "sha256": "99960826645f7e7f501fece76d03bdf69511e40a2e357e99597e6b78e9975045",
+  "adaptation": "Existing evaluated bow and string follow original hand_l; original body/cloth animations unchanged; sword hidden; no source files saved",
+  "clips": [
+    {
+      "key": "idle",
+      "scene": "Archer carry - idle",
+      "source": "art-work/3d/characters/rafa-durand-goblin/goblin-idle-review.blend",
+      "sha256": "7ed8bb9c61478d69a8e89c3e62cfa13241913a1215941628b3abf4c350a7e4cd",
+      "frames": [
+        0,
+        49
+      ]
+    }
+  ]
+}

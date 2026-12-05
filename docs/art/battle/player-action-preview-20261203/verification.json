@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-03",
+  "platform": "macOS / Apple M5 / Compatibility",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "base_commit": "1b861de45f82d81dd6f76a4c699c98c21172dc8f",
+  "source_sha256": {
+    "game/battle/board/board_state.gd": "fa6f5c8022785493603054bc5c0114eabe4d9ab7335e4bc4697ce5da23a77377",
+    "game/battle/ai/goblin_rules.gd": "7b094a2e632c9a4b737e55594c844d07438028a2a045b10a7841f5c6b4721dee",
+    "game/battle/units/deployment_controller.gd": "cfcfd423a38544aa450f525cb48fd963bc0e8f678e4d2a22f67d3c8b8f8e6399",
+    "game/battle/presentation/action_info_panel.gd": "faa32feb934d796723b584659b3492bb0bc7f0b2283b7e148959ac969f7f729e",
+    "game/battle/presentation/attack_interaction.gd": "8848ff9bf2779fd7289ff1892a862515d8a9b76b59d43c8fa123aac429124edb",
+    "game/battle/units/battle_combat.gd": "69c29f17c298de69fd855100e7907b50d2fb5e233eae4e9866d6a730e99b3c68",
+    "game/forge/forge_state.gd": "f0360d7a11ba53d9266ae7a64b86191cf091ef345db01c7015000dacaa5ca3b0",
+    "tests/battle/deployment_opening_test.gd": "40cddf9bce1ec4bb4cfcefc353c1d12368b2da25ff76890d9d8a45b1375df779",
+    "tests/battle/action_ui_boundary_test.gd": "0eea96db6f4579d58ade534fb743feec72c5a4e45aa7af612478f3d361236b6a",
+    "tests/battle/player_action_preview_test.gd": "44e5dfd107937eaf9d5f9ec6f5c7f3cc8c418fda494c0b0f54f5232af4788f81"
+  },
+  "results": [
+    {
+      "test": "tests/battle/player_action_preview_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Player action preview failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/action_ui_boundary_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Action UI boundary failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/deployment_opening_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Deployment opening failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/inline_playtest_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Inline playtest failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/attack_power_hint_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Attack power hint failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/static_move_ghost_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Static move ghost failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/movement_balls_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Movement balls failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/action_feedback_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Action feedback failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/end_turn_button_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "End turn button failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/forge_scene_test.gd",
+      "mode": "GPU",
+      "exit_code": 0,
+      "result": "Forge scene test failures: 0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/goblin_planner_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Goblin planner failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/goblin_priority_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Goblin priority failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/goblin_phase_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Goblin phase failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/sand_attack_rules_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Sand attack rules failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/terrain_replacement_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Terrain replacement failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/attack_movement_lock_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Attack movement lock failures=0",
+      "errors": []
+    },
+    {
+      "test": "tests/battle/combat_resolution_test.gd",
+      "mode": "headless",
+      "exit_code": 0,
+      "result": "Combat resolution failures=0",
+      "errors": []
+    }
+  ]
+}

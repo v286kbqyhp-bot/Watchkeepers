@@ -1,0 +1,173 @@
+{
+  "build": "Into the Breach 1.2.93, installed Steam macOS arm64",
+  "sha256": "51491f0dca4c547173f7244fe60a902e108acc98f5343720beba57a6d34e9561",
+  "rea": "ev_ace4edbb4a6b5acafa7c68ec19f5e8bbf2cc6ed96c912bdc61f741f6b53e03ba",
+  "addresses": "arm64 virtual addresses before ASLR",
+  "sources": [
+    "Contents/Resources/scripts/global.lua:86-120,205-209,252-254,331-333,446-506",
+    "Contents/Resources/scripts/pawns.lua:657-668,688-701,925-938",
+    "Contents/Resources/scripts/weapons_enemy.lua:31-52,144-156,400-422"
+  ],
+  "findings": [
+    {
+      "subject": "Distance to player pawn from ordinary Vek",
+      "result": "For standard on-board points use min Manhattan distance over registered TEAM_PLAYER pawns, accepting d<=6 only. No match inside 6 gives INT_MAX (2147483647). The target team's numeric value 1 is passed through as the path search profile. For this profile, a mountain, building or other pawn between origin and target does not add cost. This geometric result belongs to the positioning query. Actual movement uses the mover's own path profile.",
+      "evidence": [
+        "0x10006b644",
+        "0x100132f28",
+        "0x100132f50",
+        "0x100132f88",
+        "0x100133020",
+        "0x100334244",
+        "0x100334264",
+        "0x100333d48",
+        "0x100333ddc",
+        "0x100333e90",
+        "0x100334058",
+        "0x100334098",
+        "0x100133580",
+        "0x1001335dc",
+        "0x10011d408",
+        "0x100355c58",
+        "0x10048230a",
+        "0x100355d98",
+        "0x100355dbc",
+        "0x100355de8"
+      ]
+    },
+    {
+      "subject": "Who contributes to positioning",
+      "result": "TEAM_PLAYER matching uses the Pawn team field, without checking HP or IsTemp. A dead mech still present in the board roster on a valid tile with this team can contribute distance. Adjacent query IsPawnTeam internally accepts live occupants and corpses. Offensive target scoring of a dead opposing Pawn has a separate Lua branch returning/resetting zero.",
+      "evidence": [
+        "0x100132f80",
+        "0x100273968",
+        "0x1002739e0",
+        "0x100276ffc",
+        "0x10012ff80",
+        "0x10013013c",
+        "0x10013015c",
+        "0x10034c474",
+        "global.lua:400-441"
+      ]
+    },
+    {
+      "subject": "Distance to a building",
+      "result": "Scans all cells in the building-terrain list (not a power check) and returns minimum abs(dx)+abs(dy) without radius cutoff or obstacle cost. No building gives INT_MAX. A destroyed tile converted into rubble does not qualify. A terrain cell that remains a building still qualifies.",
+      "evidence": [
+        "0x10006b664",
+        "0x100133070",
+        "0x1001330ac",
+        "0x100203afc",
+        "0x1001330d4",
+        "0x100119abc",
+        "0x100119b44",
+        "0x100128488"
+      ]
+    },
+    {
+      "subject": "Position score conversion",
+      "result": "The Lua positioning return goes through FCVTZS (toward zero). At safe interior cells, the non-ranged normal formula without adjacency or prior special cases yields 4/3/3/2/2 for closest d=2/3/4/5/6; players beyond six no longer provide proximity. Buildings at d=7/8 can still give 1. Adjacency and ordinary ranged interior both award 5 in their respective branches.",
+      "evidence": [
+        "global.lua:446-506",
+        "0x1001bf90c",
+        "0x1001bf92c",
+        "0x10012d6d4",
+        "0x10013a484",
+        "0x10013a534",
+        "0x100174fc8",
+        "0x100174ff4"
+      ]
+    },
+    {
+      "subject": "Ranged flag",
+      "result": "Pawn:IsRanged() reads Ranged and requires exactly 1. Scorpion1 false, Firefly1 true, Hornet1 false. Hornet's Flying flag is separate.",
+      "evidence": [
+        "0x10006d488",
+        "0x10028ca14",
+        "0x10028ca58",
+        "global.lua:120",
+        "pawns.lua:657-668,688-701,925-938"
+      ]
+    },
+    {
+      "subject": "Movement candidate order",
+      "result": "Only reachable, usable endpoints enter the ordinary list. The position-keyed tree is walked in increasing x then increasing y. The AI removes blocked destination entries while preserving list order and appends the unit's present position at the end. Candidate scores are consumed in forward order. Distances determine reachability, not insertion order.",
+      "evidence": [
+        "0x1001bfaac",
+        "0x10033384c",
+        "0x100333944",
+        "0x100333954",
+        "0x100333970",
+        "0x100333984",
+        "0x100333a20",
+        "0x100333a54",
+        "0x10013787c",
+        "0x1001bfb0c",
+        "0x1001bfb30",
+        "0x1001bfb60",
+        "0x1001bfb84",
+        "0x1001bf3e0",
+        "0x1001bf460"
+      ]
+    },
+    {
+      "subject": "Basic target enumeration",
+      "result": "The three basic skills inherit GetTargetArea using GetSimpleReachable(PathSize=1, CornersAllowed=false). The PointList appends valid neighboring tiles using cardinal table order up (0,-1), right (1,0), down (0,1), left (-1,0). The per-position best-score direction tie list preserves this order before its random index is sampled.",
+      "evidence": [
+        "0x1001bf550",
+        "0x1002b6b90",
+        "0x10006ac0c",
+        "0x1001331c0",
+        "0x100334de8",
+        "0x100334f04",
+        "0x1003353b8",
+        "0x100337824",
+        "0x1003378d4",
+        "0x1003378f0",
+        "0x1001bf630",
+        "0x1001bf710"
+      ]
+    },
+    {
+      "subject": "Enemy planning and execution order",
+      "result": "The ordinary planning dispatcher reads the first active pawn in the current board vector. Strike resolution retains the first valid queued attack in the same vector and clears each resolved queue, skipping ineligible actors. Board:AddPawn appends and rebuilds the vector in three stable groups. Non-player pawns share the middle group. Ordinary Scorpions, Hornets and Fireflies therefore retain their order of board insertion among their surviving eligible peers. The inspected dispatchers do not sort by numeric ID or tile.",
+      "evidence": [
+        "0x100119c88",
+        "0x100119d1c",
+        "0x100119de8",
+        "0x100119e5c",
+        "0x10011a178",
+        "0x10011a198",
+        "0x10011a1bc",
+        "0x100274a90",
+        "0x1001fcf90",
+        "0x100131f50",
+        "0x10027e758",
+        "0x10004a54c",
+        "0x100131210",
+        "0x100200430",
+        "0x10004a678",
+        "0x1002002f4"
+      ]
+    },
+    {
+      "subject": "Zero damage and targeted landing cell",
+      "result": "A q_effect entry's own loc qualifies when (iDamage>0 and iDamage!=500) or iPush>0. DIR_NONE has numeric value 4, so zero damage with DIR_NONE qualifies, while zero damage with explicit iPush=0 does not satisfy the own-loc predicate. Other entries and a separately checked push-adjacent tile can independently cause a positive response.",
+      "evidence": [
+        "0x10006ba1c",
+        "0x10006ba2c",
+        "0x10006ba3c",
+        "0x1002b8a74",
+        "0x1002b8a8c",
+        "0x100144148",
+        "0x100239050",
+        "0x10047c530"
+      ]
+    }
+  ],
+  "limits": [
+    "Static analysis of this local commercial game build, cross-checked against its bundled Lua. The game was not launched or altered.",
+    "Pawn-distance simplification is scoped to ordinary enemies scoring on-board TEAM_PLAYER targets. Other team/path profile inputs can behave differently. The query does not prove that every corpse state in every mission stays on the board.",
+    "Ordinary enemy relative order is evidenced at board insertion plus the two dispatchers. Mission-specific forced attacks, effects, spawns and explicit external reordering are separate operations."
+  ]
+}

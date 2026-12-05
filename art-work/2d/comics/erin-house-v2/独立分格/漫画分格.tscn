@@ -1,0 +1,305 @@
+[gd_scene load_steps=42 format=3]
+
+[ext_resource type="Texture2D" path="res://纸面.png" id="paper"]
+[ext_resource type="Texture2D" path="res://01/layer-00.png" id="p1_0"]
+[ext_resource type="Texture2D" path="res://01/layer-01.png" id="p1_1"]
+[ext_resource type="Texture2D" path="res://01/layer-02.png" id="p1_2"]
+[ext_resource type="Texture2D" path="res://01/layer-03.png" id="p1_3"]
+[ext_resource type="Texture2D" path="res://01/layer-04.png" id="p1_4"]
+[ext_resource type="Texture2D" path="res://01/layer-05.png" id="p1_5"]
+[ext_resource type="Texture2D" path="res://01/layer-06.png" id="p1_6"]
+[ext_resource type="Texture2D" path="res://02/layer-00.png" id="p2_0"]
+[ext_resource type="Texture2D" path="res://02/layer-01.png" id="p2_1"]
+[ext_resource type="Texture2D" path="res://02/layer-02.png" id="p2_2"]
+[ext_resource type="Texture2D" path="res://02/layer-03.png" id="p2_3"]
+[ext_resource type="Texture2D" path="res://02/layer-04.png" id="p2_4"]
+[ext_resource type="Texture2D" path="res://02/layer-05.png" id="p2_5"]
+[ext_resource type="Texture2D" path="res://02/layer-06.png" id="p2_6"]
+[ext_resource type="Texture2D" path="res://02/layer-07.png" id="p2_7"]
+[ext_resource type="Texture2D" path="res://02/layer-08.png" id="p2_8"]
+[ext_resource type="Texture2D" path="res://03/layer-00.png" id="p3_0"]
+[ext_resource type="Texture2D" path="res://03/layer-01.png" id="p3_1"]
+[ext_resource type="Texture2D" path="res://03/layer-02.png" id="p3_2"]
+[ext_resource type="Texture2D" path="res://03/layer-03.png" id="p3_3"]
+[ext_resource type="Texture2D" path="res://03/layer-04.png" id="p3_4"]
+[ext_resource type="Texture2D" path="res://03/layer-05.png" id="p3_5"]
+[ext_resource type="Texture2D" path="res://03/layer-06.png" id="p3_6"]
+[ext_resource type="Texture2D" path="res://03/layer-07.png" id="p3_7"]
+[ext_resource type="Texture2D" path="res://03/layer-08.png" id="p3_8"]
+[ext_resource type="Texture2D" path="res://03/layer-09.png" id="p3_9"]
+[ext_resource type="Texture2D" path="res://04/layer-00.png" id="p4_0"]
+[ext_resource type="Texture2D" path="res://04/layer-01.png" id="p4_1"]
+[ext_resource type="Texture2D" path="res://04/layer-02.png" id="p4_2"]
+[ext_resource type="Texture2D" path="res://04/layer-03.png" id="p4_3"]
+[ext_resource type="Texture2D" path="res://04/layer-04.png" id="p4_4"]
+[ext_resource type="Texture2D" path="res://04/layer-05.png" id="p4_5"]
+[ext_resource type="Texture2D" path="res://05/layer-00.png" id="p5_0"]
+[ext_resource type="Texture2D" path="res://05/layer-01.png" id="p5_1"]
+[ext_resource type="Texture2D" path="res://05/layer-02.png" id="p5_2"]
+[ext_resource type="Texture2D" path="res://05/layer-03.png" id="p5_3"]
+[ext_resource type="Texture2D" path="res://05/layer-04.png" id="p5_4"]
+[ext_resource type="Texture2D" path="res://05/layer-05.png" id="p5_5"]
+[ext_resource type="Texture2D" path="res://05/layer-06.png" id="p5_6"]
+[ext_resource type="Texture2D" path="res://05/layer-07.png" id="p5_7"]
+
+[node name="ComicDraft" type="Node2D"]
+
+[node name="Paper" type="Sprite2D" parent="."]
+texture = ExtResource("paper")
+centered = false
+texture_filter = 1
+
+[node name="NO01" type="Node2D" parent="."]
+position = Vector2(16, 20)
+
+[node name="Layer00" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_0")
+centered = false
+texture_filter = 1
+metadata/description = "00／方正底框"
+
+[node name="Layer01" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_1")
+centered = false
+texture_filter = 1
+metadata/description = "01／男爵府·照片滤镜"
+
+[node name="Layer02" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_2")
+centered = false
+texture_filter = 1
+metadata/description = "02／男爵·黑马褂与惨白肤色"
+
+[node name="Layer03" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_3")
+centered = false
+texture_filter = 1
+metadata/description = "03／男爵·原稿表情动作"
+
+[node name="Layer04" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_4")
+centered = false
+texture_filter = 1
+metadata/description = "04／台词框与地点框"
+
+[node name="Layer05" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_5")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／地点"
+
+[node name="Layer06" type="Sprite2D" parent="NO01"]
+texture = ExtResource("p1_6")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／①男爵"
+
+[node name="NO02" type="Node2D" parent="."]
+position = Vector2(272, 118)
+
+[node name="Layer00" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_0")
+centered = false
+texture_filter = 1
+metadata/description = "00／方正底框"
+
+[node name="Layer01" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_1")
+centered = false
+texture_filter = 1
+metadata/description = "01／男爵府·同室远景"
+
+[node name="Layer02" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_2")
+centered = false
+texture_filter = 1
+metadata/description = "01b／脚底接触阴影"
+
+[node name="Layer03" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_3")
+centered = false
+texture_filter = 1
+metadata/description = "02／两人底色"
+
+[node name="Layer04" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_4")
+centered = false
+texture_filter = 1
+metadata/description = "03／两人原稿线条"
+
+[node name="Layer05" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_5")
+centered = false
+texture_filter = 1
+metadata/description = "04／③干净对白框与②身份框"
+
+[node name="Layer06" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_6")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／②姓名"
+
+[node name="Layer07" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_7")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／②身份"
+
+[node name="Layer08" type="Sprite2D" parent="NO02"]
+texture = ExtResource("p2_8")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／③推荐艾琳"
+
+[node name="NO03" type="Node2D" parent="."]
+position = Vector2(24, 588)
+
+[node name="Layer00" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_0")
+centered = false
+texture_filter = 1
+metadata/description = "00／方正底框"
+
+[node name="Layer01" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_1")
+centered = false
+texture_filter = 1
+metadata/description = "01／洛萨特宅邸·照片滤镜"
+
+[node name="Layer02" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_2")
+centered = false
+texture_filter = 1
+metadata/description = "01b／脚底接触阴影"
+
+[node name="Layer03" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_3")
+centered = false
+texture_filter = 1
+metadata/description = "02／希尔·黑色帽兜长袍"
+
+[node name="Layer04" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_4")
+centered = false
+texture_filter = 1
+metadata/description = "03／艾琳·原参考白袍浅金发底色"
+
+[node name="Layer05" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_5")
+centered = false
+texture_filter = 1
+metadata/description = "04／希尔·原稿动作"
+
+[node name="Layer06" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_6")
+centered = false
+texture_filter = 1
+metadata/description = "05／艾琳·原稿表情动作"
+
+[node name="Layer07" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_7")
+centered = false
+texture_filter = 1
+metadata/description = "06／④⑤清理后的像素对白框"
+
+[node name="Layer08" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_8")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／④希尔安排采集"
+
+[node name="Layer09" type="Sprite2D" parent="NO03"]
+texture = ExtResource("p3_9")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／⑤艾琳答应"
+
+[node name="NO04" type="Node2D" parent="."]
+position = Vector2(696, 32)
+
+[node name="Layer00" type="Sprite2D" parent="NO04"]
+texture = ExtResource("p4_0")
+centered = false
+texture_filter = 1
+metadata/description = "00／方正底框"
+
+[node name="Layer01" type="Sprite2D" parent="NO04"]
+texture = ExtResource("p4_1")
+centered = false
+texture_filter = 1
+metadata/description = "01／洛萨特宅邸·同室近景"
+
+[node name="Layer02" type="Sprite2D" parent="NO04"]
+texture = ExtResource("p4_2")
+centered = false
+texture_filter = 1
+metadata/description = "02／艾琳侧脸与手·底色"
+
+[node name="Layer03" type="Sprite2D" parent="NO04"]
+texture = ExtResource("p4_3")
+centered = false
+texture_filter = 1
+metadata/description = "03／艾琳原稿侧脸与手势"
+
+[node name="Layer04" type="Sprite2D" parent="NO04"]
+texture = ExtResource("p4_4")
+centered = false
+texture_filter = 1
+metadata/description = "04／内心独白方框"
+
+[node name="Layer05" type="Sprite2D" parent="NO04"]
+texture = ExtResource("p4_5")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／艾琳内心独白"
+
+[node name="NO05" type="Node2D" parent="."]
+position = Vector2(718, 480)
+
+[node name="Layer00" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_0")
+centered = false
+texture_filter = 1
+metadata/description = "00／方正底框"
+
+[node name="Layer01" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_1")
+centered = false
+texture_filter = 1
+metadata/description = "01／山路出发·像素背景"
+
+[node name="Layer02" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_2")
+centered = false
+texture_filter = 1
+metadata/description = "01b／脚底接触阴影"
+
+[node name="Layer03" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_3")
+centered = false
+texture_filter = 1
+metadata/description = "01b／脚底接触阴影"
+
+[node name="Layer04" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_4")
+centered = false
+texture_filter = 1
+metadata/description = "02／出发人物·艾琳骑马"
+
+[node name="Layer05" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_5")
+centered = false
+texture_filter = 1
+metadata/description = "03／出发人物·希尔带队"
+
+[node name="Layer06" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_6")
+centered = false
+texture_filter = 1
+metadata/description = "02／出发文字底框"
+
+[node name="Layer07" type="Sprite2D" parent="NO05"]
+texture = ExtResource("p5_7")
+centered = false
+texture_filter = 1
+metadata/description = "最上层文字／出发"

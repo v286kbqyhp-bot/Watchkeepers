@@ -1,3 +1,5 @@
+> 2026-12-04 更新。按下攻击即收起黄色虚影、箭头与碰撞预演图标。实际碰到阻挡时，💥 在接触边短暂显示。下文保留 12 月 3 日的试验记录。[当前实机时序](../staff-hover-recoil-20261204/README.md)
+
 # 法杖特效、推动预告与位移
 
 作者报告换角色后法杖特效丢失、推动时转身但位移不清楚、边界误报撞击、确认后预告消失；确认法杖以目标格为中心向四周推动，被推动者不应转向。
@@ -21,3 +23,14 @@ Mac / Godot 4.7.2 Compatibility，基于 `6f605c99` 共享工作区；本对话�
 ## 精灵腿部单独核对
 
 作者后续表示“好像没问题”，因此没有修改腿部、模型、绑定或原动作。只读核对了精灵剑／弓／空中动作的源文件哈希，均与当前导出登记一致；地面法杖使用 `elf-wavy-bob-review.blend` 的 `02 Staff attack`。独立后台打开该源第158帧，以及剑源 `elf-sword-lower-armor-review.blend` 第36帧，按原导出镜头渲染检查；未发现可见模型 Modifier 的 viewport/render 开关不一致。两张源图和 `elf-source-check.json` 只证明这些指定帧的检查，不代表完整动作、多角度或原工程交接验收。本轮没有覆盖或保存源 Blender 文件。
+
+## 黄色虚影确认后隐藏验证
+
+扩展 `staff_effects_push_test.gd`，三名施法者 × 陆空 × 四方向共24组合使用玩家／怪物混合受推目标：确认前四个黄色虚影可见；`combat.start()` 同步隐藏；关闭瞄准、鼠标移开、蓄力、弹体及命中刷新不重新显示。原推动位置、朝向与伤害检查继续执行。Mac / Godot 4.7.2 Compatibility，failures=0；push_preview_test.gd 回归确认方向及碰撞预告。
+
+[确认前](ghosts-before-confirm.png)／[确认后](ghosts-after-confirm.png)。两图来自当前实际 GPU 渲染；本次未修改素材或原始动作，未验证 Windows。
+
+
+## 黄色方向箭头显示时机后续修订
+
+`PushPreviewOverlay.update_preview(prediction, preview_destinations)` 将黄色箭头与黄色虚影共同限制在确认前预演；取消、无效格不显示。确认后保留内部数据用于既有碰撞标记，绘制阶段不再画黄色箭头；命中刷新也不会恢复。扩展 staff_effects_push_test.gd 在同一实际GPU帧隐藏／显示箭头节点作像素对照，确认前有箭头差异、确认后差异为零，并在24种攻击组合逐步检查不恢复。

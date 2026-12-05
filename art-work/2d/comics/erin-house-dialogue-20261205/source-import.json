@@ -1,0 +1,107 @@
+{
+  "failures": [],
+  "layers": [
+    {
+      "bounds": "[P: (0, 0), S: (2732, 2048)]",
+      "index": 0,
+      "name": "背景",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (31, 36), S: (2640, 1908)]",
+      "index": 1,
+      "name": "底框",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1437, 959), S: (1270, 969)]",
+      "index": 2,
+      "name": "从选区",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (1424, 78), S: (586, 775)]",
+      "index": 3,
+      "name": "已插入图像",
+      "opacity": 0.356862745098039,
+      "visible": false
+    },
+    {
+      "bounds": "[P: (1394, 88), S: (516, 769)]",
+      "index": 4,
+      "name": "图层 13",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (0, 0), S: (2235, 2048)]",
+      "index": 5,
+      "name": "图层 13",
+      "opacity": 0.431372549019608,
+      "visible": false
+    },
+    {
+      "bounds": "[P: (43, 200), S: (502, 605)]",
+      "index": 6,
+      "name": "图层 10",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (397, 173), S: (218, 264)]",
+      "index": 7,
+      "name": "图层 5",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (770, 622), S: (420, 420)]",
+      "index": 8,
+      "name": "图层 6",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (546, 1376), S: (791, 589)]",
+      "index": 9,
+      "name": "已插入图像",
+      "opacity": 1.0,
+      "visible": false
+    },
+    {
+      "bounds": "[P: (707, 1444), S: (459, 486)]",
+      "index": 10,
+      "name": "图层 10",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (185, 1229), S: (417, 715)]",
+      "index": 11,
+      "name": "图层 9",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (599, 227), S: (621, 1466)]",
+      "index": 12,
+      "name": "图层 7",
+      "opacity": 1.0,
+      "visible": true
+    },
+    {
+      "bounds": "[P: (68, 61), S: (1047, 1562)]",
+      "index": 13,
+      "name": "文字",
+      "opacity": 1.0,
+      "visible": true
+    }
+  ],
+  "size": [
+    2732,
+    2048
+  ]
+}

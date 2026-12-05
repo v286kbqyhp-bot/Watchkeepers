@@ -1,0 +1,64 @@
+{
+  "clips": [
+    {
+      "job": [
+        "goblin_archer",
+        "walk",
+        "rafa-durand-goblin/archery",
+        "goblin-archer-carry-review.blend",
+        "Archer carry - walk",
+        0,
+        39,
+        3,
+        -1
+      ],
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "loop": true
+    },
+    {
+      "job": [
+        "goblin_archer",
+        "hit",
+        "rafa-durand-goblin/archery",
+        "goblin-archer-carry-review.blend",
+        "Archer carry - hit",
+        24,
+        44,
+        3,
+        -1
+      ],
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "loop": false
+    },
+    {
+      "job": [
+        "goblin_archer",
+        "hit_head",
+        "rafa-durand-goblin/archery",
+        "goblin-archer-carry-review.blend",
+        "Archer carry - hit_head",
+        99,
+        122,
+        3,
+        -1
+      ],
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "loop": false
+    },
+    {
+      "job": [
+        "goblin_archer",
+        "defeat",
+        "rafa-durand-goblin/archery",
+        "goblin-archer-carry-review.blend",
+        "Archer carry - defeat",
+        0,
+        96,
+        3,
+        -1
+      ],
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "loop": false
+    }
+  ]
+}

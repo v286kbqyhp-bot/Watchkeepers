@@ -1,5 +1,9 @@
 # 免费商用美术候选
 
+2026-12-05 作者选定 Bonsaiheldin 的 16×16 金冠用于战斗结算的国王税收。使用原包第九枚图标，CC0 1.0。[预览](../../../game/battle/art/settlement/tax-crown.png) · [来源与许可](../../../game/battle/art/settlement/SOURCE.md)
+
+2026-12-05 标题页可比较 Theme Assist、Maaack’s Menus Template Addon 和 Settings Menu Lite。配套记录列出原作者预览、许可与适用范围，当前封面沿用营地控件。[标题页 UI 插件候选](../title-screen/README.md#ui-插件候选)
+
 核对日期：2026-11-29。下载、检查与采用状态以各条目及详情记录为准，外观认可不等于技术验收。下载素材需保存完整登记和许可证据。收费整包/付费档不在本清单范围内。
 
 | ID / 素材与预览入口 | 作者 | 页面许可 | 可取部分 / 状态与限制 |
@@ -88,3 +92,18 @@ KayKit Character Animations 已按作者要求淘汰并移出仓库。新候选�
 2026-12-02：[营地暗坡与炭黑袍前景](records/camp-foreground-20261202.md)，本轮用户明确授权 Pixelorama 绘制；技术检查通过，营地审阅接入，待作者视觉确认，未提交发布。
 
 2026-12-03：[御前会议像素字体补字](records/comic-pixel-font-20261203.md)，Fusion Pixel Font 12px / TakWolf / OFL 1.1；已下载并仅用于漫画审阅稿缺字补齐，未改正式游戏字体。
+
+2026-12-04，作者选定 greatdocbrown 素材包第一排普通金币。已保存 2.0 原始 PNG、Aseprite 文件与 CC0 1.0 许可，核对正面、转动和扫光。营地与锻造炉已采用正面静帧。[金币原图与核对记录](records/greatdocbrown-coins.md)
+
+## 封面配乐
+
+- [Stories of Long Ago (Looping)](records/eric-matyas-stories-of-long-ago.md)，Eric Matyas。62 秒 Ogg 原版，CC BY 3.0，作者已选定，已接入标题封面并实测循环。
+
+## 战斗配乐
+
+- [Tiny Swords Duel](records/zhelanov-tiny-swords-duel.md)，Alexandr Zhelanov。61.09 秒 Ogg 原版，CC BY 4.0，作者已选定，已接入并实测战斗循环。
+
+## 胜负结算配乐
+
+- 胜利 [Won!](records/spuispuin-won.md)，spuispuin，4.60 秒，CC BY 4.0。作者已选定，实测战果牌触底时播放。
+- 失败 [Music Box Game Over I](records/kly-music-box-game-over-i.md)，Kim Lightyear (KLY)，9.04 秒，CC BY 3.0。作者已选定，实测战果牌触底时播放。

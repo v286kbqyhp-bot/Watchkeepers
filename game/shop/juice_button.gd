@@ -31,6 +31,9 @@ signal toggled(is_on: bool)
 ## 弹簧阻尼系数（越大收尾越稳）。
 @export var spring_damping := 18.0
 
+## 报价直接挂在按钮上。固定命中区，按压与拒绝反馈仍作用于按钮表面。
+var fixed_bounds := false
+
 var _shadow_panel: Panel
 var _base_panel: Panel
 var _face_panel: Panel
@@ -196,7 +199,7 @@ func _process(delta: float) -> void:
 	var force := (target_scale - _scale_val) * spring_stiffness
 	_scale_vel = (_scale_vel + force * dt) * exp(-spring_damping * dt)
 	_scale_val += _scale_vel * dt
-	scale = Vector2.ONE * _scale_val
+	scale = Vector2.ONE if fixed_bounds else Vector2.ONE * _scale_val
 
 	var target_press := 1.0 if (_held and _hovered and not disabled) else 0.0
 	_press_val = lerpf(_press_val, target_press, 1.0 - exp(-32.0 * dt))
@@ -212,4 +215,4 @@ func _process(delta: float) -> void:
 	if _hovered and not disabled and not _held:
 		target_rot = deg_to_rad(hover_tilt_deg) * sin(_elapsed * 4.2 + _phase)
 	_rot_val = lerpf(_rot_val, target_rot, 1.0 - exp(-16.0 * dt))
-	rotation = _rot_val
+	rotation = 0.0 if fixed_bounds else _rot_val

@@ -56,7 +56,7 @@ func update_pointer(point: Vector2) -> void:
 	cursor.reset_size()
 	cursor.position = point+Vector2(18,18)
 	cursor.position.x = minf(cursor.position.x,editor.position.x-cursor.size.x-8) if editor.position.x > 0 else cursor.position.x
-	cursor.position.y = minf(cursor.position.y,ui.panel.position.y-cursor.size.y-8)
+	cursor.position.y = minf(cursor.position.y,ui.size.y-cursor.size.y-8)
 	cursor.position = cursor.position.max(Vector2(8,8))
 	cursor.show()
 	editor.terrain_cell_label.text = "当前格：(%d, %d)" % [hovered.x,hovered.y]
@@ -67,8 +67,8 @@ func _draw() -> void:
 	var ui = editor.interaction
 	var points := PackedVector2Array()
 	var center := Board.to_world(Vector2(hovered))
-	for offset in [Vector2(0,-12),Vector2(24,0),Vector2(0,12),Vector2(-24,0)]:
-		points.append(ui._screen_point(center+offset))
+	for corner in Board.diamond(center):
+		points.append(ui._screen_point(corner))
 	draw_colored_polygon(points,Color(.65,.28,1,.30) if valid_target else Color(1,.15,.1,.30))
 	points.append(points[0])
 	draw_polyline(points,Color(.9,.9,1) if valid_target else Color(1,.2,.15),2.0)

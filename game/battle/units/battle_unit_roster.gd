@@ -17,15 +17,22 @@ var last_error := ""
 static func defaults(template: String) -> Dictionary:
 	return Catalog.defaults(template)
 
-func load_entries(entries: Array[Dictionary]) -> void:
+func load_entries(entries: Array[Dictionary], party: Array[Dictionary] = []) -> void:
 	# 初始关卡在 UI 基础节点创建后加载；不借用硬编码玩家／敌人坐标。
-	for entry in entries:
-		var unit := _instantiate(entry.template,entry.cell)
+	var all_entries: Array[Dictionary] = entries.duplicate(true)
+	all_entries.append_array(party)
+	var starter_gear: RefCounted
+	if interaction.host.level.mission != null and not party.is_empty():
+		starter_gear = preload("res://forge/forge_state.gd").create_default()
+	for entry in all_entries:
+		var unit := _instantiate(entry.template,entry.get("cell",Vector2i.ZERO))
 		var data: Dictionary = records[unit]
-		for key in preload("res://levels/level_data.gd").FIELDS:
-			if entry.has(key): data[key] = entry[key].duplicate(true) if entry[key] is Array else entry[key]
-		unit.set_weapon_visual(data.weapon)
-		unit.set_unit_type_visual(data.unit_type)
+		if not entry.has("cell"):
+			data.deployed = false
+			unit.hide()
+		_apply_entry(unit,entry)
+		if starter_gear != null and data.kind == "player":
+			data.forge_modifiers = starter_gear.compute_weapon_combat_profile(data.weapon)
 		if data.kind == "player" and interaction.actor == null:
 			interaction.actor = unit
 			interaction.actor_status_row = data.row
@@ -39,7 +46,7 @@ func load_entries(entries: Array[Dictionary]) -> void:
 		interaction.initial_source_cell = interaction.source_cell
 		interaction.action_history = records[actor].history
 		interaction.move_ghost = Ghost.create(actor,interaction.host.view.get_child(0).world_objects)
-	else:
+	elif not is_instance_valid(interaction.move_ghost):
 		interaction.move_ghost = Node2D.new()
 		interaction.host.view.get_child(0).world_objects.add_child(interaction.move_ghost)
 		interaction.move_ghost.hide()
@@ -47,6 +54,13 @@ func load_entries(entries: Array[Dictionary]) -> void:
 		interaction.target_cell = Board.from_world(interaction.enemy.position)
 		push_legacy(interaction.enemy)
 	refresh()
+
+func _apply_entry(unit: Node2D, entry: Dictionary) -> void:
+	var data: Dictionary = records[unit]
+	for key in preload("res://levels/level_data.gd").FIELDS:
+		if entry.has(key): data[key] = entry[key].duplicate(true) if entry[key] is Array else entry[key]
+	unit.set_weapon_visual(data.weapon)
+	unit.set_unit_type_visual(data.unit_type)
 
 func _instantiate(template: String, cell: Vector2i) -> Node2D:
 	var world = interaction.host.view.get_child(0)
@@ -80,6 +94,7 @@ func register(unit: Node2D, template: String, row: Node2D = null) -> Dictionary:
 	data.spawn_cell = Board.from_world(unit.position)
 	var history: Array[Dictionary] = []
 	data.history = history
+	data.last_attack_round = -1 # 本场实例的攻击记录，不写入关卡或出征配装。
 	data.movement_locked_after_attack = false # 运行态，不写入关卡。
 	if row == null:
 		row = StatusRow.new()
@@ -95,7 +110,7 @@ func pull_legacy() -> void:
 		var data: Dictionary = records[ui.actor]
 		data.merge({"name":ui.actor_display_name,"health":ui.actor_health,"max_health":ui.actor_max_health,
 			"movement_power":ui.movement_power,"moves_left":ui.moves_left,"unit_type":ui.actor_unit_type,
-			"weapon":ui.weapon_id,"statuses":ui.actor_statuses.duplicate()},true)
+			"statuses":ui.actor_statuses.duplicate()},true)
 	if records.has(ui.enemy):
 		var data: Dictionary = records[ui.enemy]
 		data.merge({"name":ui.enemy_display_name,"health":ui.enemy_health,"max_health":ui.enemy_max_health,
@@ -113,7 +128,6 @@ func push_legacy(unit: Node2D) -> void:
 		ui.movement_power = data.movement_power
 		ui.moves_left = data.moves_left
 		ui.actor_unit_type = data.unit_type
-		ui.weapon_id = data.weapon
 		ui.actor_statuses.assign(data.statuses)
 	if unit == ui.enemy:
 		ui.enemy_display_name = data.name
@@ -132,6 +146,11 @@ func occupied() -> Dictionary:
 
 func unit_at(cell: Vector2i) -> Node2D:
 	return occupied().get(cell)
+
+func unit_by_id(id: int) -> Node2D:
+	for unit: Node2D in records:
+		if records[unit].id == id: return unit
+	return null
 
 func pick(point: Vector2) -> Node2D:
 	var result: Node2D
@@ -152,18 +171,22 @@ func fixed_cells() -> Array[Vector2i]:
 
 func placement_error(template: String, cell: Vector2i) -> String:
 	# 画笔高亮与提交共用校验，不修改单位或选择状态。
+	if interaction.editor_only and template in Catalog.IDS and Catalog.defaults(template).kind == "player":
+		return "玩家在出战名单中配置，试运行后再部署。"
 	if template == "collector": return "水晶采集器属于可破坏地形，请使用地形页放置。"
 	if template not in IDS or not Board.inside(cell): return "请选择棋盘内的格子。"
 	if unit_at(cell) != null: return "该格已有单位，请先删除或选择其他格子。"
 	var ground: Dictionary = interaction.host.view.get_child(0).state.get_cell(cell)
+	if ground.get("surface") == "chasm" and defaults(template).unit_type != "空中": return "陆地单位无法进入塌陷格。"
 	if ground.get("surface", "plain") in ["pit", "stone"] or ground.get("obstacle", "") == "rock" or ground.get("collector",false):
 		return "地洞或石地不能直接放置陆地单位。"
 	return ""
 
-func place(template: String, cell: Vector2i) -> Node2D:
+func place(template: String, cell: Vector2i, entry: Dictionary = {}) -> Node2D:
 	last_error = placement_error(template,cell)
 	if not last_error.is_empty(): return null
 	var unit := _instantiate(template,cell)
+	if not entry.is_empty(): _apply_entry(unit,entry)
 	if interaction.actor == null and records[unit].kind == "player": activate(unit)
 	if interaction.enemy == null and records[unit].kind == "goblin":
 		interaction.enemy = unit
@@ -280,7 +303,6 @@ func set_terrain_object(cell: Vector2i, kind: String) -> bool:
 
 func refresh() -> void:
 	interaction.refresh_moves()
-	interaction.refresh_attack_range()
 	interaction.update_status_icons()
 	interaction.push_overlay.clear()
 	interaction._clear_unit_hover()
@@ -308,7 +330,7 @@ func apply_party_loadout(party_profiles: Array) -> void:
 		var unit: Node2D = player_units[i]
 		var prof: Dictionary = party_profiles[i]
 		var data: Dictionary = records[unit]
-		data.name = String(prof.get("name",data.name))
+		data.name = String(prof.get("name",data.name)).trim_prefix("守望者·")
 		data.party_id = String(prof.get("id",""))
 		var wid := String(prof.get("weapon", data.weapon))
 		if wid in interaction.WeaponTargeting.IDS:

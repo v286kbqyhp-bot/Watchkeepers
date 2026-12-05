@@ -4,12 +4,14 @@ render_mode unshaded;
 uniform float effect_time = 0.0;
 uniform float opacity : hint_range(0.0, 1.0) = 0.0;
 // 从同一 Blender 镜头投影得到，单位为相对脚底的原生像素。
-uniform vec2 pipe_leak = vec2(8.65, -41.78);
-uniform vec2 glass_leak = vec2(-6.43, -12.52);
+uniform vec2 pipe_leak = vec2(8.65, -35.27);
+uniform vec2 glass_leak = vec2(-6.43, -3.18);
 varying vec2 local_pixel;
+varying float sprite_alpha;
 
 void vertex() {
 	local_pixel = VERTEX;
+	sprite_alpha = COLOR.a;
 }
 
 float hash(vec2 p) {
@@ -50,5 +52,5 @@ void fragment() {
 	float alpha = min(density, 0.64) * opacity;
 	alpha = floor(alpha * 32.0) / 32.0;
 	vec3 color = mix(vec3(0.77, 0.82, 0.80), vec3(0.97, 0.99, 0.96), clamp(density * 2.0, 0.0, 1.0));
-	COLOR = vec4(color, alpha);
+	COLOR = vec4(color, alpha * sprite_alpha);
 }

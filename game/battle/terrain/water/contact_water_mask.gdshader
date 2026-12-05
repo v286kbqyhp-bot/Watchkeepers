@@ -1,11 +1,12 @@
 shader_type canvas_item;
 render_mode unshaded;
+#include "res://battle/board/board_projection.gdshaderinc"
 uniform sampler2D water_field : filter_nearest, repeat_disable;
 varying vec2 world_pos;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,0.,1.)).xy;}
 void fragment(){
  vec2 pixel=floor(world_pos)+.5;
- vec2 field_uv=(pixel-vec2(128.,68.))/vec2(384.,192.);
+ vec2 field_uv=board_field_uv(pixel);
  if(any(lessThan(field_uv,vec2(0.))) || any(greaterThanEqual(field_uv,vec2(1.)))){
   COLOR.a=0.;
  }else{

@@ -6,19 +6,30 @@ const Files = preload("res://level_editor/level_files.gd")
 const BattleScene = preload("res://battle/battle_scene.tscn")
 var editor_panel: PanelContainer
 var interaction: Control
-var loaded_path := "res://levels/default_level.tres"
+var loaded_path := ""
+var active_wave := 1
 var open_dialog: FileDialog
 var save_dialog: FileDialog
 var last_file_errors := PackedStringArray()
-var enemy_plan_button: Button
-var enemy_resolve_button: Button
 var playtest_button: Button
 var playtest_scene: Control
 var return_to_editor_button: Button
 var _draft_nodes: Array[Dictionary] = []
 var _draft_view_update_mode: int
+var party_config: Array[Dictionary] = []
 
 func _ready() -> void:
+	# 旧关卡的玩家坐标只用于迁移属性；编辑地图从不实例化或部署玩家。
+	editor_only = true
+	if level != null and level.get_script() == Level and level.validation_errors().is_empty():
+		if not level.resource_path.is_empty(): loaded_path = level.resource_path
+		active_wave = 1
+		party_config = level.party_configuration()
+		level = level.duplicate(true)
+		level.format_version = 2
+		level.player_party = party_config.duplicate(true)
+		level.units.assign(level.units.filter(func(entry): return entry.get("template") not in Level.PLAYER_IDS))
+		if not level.initial_units().is_empty(): level.auto_fill_opening = false
 	super._ready()
 	if not load_errors.is_empty(): return
 	interaction = get_node("AttackInteraction")
@@ -34,72 +45,79 @@ func _ready() -> void:
 	editor_panel.body_vbox.add_child(row)
 	editor_panel.body_vbox.move_child(row,0)
 	editor_panel._button(row,"打开关卡",func(): open_dialog.popup_centered_ratio(.75))
-	editor_panel._button(row,"另存关卡",func(): save_dialog.popup_centered_ratio(.75))
+	editor_panel._button(row,"保存",func():
+		if loaded_path.is_empty(): save_dialog.popup_centered_ratio(.75)
+		else: save_level_file(loaded_path)
+	)
+	editor_panel._button(row,"另存",func(): save_dialog.popup_centered_ratio(.75))
 	playtest_button = editor_panel._button(row,"试运行",playtest)
-	var enemy_row := HBoxContainer.new()
-	editor_panel.body_vbox.add_child(enemy_row)
-	editor_panel.body_vbox.move_child(enemy_row,2)
-	enemy_plan_button = editor_panel._button(enemy_row,"敌方行动预告",_preview_enemies)
-	enemy_resolve_button = editor_panel._button(enemy_row,"结算敌方攻击",_resolve_enemies)
-	enemy_plan_button.tooltip_text = "按地精评分表移动并锁定方向、距离；随后可操作角色干预。试算回合会恢复玩家移动机会，不重置位置。"
-	interaction.goblin_phase.changed.connect(_sync_enemy_buttons)
-	interaction.unit_state_changed.connect(_sync_enemy_buttons)
-	_sync_enemy_buttons()
 	open_dialog = _file_dialog(FileDialog.FILE_MODE_OPEN_FILE)
 	open_dialog.file_selected.connect(func(path: String): call_deferred("load_level_file",path))
 	save_dialog = _file_dialog(FileDialog.FILE_MODE_SAVE_FILE)
-	save_dialog.current_file = "custom_level.tres"
+	save_dialog.current_file = loaded_path.get_file() if not loaded_path.is_empty() else "custom_level.tres"
 	save_dialog.file_selected.connect(save_level_file)
-	editor_panel.message.text = "关卡：%s；编辑后可另存，试运行使用独立副本。" % level.display_name
-
-func _sync_enemy_buttons() -> void:
-	if not is_instance_valid(enemy_plan_button): return
-	var controller = interaction.goblin_phase
-	enemy_plan_button.disabled = controller.busy or controller.advancing or interaction.combat.busy or controller.phase not in ["ready","round_complete"]
-	enemy_resolve_button.disabled = controller.busy or controller.advancing or interaction.combat.busy or controller.phase != "telegraph"
-
-func _preview_enemies() -> void:
-	editor_panel.set_editing(false)
-	await interaction.goblin_phase.start_next_round()
-	editor_panel.message.text = "第 %d 次试跑：敌方已移动并预告。可操作角色干预，再结算敌方攻击。" % interaction.goblin_phase.round_index
-
-func _resolve_enemies() -> void:
-	editor_panel.set_editing(false)
-	await interaction.goblin_phase.resolve_attacks()
-	editor_panel.message.text = "本回合攻击已结算；可用敌方行动预告单步调试。正式试玩结束回合后会自动推进。"
+	if get_parent() == get_tree().root:
+		get_window().title = "关卡编辑器 · " + level.display_name
+	editor_panel.message.text = "%s。选择波次，点敌人图标和出生格即可摆放。" % level.display_name
+	if level.mission != null:
+		editor_panel.level_number_spin.value_changed.connect(func(number: float):
+			editor_panel.message.text = Level.numbered_title(int(number))
+		)
 
 func _file_dialog(mode: FileDialog.FileMode) -> FileDialog:
 	var dialog := FileDialog.new()
 	dialog.file_mode = mode
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.filters = PackedStringArray(["*.tres ; Godot 关卡资源"])
-	dialog.current_dir = ProjectSettings.globalize_path("res://levels")
+	dialog.current_dir = ProjectSettings.globalize_path(loaded_path.get_base_dir() if not loaded_path.is_empty() else "res://levels")
 	add_child(dialog)
 	return dialog
 
 func _filter_editor_input(event: InputEvent) -> bool:
 	if open_dialog.visible or save_dialog.visible: return true
-	if editor_panel.handle_input(event): return true
-	if not event is InputEventKey or not event.pressed or event.echo: return false
-	if event.keycode == KEY_R: interaction.reset_actions()
-	elif event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4]:
-		var status: String = interaction.StatusRow.ORDER[event.keycode-KEY_1]
-		if status in interaction.actor_statuses: interaction.actor_statuses.erase(status)
-		else: interaction.actor_statuses.append(status)
-		interaction.update_status_icons()
-		editor_panel.sync_from_interaction()
-	elif event.keycode == KEY_C: view.get_child(0).play_ground_crack(view.get_child(0).deployment.hovered)
-	elif event.keycode == KEY_S: view.get_child(0).trigger_sand_dust(view.get_child(0).deployment.hovered)
-	else: return false
-	get_viewport().set_input_as_handled()
+	editor_panel.handle_input(event)
 	return true
 
+func _store_wave() -> void:
+	if active_wave == 1:
+		level.units = interaction.roster.serialize_entries()
+	elif level.reinforcement_waves.has(active_wave) or not interaction.roster.records.is_empty():
+		level.reinforcement_waves[active_wave] = interaction.roster.serialize_entries()
+
+func select_wave(wave: int, keep_focus := false) -> void:
+	if wave == active_wave or wave < 1 or is_instance_valid(playtest_scene): return
+	if editor_panel.wave_picker.get_item_index(wave) < 0: return
+	editor_panel.set_editing(false, keep_focus)
+	_store_wave()
+	editor_panel.inspected = null
+	editor_panel.inspected_party = ""
+	for unit: Node2D in interaction.roster.records.keys():
+		unit.hide()
+		interaction.roster.remove(unit)
+	active_wave = wave
+	var entries: Array[Dictionary] = []
+	entries.assign(level.units if wave == 1 else level.reinforcement_waves.get(wave, []))
+	interaction.roster.load_entries(entries)
+	editor_panel._refresh_wave_choices(editor_panel.turn_limit_spin.value)
+	editor_panel.sync_from_interaction()
+
 func capture_level() -> Resource:
-	var snapshot := Level.new()
+	# 名称输入框失焦时提交，保存/试玩必须先收下仍在编辑的最后一次输入。
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus != null and editor_panel.is_ancestor_of(focus): focus.release_focus()
+	_store_wave()
+	var snapshot: Resource = level.duplicate(true)
+	snapshot.format_version = 2
 	snapshot.level_id = level.level_id
-	snapshot.display_name = level.display_name
+	editor_panel.level_number_spin.apply()
+	editor_panel.turn_limit_spin.apply()
+	snapshot.level_number = int(editor_panel.level_number_spin.value)
+	snapshot.turn_limit = int(editor_panel.turn_limit_spin.value)
 	snapshot.cells = view.get_child(0).state.cells.duplicate(true)
-	snapshot.units = interaction.roster.serialize_entries()
+	for wave: int in snapshot.reinforcement_waves.keys():
+		if wave > snapshot.turn_limit and snapshot.reinforcement_waves[wave].is_empty():
+			snapshot.reinforcement_waves.erase(wave)
+	snapshot.player_party = party_config.duplicate(true)
 	return snapshot
 
 func save_level_file(path: String) -> bool:
@@ -107,6 +125,7 @@ func save_level_file(path: String) -> bool:
 	last_file_errors = Files.write(snapshot,path)
 	if last_file_errors.is_empty():
 		loaded_path = path
+		save_dialog.current_path = ProjectSettings.globalize_path(path)
 		editor_panel.message.text = "已保存关卡："+path.get_file()
 		return true
 	editor_panel.message.text = "\n".join(last_file_errors)
@@ -131,6 +150,7 @@ func load_level_file(path: String) -> bool:
 func create_playtest() -> Control:
 	var snapshot := capture_level()
 	last_file_errors = snapshot.validation_errors()
+	if snapshot.enabled_party().is_empty(): last_file_errors.append("请至少勾选一名出战角色，再开始试运行。")
 	if not last_file_errors.is_empty():
 		editor_panel.message.text = "\n".join(last_file_errors)
 		return null
@@ -155,31 +175,29 @@ func playtest() -> void:
 	playtest_scene = battle
 	battle.name = "PlaytestBattle"
 	add_child(battle)
-	# 草稿属于部署状态；试玩副本进入战斗，复用现有边界光幕。
-	battle.view.get_child(0).state.deploying = false
+	# 试玩副本自行播放光幕升起；部署标记只由部署控制器切换。
 	battle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var play_ui = battle.get_node("AttackInteraction")
-	return_to_editor_button = Button.new()
-	return_to_editor_button.name = "ReturnToEditorButton"
-	return_to_editor_button.text = "返回编辑"
-	return_to_editor_button.custom_minimum_size = Vector2(144,48)
-	return_to_editor_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return_to_editor_button.add_theme_font_size_override("font_size",20)
-	return_to_editor_button.pressed.connect(func(): call_deferred("stop_playtest"))
-	var footer: HBoxContainer = play_ui.end_turn_button.get_parent()
-	footer.add_child(return_to_editor_button)
-	footer.move_child(return_to_editor_button,play_ui.end_turn_button.get_index())
-	battle.start_deployment()
+	battle.battle_ui_created.connect(_bind_playtest_hud)
+	_bind_playtest_hud(battle.get_node("AttackInteraction"))
+	battle.start_deployment(true)
+
+func _bind_playtest_hud(play_ui: Control) -> void:
+	return_to_editor_button = play_ui.add_return_button("ReturnToEditorButton", "返回编辑", func(): call_deferred("stop_playtest"))
+	play_ui.goblin_phase.changed.connect(_refresh_return_button)
 
 func _battle_is_animating(ui: Control) -> bool:
 	if ui.combat.busy or ui.goblin_phase.busy or ui.goblin_phase.advancing: return true
+	if ui.host.transfer_fx != null and ui.host.transfer_fx.running: return true
 	for unit in ui.roster.records:
 		if unit.anim_state == "walk": return true
 	return false
 
+func _refresh_return_button() -> void:
+	return_to_editor_button.disabled = _battle_is_animating(playtest_scene.get_node("AttackInteraction"))
+
 func _process(delta: float) -> void:
 	if is_instance_valid(playtest_scene):
-		return_to_editor_button.disabled = _battle_is_animating(playtest_scene.get_node("AttackInteraction"))
+		_refresh_return_button()
 		return
 	super._process(delta)
 	if is_instance_valid(playtest_button): playtest_button.disabled = _battle_is_animating(interaction)

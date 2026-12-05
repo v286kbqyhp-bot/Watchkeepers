@@ -55,8 +55,8 @@ func _draw() -> void:
 			continue # Rear foam is occluded by the visible body.
 		var next := float(i+1)/32.0*TAU
 		var radius := 9.0+sin(angle*3.0+clock*2.0)*0.4
-		var a := Vector2(cos(angle)*radius,sin(angle)*2.8+waterline).round()
-		var b := Vector2(cos(next)*radius,sin(next)*2.8+waterline).round()
+		var a := Vector2(cos(angle)*radius,sin(angle)*5.6*Board.SLOPE+waterline).round()
+		var b := Vector2(cos(next)*radius,sin(next)*5.6*Board.SLOPE+waterline).round()
 		draw_line(a,b,Color(0.87,0.97,0.94,immersion*0.85),1.0)
 	# Quiet expanding ripples; fades out before the next cycle.
 	for ring in range(2):
@@ -69,8 +69,8 @@ func _draw() -> void:
 			if sin(a) < 0.0 and absf(cos(a)*radius) < 8.0:
 				continue
 			var b := float(i+1)/20.0*TAU
-			var start := Vector2(cos(a)*radius,sin(a)*radius*0.36+waterline).round()
-			var end := Vector2(cos(b)*radius,sin(b)*radius*0.36+waterline).round()
+			var start := Vector2(cos(a)*radius,sin(a)*radius*0.72*Board.SLOPE+waterline).round()
+			var end := Vector2(cos(b)*radius,sin(b)*radius*0.72*Board.SLOPE+waterline).round()
 			draw_line(start,end,Color(0.74,0.91,0.88,(1.0-phase)*0.28*immersion),1.0)
 
 func _exit_tree() -> void:

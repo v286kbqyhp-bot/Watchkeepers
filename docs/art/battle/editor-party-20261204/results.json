@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-04",
+  "base_commit": "1b861de4",
+  "working_tree": "shared, uncommitted",
+  "platform": "macOS / Godot 4.7.2 Compatibility / Apple M5",
+  "results": [
+    {
+      "test": "action_ui_boundary_test.gd",
+      "passed": true,
+      "result": [
+        "Action UI boundary failures=0"
+      ]
+    },
+    {
+      "test": "basic_goblin_review_test.gd",
+      "passed": true,
+      "result": [
+        "Basic goblin review failures=0"
+      ]
+    },
+    {
+      "test": "battle_turn_hud_test.gd",
+      "passed": true,
+      "result": [
+        "Battle turn HUD checks=62 failures=0"
+      ]
+    },
+    {
+      "test": "character_action_coverage_test.gd",
+      "passed": true,
+      "result": [
+        "Character action coverage failures=0"
+      ]
+    },
+    {
+      "test": "combat_characters_test.gd",
+      "passed": true,
+      "result": [
+        "Combat characters failures=0"
+      ]
+    },
+    {
+      "test": "deployment_opening_test.gd",
+      "passed": true,
+      "result": [
+        "Deployment opening failures=0"
+      ]
+    },
+    {
+      "test": "editor_party_test.gd",
+      "passed": true,
+      "result": [
+        "Editor party failures=0"
+      ]
+    },
+    {
+      "test": "eirvanna_integration_test.gd",
+      "passed": true,
+      "result": [
+        "Eirvanna integration failures=0"
+      ]
+    },
+    {
+      "test": "elf_unit_controller_test.gd",
+      "passed": true,
+      "result": [
+        "Elf unit controller test failures=0"
+      ]
+    },
+    {
+      "test": "end_turn_button_test.gd",
+      "passed": true,
+      "result": [
+        "End turn button failures=0"
+      ]
+    },
+    {
+      "test": "gm_editor_test.gd",
+      "passed": true,
+      "result": [
+        "GM editor failures=0"
+      ]
+    },
+    {
+      "test": "gm_font_test.gd",
+      "passed": true,
+      "result": [
+        "GM font failures=0"
+      ]
+    },
+    {
+      "test": "goblin_archer_test.gd",
+      "passed": true,
+      "result": [
+        "Goblin archer failures=0"
+      ]
+    },
+    {
+      "test": "goblin_reinforcement_test.gd",
+      "passed": true,
+      "result": [
+        "Goblin reinforcement failures=0"
+      ]
+    },
+    {
+      "test": "inline_playtest_test.gd",
+      "passed": true,
+      "result": [
+        "Inline playtest failures=0"
+      ]
+    },
+    {
+      "test": "level_pipeline_test.gd",
+      "passed": true,
+      "result": [
+        "Level pipeline failures=0"
+      ]
+    },
+    {
+      "test": "movement_balls_test.gd",
+      "passed": true,
+      "result": [
+        "Movement balls failures=0"
+      ]
+    },
+    {
+      "test": "status_icons_test.gd",
+      "passed": true,
+      "result": [
+        "Status icons failures=0"
+      ]
+    },
+    {
+      "test": "terrain_brush_test.gd",
+      "passed": true,
+      "result": [
+        "Terrain brush failures=0"
+      ]
+    },
+    {
+      "test": "unit_palette_editor_test.gd",
+      "passed": true,
+      "result": [
+        "Unit palette editor failures=0"
+      ]
+    },
+    {
+      "test": "weapon_targeting_test.gd",
+      "passed": true,
+      "result": [
+        "Weapon targeting failures=0"
+      ]
+    }
+  ]
+}

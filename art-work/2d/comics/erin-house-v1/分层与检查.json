@@ -1,0 +1,221 @@
+{
+  "failures": [],
+  "master_layers": 37,
+  "original_psd_changed": false,
+  "panels": [
+    {
+      "layers": [
+        {
+          "file": "layer-00.png",
+          "name": "00／方正底框"
+        },
+        {
+          "file": "layer-01.png",
+          "name": "01／男爵府·照片滤镜"
+        },
+        {
+          "file": "layer-02.png",
+          "name": "02／男爵·黑马褂与惨白肤色"
+        },
+        {
+          "file": "layer-03.png",
+          "name": "03／男爵·原稿表情动作"
+        },
+        {
+          "file": "layer-04.png",
+          "name": "04／台词框与地点框"
+        },
+        {
+          "file": "layer-05.png",
+          "name": "最上层文字／地点"
+        },
+        {
+          "file": "layer-06.png",
+          "name": "最上层文字／①男爵"
+        }
+      ],
+      "origin": [
+        17,
+        20
+      ],
+      "panel": 1,
+      "size": [
+        322,
+        385
+      ]
+    },
+    {
+      "layers": [
+        {
+          "file": "layer-00.png",
+          "name": "00／方正底框"
+        },
+        {
+          "file": "layer-01.png",
+          "name": "01／男爵府·同室远景"
+        },
+        {
+          "file": "layer-02.png",
+          "name": "01b／脚底接触阴影"
+        },
+        {
+          "file": "layer-03.png",
+          "name": "02／两人底色"
+        },
+        {
+          "file": "layer-04.png",
+          "name": "03／两人原稿线条"
+        },
+        {
+          "file": "layer-05.png",
+          "name": "04／原稿③对白框与②身份框"
+        },
+        {
+          "file": "layer-06.png",
+          "name": "最上层文字／②姓名"
+        },
+        {
+          "file": "layer-07.png",
+          "name": "最上层文字／②身份"
+        },
+        {
+          "file": "layer-08.png",
+          "name": "最上层文字／③推荐艾琳"
+        }
+      ],
+      "origin": [
+        273,
+        111
+      ],
+      "panel": 2,
+      "size": [
+        406,
+        446
+      ]
+    },
+    {
+      "layers": [
+        {
+          "file": "layer-00.png",
+          "name": "00／方正底框"
+        },
+        {
+          "file": "layer-01.png",
+          "name": "01／洛萨特宅邸·照片滤镜"
+        },
+        {
+          "file": "layer-02.png",
+          "name": "01b／脚底接触阴影"
+        },
+        {
+          "file": "layer-03.png",
+          "name": "02／希尔·黑色帽兜长袍"
+        },
+        {
+          "file": "layer-04.png",
+          "name": "03／艾琳·原参考白袍浅金发底色"
+        },
+        {
+          "file": "layer-05.png",
+          "name": "04／希尔·原稿动作"
+        },
+        {
+          "file": "layer-06.png",
+          "name": "05／艾琳·原稿表情动作"
+        },
+        {
+          "file": "layer-07.png",
+          "name": "06／原稿对白框·补不透底"
+        },
+        {
+          "file": "layer-08.png",
+          "name": "最上层文字／④希尔安排采集"
+        },
+        {
+          "file": "layer-09.png",
+          "name": "最上层文字／⑤艾琳答应"
+        }
+      ],
+      "origin": [
+        25,
+        589
+      ],
+      "panel": 3,
+      "size": [
+        621,
+        385
+      ]
+    },
+    {
+      "layers": [
+        {
+          "file": "layer-00.png",
+          "name": "00／方正底框"
+        },
+        {
+          "file": "layer-01.png",
+          "name": "01／洛萨特宅邸·同室近景"
+        },
+        {
+          "file": "layer-02.png",
+          "name": "02／艾琳侧脸与手·底色"
+        },
+        {
+          "file": "layer-03.png",
+          "name": "03／艾琳原稿侧脸与手势"
+        },
+        {
+          "file": "layer-04.png",
+          "name": "04／内心独白方框"
+        },
+        {
+          "file": "layer-05.png",
+          "name": "最上层文字／艾琳内心独白"
+        }
+      ],
+      "origin": [
+        695,
+        32
+      ],
+      "panel": 4,
+      "size": [
+        641,
+        403
+      ]
+    },
+    {
+      "layers": [
+        {
+          "file": "layer-00.png",
+          "name": "00／方正底框"
+        },
+        {
+          "file": "layer-01.png",
+          "name": "01／选定②小队沿道路出发·滤镜"
+        },
+        {
+          "file": "layer-02.png",
+          "name": "02／出发文字底框"
+        },
+        {
+          "file": "layer-03.png",
+          "name": "最上层文字／出发"
+        }
+      ],
+      "origin": [
+        719,
+        480
+      ],
+      "panel": 5,
+      "size": [
+        634,
+        484
+      ]
+    }
+  ],
+  "review_only": true,
+  "size": [
+    1366,
+    1024
+  ]
+}

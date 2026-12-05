@@ -43,7 +43,7 @@ func run() -> void:
 	check(ui.moves_left == 1 and not ui._movement_locked_after_attack(),"Right-click cancel preserves movement")
 	ui.begin_attack()
 	click(Vector2i(6,2))
-	check(ui.moves_left == 1 and not ui._movement_locked_after_attack(),"Invalid target does not consume movement")
+	check(ui.moves_left == 1 and not ui._movement_locked_after_attack() and ui.combat.can_attack(first),"Invalid targeting and cancellations preserve the move and attack")
 	for weapon in ui.WeaponTargeting.IDS:
 		ui.reset_actions()
 		ui.selected = true
@@ -60,7 +60,8 @@ func run() -> void:
 		ui.cancel_attack()
 		check(ui.moves_left == 0 and ui.reachable.is_empty(),"Reopening and canceling aim cannot unlock movement")
 		while ui.combat.busy: await process_frame
-	# 先移动再攻击后，Z 不可回到攻击前的位置或恢复移动次数。
+		check(ui.combat.attack_block_reason(first) == &"spent" and not ui.combat.start(first, Vector2i(3,2)), "Completing a %s attack cannot refund its turn" % weapon)
+	# 攻击尚未播完时，Z 不可跳过它去撤回此前移动。
 	ui.reset_actions()
 	ui.selected = true
 	ui.set_weapon("weapon_sword")
@@ -70,7 +71,7 @@ func run() -> void:
 	ui.begin_attack()
 	click(Vector2i(2,4)) # 有效空格攻击同样消耗行动，避开(4,4)角色上半身覆盖的(3,3)。
 	key(KEY_Z)
-	check(ui.source_cell == Vector2i(2,3) and ui.moves_left == 0 and ui.action_history.is_empty(),"Attack prevents undo of earlier movement")
+	check(ui.source_cell == Vector2i(2,3) and ui.moves_left == 0 and ui.action_history.is_empty(),"Undo cannot skip an attack in progress to restore earlier movement")
 	while ui.combat.busy: await process_frame
 	# 每个角色独立，切换、重选、改武器或调试预算不能解除攻击锁。
 	ui.roster.activate(second)
@@ -83,11 +84,18 @@ func run() -> void:
 	check(ui.moves_left == 0 and ui.reachable.is_empty(),"Changing weapon or movement count cannot bypass attack lock")
 	ui.deselect_actor()
 	click(ui.source_cell)
-	check(ui.selected and ui.moves_left == 0 and ui.reachable.is_empty(),"Reselecting attacker does not restore movement")
+	check(not ui.selected and ui.action_notice.visible and ui.moves_left == 0 and ui.reachable.is_empty(),"Clicking the spent attacker shows a notice and cannot restore movement")
+	var terrain = ui.host.view.get_child(0).state
+	terrain.set_cell(ui.source_cell, {"surface":"pit"})
+	click(ui.source_cell)
+	check(not ui.selected and ui.action_notice.text == "本回合已行动", "A terrain restriction cannot reopen a spent player's commands")
+	terrain.set_cell(ui.source_cell, {"surface":"plain"})
 	var saved: Array[Dictionary] = ui.roster.serialize_entries()
-	check(not saved[0].has("movement_locked_after_attack"),"Runtime action lock is not serialized into authored level")
+	check(not saved[0].has("movement_locked_after_attack") and not saved[0].has("last_attack_round"),"Runtime action locks are not serialized into authored level")
+	check(not ui.combat.can_attack(first) and ui.combat.can_attack(second),"Switching weapons, trying undo and reselecting do not refund an attack")
 	ui.reset_actions()
 	check(ui.moves_left == 1 and not ui.reachable.is_empty(),"Explicit GM action reset unlocks movement")
+	check(ui.combat.can_attack(first),"Explicit GM action reset restores the attack")
 	ui.selected = true
 	click(Vector2i(2,3))
 	key(KEY_Z)

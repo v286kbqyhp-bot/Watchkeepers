@@ -1,13 +1,18 @@
 # 第三方美术署名清单
 
-本表用于本次新素材库实际采用的资源及其最终分发声明。当前候选尚未正式采用，暂无新增采用条目；这不表示仓库其他既有素材均已审计或没有署名义务。
+本表登记项目实际采用的第三方素材、来源与随包声明。
 
 | 素材名称 | 作者 | 原始页面 | 许可证及链接 | 实际使用文件/部件 | 修改说明 | 需随包保留的声明/文件 |
 | --- | --- | --- | --- | --- | --- | --- |
+| Gold treasure icons 16x16 | Bonsaiheldin | [原作者页面](https://opengameart.org/content/gold-treasure-icons-16x16) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 战斗结算「国王税收」金冠 | 原包 `9.png` 原样使用 | [包内声明](../../../art-library/sources/2d/ui/bonsaiheldin-gold-treasure/Credits.txt) |
 
 正式采用时从 [候选清单](CANDIDATES.md) 和 `records/` 中填写，按素材而不是只按作者合并去重。发布时把相关条目及必要许可证文件带入发行包和致谢，不能只写姓名。
 
 CC BY 项目保留作者、作品链接、许可链接、修改说明及原作者要求保留的声明；MIT 项目保留版权和完整许可文本；CC0 项目可自愿致谢，但来源仍留档。不得把所有第三方内容统一重标为游戏代码的许可证。
+
+## 首岛地震断层侧壁
+
+16days Battlefield Art Pipeline，《8×8 沙盘岩层台基》，CC BY 4.0。截取并展平其中的玄武岩剖面，以战场光照表现完整地块在缺口内露出的两个侧面。[原件](../battle/board_cliff_base.pxo) · [处理与来源](../../../game/battle/art/terrain/chasm/ATTRIBUTION.md) · [许可](https://creativecommons.org/licenses/by/4.0/)
 
 ## 独立符石试样使用记录
 
@@ -88,12 +93,31 @@ Quaternius · [Universal Animation Library](https://quaternius.itch.io/universal
 
 ## 2026-12-03 飞行近战敌人审阅稿
 
-- **European Dragon — Regina Cachoa**，[原始页面](https://sketchfab.com/3d-models/european-dragon-82f393a2e6c048ad80c171ce3b3a7b87)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。作者选定本模型，仅使用原有 Fly；Codex 在原骨架上添加抬升咆哮攻击与衔接（按作者更正撤回咬击），审阅贴图降至 1K。原始网格、权重及完整 FBX 动作包保留。工程位于 `art-work/3d/characters/regina-european-dragon/`，2026-12-03抬升咆哮已获作者通过；本轮按要求像素导出并接入飞行近战敌人，原文件不覆盖，未提交推送。原包校验及许可见 `art-library/sources/3d/characters/regina-european-dragon/SOURCE.json`。
+- **European Dragon — Regina Cachoa**。作者选定原龙模型。飞行、抬升咆哮和受击沿用原 Fly 骨架与动作，失去飞行后侧倒也使用原 Idle Sit。Codex 辅助适配动作、将审阅纹理缩至 1K，并为 Godot 导出双视角像素图集。2026-12-03 已选抬升咆哮，2026-12-04 已选后仰与倒地并接入。原始模型及归属保存在 `art-library/sources/3d/characters/regina-european-dragon/`。[Regina Cachoa 原始页面](https://sketchfab.com/3d-models/european-dragon-82f393a2e6c048ad80c171ce3b3a7b87) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 御前会议漫画审阅稿：Fusion Pixel Font — TakWolf（https://github.com/TakWolf/fusion-pixel-font），SIL OFL 1.1，未修改，仅为 Ark Pixel 12px 补字；原许可和依赖声明保留在 art-library/sources/2d/fonts/fusion-pixel-font-12px/extracted/。尚未接入正式游戏。
 
-## 2026-12-03 武器锻造界面像素 3D 工坊与展台审阅稿
+## 2026-12-03 武器锻造炉
 
-- **KayKit : Medieval Hexagon Pack (1.0)** — Kay Lousberg，[原始页面](https://kaylousberg.itch.io/kaykit-medieval-hexagon)，[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。锻造工坊舞台提取 `building_blacksmith_red.gltf` 与原 `hexagons_medieval.png` 色板，在最近邻像素 `SubViewport` 中实时渲染，未改几何与 UV；随附 `game/forge/art/LICENSE_kaykit_CC0.txt`。
-- **Bruno Simon — folio-2025（铁砧、锻锤、赤刃与砂轮）** — Bruno Simon，[原始仓库](https://github.com/brunosimon/folio-2025)，MIT。从仓库既有 `art-library/sources/3d/props/bruno-folio-2025-anvil/anvil.glb` 提取铁砧、锻锤、剑坯与砂轮节点用于锻造舞台实时像素渲染与锤击火星动画；保留完整版权与 MIT 许可文本于 `game/forge/art/LICENSE_bruno_anvil_MIT.md`。
-- **四把既有 3D 武器与五枚 3D 晶石符文**：复用仓库已有长剑（`claymore-sketchfab` CC BY 4.0）、长弓（Kevin Iglesias 商用许可，不作为独立素材包分发）、战锤（`fab-warhammer` Fab Standard License）、根晶法杖（Quixel Megascans Fab Standard License 审阅工程）及 `game/runes/types/` 五枚 CC0 晶石符文；仅将内嵌 2K 贴图按 512px 轻量化导出至 `game/forge/art/models/`（转换脚本与校验见 `art-work/3d/forge/`，随包说明见 `game/forge/art/SOURCE_LICENSE.md`），未新增或自造美术资产。
+- 装订手册的封皮、散纸、纸间页签、操作控件、武器插画、属性图标及初版货币图标为本项目在 Pixelorama 原生图层制作的专用美术。作者指定书本形式与营地配色，AI 辅助编写绘制和导出脚本。《夜勤人》用作明暗分区的画面参考。《小丑牌》用作物件交互的节奏参考。[Pixelorama 原稿及制作记录](../../../art-work/2d/forge/folio/README.md)
+
+- 2026-12-04 货币更新。强化硬币采用 greatdocbrown 的 *Coins & Gems & Chests & More* 2.0（CC0 1.0），截取金币正面。水晶复用本作《御前会议》已选的 AI 水晶插图，裁边并缩小为 UI 图标。[金币原作者](https://greatdocbrown.itch.io/coins-gems-etc) · [CC0 许可](https://creativecommons.org/publicdomain/zero/1.0/) · [水晶原件与两项适配记录](../../../game/art/currency/SOURCE.md)
+
+- Quaternius 的 Medieval Village MegaKit Standard 与 Fantasy Props MegaKit Standard 提供拱形炉膛、木墩铁砧、磨刀石和桶。复用仓库的离线像素图与法线，原件均为 CC0 1.0。[村庄包许可](../../../art-library/sources/3d/environments/quaternius-medieval-village-standard/License_Standard.txt) · [道具包许可](../../../art-library/sources/3d/environments/quaternius-fantasy-props-standard/License_Standard.txt)
+- Bruno Simon 的 folio-2025 提供本页敲击的锤子与烧红剑坯，两件来自现有模型的像素图。早期审阅版另使用 Kay Lousberg 的 KayKit Medieval Hexagon Pack 1.0 炉房（CC0 1.0）。[Bruno Simon 完整 MIT 许可](../../../game/forge/art/LICENSE_bruno_anvil_MIT.md) · [KayKit CC0](../../../game/forge/art/LICENSE_kaykit_CC0.txt)
+- 商店与锻造手册共用 Paul Wortmann 的 Runes 3D 石形（CC0）和 Emcee Flesher 的 Tiny Magic Glyphs 原刻印（CC0）。手册使用商店同款模型与材质的正交正面取帧。旧工坊的武器模型来自已登记的 Quixel Megascans 素材和根晶法杖工程，原件保留原许可。炉火与石圈沿用营地资源。[各项出处](../../../game/forge/art/SOURCE_LICENSE.md)
+- 像素核查图中的战场石头由 Stylized Station 基于 PixelGrapher 原模型制作，CC BY 4.0。核查图使用本作实际 Godot 着色与相机。[来源与修改](records/stylized-station-rock.md)
+
+2026-12-03 射箭地精接入：继续复用 rafa durand 的 GOBLIN（CC BY 4.0），Kevin Iglesias Human Archer Animations FREE 的既有男性 Load/Hold/Release、弓和箭及原已授权弓弦。使用仓库肩部修正版动作，导出战场像素图集；原地精行走／受击／倒地动作保持，持弓适配仅使原弓与弓弦跟随左手，隐藏原剑。未新增原创模型、动作或独立分发原包；来源及逐项哈希见 `docs/art/battle/goblin-archer-20261203/README.md`。
+
+## 2026-12-05 标题封面配乐
+
+"Stories of Long Ago" by Eric Matyas (www.soundimage.org)，CC BY 3.0 Unported。标题封面播放 62 秒的 Ogg 原件整段循环。[原始发布页](https://opengameart.org/content/stories-of-long-ago-looping) · [许可与署名](../../../game/art/audio/title/SOURCE_LICENSE.md) · [接入与实测记录](records/eric-matyas-stories-of-long-ago.md)
+
+## 2026-12-05 战斗与胜负配乐
+
+- **Tiny Swords Duel** by Alexandr Zhelanov，CC BY 4.0 International。整段战斗循环。[原始发布页](https://opengameart.org/content/tiny-swords-duel) · [作者指定主页](https://www.youtube.com/c/AlexandrZhelanovsMusic) · [许可](https://creativecommons.org/licenses/by/4.0/)
+- **Won! (Orchestral winning jingle)** by spuispuin，CC BY 4.0 International。胜利落框时播放一次。[原始发布页](https://opengameart.org/content/won-orchestral-winning-jingle) · [许可](https://creativecommons.org/licenses/by/4.0/)
+- **Music Box Game Over I** by Kim Lightyear (KLY)，CC BY 3.0 Unported。失败落框时播放一次。[原始发布页](https://opengameart.org/content/music-box-game-over-i) · [许可](https://creativecommons.org/licenses/by/3.0/)
+
+[运行资源的署名与许可](../../../game/art/audio/battle/SOURCE_LICENSE.md)

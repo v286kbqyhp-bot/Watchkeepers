@@ -12,9 +12,9 @@ func run():
 	var scene=load("res://level_editor/level_editor.tscn").instantiate()
 	root.add_child(scene)
 	for i in range(6): await process_frame
-	scene.editor_panel.message.text="第 1 次试跑：敌方已移动并预告。可操作角色干预，再结算敌方攻击。"
-	verify(scene.enemy_plan_button,scene.enemy_plan_button.text)
-	verify(scene.enemy_resolve_button,scene.enemy_resolve_button.text)
+	scene.editor_panel.message.text="出战角色：勾选可上场，点图标调属性。试玩时部署，返回编辑保留草稿。"
+	verify(scene.playtest_button,scene.playtest_button.text)
+	verify(scene.editor_panel.party_checks.eirvanna,"出战角色 · 勾选可上场")
 	verify(scene.editor_panel.message,scene.editor_panel.message.text)
 	for i in range(4): await process_frame
 	RenderingServer.force_draw(false)

@@ -3,6 +3,7 @@ extends RefCounted
 const Elf = preload("res://battle/presentation/elf_staff_unit.gd")
 const Placeholder = preload("res://battle/presentation/attack_placeholder.gd")
 const YELLOW := Color(1.0, 0.78, 0.12)
+const MOVE_ALPHA := 0.35
 
 static func create(source: Node2D, parent: Node2D, yellow: bool = false) -> Node2D:
 	var ghost: Node2D = source.get_script().new()
@@ -14,7 +15,7 @@ static func create(source: Node2D, parent: Node2D, yellow: bool = false) -> Node
 	# 落点虚影只展示站姿，不运行行走、施法、涉水下沉或子节点动画。
 	# 真正入水的过程仍由原单位在确认移动后播放。
 	ghost.process_mode = Node.PROCESS_MODE_DISABLED
-	ghost.modulate.a = 0.40 if yellow else 0.35
+	ghost.modulate.a = 0.40 if yellow else MOVE_ALPHA
 	ghost.position = source.position
 	ghost.hide()
 	parent.add_child(ghost)
@@ -29,7 +30,10 @@ static func create(source: Node2D, parent: Node2D, yellow: bool = false) -> Node
 	return ghost
 
 static func place(ghost: Node2D, source: Node2D, cell: Vector2i, facing := Vector2i.ZERO) -> void:
-	ghost.position = Elf.Board.to_world(Vector2(cell))
+	place_at(ghost, source, Elf.Board.to_world(Vector2(cell)), facing)
+
+static func place_at(ghost: Node2D, source: Node2D, world_point: Vector2, facing := Vector2i.ZERO) -> void:
+	ghost.position = world_point
 	if "airborne" in source: ghost.set_unit_type_visual("空中" if source.airborne else "陆地")
 	if ghost.has_method("set_weapon_visual"): ghost.set_weapon_visual(source.equipped_weapon)
 	if ghost is Elf:

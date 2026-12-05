@@ -266,7 +266,7 @@ area('Soft rear rim',(-2,4,4),140,2,(.79,.91,1))
 cam_data=bpy.data.cameras.new('Isometric'); cam=bpy.data.objects.new('Isometric',cam_data)
 scene.collection.objects.link(cam); scene.camera=cam
 cam_data.type='ORTHO'; cam_data.ortho_scale=5.5
-target=Vector((0,.65,1.6)); cam.location=target+Vector((7,-7,5.715))
+target=Vector((0,.65,1.6)); cam.location=target+Vector((7,-7,math.hypot(7,7)*math.tan(math.asin(18/24))))
 cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
 scene.render.resolution_x=80; scene.render.resolution_y=96; scene.render.resolution_percentage=100
 scene.render.film_transparent=True

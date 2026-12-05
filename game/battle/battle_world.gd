@@ -9,12 +9,16 @@ const Deployment = preload("res://battle/presentation/deployment_overlay.gd")
 const AttackIntent = preload("res://battle/presentation/attack_intent_overlay.gd")
 const GroundCrack = preload("res://battle/terrain/cracks/ground_crack_effect.gd")
 const CrystalCollector = preload("res://battle/units/crystal_collector.gd")
+const CRYSTAL_DEPOSIT := preload("res://battle/art/terrain/crystal-deposit.png")
+const CRYSTAL_DEPOSIT_FOOT := Vector2(16, 26)
 var collectors: Dictionary = {}
+var collector_deposits: Dictionary[Vector2i, Sprite2D] = {}
 const RockView = preload("res://battle/obstacles/rock_view.gd")
 const PitLayer = preload("res://battle/terrain/pit/pit_layer.gd")
 const Sandstorm = preload("res://battle/terrain/sand/sandstorm_layer.gd")
 var sandstorm: Node2D
 var pits: Node2D
+var chasm: Polygon2D
 var world_objects: Node2D
 var rocks: Dictionary = {}
 var ground_crack: Node2D
@@ -47,6 +51,17 @@ func _ready() -> void:
 	ground_material.set_shader_parameter("blend_breakup",null)
 	ground_material.set_shader_parameter("sand_color",preload("res://battle/art/terrain/sand/sand_color.jpg"))
 	ground_material.set_shader_parameter("sand_details",_sand_details())
+	chasm = Polygon2D.new()
+	chasm.name = "ChasmWalls"
+	chasm.z_index = -6
+	chasm.polygon = Board.diamond(Board.CENTER, Board.SIDE)
+	var wall_material := ShaderMaterial.new()
+	wall_material.shader = preload("res://battle/terrain/chasm/chasm_walls.gdshader")
+	wall_material.set_shader_parameter("rock_faces", preload("res://battle/art/terrain/chasm/basalt_faces.png"))
+	wall_material.set_shader_parameter("earth", preload("res://battle/art/terrain/ground/dirt.png"))
+	wall_material.set_shader_parameter("breakup", plane.texture)
+	chasm.material = wall_material
+	add_child(chasm)
 	deployment = Deployment.new()
 	deployment.name = "DeploymentOverlay"
 	deployment.state = state
@@ -89,19 +104,26 @@ func refresh() -> void:
 			dusty.append(cell)
 	sandstorm.set_cells(dusty)
 	pits.set_cells(state.surface_cells("pit"))
-	# 三张 12×12 标记图合为 RGB，共用一个 sampler。
-	var regions := Image.create(12,12,false,Image.FORMAT_RGB8)
+	# RGB 仍保存沙、石、原地洞草底。A 为现存地面，塌陷时清零。
+	var regions := Image.create(12,12,false,Image.FORMAT_RGBA8)
 	regions.fill(Color.BLACK)
+	var has_chasm := false
 	for y in range(8):
 		for x in range(8):
 			var cell := Vector2i(x,y)
 			var data: Dictionary = state.get_cell(cell)
 			var surface: String = data.get("surface","plain")
+			has_chasm = has_chasm or surface == "chasm"
 			regions.set_pixel(x+2,y+2,Color(
 				1. if surface == "sand" else 0.,
 				data.get("stone_coverage",1.) if surface == "stone" else 0.,
-				1. if surface == "pit" and data.get("pit_ground","plain") == "grass" else 0.))
-	ground_material.set_shader_parameter("terrain_regions",ImageTexture.create_from_image(regions))
+				1. if surface == "pit" and data.get("pit_ground","plain") == "grass" else 0.,
+				0. if surface == "chasm" else 1.))
+	var region_texture := ImageTexture.create_from_image(regions)
+	ground_material.set_shader_parameter("terrain_regions",region_texture)
+	chasm.visible = has_chasm
+	if has_chasm:
+		chasm.material.set_shader_parameter("terrain_regions", region_texture)
 	var next_water: Array[Vector2i] = state.surface_cells("water")
 	if not initialized or next_water != water_cells:
 		water_cells = next_water
@@ -146,8 +168,7 @@ static func _sand_details() -> Texture2DArray:
 	return sand_detail_texture
 
 func _sync_phase() -> void:
-	ground.get_node("LaserBoundaryRear").visible = not state.deploying or show_boundary_during_deployment
-	ground.get_node("LaserBoundaryFront").visible = not state.deploying or show_boundary_during_deployment
+	ground.set_boundary_active(not state.deploying or show_boundary_during_deployment)
 	deployment.queue_redraw()
 
 func hover_at(point: Vector2) -> void:
@@ -165,7 +186,7 @@ func play_ground_crack(cell: Vector2i) -> bool:
 	# 本轮仅验证普通地面的视觉，不据此决定正式出怪合法性。
 	if not Board.inside(cell) or state.get_cell(cell).get("surface", "plain") != "plain":
 		return false
-	ground_crack.play(cell,cell.x*31+cell.y*79+11)
+	ground_crack.play(cell, GroundCrack.seed_for_cell(cell))
 	return true
 
 func _sync_rocks() -> void:
@@ -173,7 +194,7 @@ func _sync_rocks() -> void:
 	for y in range(8):
 		for x in range(8):
 			var cell := Vector2i(x,y)
-			if state.get_cell(cell).get("obstacle", "") == "rock":
+			if state.terrain_kind(cell) == "rock":
 				wanted.append(cell)
 	for cell in rocks.keys():
 		if cell not in wanted:
@@ -188,6 +209,7 @@ func _sync_rocks() -> void:
 			rock.position = Board.to_world(Vector2(cell))
 			world_objects.add_child(rock)
 			rocks[cell] = rock
+		rocks[cell].cracked = state.terrain_health(cell) == 1
 
 func trigger_sand_dust(cell: Vector2i) -> bool:
 	if not Board.inside(cell) or state.get_cell(cell).get("surface", "plain") != "sand":
@@ -208,14 +230,28 @@ func _sync_collectors() -> void:
 	var wanted: Array[Vector2i] = state.flag_cells("collector")
 	for cell in collectors.keys():
 		if cell not in wanted:
-			world_objects.remove_child(collectors[cell])
-			collectors[cell].queue_free()
+			for node: Node2D in [collectors[cell], collector_deposits[cell]]:
+				world_objects.remove_child(node)
+				node.queue_free()
 			collectors.erase(cell)
+			collector_deposits.erase(cell)
 	for cell in wanted:
 		if not collectors.has(cell):
+			var center := Board.to_world(Vector2(cell))
+			# 矿晶属于格子，放在建筑下层，用同一个格心接地。
+			var deposit := Sprite2D.new()
+			deposit.name = "CrystalDeposit_%d_%d" % [cell.x,cell.y]
+			deposit.texture = CRYSTAL_DEPOSIT
+			deposit.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			deposit.centered = false
+			deposit.offset = -CRYSTAL_DEPOSIT_FOOT
+			deposit.position = center
+			deposit.z_index = -1
+			world_objects.add_child(deposit)
+			collector_deposits[cell] = deposit
 			var collector := CrystalCollector.new()
 			collector.name = "CrystalCollector_%d_%d" % [cell.x,cell.y]
-			collector.position = Board.to_world(Vector2(cell))
+			collector.position = center
 			world_objects.add_child(collector)
 			collectors[cell] = collector
 		collectors[cell].set_visual_state(state.get_cell(cell).get("collector_state", "working"))

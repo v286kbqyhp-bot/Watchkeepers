@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+viewport=(1280, 720) scale=(3.0, 3.0) clipped_vertices=0
+viewport=(1440, 900) scale=(3.0, 3.0) clipped_vertices=0
+viewport=(1680, 720) scale=(3.0, 3.0) clipped_vertices=0
+viewport=(1366, 768) scale=(3.0, 3.0) clipped_vertices=0
+viewport=(960, 540) scale=(2.0, 2.0) clipped_vertices=0
+viewport=(1920, 1080) scale=(4.0, 4.0) clipped_vertices=0
+viewport=(1152, 648) scale=(2.0, 2.0) clipped_vertices=0
+viewport=(400, 240) scale=(1.0, 1.0) clipped_vertices=0
+viewport=(1280, 720) scale=(3.0, 3.0) clipped_vertices=0
+Boundary viewport failures=0

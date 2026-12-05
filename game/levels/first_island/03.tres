@@ -1,0 +1,57 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://levels/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://levels/island_mission.gd" id="2"]
+
+[sub_resource type="Resource" id="Mission"]
+script = ExtResource("2")
+opening_tip = "护住最右侧的 F4 采集器。射手只打直线上的第一个目标，可以推地精去挡箭。"
+enemy_pool = Array[String](["goblin_raider", "goblin_archer"])
+bonus_goals = PackedStringArray("protect_cell")
+defended_cell = Vector2i(5, 3)
+reward_runes = PackedStringArray("rune_sharp", "rune_flame", "rune_tough")
+
+[resource]
+script = ExtResource("1")
+format_version = 2
+level_id = "island_03"
+level_number = 3
+turn_limit = 4
+mission = SubResource("Mission")
+auto_fill_opening = false
+reinforcement_waves = {
+2: [{"cell": Vector2i(5, 4), "template": "goblin_raider"}],
+3: [{"cell": Vector2i(5, 5), "template": "goblin_archer"}, {"cell": Vector2i(5, 4), "template": "goblin_archer"}],
+4: [{"cell": Vector2i(5, 2), "template": "goblin_archer"}]
+}
+cells = {
+Vector2i(1, 0): {"obstacle": "rock"},
+Vector2i(6, 0): {"obstacle": "rock"},
+Vector2i(1, 1): {"surface": "grass"},
+Vector2i(2, 1): {"surface": "grass"},
+Vector2i(5, 1): {"surface": "grass"},
+Vector2i(6, 1): {"surface": "grass"},
+Vector2i(2, 2): {"obstacle": "rock"},
+Vector2i(5, 2): {"surface": "sand"},
+Vector2i(2, 3): {"collector": true},
+Vector2i(5, 3): {"collector": true},
+Vector2i(0, 4): {"obstacle": "rock"},
+Vector2i(4, 4): {"surface": "sand"},
+Vector2i(7, 4): {"obstacle": "rock"},
+Vector2i(2, 5): {"surface": "grass"},
+Vector2i(3, 5): {"collector": true},
+Vector2i(5, 5): {"surface": "sand"},
+Vector2i(1, 6): {"obstacle": "rock"},
+Vector2i(4, 6): {"surface": "pit"},
+Vector2i(6, 6): {"obstacle": "rock"}
+}
+units = Array[Dictionary]([
+{"cell": Vector2i(6, 2), "template": "goblin_archer"},
+{"cell": Vector2i(5, 4), "template": "goblin_raider"},
+{"cell": Vector2i(6, 5), "template": "goblin_raider"}
+])
+player_party = Array[Dictionary]([
+{"template": "eirvanna", "enabled": true, "weapon": "weapon_staff", "health": 2, "max_health": 2},
+{"template": "elf", "enabled": true, "unit_type": "空中", "weapon": "weapon_bow", "max_health": 2, "health": 2, "attack_power": 1},
+{"template": "druid", "enabled": true, "weapon": "weapon_sword", "attack_power": 2}
+])

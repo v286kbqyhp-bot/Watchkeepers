@@ -1,5 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 [ext_resource type="Script" path="res://battle/presentation/pixel_world_view.gd" id="1"]
+[ext_resource type="AudioStream" path="res://art/audio/battle/tiny_swords_duel.ogg" id="2_battle_music"]
+[ext_resource type="AudioStream" path="res://art/audio/battle/won.wav" id="3_victory_music"]
+[ext_resource type="AudioStream" path="res://art/audio/battle/music_box_game_over_i.mp3" id="4_defeat_music"]
 [node name="BattleScene" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -8,3 +11,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+victory_music = ExtResource("3_victory_music")
+defeat_music = ExtResource("4_defeat_music")
+
+[node name="BattleMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_battle_music")

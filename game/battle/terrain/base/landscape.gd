@@ -1,9 +1,15 @@
 @tool
 extends Node2D
+const Board = preload("res://battle/board/board_state.gd")
 ## 底图、外围装饰与光幕组件；格子分布由统一战场数据注入。
 ## 光幕高度为原生像素；显示按当前整数倍率放大。
 @export_range(4.0,30.0,1.0) var boundary_height := 22.0
 @export_range(0.0,1.0,0.01) var boundary_strength := 0.82
+const BOUNDARY_RISE_SECONDS := 0.9
+var boundary_active := false
+var boundary_elapsed := 0.0
+var boundary_progress := 0.0
+var boundary_materials: Array[ShaderMaterial] = []
 func _ready() -> void:
 	var ground := Polygon2D.new()
 	ground.name = "ContinuousGround"
@@ -18,6 +24,7 @@ func _ready() -> void:
 	add_child(ground)
 	_build_exterior_flowers()
 	_build_laser_boundary()
+	set_boundary_active(false)
 	var grass_layer := Node2D.new()
 	grass_layer.name = "ExteriorGrass"
 	grass_layer.z_index = -2
@@ -51,7 +58,7 @@ func _build_exterior_flowers() -> void:
 			spr.material = mat
 			spr.centered = false
 			spr.offset = Vector2(-8,-10)
-			spr.position = (Vector2(320,80)+Vector2((p.x-p.y)*24,(p.x+p.y)*12)).round()
+			spr.position = Board.to_world(p).round()
 			spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			layer.add_child(spr)
 			_validate_exterior_pixels(spr)
@@ -65,8 +72,7 @@ func _validate_exterior_pixels(spr: Sprite2D) -> void:
 		for x in range(image.get_width()):
 			if image.get_pixel(x,y).a < .1:
 				continue
-			var delta := spr.position+spr.offset+Vector2(x+.5,y+.5)-Vector2(320,80)
-			var cell := Vector2((delta.x/24.+delta.y/12.)*.5,(-delta.x/24.+delta.y/12.)*.5)
+			var cell := Board.cell_coordinates(spr.position+spr.offset+Vector2(x+.5,y+.5))
 			assert(cell.x < -.5 or cell.x > 7.5 or cell.y < -.5 or cell.y > 7.5,"Exterior vegetation overlaps board")
 
 
@@ -75,7 +81,7 @@ func _build_laser_boundary() -> void:
 	white_image.fill(Color.WHITE)
 	var white := ImageTexture.create_from_image(white_image)
 	# 8×8 外沿：格心 -0.5 到 7.5，四角分别上、右、下、左。
-	var corners := PackedVector2Array([Vector2(320,68),Vector2(512,164),Vector2(320,260),Vector2(128,164)])
+	var corners := Board.diamond(Board.CENTER,Board.SIDE)
 	var rear := Node2D.new()
 	rear.name = "LaserBoundaryRear"
 	rear.z_index = -3
@@ -115,4 +121,25 @@ func _laser_material(strength: float,ground: bool,length_px: float,height: float
 	mat.set_shader_parameter("ground_glow",ground)
 	mat.set_shader_parameter("edge_length",length_px)
 	mat.set_shader_parameter("wall_height",height)
+	boundary_materials.append(mat)
 	return mat
+
+func set_boundary_active(active: bool) -> void:
+	if boundary_active != active:
+		boundary_active = active
+		boundary_elapsed = 0.0
+		boundary_progress = 0.0
+	get_node("LaserBoundaryRear").visible = active
+	get_node("LaserBoundaryFront").visible = active
+	_sync_boundary_animation()
+
+func _process(delta: float) -> void:
+	if not boundary_active: return
+	boundary_elapsed += delta
+	boundary_progress = smoothstep(0.0,BOUNDARY_RISE_SECONDS,boundary_elapsed)
+	_sync_boundary_animation()
+
+func _sync_boundary_animation() -> void:
+	for material in boundary_materials:
+		material.set_shader_parameter("rise_progress",boundary_progress)
+		material.set_shader_parameter("animation_time",boundary_elapsed)

@@ -1,0 +1,593 @@
+{
+  "files": [
+    {
+      "file": "baron-emphasis-00.wav",
+      "seconds": 0.139,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-emphasis-01.wav",
+      "seconds": 0.154,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-emphasis-02.wav",
+      "seconds": 0.128,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-ending-00.wav",
+      "seconds": 0.153,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-ending-01.wav",
+      "seconds": 0.175,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-ending-02.wav",
+      "seconds": 0.162,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-00.wav",
+      "seconds": 0.074,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-01.wav",
+      "seconds": 0.093,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-02.wav",
+      "seconds": 0.082,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-03.wav",
+      "seconds": 0.105,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-04.wav",
+      "seconds": 0.088,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-05.wav",
+      "seconds": 0.096,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-06.wav",
+      "seconds": 0.078,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "baron-quick-07.wav",
+      "seconds": 0.102,
+      "peak": 9502,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-emphasis-00.wav",
+      "seconds": 0.139,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-emphasis-01.wav",
+      "seconds": 0.154,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-emphasis-02.wav",
+      "seconds": 0.128,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-ending-00.wav",
+      "seconds": 0.153,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-ending-01.wav",
+      "seconds": 0.175,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-ending-02.wav",
+      "seconds": 0.162,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-00.wav",
+      "seconds": 0.074,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-01.wav",
+      "seconds": 0.093,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-02.wav",
+      "seconds": 0.082,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-03.wav",
+      "seconds": 0.105,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-04.wav",
+      "seconds": 0.088,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-05.wav",
+      "seconds": 0.096,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-06.wav",
+      "seconds": 0.078,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "druid-quick-07.wav",
+      "seconds": 0.102,
+      "peak": 6553,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-emphasis-00.wav",
+      "seconds": 0.139,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-emphasis-01.wav",
+      "seconds": 0.154,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-emphasis-02.wav",
+      "seconds": 0.128,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-ending-00.wav",
+      "seconds": 0.153,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-ending-01.wav",
+      "seconds": 0.175,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-ending-02.wav",
+      "seconds": 0.162,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-00.wav",
+      "seconds": 0.074,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-01.wav",
+      "seconds": 0.093,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-02.wav",
+      "seconds": 0.082,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-03.wav",
+      "seconds": 0.105,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-04.wav",
+      "seconds": 0.088,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-05.wav",
+      "seconds": 0.096,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-06.wav",
+      "seconds": 0.078,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "elf-quick-07.wav",
+      "seconds": 0.102,
+      "peak": 6881,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-emphasis-00.wav",
+      "seconds": 0.139,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-emphasis-01.wav",
+      "seconds": 0.154,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-emphasis-02.wav",
+      "seconds": 0.128,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-ending-00.wav",
+      "seconds": 0.153,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-ending-01.wav",
+      "seconds": 0.175,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-ending-02.wav",
+      "seconds": 0.162,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-00.wav",
+      "seconds": 0.074,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-01.wav",
+      "seconds": 0.093,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-02.wav",
+      "seconds": 0.082,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-03.wav",
+      "seconds": 0.105,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-04.wav",
+      "seconds": 0.088,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-05.wav",
+      "seconds": 0.096,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-06.wav",
+      "seconds": 0.078,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "erin-quick-07.wav",
+      "seconds": 0.102,
+      "peak": 7536,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-emphasis-00.wav",
+      "seconds": 0.139,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-emphasis-01.wav",
+      "seconds": 0.154,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-emphasis-02.wav",
+      "seconds": 0.128,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-ending-00.wav",
+      "seconds": 0.153,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-ending-01.wav",
+      "seconds": 0.175,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-ending-02.wav",
+      "seconds": 0.162,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-00.wav",
+      "seconds": 0.074,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-01.wav",
+      "seconds": 0.093,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-02.wav",
+      "seconds": 0.082,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-03.wav",
+      "seconds": 0.105,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-04.wav",
+      "seconds": 0.088,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-05.wav",
+      "seconds": 0.096,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-06.wav",
+      "seconds": 0.078,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "hiel-quick-07.wav",
+      "seconds": 0.102,
+      "peak": 9175,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-emphasis-00.wav",
+      "seconds": 0.139,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-emphasis-01.wav",
+      "seconds": 0.154,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-emphasis-02.wav",
+      "seconds": 0.128,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-ending-00.wav",
+      "seconds": 0.153,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-ending-01.wav",
+      "seconds": 0.175,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-ending-02.wav",
+      "seconds": 0.162,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-00.wav",
+      "seconds": 0.074,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-01.wav",
+      "seconds": 0.093,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-02.wav",
+      "seconds": 0.082,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-03.wav",
+      "seconds": 0.105,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-04.wav",
+      "seconds": 0.088,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-05.wav",
+      "seconds": 0.096,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-06.wav",
+      "seconds": 0.078,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    },
+    {
+      "file": "king-quick-07.wav",
+      "seconds": 0.102,
+      "peak": 10485,
+      "first": 0,
+      "last": 0
+    }
+  ],
+  "failures": 0
+}

@@ -167,7 +167,8 @@
       ],
       "scene_selector": "Hit recoil",
       "qa": "art-work/3d/characters/regina-european-dragon/hit-qa",
-      "status": "author requested continue after native playback 2026-12-03; moved to death review"
+      "status": "author requested continue after native playback 2026-12-03; moved to death review",
+      "runtime_approval": "2026-12-04 作者选定“用这套后仰和倒地”，已导出并接入正式战场"
     },
     {
       "label": "龙死亡",
@@ -181,7 +182,8 @@
       ],
       "scene_selector": "Lose flight",
       "qa": "art-work/3d/characters/regina-european-dragon/death-qa",
-      "status": "author requested continue after native playback 2026-12-03; review queue exhausted; no explicit approval wording recorded"
+      "status": "author requested continue after native playback 2026-12-03; review queue exhausted; no explicit approval wording recorded",
+      "runtime_approval": "2026-12-04 作者选定“用这套后仰和倒地”，已导出并接入正式战场"
     }
   ],
   "limits": [

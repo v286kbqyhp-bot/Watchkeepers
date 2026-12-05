@@ -38,7 +38,7 @@ func resolve() -> void:
 	await drain()
 func run() -> void:
 	Engine.time_scale = 20
-	await setup([{"template":"elf","cell":Vector2i(5,5)},{"template":"goblin_raider","cell":Vector2i(0,0)}],{Vector2i(4,0):{"collector":true},Vector2i(3,0):{"surface":"sand"}})
+	await setup([{"template":"elf","cell":Vector2i(5,5)},{"template":"goblin_raider","cell":Vector2i(0,0)}],{Vector2i(4,0):{"collector":true},Vector2i(0,7):{"collector":true},Vector2i(3,0):{"surface":"sand"}})
 	await plan()
 	check(Board.from_world(ui.enemy.position) == Vector2i(3,0),"Raider moves then telegraphs collector")
 	check(not state.get_cell(Vector2i(3,0)).get("sand_dust",false),"Enemy movement onto clean sand does not create dust")
@@ -92,5 +92,27 @@ func run() -> void:
 	ai.refresh_intents()
 	await resolve()
 	check(ui.actor_health == 3,"Dead goblin cannot execute intention")
+	await setup([{"template":"elf","cell":Vector2i(3,5)},
+		{"template":"goblin_archer","cell":Vector2i(1,3),"movement_power":0,"attack_power":3},
+		{"template":"goblin_raider","cell":Vector2i(3,4),"movement_power":0,"health":1},
+		{"template":"goblin_raider","cell":Vector2i(4,5),"movement_power":0}],{Vector2i(6,3):{"collector":true}})
+	await plan()
+	check(ai.intentions.size() == 3, "All three living enemies start with an attack")
+	ui.combat.resolve("weapon_sword", Vector2i(3,5), Vector2i(3,4), 0)
+	await resolve()
+	check(ui.roster.unit_at(Vector2i(3,3)) == null and state.terrain_health(Vector2i(6,3)) == 1, "First arrow kills the interceptor")
+	check(ui.actor_health == 2 and ai.phase == "round_complete" and ai.intentions.is_empty(), "Dead queued attacker is skipped and the third one completes the turn")
+	await setup([{"template":"elf","cell":Vector2i(7,3)}, {"template":"druid","cell":Vector2i(6,5)},
+		{"template":"goblin_archer","cell":Vector2i(6,3),"movement_power":0}])
+	ai.set_priority_target(ui.enemy, Vector2i(7,3))
+	await plan()
+	ui.move_actor_to_cell(Vector2i(5,3))
+	ui.combat.resolve("weapon_sword", Vector2i(5,3), Vector2i(6,3), 0)
+	check(Board.from_world(ui.enemy.position) == Vector2i(7,3) and ai.intentions[ui.enemy].cancelled, "Push that moves the direction input off-board cancels immediately")
+	ui.combat.resolve("weapon_staff", Vector2i(6,5), Vector2i(6,3), 0, {}, {"pull_instead_of_push":true})
+	check(Board.from_world(ui.enemy.position) == Vector2i(6,3) and ui.enemy_attack_previews().is_empty(), "Pulling the shooter back does not restore an invalidated order")
+	check(ui.roster.records[ui.enemy].target_history == Vector2i(7,3), "Off-board cancellation retains shot history")
+	await resolve()
+	check(not ui.roster.records[ui.enemy].movement_locked_after_attack and ai.phase == "round_complete", "Cancelled off-board order never fires")
 	print("Goblin phase failures=%d" % failures)
 	quit(1 if failures else 0)

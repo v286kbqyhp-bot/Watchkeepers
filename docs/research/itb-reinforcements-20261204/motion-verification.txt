@@ -1,0 +1,65 @@
+2026-12-04 · macOS 26.7.1 arm64 · Apple M5 · Godot 4.7.2.stable.official.ed1daf0bf · Compatibility / OpenGL 4.1
+基线 1b861de45f82d81dd6f76a4c699c98c21172dc8f，本地工作区。验证用副本的运行脚本与 Shader 已逐文件比对。
+
+连续画面用 --fixed-fps 30 采集，时间表 399 帧，共 13.30 秒。从交给玩家开始，到同一个洞口的敌人完全钻出。
+新录制经过项目正式试玩入口，手摆敌人与自动阵容分别验证。原版素材仅作只读机制研究，录像画面均来自本项目。
+
+Crack pixels at handoff={ (5, 4): 12, (6, 4): 13, (7, 5): 10 } open={ (5, 4): 55, (6, 4): 52, (7, 5): 51 } dust={ (5, 4): 41, (6, 4): 65, (7, 5): 40 }
+First and last partial body samples={ "ratio": 0.20704845814978, "offset": 31.0, "depth": 31.0, "pixels": 47, "top": 67 } / { "ratio": 0.92746113989637, "offset": 5.0, "depth": 5.0, "pixels": 358, "top": 44 }
+Emergence GPU samples=27 rising=true block_dust_pixels=64
+goblin_raider first_visible_s=0.3 partial_ratios=[0.16666666666667, 0.35164835164835, 0.48036253776435, 0.59420289855072, 0.71581769436997, 0.84615384615385, 0.93121693121693]
+goblin_archer first_visible_s=0.3 partial_ratios=[0.18565400843882, 0.38698630136986, 0.5028901734104, 0.67195767195767, 0.81443298969072, 0.923273657289]
+dragon first_visible_s=0.6 partial_ratios=[0.35514018691589, 0.58292682926829, 0.77030162412993]
+Goblin emergence visual failures=0
+
+
+最终用例在固定 30 fps 和普通窗口实时帧率各通过一次。下面的秒数为测试实际采样到第一帧可见身体的时间。
+固定 30 fps  goblin_raider 0.300s, goblin_archer 0.300s, dragon 0.600s  failures=0
+实时帧率  goblin_raider 0.348s, goblin_archer 0.302s, dragon 0.600s  failures=0
+
+HUD 在 800×600 和 1280×720 的 GPU 视口内，以实际鼠标移动、跨帧按下和松开验证。
+实测脚本共 27 项。
+Action UI boundary failures=0
+Attack movement lock failures=0
+Character action coverage failures=0
+Combat resolution failures=0
+Deployment opening failures=0
+End turn button failures=0
+Enemy intent visibility failures=0
+Expedition test failures: 0
+GM editor failures=0
+GM font failures=0
+Goblin archer failures=0
+Goblin fireline failures=0
+Goblin phase failures=0
+Goblin planner failures=0
+Goblin priority failures=0
+Goblin reinforcement failures=0
+Ground crack: complete cycle, original state unchanged, invalid cells rejected
+Inline playtest failures=0
+Level pipeline failures=0
+Movement balls failures=0
+Player action preview failures=0
+Sand attack rules failures=0
+Shore wading failures=0
+Staff effects push failures=0
+World depth failures=0
+Battle turn HUD checks=89 failures=0
+Goblin emergence visual failures=0
+
+SHA-256
+e0aa436a691d89ca0c8c91e94162e743748d74a560f1814c9b413eda9509dc2d  game/battle/ai/goblin_reinforcements.gd
+319acc7fd7cb48ada22ae539b39f32388ab9412247f83bfa610f798d1627096d  game/battle/ai/goblin_phase.gd
+b5679a20cb4a805db1db01f10621a88f9b938d33ffc14a6711f83ea6cd65d269  game/battle/battle_world.gd
+16ef492288375cf215655a58cc3a37044aad216f393b59397eabce8bd9ea1ea7  game/battle/terrain/cracks/ground_crack_effect.gd
+2d13e47e8bbd7bc253214ea00dc816173578e6085c9c4039c398c5b15574393e  game/battle/terrain/cracks/radial_crack.gdshader
+11b6e8a5856cf8b7883bebd3c2d17e51cccd9ba9f10e537b98f68f00c9d4b42a  game/battle/presentation/animated_battle_unit.gd
+ad376c0006acf014675e7e630537e35e781c4c8159bd8522c2ef3c8ddc4ee5b5  game/battle/presentation/attack_interaction.gd
+43f53ac8ce319da278d09255a65a0394388123797fcdcc18cc09cab961de6b52  game/battle/presentation/battle_turn_hud.gd
+ae9046cd654a269fca1a46775c3cf4b58ee03119f5cd1ab58cca4c31031b2f0a  game/weapons/staff_pixel_preview/staff_pixel.gdshader
+1ab79de454b75f7819afc23c20f7933c3a05cf4daa1e7df5823758d47eda23d6  tests/battle/goblin_emergence_visual_test.gd
+fe982338a6a63acc6a5805d37c516849221bc1602cec1c16d115eda3aefc9958  tests/battle/battle_turn_hud_test.gd
+2e90550c92ce3ec34ac00372473924a4026b1d3477608fee12a025e2e1370bb0  tests/battle/inline_playtest_test.gd
+5b23e6abf54ebac3aef2939afb5abbcd12c834187939090076587897ef7497ef  docs/research/itb-reinforcements-20261204/first-turn.png
+342bab6f1f9d3e3975d19f5af697665d246cfb08c055d8a3e0dfcd97931633de  docs/research/itb-reinforcements-20261204/attack-order.png
+ba7171b01eab5ed1ba7d79c52e9b0b193059fd76145318357282e9ac95adfd64  docs/research/itb-reinforcements-20261204/emergence.gif

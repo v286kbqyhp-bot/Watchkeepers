@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "change": "血条原生尺寸24×6缩至18×4；角色、怪物和采集器共用；保留头顶居中、分段和原状态图标尺寸。",
+  "source_sha256": "de83fa076c7f98a5bbd0e3360f5d97a6c3c0fd66397c93285803a34fb8c92bbe",
+  "platform": "Mac / Godot 4.7.2 Compatibility",
+  "tests": {
+    "status_icons": "Status icons failures=0",
+    "collector_health_visibility": "Collector health visibility failures=0"
+  }
+}

@@ -40,6 +40,7 @@ func shot(name: String) -> void:
 func run() -> void:
 	Engine.time_scale = 8
 	root.size = Vector2i(1280,720)
+	if OS.has_environment("END_TURN_CAPTURE_DIR"): folder = OS.get_environment("END_TURN_CAPTURE_DIR")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	await setup()
 	check(not ui.end_turn_button.disabled,"Button available without selecting actor")
@@ -56,6 +57,7 @@ func run() -> void:
 	check(not ui.selected and not ui.end_turn_button.disabled,"Returns to player operation")
 	ui.roster.records[ui.actor].moves_left = 0
 	ui.roster.records[ui.actor].movement_locked_after_attack = true
+	ui.roster.records[ui.actor].last_attack_round = ui.goblin_phase.round_index
 	ui.roster.push_legacy(ui.actor)
 	var round_boundaries: Array[Dictionary] = []
 	ui.goblin_phase.changed.connect(func():
@@ -72,6 +74,7 @@ func run() -> void:
 	check(ui.goblin_phase.round_index == 2 and ui.goblin_phase.phase == "telegraph","Same end-turn click automatically prepares next-round telegraph")
 	check(ui.end_turn_button.text == "结束回合" and not ui.roster.records[ui.enemy].movement_locked_after_attack,"No extra next-round button; enemy action reset occurs at new round")
 	check(ui.roster.records[ui.actor].moves_left == 1 and not ui.roster.records[ui.actor].movement_locked_after_attack,"Restores next player movement")
+	check(ui.combat.can_attack(ui.actor), "The next player phase restores the previous round's spent attack")
 	await shot("after-enemy-attack")
 	# 玩家离开旧预告格；一次结束回合必须先打旧格，再自动追到新位置并预告。
 	var old_enemy_cell := Board.from_world(ui.enemy.position)
@@ -96,21 +99,15 @@ func run() -> void:
 	await setup(true)
 	root.size = Vector2i(800,600)
 	await settle()
-	var rect: Rect2 = ui.end_turn_button.get_global_rect()
-	check(Rect2(Vector2.ZERO,Vector2(root.size)).encloses(rect),"Button fits 800x600")
-	check(not rect.intersects(scene.editor_panel.get_global_rect()),"GM cannot cover button")
+	check(not ui.end_turn_button.is_visible_in_tree() and not ui.turn_hud.visible,"Editor has no turn controls")
 	await shot("editor-800")
-	scene.editor_panel.set_editing(true)
-	await settle()
-	check(ui.end_turn_button.disabled,"Placement/edit mode cannot advance combat")
 	scene.editor_panel.set_editing(false)
 	scene.editor_panel.hide()
 	await settle()
-	rect = ui.end_turn_button.get_global_rect()
-	check(absf(rect.end.x-(root.size.x-24)) < 8,"Hidden GM returns button to screen right")
+	check(ui.end_turn_button.disabled and not ui.panel.is_visible_in_tree() and ui.input_suspended,"Ending brush or hiding editor never enables battle")
 	await setup(false,true)
 	click_button()
 	await drain()
-	check(ui.goblin_phase.round_index == 1 and not ui.end_turn_button.disabled,"Empty level does not deadlock")
+	check(ui.goblin_phase.is_finished() and ui.goblin_phase.outcome == &"defeat" and ui.end_turn_button.disabled, "A battle with no living players finishes without reopening a player turn")
 	print("End turn button failures=",failures)
 	quit(1 if failures else 0)

@@ -9,11 +9,10 @@ func settle() -> void:
 	for i in range(4): await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://level_editor/level_editor.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	await settle()
 	var ui = scene.get_node("AttackInteraction")
-	ui.get_node("LevelEditorPanel").hide()
 	var world = scene.view.get_child(0)
 	ui.actor_health = 2
 	ui.selected = true
@@ -31,11 +30,11 @@ func run() -> void:
 		check(row.statuses.size()==count,"Status count")
 		check(is_zero_approx(row.health_rect().get_center().x),"Health remains centered with status count "+str(count))
 		if count > 1:
-			check(is_equal_approx(row.icon_center(1).x-row.icon_center(0).x,14.0),"Status spacing tightened")
+			check(is_equal_approx(row.icon_center(1).x-row.icon_center(0).x,10.0),"Status spacing tightened")
 		check(row.health_rect().end.x < row.icon_center(0).x-row.ICON_SIZE*.5,"Health is left of status icons")
 		check(row.position.is_equal_approx(ui._screen_point(ui.actor.get_ui_head_position()+Vector2(0,-11))),"Aligned above actor")
 		for ball in ui.action_balls:
-			check(ball.position.y+ball.size.y*ball.scale.y < row.position.y-8*row.scale.y,"Buttons clear status row")
+			check(ball.position.y > row.position.y + row.ICON_SIZE * row.scale.y * 0.5, "The foot-level controls clear the overhead status row")
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(folder+"/status-%d.png"%count)
 	ui.actor_statuses.clear()
@@ -49,7 +48,7 @@ func run() -> void:
 	world.state.set_cell(Vector2i(2,4),{"sand_dust":false,"burning":false})
 	ui.actor.position = ui.Board.to_world(Vector2(2,6))
 	await settle()
-	check(ui.actor_status_row.statuses == ["dying"],"Player pit preview displays dying")
+	check(ui.actor_status_row.statuses.is_empty() and not ui.combat.can_attack(ui.actor),"A healthy player standing in a pit cannot attack and has no dying icon")
 	ui.enemy.position = ui.actor.position
 	await settle()
 	check(not "dying" in ui.enemy_status_row.statuses,"Enemy never receives player pit dying icon")
@@ -65,7 +64,10 @@ func run() -> void:
 		event.pressed = true
 		Input.parse_input_event(event)
 	await settle()
-	check(ui.actor_status_row.statuses.size()==3,"Preview keys toggle three statuses")
+	check(ui.actor_status_row.statuses.is_empty(),"Former editor preview keys do not affect formal battle")
+	ui.roster.edit(ui.actor,"statuses",["wet","dust","burning"])
+	await settle()
+	check(ui.actor_status_row.statuses.size()==3,"Shared unit data updates three statuses")
 	for direction in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
 		ui.actor.set_facing_dir(direction)
 		await settle()

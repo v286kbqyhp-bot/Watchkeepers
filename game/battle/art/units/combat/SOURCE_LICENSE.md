@@ -30,3 +30,6 @@ European Dragon — Regina Cachoa，[原始页面](https://sketchfab.com/3d-mode
 
 仅替换 eirvanna/sword 与 eirvanna/air_sword 四张图集，复用已获作者通过的 `eirvanna-ground-sword-downslash-lightweight-review.blend` 与 `eirvanna-air-sword-downslash-lightweight-review.blend`。原角色／武器来源和许可不变。源SHA256与30fps、0～179帧、87帧命中记录见 `docs/art/battle/lethal-push-white-sword-20261203/source-receipt.json`；AI辅助导出及事件接入，无新增美术、模型或原始Action。
 
+## 2026-12-04 飞龙后仰与倒地
+
+Regina Cachoa 的 European Dragon，沿用原网格、权重、纹理和 Fly，倒地亦复用 Idle Sit。作者选定已有 `dragon-hit-low-memory-review.blend` 和 `dragon-death-low-memory-review.blend`。AI 辅助在原骨架上适配的两段动作按 12 帧/秒转为四张 80 像素正背图集，镜像显示四向，保留源 Workbench 光照。来源哈希和命中姿势见导出配置及战斗实测。[素材原页](https://sketchfab.com/3d-models/european-dragon-82f393a2e6c048ad80c171ce3b3a7b87) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

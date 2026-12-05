@@ -1,0 +1,14 @@
+{
+  "change": "状态图标由16×16缩至12×12（宽高缩小25%），中心间距14→10，沿用原贴图和最近邻过滤；血条保持18×4",
+  "hover": "绘制、悬停命中和说明锚点共用尺寸，真实悬停与重叠优先级检查通过",
+  "tests": {
+    "status_icons_test": 0,
+    "hover_context_test": 0
+  },
+  "platform": "Mac / Godot 4.7.2 Compatibility",
+  "files": {
+    "game/battle/presentation/status_icon_row.gd": "5ceea6ae6d7686c6566425a763fa9ab2df4ed3da51f4fa79c4df66ba7e9f60bb",
+    "tests/battle/status_icons_test.gd": "eb98216dc55ce0c9b90e0f8ca23c6ec3a04b08475f1929af3b621397e52635cb",
+    "tests/battle/hover_context_test.gd": "3a3a5485232d680d5679bf3812772b2848560404de96ea7e51a4c7f5ab91bb23"
+  }
+}

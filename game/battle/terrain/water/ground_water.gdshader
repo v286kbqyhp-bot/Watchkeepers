@@ -10,8 +10,7 @@ varying vec2 world_pos;
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,0.,1.)).xy;}
 float patch(vec2 p,vec2 center,vec2 size){return length((p-center)/size);}
 void fragment(){
- vec2 delta=floor(world_pos)+.5-vec2(320.,80.);
- vec2 cell=vec2(delta.x/24.+delta.y/12.,-delta.x/24.+delta.y/12.)*.5;
+ vec2 cell=board_cell(floor(world_pos)+.5);
  vec2 uv=(cell+.5)/4.;
  float breakup=texture(blend_breakup,uv*.69+vec2(.17,.31)).r;
  float fine=texture(blend_breakup,uv*1.91+vec2(.47,.09)).r;

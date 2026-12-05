@@ -1,0 +1,22 @@
+{
+  "platform": "macOS / Godot 4.7.2 Compatibility / Apple M5",
+  "head": "1b861de45f82d81dd6f76a4c699c98c21172dc8f",
+  "version": "shared uncommitted workspace; hashes identify tested files",
+  "tests": {
+    "boundary_startup": 0,
+    "boundary_viewport": 0,
+    "inline_playtest": 0,
+    "terrain_structure": 0
+  },
+  "sha256": {
+    "game/battle/terrain/base/landscape.gd": "530f6bf77a8b25a1e23a9d2c7a14138f96deee0d08a3ecb4b6746c3ec0855482",
+    "game/battle/terrain/base/laser_boundary.gdshader": "403663bfd21e8c634e5ae0290873c5334efcfd700689cc187fdff32bd7138846",
+    "game/battle/battle_world.gd": "3b0b2edac739cdead16c7bbe31804d9eb137c66cc922d32a8548026c290850ec",
+    "game/battle/presentation/pixel_world_view.gd": "ac8bdae2bc3fb8f3c348814d92f799703cdc42dc6b430415412fa55d701019c2",
+    "game/level_editor/level_editor.gd": "d0b6f896c49598a3243b3f94a54958860532182275be7ae73e3dc3886f06258f",
+    "game/level_editor/level_editor.tscn": "2db6c22afe5924064bcee3191b3b12e33a7a0f0dda9a52d93e30843637bb2999",
+    "tests/battle/boundary_startup_test.gd": "799071876a5c3d22d72fae7596661b22042843371457282d5cc2484246d4eed4",
+    "tests/boundary_viewport_test.gd": "cf64f8342c9dd2412e19c9a7f6ea1d9413ae06777edc6deb2a38cb60c5b30dc0",
+    "tests/battle/inline_playtest_test.gd": "b078603b370d4fa118df59ccef82b5245093bd0b8f3489ed49689738e443fec1"
+  }
+}

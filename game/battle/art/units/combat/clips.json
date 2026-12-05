@@ -2764,6 +2764,301 @@
       ],
       "fps": 12.3,
       "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "goblin_archer/bow": {
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archery-shoulder-refit-review.blend",
+      "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+      "scene": "Goblin - Archery shoulder revision",
+      "frames": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72,
+        75,
+        78,
+        81,
+        84,
+        87,
+        90,
+        93,
+        96,
+        99,
+        102,
+        105,
+        108,
+        111,
+        114,
+        117,
+        120,
+        123,
+        126,
+        129,
+        132,
+        135,
+        138,
+        141,
+        144
+      ],
+      "fps": 10.0,
+      "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "goblin_archer/walk": {
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-carry-review.blend",
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "scene": "Archer carry - walk",
+      "frames": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39
+      ],
+      "fps": 10.5,
+      "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "goblin_archer/hit": {
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-carry-review.blend",
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "scene": "Archer carry - hit",
+      "frames": [
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        44
+      ],
+      "fps": 10.0,
+      "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "goblin_archer/hit_head": {
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-carry-review.blend",
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "scene": "Archer carry - hit_head",
+      "frames": [
+        99,
+        102,
+        105,
+        108,
+        111,
+        114,
+        117,
+        120,
+        122
+      ],
+      "fps": 10.0,
+      "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "goblin_archer/defeat": {
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-carry-review.blend",
+      "sha256": "4d9dc2ab59ea1eb44f784c10d8e783424f097e3600dbfd359745f2b44159a1b5",
+      "scene": "Archer carry - defeat",
+      "frames": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72,
+        75,
+        78,
+        81,
+        84,
+        87,
+        90,
+        93,
+        96
+      ],
+      "fps": 10.0,
+      "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "goblin_archer/idle": {
+      "file": "art-work/3d/characters/rafa-durand-goblin/archery/goblin-archer-idle-review.blend",
+      "sha256": "99960826645f7e7f501fece76d03bdf69511e40a2e357e99597e6b78e9975045",
+      "scene": "Archer carry - idle",
+      "frames": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        49
+      ],
+      "fps": 10.8,
+      "transform": "Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded"
+    },
+    "dragon/hit": {
+      "file": "art-work/3d/characters/regina-european-dragon/dragon-hit-low-memory-review.blend",
+      "sha256": "b747aa9d79d593a7df65a0517b348d274663948c8bd352be97b9165f35bcfc90",
+      "scene": "Dragon - Hit recoil",
+      "frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        80
+      ],
+      "fps": 12.0,
+      "transform": "Battle 80px, 48x36 isometric board, ortho 3.2, camera lift 0.4, front/back + mirror; original Workbench textures and lighting; QA ground excluded"
+    },
+    "dragon/defeat": {
+      "file": "art-work/3d/characters/regina-european-dragon/dragon-death-low-memory-review.blend",
+      "sha256": "fa97ad922ebeb6f2144d96c58303fdd793091cf4011a5e2cbce1803ee2cfae80",
+      "scene": "Dragon - Lose flight and death",
+      "frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        83,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        100
+      ],
+      "fps": 12.0,
+      "transform": "Battle 80px, 48x36 isometric board, ortho 3.2, camera lift 0.4, front/back + mirror; original Workbench textures and lighting; QA ground excluded"
     }
   },
   "characters": {
@@ -2808,20 +3103,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 5,
-        "impact": 12,
+        "impact": 11,
         "views": {
           "front": {
             "texture": "elf_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_sword_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -2887,15 +3182,15 @@
           "front": {
             "texture": "elf_bow_front.png",
             "foot": [
-              35.47,
-              61.33
+              19.47,
+              52.84
             ]
           },
           "back": {
             "texture": "elf_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              17.83,
+              67.86
             ]
           }
         },
@@ -2928,14 +3223,14 @@
             "texture": "elf_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -2985,15 +3280,15 @@
           "front": {
             "texture": "elf_defeat_front.png",
             "foot": [
-              35.47,
-              61.33
+              51.47,
+              52.84
             ]
           },
           "back": {
             "texture": "elf_defeat_back.png",
             "foot": [
-              33.83,
-              66.11
+              49.83,
+              44.86
             ]
           }
         },
@@ -3037,14 +3332,14 @@
             "texture": "elf_air_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3089,14 +3384,14 @@
             "texture": "elf_air_walk_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_walk_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3143,20 +3438,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 5,
-        "impact": 12,
+        "impact": 11,
         "views": {
           "front": {
             "texture": "elf_air_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_sword_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3223,15 +3518,15 @@
           "front": {
             "texture": "elf_air_bow_front.png",
             "foot": [
-              35.47,
-              61.33
+              19.47,
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              19.83,
+              70.86
             ]
           }
         },
@@ -3319,14 +3614,14 @@
             "texture": "elf_air_staff_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_staff_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3360,14 +3655,14 @@
             "texture": "elf_air_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3402,14 +3697,14 @@
             "texture": "elf_air_hit_head_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_hit_head_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3460,15 +3755,15 @@
           "front": {
             "texture": "elf_air_defeat_front.png",
             "foot": [
-              35.47,
-              61.33
+              51.47,
+              52.84
             ]
           },
           "back": {
             "texture": "elf_air_defeat_back.png",
             "foot": [
-              33.83,
-              66.11
+              49.83,
+              44.86
             ]
           }
         },
@@ -3503,14 +3798,14 @@
             "texture": "elf_hit_head_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_hit_head_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3555,14 +3850,14 @@
             "texture": "elf_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "elf_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3601,14 +3896,14 @@
             "texture": "goblin_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "goblin_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3638,14 +3933,14 @@
             "texture": "goblin_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "goblin_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3691,20 +3986,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 5,
-        "impact": 12,
+        "impact": 11,
         "views": {
           "front": {
             "texture": "goblin_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "goblin_sword_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3754,15 +4049,15 @@
           "front": {
             "texture": "goblin_defeat_front.png",
             "foot": [
-              35.47,
-              61.33
+              51.47,
+              52.84
             ]
           },
           "back": {
             "texture": "goblin_defeat_back.png",
             "foot": [
               33.83,
-              66.11
+              44.86
             ]
           }
         },
@@ -3794,14 +4089,14 @@
             "texture": "goblin_walk_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "goblin_walk_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3832,14 +4127,14 @@
             "texture": "goblin_hit_head_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "goblin_hit_head_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3861,14 +4156,14 @@
             "texture": "druid_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -3947,14 +4242,14 @@
             "texture": "druid_staff_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_staff_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4033,14 +4328,14 @@
             "texture": "druid_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_sword_back.png",
             "foot": [
               33.83,
-              66.11
+              69.86
             ]
           }
         },
@@ -4119,14 +4414,14 @@
             "texture": "druid_bow_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              23.83,
+              69.86
             ]
           }
         },
@@ -4165,14 +4460,14 @@
             "texture": "druid_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4231,14 +4526,14 @@
             "texture": "druid_defeat_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_defeat_back.png",
             "foot": [
-              33.83,
-              66.11
+              49.83,
+              47.86
             ]
           }
         },
@@ -4317,14 +4612,14 @@
             "texture": "druid_staff_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_staff_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4403,14 +4698,14 @@
             "texture": "druid_bow_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              23.83,
+              69.86
             ]
           }
         },
@@ -4449,14 +4744,14 @@
             "texture": "druid_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4515,14 +4810,14 @@
             "texture": "druid_defeat_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_defeat_back.png",
             "foot": [
-              33.83,
-              66.11
+              49.83,
+              47.86
             ]
           }
         },
@@ -4571,14 +4866,14 @@
             "texture": "druid_ground_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4718,14 +5013,14 @@
             "texture": "druid_ground_walk_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_walk_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4805,14 +5100,14 @@
             "texture": "druid_ground_staff_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_staff_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -4892,14 +5187,14 @@
             "texture": "druid_ground_bow_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              23.83,
+              60.86
             ]
           }
         },
@@ -4973,20 +5268,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 8,
-        "impact": 29,
+        "impact": 28,
         "views": {
           "front": {
             "texture": "druid_ground_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_sword_back.png",
             "foot": [
-              33.83,
-              66.11
+              23.83,
+              60.86
             ]
           }
         },
@@ -5060,20 +5355,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 8,
-        "impact": 29,
+        "impact": 28,
         "views": {
           "front": {
             "texture": "druid_air_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_air_sword_back.png",
             "foot": [
-              33.83,
-              66.11
+              23.83,
+              60.86
             ]
           }
         },
@@ -5119,14 +5414,14 @@
             "texture": "druid_ground_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5172,14 +5467,14 @@
             "texture": "druid_ground_hit_head_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_hit_head_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5239,14 +5534,14 @@
             "texture": "druid_ground_defeat_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_ground_defeat_back.png",
             "foot": [
-              33.83,
-              66.11
+              49.83,
+              45.86
             ]
           }
         },
@@ -5296,14 +5591,14 @@
             "texture": "druid_air_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_air_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5349,14 +5644,14 @@
             "texture": "druid_air_hit_head_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "druid_air_hit_head_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5408,14 +5703,14 @@
             "texture": "eirvanna_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5447,14 +5742,14 @@
             "texture": "eirvanna_walk_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_walk_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5533,14 +5828,14 @@
             "texture": "eirvanna_staff_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_staff_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5613,20 +5908,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 8,
-        "impact": 29,
+        "impact": 28,
         "views": {
           "front": {
             "texture": "eirvanna_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_sword_back.png",
             "foot": [
               29.17,
-              66.11
+              60.86
             ]
           }
         },
@@ -5706,14 +6001,14 @@
             "texture": "eirvanna_bow_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              17.83,
+              66.86
             ]
           }
         },
@@ -5769,14 +6064,14 @@
             "texture": "eirvanna_defeat_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_defeat_back.png",
             "foot": [
               33.83,
-              66.11
+              44.86
             ]
           }
         },
@@ -5825,14 +6120,14 @@
             "texture": "eirvanna_air_idle_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_air_idle_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5911,14 +6206,14 @@
             "texture": "eirvanna_air_staff_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_air_staff_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -5991,20 +6286,20 @@
         "fps": 10.0,
         "cols": 8,
         "rows": 8,
-        "impact": 29,
+        "impact": 28,
         "views": {
           "front": {
             "texture": "eirvanna_air_sword_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_air_sword_back.png",
             "foot": [
               29.17,
-              66.11
+              60.86
             ]
           }
         },
@@ -6084,14 +6379,14 @@
             "texture": "eirvanna_air_bow_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_air_bow_back.png",
             "foot": [
-              33.83,
-              66.11
+              17.83,
+              69.86
             ]
           }
         },
@@ -6152,14 +6447,14 @@
             "texture": "eirvanna_air_defeat_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_air_defeat_back.png",
             "foot": [
               33.83,
-              66.11
+              46.86
             ]
           }
         },
@@ -6208,14 +6503,14 @@
             "texture": "eirvanna_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -6264,14 +6559,14 @@
             "texture": "eirvanna_air_hit_front.png",
             "foot": [
               35.47,
-              61.33
+              52.84
             ]
           },
           "back": {
             "texture": "eirvanna_air_hit_back.png",
             "foot": [
               33.83,
-              66.11
+              60.86
             ]
           }
         },
@@ -6332,14 +6627,14 @@
             "texture": "dragon_idle_front.png",
             "foot": [
               36.11,
-              67.28
+              57.65
             ]
           },
           "back": {
             "texture": "dragon_idle_back.png",
             "foot": [
               34.7,
-              71.39
+              64.54
             ]
           }
         },
@@ -6399,14 +6694,14 @@
             "texture": "dragon_roar_front.png",
             "foot": [
               36.11,
-              67.28
+              69.65
             ]
           },
           "back": {
             "texture": "dragon_roar_back.png",
             "foot": [
               34.7,
-              71.39
+              64.54
             ]
           }
         },
@@ -6466,19 +6761,599 @@
             "texture": "dragon_idle_front.png",
             "foot": [
               36.11,
-              67.28
+              57.65
             ]
           },
           "back": {
             "texture": "dragon_idle_back.png",
             "foot": [
               34.7,
-              71.39
+              64.54
             ]
           }
         },
         "loop": true,
         "baked_outline": false
+      },
+      "hit": {
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79,
+          80
+        ],
+        "fps": 12.0,
+        "cols": 8,
+        "rows": 6,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "dragon_hit_front.png",
+            "foot": [
+              36.11,
+              57.65
+            ]
+          },
+          "back": {
+            "texture": "dragon_hit_back.png",
+            "foot": [
+              34.7,
+              64.54
+            ]
+          }
+        },
+        "loop": false,
+        "baked_outline": false
+      },
+      "defeat": {
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79,
+          81,
+          83,
+          85,
+          87,
+          89,
+          91,
+          93,
+          95,
+          97,
+          99,
+          100
+        ],
+        "fps": 12.0,
+        "cols": 8,
+        "rows": 7,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "dragon_defeat_front.png",
+            "foot": [
+              36.11,
+              57.65
+            ]
+          },
+          "back": {
+            "texture": "dragon_defeat_back.png",
+            "foot": [
+              34.7,
+              64.54
+            ]
+          }
+        },
+        "loop": false,
+        "baked_outline": false
+      }
+    },
+    "goblin_archer": {
+      "bow": {
+        "frames": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          66,
+          69,
+          72,
+          75,
+          78,
+          81,
+          84,
+          87,
+          90,
+          93,
+          96,
+          99,
+          102,
+          105,
+          108,
+          111,
+          114,
+          117,
+          120,
+          123,
+          126,
+          129,
+          132,
+          135,
+          138,
+          141,
+          144
+        ],
+        "fps": 10.0,
+        "cols": 8,
+        "rows": 7,
+        "impact": 36,
+        "views": {
+          "front": {
+            "texture": "goblin_archer_bow_front.png",
+            "foot": [
+              19.47,
+              52.84
+            ]
+          },
+          "back": {
+            "texture": "goblin_archer_bow_back.png",
+            "foot": [
+              33.83,
+              60.86
+            ]
+          }
+        },
+        "loop": false,
+        "baked_outline": false
+      },
+      "walk": {
+        "frames": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39
+        ],
+        "fps": 10.5,
+        "cols": 8,
+        "rows": 2,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "goblin_archer_walk_front.png",
+            "foot": [
+              35.47,
+              52.84
+            ]
+          },
+          "back": {
+            "texture": "goblin_archer_walk_back.png",
+            "foot": [
+              33.83,
+              60.86
+            ]
+          }
+        },
+        "loop": true,
+        "baked_outline": false
+      },
+      "hit": {
+        "frames": [
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          44
+        ],
+        "fps": 10.0,
+        "cols": 8,
+        "rows": 1,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "goblin_archer_hit_front.png",
+            "foot": [
+              35.47,
+              52.84
+            ]
+          },
+          "back": {
+            "texture": "goblin_archer_hit_back.png",
+            "foot": [
+              33.83,
+              60.86
+            ]
+          }
+        },
+        "loop": false,
+        "baked_outline": false
+      },
+      "hit_head": {
+        "frames": [
+          99,
+          102,
+          105,
+          108,
+          111,
+          114,
+          117,
+          120,
+          122
+        ],
+        "fps": 10.0,
+        "cols": 8,
+        "rows": 2,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "goblin_archer_hit_head_front.png",
+            "foot": [
+              35.47,
+              52.84
+            ]
+          },
+          "back": {
+            "texture": "goblin_archer_hit_head_back.png",
+            "foot": [
+              33.83,
+              60.86
+            ]
+          }
+        },
+        "loop": false,
+        "baked_outline": false
+      },
+      "defeat": {
+        "frames": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          66,
+          69,
+          72,
+          75,
+          78,
+          81,
+          84,
+          87,
+          90,
+          93,
+          96
+        ],
+        "fps": 10.0,
+        "cols": 8,
+        "rows": 5,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "goblin_archer_defeat_front.png",
+            "foot": [
+              51.47,
+              52.84
+            ]
+          },
+          "back": {
+            "texture": "goblin_archer_defeat_back.png",
+            "foot": [
+              49.83,
+              44.86
+            ]
+          }
+        },
+        "loop": false,
+        "baked_outline": false
+      },
+      "idle": {
+        "frames": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          49
+        ],
+        "fps": 10.8,
+        "cols": 8,
+        "rows": 3,
+        "impact": -1,
+        "views": {
+          "front": {
+            "texture": "goblin_archer_idle_front.png",
+            "foot": [
+              35.47,
+              52.84
+            ]
+          },
+          "back": {
+            "texture": "goblin_archer_idle_back.png",
+            "foot": [
+              33.83,
+              60.86
+            ]
+          }
+        },
+        "loop": true,
+        "baked_outline": false
+      }
+    }
+  },
+  "projection": {
+    "tile": [
+      48,
+      36
+    ],
+    "elevation_degrees": 48.590377890729144,
+    "frame_shift_px": {
+      "goblin/defeat": {
+        "front": [
+          16,
+          0
+        ],
+        "back": [
+          0,
+          -16
+        ]
+      },
+      "goblin_archer/bow": {
+        "front": [
+          -16,
+          0
+        ]
+      },
+      "goblin_archer/defeat": {
+        "front": [
+          16,
+          0
+        ],
+        "back": [
+          16,
+          -16
+        ]
+      },
+      "dragon/roar": {
+        "front": [
+          0,
+          12
+        ]
+      },
+      "eirvanna/bow": {
+        "back": [
+          -16,
+          6
+        ]
+      },
+      "eirvanna/defeat": {
+        "back": [
+          0,
+          -16
+        ]
+      },
+      "eirvanna/air_bow": {
+        "back": [
+          -16,
+          9
+        ]
+      },
+      "eirvanna/air_defeat": {
+        "back": [
+          0,
+          -14
+        ]
+      },
+      "elf/bow": {
+        "front": [
+          -16,
+          0
+        ],
+        "back": [
+          -16,
+          7
+        ]
+      },
+      "druid/sword": {
+        "back": [
+          0,
+          9
+        ]
+      },
+      "druid/bow": {
+        "back": [
+          -10,
+          9
+        ]
+      },
+      "druid/defeat": {
+        "back": [
+          16,
+          -13
+        ]
+      },
+      "druid/ground_bow": {
+        "back": [
+          -10,
+          0
+        ]
+      },
+      "druid/ground_sword": {
+        "back": [
+          -10,
+          0
+        ]
+      },
+      "elf/defeat": {
+        "front": [
+          16,
+          0
+        ],
+        "back": [
+          16,
+          -16
+        ]
+      },
+      "elf/air_bow": {
+        "front": [
+          -16,
+          0
+        ],
+        "back": [
+          -14,
+          10
+        ]
+      },
+      "elf/air_defeat": {
+        "front": [
+          16,
+          0
+        ],
+        "back": [
+          16,
+          -16
+        ]
+      },
+      "druid/air_sword": {
+        "back": [
+          -10,
+          0
+        ]
+      },
+      "druid/ground_defeat": {
+        "back": [
+          16,
+          -15
+        ]
       }
     }
   }

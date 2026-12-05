@@ -18,8 +18,6 @@ func contains(point: Vector2) -> bool:
 
 func _draw() -> void:
 	if not ghost_mode: draw_ellipse_shadow()
-	if selected:
-		draw_polyline(PackedVector2Array([Vector2(0,-5),Vector2(13,1),Vector2(0,7),Vector2(-13,1),Vector2(0,-5)]),Color(.7,.9,1.),1.)
 	var white_mix := (0.5-0.5*cos(clock*TAU*2.5))*.95 if flashing else 0.
 	draw_rect(Rect2(-8,-18,16,18),tint.lerp(Color.WHITE,white_mix))
 	draw_rect(Rect2(-8,-18,16,3),tint.lightened(.2).lerp(Color.WHITE,white_mix))

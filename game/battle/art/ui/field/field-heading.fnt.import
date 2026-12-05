@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ciehhxrnx4dgm"
+path="res://.godot/imported/field-heading.fnt-4666b44bace5f8b83f07065173904188.fontdata"
+
+[deps]
+
+source_file="res://battle/art/ui/field/field-heading.fnt"
+dest_files=["res://.godot/imported/field-heading.fnt-4666b44bace5f8b83f07065173904188.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

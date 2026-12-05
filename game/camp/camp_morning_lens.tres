@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://camp/camp_hd2d_lens.gdshader" id="1"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/ambient_color = Color(0.96, 0.9, 0.82, 1)
+shader_parameter/sun_color = Color(1, 0.9339, 0.8451, 1)
+shader_parameter/sun_strength = 0.24
+shader_parameter/shadow_tint = Color(0.6382, 0.7292, 0.9845, 1)
+shader_parameter/shadow_tint_strength = 0.405625
+shader_parameter/exposure_ev = 0.02
+shader_parameter/lift = 0.00409325
+shader_parameter/contrast = 1.05
+shader_parameter/saturation = 1.08375
+shader_parameter/bloom_threshold = 0.90
+shader_parameter/bloom_intensity = 0.16
+shader_parameter/bloom_tint = Color(1, 0.92, 0.78, 1)
+shader_parameter/dof_Focus_y = 0.60
+shader_parameter/dof_clear_band = 0.15
+shader_parameter/dof_max_blur_px = 2.6
+shader_parameter/vignette_strength = 0.16
+shader_parameter/godray_strength = 0.0

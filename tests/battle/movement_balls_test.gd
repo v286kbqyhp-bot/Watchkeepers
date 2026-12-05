@@ -21,17 +21,16 @@ func click_at(point: Vector2) -> void:
 		await process_frame
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	var scene = load("res://level_editor/level_editor.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
 	root.grab_focus()
 	await create_timer(.4).timeout
 	await settle()
 	var ui = scene.get_node("AttackInteraction")
-	ui.get_node("LevelEditorPanel").hide()
 	ui.set_weapon("weapon_bow")
 	await click_at(ui._screen_point(ui.actor.position+Vector2(0,-9)))
 	await create_timer(.3).timeout
-	check(ui.selected and ui.action_balls.size()==3,"Three balls shown on selection")
+	check(ui.selected and ui.action_balls == [ui.attack_button, ui.heal_button, ui.cancel_button] and not ui.skill_button.visible,"A player without an equipped skill has attack, heal and cancel")
 	check(ui.move_overlay.visible and not ui.reachable.is_empty(),"Movement range shown")
 	for window_size in [Vector2i(800,600),Vector2i(1600,1000),Vector2i(1280,720)]:
 		root.size = window_size
@@ -39,7 +38,8 @@ func run() -> void:
 		await settle()
 		var world_scale: float = scene.display.size.x / float(scene.view.size.x)
 		var ball = ui.action_balls[0]
-		check(is_equal_approx(ball.scale.x,world_scale/3.0),"Action ball tracks world scale")
+		check(is_equal_approx(ball.scale.x, maxf(world_scale/3.0, 2.0/3.0)),"Action crest follows board scale with room for a legible caption")
+		check(ball.get_global_rect().size.x >= 29 and ball.text.is_empty(), "The player can see a full weapon icon at every supported window size")
 		var center: Vector2 = ball.position+ball.size*ball.scale*.5
 		check(ui._ball_at(center)==0,"Scaled circle center clickable")
 		check(ui._ball_at(ball.position+Vector2.ONE)==-1,"Outside scaled circle passes to ground")
@@ -73,6 +73,11 @@ func run() -> void:
 	ui.undo_last_action()
 	check(ui.moves_left == 1,"Empty undo cannot grant extra moves")
 	await click_at(ui._screen_point(ui.Board.to_world(Vector2(next))))
+	# 按钮随脚底行走。让角色走完这一格，再把鼠标停到实际钮心上按下。
+	var arrival_deadline := Time.get_ticks_msec() + 3000
+	while ui.actor.anim_state == "walk" and Time.get_ticks_msec() < arrival_deadline:
+		await process_frame
+	check(ui.actor.visual_root.global_position.is_equal_approx(ui.actor.global_position), "Walk finishes at the clicked tile before pressing Attack")
 	await settle()
 	await click_at(ui.attack_button.get_global_rect().get_center())
 	check(ui.targeting and ui.source_cell == next,"Attack button does not move actor")
@@ -85,7 +90,7 @@ func run() -> void:
 	escape.pressed = true
 	Input.parse_input_event(escape)
 	await create_timer(.3).timeout
-	await click_at(ui.action_balls[2].get_global_rect().get_center())
+	await click_at(ui.cancel_button.get_global_rect().get_center())
 	await settle()
 	check(not ui.selected and not ui.targeting and not ui.move_overlay.visible,"Cancel closes actions")
 	var reset := InputEventKey.new()
@@ -93,7 +98,9 @@ func run() -> void:
 	reset.pressed = true
 	Input.parse_input_event(reset)
 	await settle()
-	check(ui.source_cell == origin and ui.moves_left == 1 and ui.action_history.is_empty(),"R resets initial position, move count and history")
+	check(ui.source_cell == next and ui.moves_left == 0,"Former editor reset key does not reset formal battle")
+	ui.reset_actions()
+	check(ui.source_cell == origin and ui.moves_left == 1 and ui.action_history.is_empty(),"Test fixture resets initial position, move count and history")
 	ui.undo_last_action()
 	check(ui.source_cell == origin and ui.moves_left == 1,"Undo after reset does nothing")
 	await click_at(ui._screen_point(ui.actor.position+Vector2(0,-9)))

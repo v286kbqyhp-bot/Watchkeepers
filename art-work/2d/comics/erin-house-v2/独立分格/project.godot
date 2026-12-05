@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="第二篇漫画 · 像素修订分格"
+run/main_scene="res://漫画分格.tscn"
+
+[display]
+window/size/viewport_width=1366
+window/size/viewport_height=1024
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

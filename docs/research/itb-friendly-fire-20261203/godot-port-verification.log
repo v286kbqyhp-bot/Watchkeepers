@@ -1,0 +1,37 @@
+Watchkeepers / Godot AI port verification
+2026-12-04T00:01:45+08:00
+macOS | Godot 4.7.2.stable.official.ed1daf0bf | OpenGL Compatibility
+Working tree based on 1b861de45f82d81dd6f76a4c699c98c21172dc8f
+Rule scripts and graphic under test (SHA-256)
+96ea3a3969346944734971e67b5721e1bb6f3d1fa67af4a3bb2fd560b1250ea6  game/battle/ai/goblin_ai_weights.gd
+21e8a69a166ca3b105edffb295f8e5c5e21cbccb6028811bf33477677ce04e6b  game/battle/ai/goblin_phase.gd
+654e93e2b26cae808be6be7af3be4269cfbd7c119de88fa0fd6819877bb79b02  game/battle/ai/goblin_planner.gd
+6bcc04e579737b4ca7a812f0b382e6e193cf5f6fa59dec29331979545354d3b8  game/battle/ai/goblin_positioning.gd
+8ba883c6a8fd68496abb771b523e5d85ebdb31a20afc162c2aa877df9013caf7  game/battle/ai/goblin_rules.gd
+ecbaf6c100138898667aec4677eb40b83f6477c634c0b754ef32a0fdfe31409b  game/battle/units/battle_combat.gd
+d450378dc66492ced03d54989ea14714138308680bad5a6d467b02d15d0368ea  docs/research/itb-friendly-fire-20261203/two-archer-intents.png
+
+Headless, fixed 60 FPS
+goblin_phase_test.gd | Goblin phase failures=0
+goblin_planner_test.gd | Goblin planner failures=0
+goblin_priority_test.gd | Goblin priority failures=0
+goblin_fireline_test.gd | Goblin fireline failures=0
+sand_attack_rules_test.gd | Sand attack rules failures=0
+combat_resolution_test.gd | Combat resolution failures=0
+
+Graphical, OpenGL Compatibility
+inline_playtest_test.gd | Inline playtest failures=0
+Two archers: arrows=[[(5, 4), (4, 4)], [(4, 5), (4, 4)]] hp=[3, 3] collector=0 round=2
+goblin_archer_test.gd | Goblin archer failures=0
+deployment_opening_test.gd | Deployment opening failures=0
+end_turn_button_test.gd | End turn button failures=0
+enemy_intent_visibility_test.gd | Enemy intent visibility failures=0
+basic_goblin_review_test.gd | Basic goblin review failures=0
+character_action_coverage_test.gd | Character action coverage failures=0
+world_depth_test.gd | World depth failures=0
+staff_effects_push_test.gd | Staff effects push failures=0
+
+Old planner, same seven-board repro: Goblin fireline failures=13
+Before the dead-queue fix: freed object on the second turn entry; Goblin phase failures=2
+Initial graphical deployment-opening run missed the completion click. Multiple isolated reruns (including the final source) passed.
+Scope: Godot game scenes on macOS. The original Steam binary was inspected statically; this suite does not replay an original-game save.

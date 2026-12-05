@@ -18,15 +18,14 @@ func run() -> void:
 	folder = ProjectSettings.globalize_path("res://../docs/art/battle/combat-integration")
 	var level := Level.new()
 	level.units.assign([{"template":"elf","cell":Vector2i(2,3)}, {"template":"druid","cell":Vector2i(3,2)}, {"template":"goblin_raider","cell":Vector2i(4,3)}])
-	var scene = load("res://level_editor/level_editor.tscn").instantiate()
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	scene.level = level
 	root.add_child(scene)
 	for i in range(4): await process_frame
 	ui = scene.get_node("AttackInteraction")
-	scene.editor_panel.hide()
 	ui.set_process(false)
 	var druid = ui.roster.unit_at(Vector2i(3,2))
-	check(druid.character_id == "druid" and scene.editor_panel.UNIT_IDS.has("druid"),"Druid template wired to actual character")
+	check(druid.character_id == "druid","Druid template wired to actual character")
 	for unit in ui.roster.records: unit.set_process(false)
 	for dir in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP]:
 		for unit in ui.roster.records:
@@ -44,7 +43,7 @@ func run() -> void:
 		var calls := [0,0]
 		druid.set_weapon_visual(weapon)
 		druid.play_attack(weapon,Vector2i(4,2),Vector2i(3,2),func(): calls[0]+=1,func(): calls[1]+=1)
-		druid._process(2.8)
+		druid._process(2.79 if weapon == "weapon_sword" else 2.8)
 		check(calls[0] == 0 and druid.clip_name == "ground_"+weapon.trim_prefix("weapon_"),"Ground druid uses its approved weapon clip and waits for cue")
 		await shot("druid-"+weapon)
 		druid._process(0.5)

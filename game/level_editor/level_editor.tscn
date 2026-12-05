@@ -1,5 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 [ext_resource type="PackedScene" path="res://battle/battle_scene.tscn" id="1"]
 [ext_resource type="Script" path="res://level_editor/level_editor.gd" id="2"]
+[ext_resource type="Resource" path="res://levels/first_island/01.tres" id="3"]
 [node name="BattleLevelEditor" instance=ExtResource("1")]
 script = ExtResource("2")
+show_boundary_on_start = false
+level = ExtResource("3")

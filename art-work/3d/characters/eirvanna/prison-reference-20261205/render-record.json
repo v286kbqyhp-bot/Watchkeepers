@@ -1,0 +1,33 @@
+{
+  "source": "../eirvanna-walk-body-trial.blend",
+  "source_sha256": "47d9c326e89e78b72e82ca580eeda548e38e5e4088cc6726de497bda2bbf5a1a",
+  "blender": "5.3.0",
+  "views": [
+    {
+      "view": "front",
+      "path": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/prison-reference-20261205/white-robe-front.png"
+    },
+    {
+      "view": "front-left",
+      "path": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/prison-reference-20261205/white-robe-front-left.png"
+    },
+    {
+      "view": "left",
+      "path": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/prison-reference-20261205/white-robe-left.png"
+    },
+    {
+      "view": "right",
+      "path": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/prison-reference-20261205/white-robe-right.png"
+    },
+    {
+      "view": "back",
+      "path": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/prison-reference-20261205/white-robe-back.png"
+    },
+    {
+      "view": "back-right",
+      "path": "/Users/a488/Documents/ChatGPT/16days/art-work/3d/characters/eirvanna/prison-reference-20261205/white-robe-back-right.png"
+    }
+  ],
+  "removed_hem_faces": 4302,
+  "note": "Static drawing reference. Existing mesh/texture adapted, lower garment drape reshaped; no new hidden legs, no game integration."
+}

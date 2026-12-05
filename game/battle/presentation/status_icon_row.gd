@@ -7,9 +7,9 @@ const TEXTURES := {
 	"burning": preload("res://battle/art/ui/status/burning.png"),
 	"dying": preload("res://battle/art/ui/status/dying.png")
 }
-const ICON_SIZE := 16.0
-const SPACING := 14.0
-const HEALTH_WIDTH := 24.0
+const ICON_SIZE := 12.0
+const SPACING := 10.0
+const HEALTH_WIDTH := 18.0
 const HEALTH_GAP := 1.0
 var current_health := 3
 var maximum_health := 3
@@ -33,7 +33,7 @@ func set_health(value: int, maximum: int) -> void:
 func total_width() -> float:
 	return HEALTH_WIDTH if statuses.is_empty() else HEALTH_WIDTH+HEALTH_GAP+ICON_SIZE+(statuses.size()-1)*SPACING
 func health_rect() -> Rect2:
-	return Rect2(Vector2(-HEALTH_WIDTH*.5,-3),Vector2(HEALTH_WIDTH,6))
+	return Rect2(Vector2(-HEALTH_WIDTH*.5,-2),Vector2(HEALTH_WIDTH,4))
 func icon_center(index: int) -> Vector2:
 	return Vector2(HEALTH_WIDTH*.5+HEALTH_GAP+ICON_SIZE*.5+index*SPACING,0)
 # 使用本地坐标，最近图标优先处理相邻图标2像素重叠区；血条不是状态命中区。

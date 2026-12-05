@@ -58,10 +58,7 @@ void vertex() {
 	projected_uv = UV / w;
 }
 
-void fragment() {
-	vec2 uv = projected_uv / reciprocal_w;
-	vec4 base = texture(TEXTURE, uv) * vertex_tint;
-	vec2 texel_uv = (floor(uv / TEXTURE_PIXEL_SIZE) + 0.5) * TEXTURE_PIXEL_SIZE;
+vec3 glint_color(vec3 base, vec2 texel_uv) {
 	vec3 normal = normalize(texture(crest_normal, texel_uv).rgb * 2.0 - 1.0);
 	float reflectivity = texture(highlight_mask, texel_uv).r;
 	float phase = sweep_phase < 0.0 ? fract(TIME / max(period_seconds, 0.01)) : sweep_phase;
@@ -80,6 +77,16 @@ void fragment() {
 	float material_reflection = pow(clamp(reflectivity, 0.0, 1.0), 0.35);
 	float amount = clamp(levels * (0.55 + 0.45 * reflection) * material_reflection * highlight_strength, 0.0, 1.0);
 	// 仅叠加高光，不重新计算漫反射，不改变作者手绘阴影和透明轮廓。
-	COLOR = vec4(mix(base.rgb, highlight_color.rgb, amount), base.a);
-	if (shadow_pass) COLOR = vec4(0.0, 0.0, 0.0, base.a * 0.3);
+	return mix(base, highlight_color.rgb, amount);
+}
+
+void fragment() {
+	vec2 uv = projected_uv / reciprocal_w;
+	vec4 base = texture(TEXTURE, uv) * vertex_tint;
+	vec2 texel_uv = (floor(uv / TEXTURE_PIXEL_SIZE) + 0.5) * TEXTURE_PIXEL_SIZE;
+	if (shadow_pass) {
+		COLOR = vec4(0.0, 0.0, 0.0, base.a * 0.3);
+	} else {
+		COLOR = vec4(glint_color(base.rgb, texel_uv), base.a);
+	}
 }

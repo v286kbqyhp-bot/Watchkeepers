@@ -4,68 +4,94 @@ const Catalog = preload("res://battle/units/unit_catalog.gd")
 const Planner = preload("res://battle/ai/goblin_planner.gd")
 const Level = preload("res://levels/level_data.gd")
 var failures := 0
-func _initialize() -> void: run.call_deferred()
+
 func check(ok: bool, label: String) -> void:
-	if not ok: failures += 1; push_error(label)
-func run() -> void:
+	if not ok:
+		failures += 1
+		push_error(label)
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check_effects() -> void:
 	var board := Board.new()
+	var origin := Vector2i(3,2)
+	var aim := Vector2i(3,3)
 	var enemy := Catalog.defaults("goblin_raider")
 	var player := Catalog.defaults("elf")
-	var aim := Vector2i(3,3)
-	var origin := Vector2i(3,2)
-	var occupied := {aim:player,origin:enemy}
-	for case in [[3,3,5],[2,3,6],[1,3,7],[1,1,7],[4,5,6],[0,3,0]]:
-		player.health = case[0]; player.max_health = case[1]
-		check(Planner.attack_score(aim,origin,enemy,board,occupied) == case[2],"Player health %d/%d scores %d" % case)
-	player.health = 3; player.max_health = 3
-	var support_origin := Vector2i(2,3)
-	var ally := enemy.duplicate(true)
-	var shared := {"origin":Vector2i(0,3),"data":ally,"paths":{support_origin:[]}}
-	var context := {"committed":{},"allies":[shared,shared.duplicate(true)]}
-	check(Planner.support_damage(aim,origin,origin,board,occupied,context) == 1,"Two allies cannot share one melee position")
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 5,"Impossible shared-slot kill gets no bonus")
-	context.allies[1].paths = {Vector2i(4,3):[]}
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 7,"Distinct available melee positions enable cooperative kill")
-	board.set_cell(Vector2i(4,3),{"surface":"sand","sand_dust":true})
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 5,"Dust-bound support cannot supply damage")
-	board.set_cell(Vector2i(4,3),{"surface":"plain"})
-	context.allies[1].data.health = 0
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 5,"Dead ally cannot supply damage")
-	context = {"committed":{aim:2},"allies":[]}
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 7,"Previously locked damage can complete lethal total")
-	context.committed[aim] = 1
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 5,"Nonlethal accumulation does not boost full-health priority")
-	context.committed[aim] = 3
-	check(Planner.attack_score(aim,origin,enemy,board,occupied,Planner.DEFAULT_WEIGHTS,context) == 5,"Already-lethal committed attacks do not give another cooperative bonus")
-	board.set_cell(Vector2i(4,2),{"collector":true})
-	enemy.movement_power = 0
-	var choice := Planner.choose(origin,enemy,board,occupied)
-	check(choice.aim == Vector2i(4,2) and choice.score == 6,"Collector outranks full-health player")
+	var occupied := {aim: player, origin: enemy}
+	for health in [3,2,1,0]:
+		player.health = health
+		for power in [0,1,3]:
+			enemy.attack_power = power
+			var expected := 5 if health > 0 else 0
+			check(Planner.attack_score(aim,origin,enemy,board,occupied) == expected,
+				"Player at %d HP, attack power %d, effect score %d" % [health,power,expected])
 	player.health = 1
-	choice = Planner.choose(origin,enemy,board,occupied)
-	check(choice.aim == aim and choice.score == 7,"One-HP player outranks collector")
-	# 实际计划：每只都有更高于普通满血攻击的采集器候选；前瞻让第一只也能识别合击。
+	board.set_cell(aim, {"collector":true})
+	for power in [0,1,3]:
+		enemy.attack_power = power
+		check(Planner.attack_score(aim,origin,enemy,board,{}) == (5 if power > 0 else 0), "Building needs positive damage")
+		check(Planner.attack_score(aim,origin,enemy,board,{aim:enemy}) == (-2 if power > 0 else 0), "Friendly hit needs positive damage")
+	board.set_cell(aim, {"terrain_health":0, "collector_state":"destroyed"})
+	check(Planner.attack_score(aim,origin,enemy,board,{}) == 0, "Destroyed collector gives zero")
+	var hostile := {"cell": aim, "damage": 1}
+	var friendly := {"cell": origin, "damage": 1}
+	check(Planner.score_effects([], [hostile,friendly], board, occupied) == 3, "Actual hostile and friendly effects add to three")
+	var dead := Vector2i(5,5)
+	occupied[dead] = Catalog.defaults("elf")
+	occupied[dead].health = 0
+	check(Planner.score_effects([], [hostile,{"cell":dead,"damage":3},friendly], board, occupied) == -2, "Dead player resets the accumulated list score")
+	var instant: Array = []
+	instant.resize(10)
+	instant.fill(friendly)
+	check(Planner.score_effects(instant, [hostile], board, occupied) == 5, "Instant minus twenty still uses queued score")
+	check(Planner.score_effects(instant, [], board, occupied) == -20, "No queued effect uses immediate score")
+	instant.append(friendly)
+	check(Planner.score_effects(instant, [hostile], board, occupied) == -100, "Worse than minus twenty vetoes the attack")
+
+func run() -> void:
+	check_effects()
+	Engine.time_scale = 8
+	var origin := Vector2i(3,3)
+	var east := Vector2i(6,3)
+	var north := Vector2i(3,1)
+	var east_direction_cell := origin + Vector2i.RIGHT
 	var level := Level.new()
-	level.units.assign([{"template":"elf","cell":aim},
-		{"template":"goblin_raider","cell":Vector2i(3,2),"movement_power":0},
-		{"template":"goblin_raider","cell":Vector2i(2,3),"movement_power":0},
-		{"template":"goblin_raider","cell":Vector2i(3,4),"movement_power":0}])
-	level.cells = {Vector2i(4,2):{"collector":true},Vector2i(1,3):{"collector":true},Vector2i(4,4):{"collector":true}}
-	var scene = load("res://battle/battle_scene.tscn").instantiate(); scene.level = level; root.add_child(scene)
-	for i in range(3): await process_frame
+	level.units.assign([{"template":"elf","cell":east,"health":1}, {"template":"druid","cell":north},
+		{"template":"goblin_archer","cell":origin,"movement_power":0}])
+	var collector := Vector2i(6,4)
+	level.cells = {collector: {"collector":true}, Vector2i(0,0): {"collector":true}}
+	var scene = load("res://battle/battle_scene.tscn").instantiate()
+	scene.level = level
+	root.add_child(scene)
+	for i in 3: await process_frame
 	var ui = scene.get_node("AttackInteraction")
-	await ui.goblin_phase.plan()
-	check(ui.goblin_phase.last_plans.size() == 3,"Every living enemy plans once")
-	var previous_id := -1
-	for plan in ui.goblin_phase.last_plans:
-		check(plan.unit_id > previous_id,"Action order remains ascending instance ID")
-		previous_id = plan.unit_id
-		check(plan.aim == aim and plan.score == 7,"All three recognize achievable combined lethal attack")
-	check(ui.actor_health == 3 and ui.goblin_phase.intentions.size() == 3,"Scoring never applies speculative damage")
-	var first: Node2D = ui.goblin_phase._goblins()[0]
-	ui.goblin_phase.intentions[first].cancelled = true
-	var last: Node2D = ui.goblin_phase._goblins()[2]
-	var reduced: Dictionary = ui.goblin_phase._coordination_for(last,ui.goblin_phase._occupants())
-	check(reduced.committed.get(aim,0) == 1,"Cancelled intention is excluded from committed damage")
-	print("Goblin priority failures=",failures)
+	var ai = ui.goblin_phase
+	var board = scene.view.get_child(0).state
+	var archer: Node2D = ui.enemy
+	var data: Dictionary = ui.roster.records[archer]
+	ai.rng.seed = 17
+	check(ai.set_priority_target(archer, east_direction_cell), "Mission can give an enemy a priority world cell")
+	await ai.plan()
+	var first: Dictionary = ai.last_plans[0]
+	check(first.score == 15 and first.p2 == east_direction_cell and first.aim == east, "Priority applies to adjacent input, including at one HP")
+	check(data.target_history == east_direction_cell, "Queue commits the adjacent parameter as history")
+	ui.combat.resolve("weapon_sword", origin + Vector2i.UP, origin, 0)
+	ai.refresh_intents()
+	check(ai.intent_aim(archer,ai.intentions[archer]) == collector, "Pushing the shooter translates its ray")
+	check(data.target_history == east_direction_cell and data.priority_target == east_direction_cell, "Push preserves both recorded world cells")
+	await ai.resolve_attacks()
+	check(board.terrain_health(collector) == 0 and ui.actor_health == 1, "Shifted attack reaches collector")
+	ui.combat.resolve("weapon_sword", Vector2i(3,5), Vector2i(3,4), 0)
+	check(ai.set_priority_target(archer, Planner.NO_TARGET), "Explicit clear removes mission priority")
+	await ai.start_next_round()
+	var second: Dictionary = ai.last_plans[0]
+	check(second.aim == north and second.score == 5, "New direction beats the previous direction after resolution")
+	board.set_cell(origin, {"surface":"sand","sand_dust":true})
+	ai.refresh_intents()
+	await ai.resolve_attacks()
+	await ai.start_next_round()
+	check(ai.intentions.is_empty() and data.target_history == origin + Vector2i.UP, "Cancellation and a turn without attacking retain last queued direction cell")
+	print("Goblin priority failures=", failures)
 	quit(1 if failures else 0)

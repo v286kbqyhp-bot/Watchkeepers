@@ -1,0 +1,1763 @@
+{
+  "godot": "4.7.2-stable (official)",
+  "failures": 0,
+  "cases": [
+    {
+      "case": "two_archers_own_movement",
+      "initial_state": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              1,
+              1
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              7,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              6,
+              5
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "attacks": [
+        {
+          "attacker_id": 2,
+          "aim": [
+            6,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  1,
+                  1
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  7,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  6,
+                  4
+                ],
+                "health": 3
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  1,
+                  1
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  7,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  6,
+                  4
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 1
+              }
+            ]
+          }
+        },
+        {
+          "attacker_id": 3,
+          "aim": [
+            4,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  1,
+                  1
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  7,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  6,
+                  4
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  1,
+                  1
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  7,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  6,
+                  4
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 0
+              }
+            ]
+          }
+        }
+      ],
+      "plans": [
+        {
+          "id": 2,
+          "end": [
+            7,
+            4
+          ],
+          "steps": 0,
+          "score": 6,
+          "attack": "arrow",
+          "aim": [
+            4,
+            4
+          ],
+          "direction": [
+            -1,
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "end": [
+            6,
+            4
+          ],
+          "steps": 1,
+          "score": 6,
+          "attack": "arrow",
+          "aim": [
+            4,
+            4
+          ],
+          "direction": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "previews": [
+        {
+          "attacker_id": 2,
+          "origin": [
+            7,
+            4
+          ],
+          "aim": [
+            6,
+            4
+          ],
+          "actual_target": "goblin_archer#3"
+        },
+        {
+          "attacker_id": 3,
+          "origin": [
+            6,
+            4
+          ],
+          "aim": [
+            4,
+            4
+          ],
+          "actual_target": "collector"
+        }
+      ],
+      "after_enemy_moves": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              1,
+              1
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              7,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              6,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "after_resolution": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              1,
+              1
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              7,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              6,
+              4
+            ],
+            "health": 2
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "health": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "already_obstructed_at_choice",
+      "initial_state": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              1,
+              1
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              7,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              6,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "attacks": [
+        {
+          "attacker_id": 3,
+          "aim": [
+            4,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  1,
+                  1
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  7,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  6,
+                  4
+                ],
+                "health": 3
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  1,
+                  1
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  7,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  6,
+                  4
+                ],
+                "health": 3
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 0
+              }
+            ]
+          }
+        }
+      ],
+      "score_of_striking_friendly_blocker": -2,
+      "plans": [
+        {
+          "id": 2,
+          "end": [
+            7,
+            4
+          ],
+          "steps": 0,
+          "score": 0,
+          "attack": "approach/wait",
+          "remaining": 3
+        },
+        {
+          "id": 3,
+          "end": [
+            6,
+            4
+          ],
+          "steps": 0,
+          "score": 6,
+          "attack": "arrow",
+          "aim": [
+            4,
+            4
+          ],
+          "direction": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "previews": [
+        {
+          "attacker_id": 3,
+          "origin": [
+            6,
+            4
+          ],
+          "aim": [
+            4,
+            4
+          ],
+          "actual_target": "collector"
+        }
+      ],
+      "after_enemy_moves": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              1,
+              1
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              7,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              6,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "after_resolution": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              1,
+              1
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              7,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              6,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "health": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "approach_without_attack",
+      "initial_state": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              0,
+              7
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              2,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              6,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "attacks": [
+        {
+          "attacker_id": 2,
+          "aim": [
+            2,
+            3
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  0,
+                  7
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  2,
+                  3
+                ],
+                "health": 3
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  6,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  0,
+                  7
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  2,
+                  3
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  6,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          }
+        }
+      ],
+      "plans": [
+        {
+          "id": 2,
+          "end": [
+            1,
+            3
+          ],
+          "steps": 0,
+          "score": 6,
+          "attack": "arrow",
+          "aim": [
+            6,
+            3
+          ],
+          "direction": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "end": [
+            2,
+            3
+          ],
+          "steps": 1,
+          "score": 0,
+          "attack": "approach/wait",
+          "remaining": 4
+        }
+      ],
+      "previews": [
+        {
+          "attacker_id": 2,
+          "origin": [
+            1,
+            3
+          ],
+          "aim": [
+            2,
+            3
+          ],
+          "actual_target": "goblin_raider#3"
+        }
+      ],
+      "after_enemy_moves": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              0,
+              7
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              2,
+              3
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              6,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "after_resolution": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              0,
+              7
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              2,
+              3
+            ],
+            "health": 2
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              6,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "player_pushes_an_enemy_into_beam",
+      "initial_state": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              3,
+              5
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              3,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "attacks": [
+        {
+          "attacker_id": 1,
+          "aim": [
+            3,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  3,
+                  5
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  3,
+                  4
+                ],
+                "health": 3
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  3,
+                  5
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  3,
+                  3
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          }
+        },
+        {
+          "attacker_id": 2,
+          "aim": [
+            3,
+            3
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  3,
+                  5
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  3,
+                  3
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  3,
+                  5
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  3,
+                  3
+                ],
+                "health": 1
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          }
+        },
+        {
+          "attacker_id": 3,
+          "aim": [
+            3,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  3,
+                  5
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  3,
+                  3
+                ],
+                "health": 1
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  3,
+                  5
+                ],
+                "health": 3
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  1,
+                  3
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_raider",
+                "cell": [
+                  3,
+                  3
+                ],
+                "health": 1
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  3
+                ],
+                "health": 1
+              }
+            ]
+          }
+        }
+      ],
+      "plans": [
+        {
+          "id": 2,
+          "end": [
+            1,
+            3
+          ],
+          "steps": 0,
+          "score": 6,
+          "attack": "arrow",
+          "aim": [
+            5,
+            3
+          ],
+          "direction": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "end": [
+            3,
+            4
+          ],
+          "steps": 0,
+          "score": 5,
+          "attack": "strike",
+          "aim": [
+            3,
+            5
+          ],
+          "direction": [
+            0,
+            1
+          ]
+        }
+      ],
+      "previews": [
+        {
+          "attacker_id": 2,
+          "origin": [
+            1,
+            3
+          ],
+          "aim": [
+            5,
+            3
+          ],
+          "actual_target": "collector"
+        },
+        {
+          "attacker_id": 3,
+          "origin": [
+            3,
+            4
+          ],
+          "aim": [
+            3,
+            5
+          ],
+          "actual_target": "elf#1"
+        }
+      ],
+      "after_enemy_moves": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              3,
+              5
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              3,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "after_player_push": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              3,
+              5
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              3,
+              3
+            ],
+            "health": 2
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "previews_after_player_push": [
+        {
+          "attacker_id": 2,
+          "origin": [
+            1,
+            3
+          ],
+          "aim": [
+            3,
+            3
+          ],
+          "actual_target": "goblin_raider#3"
+        },
+        {
+          "attacker_id": 3,
+          "origin": [
+            3,
+            3
+          ],
+          "aim": [
+            3,
+            4
+          ],
+          "actual_target": ""
+        }
+      ],
+      "after_resolution": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              3,
+              5
+            ],
+            "health": 3
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              1,
+              3
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_raider",
+            "cell": [
+              3,
+              3
+            ],
+            "health": 1
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              3
+            ],
+            "health": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "committed_damage_counts_a_blocked_arrow",
+      "initial_state": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              2,
+              4
+            ],
+            "health": 2
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              5,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              4,
+              5
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              5
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "attacks": [
+        {
+          "attacker_id": 2,
+          "aim": [
+            4,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  2,
+                  4
+                ],
+                "health": 2
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  5,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 3
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  5
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  2,
+                  4
+                ],
+                "health": 2
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  5,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  5
+                ],
+                "health": 1
+              }
+            ]
+          }
+        },
+        {
+          "attacker_id": 3,
+          "aim": [
+            2,
+            4
+          ],
+          "before": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  2,
+                  4
+                ],
+                "health": 2
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  5,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  5
+                ],
+                "health": 1
+              }
+            ]
+          },
+          "after": {
+            "units": [
+              {
+                "id": 1,
+                "template": "elf",
+                "cell": [
+                  2,
+                  4
+                ],
+                "health": 1
+              },
+              {
+                "id": 2,
+                "template": "goblin_archer",
+                "cell": [
+                  5,
+                  4
+                ],
+                "health": 3
+              },
+              {
+                "id": 3,
+                "template": "goblin_archer",
+                "cell": [
+                  4,
+                  4
+                ],
+                "health": 2
+              }
+            ],
+            "collectors": [
+              {
+                "cell": [
+                  5,
+                  5
+                ],
+                "health": 1
+              }
+            ]
+          }
+        }
+      ],
+      "plans": [
+        {
+          "id": 2,
+          "end": [
+            5,
+            4
+          ],
+          "steps": 0,
+          "score": 6,
+          "attack": "arrow",
+          "aim": [
+            2,
+            4
+          ],
+          "direction": [
+            -1,
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "end": [
+            4,
+            4
+          ],
+          "steps": 1,
+          "score": 7,
+          "attack": "arrow",
+          "aim": [
+            2,
+            4
+          ],
+          "direction": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "previews": [
+        {
+          "attacker_id": 2,
+          "origin": [
+            5,
+            4
+          ],
+          "aim": [
+            4,
+            4
+          ],
+          "actual_target": "goblin_archer#3"
+        },
+        {
+          "attacker_id": 3,
+          "origin": [
+            4,
+            4
+          ],
+          "aim": [
+            2,
+            4
+          ],
+          "actual_target": "elf#1"
+        }
+      ],
+      "after_enemy_moves": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              2,
+              4
+            ],
+            "health": 2
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              5,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              4,
+              4
+            ],
+            "health": 3
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              5
+            ],
+            "health": 1
+          }
+        ]
+      },
+      "after_resolution": {
+        "units": [
+          {
+            "id": 1,
+            "template": "elf",
+            "cell": [
+              2,
+              4
+            ],
+            "health": 1
+          },
+          {
+            "id": 2,
+            "template": "goblin_archer",
+            "cell": [
+              5,
+              4
+            ],
+            "health": 3
+          },
+          {
+            "id": 3,
+            "template": "goblin_archer",
+            "cell": [
+              4,
+              4
+            ],
+            "health": 2
+          }
+        ],
+        "collectors": [
+          {
+            "cell": [
+              5,
+              5
+            ],
+            "health": 1
+          }
+        ]
+      }
+    }
+  ]
+}

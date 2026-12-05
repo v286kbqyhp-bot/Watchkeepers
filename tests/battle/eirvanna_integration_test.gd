@@ -29,21 +29,16 @@ func run() -> void:
 	root.size = Vector2i(1280,720)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	var level := Level.new()
-	scene = load("res://level_editor/level_editor.tscn").instantiate(); scene.level = level
+	level.units.assign([{"template":"eirvanna","cell":Vector2i(2,3)}])
+	scene = load("res://battle/battle_scene.tscn").instantiate(); scene.level = level
 	root.add_child(scene); await settle()
-	ui = scene.interaction
-	check(scene.editor_panel.unit_buttons.has("eirvanna"),"White robe has a real placement icon")
-	click(scene.editor_panel.unit_buttons.eirvanna.get_global_rect().get_center()); await settle()
-	click(ui._screen_point(Board.to_world(Vector2(2,3)))); await settle()
-	unit = ui.roster.unit_at(Vector2i(2,3))
-	check(unit != null and unit.character_id == "eirvanna","Icon places white robe, never goblin fallback")
+	ui = scene.get_node("AttackInteraction")
+	unit = ui.actor
+	check(unit != null and unit.character_id == "eirvanna","Formal battle loads white robe, never goblin fallback")
 	check(ui.roster.records[unit].health == 3 and ui.roster.records[unit].movement_power == 3,"Uses confirmed player base values")
-	scene.editor_panel.set_tool("select"); scene.editor_panel.inspect(unit)
 	unit.set_process(false); ui.set_process(false)
 	check(unit.clips.size() == 13,"Ground and air clips are all loaded")
 	await shot("placed")
-	scene.editor_panel.set_editing(false); scene.editor_panel.hide()
-	ui._update_end_turn_button()
 	for airborne in [false,true]:
 		ui.roster.edit(unit,"unit_type","空中" if airborne else "陆地")
 		var prefix := "air_" if airborne else ""
@@ -64,7 +59,7 @@ func run() -> void:
 			var calls := {"impact":0,"finish":0}
 			unit.play_attack("weapon_"+weapon,Vector2i(5,3),Vector2i(3,3),func(): calls.impact+=1,func(): calls.finish+=1)
 			check(unit.clip_name == prefix+weapon,"Matching ground/air weapon clip selected")
-			var contact := 2.9 if weapon == "sword" else 3.2
+			var contact := 2.8 if weapon == "sword" else 3.2
 			unit._process(contact-.05)
 			check(calls.impact == 0,"Weapon does not hit before authored release")
 			unit._process(.15)
@@ -107,12 +102,17 @@ func run() -> void:
 	check(unit.water_immersion > .9,"Ground white robe uses existing water contact")
 	ui.roster.edit(unit,"unit_type","空中"); unit._process(1.0)
 	check(unit.water_immersion == 0 and unit.flip_root.position.y == 0,"Hover remains above water")
+	scene.free()
+	scene = load("res://level_editor/level_editor.tscn").instantiate(); scene.level = level
+	root.add_child(scene); await settle()
+	scene.editor_panel.inspect_party("eirvanna")
+	scene.editor_panel.unit_type_picker.item_selected.emit(1)
 	var snapshot: Resource = scene.capture_level()
-	check(snapshot.validation_errors().is_empty() and snapshot.units[0].template == "eirvanna","New template serializes into valid levels")
+	check(snapshot.validation_errors().is_empty() and snapshot.enabled_party()[0].template == "eirvanna","White robe serializes in player configuration without coordinates")
 	var path := "user://eirvanna-integration.tres"
 	check(scene.save_level_file(path) and scene.load_level_file(path),"Save and reload preserve white robe")
-	await settle(); ui = scene.interaction
-	check(ui.actor.character_id == "eirvanna" and ui.actor.airborne,"Saved air variant restores")
+	await settle()
+	check(scene.editor_panel._party_data("eirvanna").unit_type == "空中" and scene.interaction.actor == null,"Saved air variant restores to list without map placement")
 	scene.playtest(); await settle()
 	check(scene.playtest_scene.get_node("AttackInteraction").actor.character_id == "eirvanna","Same-window playtest includes white robe")
 	scene.stop_playtest(); await settle()
