@@ -1,0 +1,59 @@
+{
+  "source": "game/art/audio/battle/tiny_swords_duel.ogg",
+  "source_sha256": "d64abf5eb121dabedf4ed47ee1d5641f3a980f0bfa25cc89a6103e08c2af6188",
+  "method": "5 ms full-band RMS positive change over 10 ms; measured final phrase and natural decay",
+  "source_duration_seconds": 61.090916666666665,
+  "source_offset_seconds": 21.81,
+  "music_edit": {
+    "first_out": 30.57,
+    "second_in": 52.34,
+    "crossfade_seconds": 0.04,
+    "explanation": "Short pre-attack crossfade between matching bar entries; final phrase and original decay remain intact."
+  },
+  "outro_start_frame": 2016,
+  "events": [
+    {
+      "event": "center_impact",
+      "source_seconds": 55.67,
+      "attack_strength": 0.29326815342271945,
+      "movie_frame": 2032,
+      "relative_frame": 16,
+      "error_ms": 6.667
+    },
+    {
+      "event": "left_impact",
+      "source_seconds": 56.235,
+      "attack_strength": 0.13278586424457933,
+      "movie_frame": 2066,
+      "relative_frame": 50,
+      "error_ms": 8.333
+    },
+    {
+      "event": "right_impact",
+      "source_seconds": 56.74,
+      "attack_strength": 0.22602485235796832,
+      "movie_frame": 2096,
+      "relative_frame": 80,
+      "error_ms": 3.333
+    },
+    {
+      "event": "title_rise",
+      "source_seconds": 58.92,
+      "attack_strength": 0.4334979166478119,
+      "movie_frame": 2227,
+      "relative_frame": 211,
+      "error_ms": 6.667
+    },
+    {
+      "event": "title_impact",
+      "source_seconds": 59.195,
+      "attack_strength": 0.6405070099506108,
+      "movie_frame": 2243,
+      "relative_frame": 227,
+      "error_ms": -1.667
+    }
+  ],
+  "movie_frames": 2357,
+  "outro_last_relative_frame": 340,
+  "final_music_fade_seconds": 0.15
+}

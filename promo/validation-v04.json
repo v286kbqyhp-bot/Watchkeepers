@@ -1,0 +1,58 @@
+{
+  "duration_seconds": 39.28333333333333,
+  "decoded_frames": 2357,
+  "full_decode": true,
+  "unintended_black_intervals": 0,
+  "elf_bow_shots": 1,
+  "staff_group_attacks": 1,
+  "removed_scenes": [
+    "druid_bow",
+    "druid_staff"
+  ],
+  "peak_dbfs": -1.1,
+  "mean_dbfs": -21.1,
+  "last_150_ms_rms_dbfs": -68.0797573483966,
+  "original_ending_lossless_correlation": 0.9999999999563801,
+  "encoded_ending_below_3khz_correlation": 0.9883626105405303,
+  "ending_tail_alignment_samples": 0,
+  "ending": [
+    {
+      "event": "center_impact",
+      "movie_seconds": 33.86666666666667,
+      "music_source_seconds": 55.67,
+      "alignment_error_ms": 6.667
+    },
+    {
+      "event": "left_impact",
+      "movie_seconds": 34.43333333333333,
+      "music_source_seconds": 56.235,
+      "alignment_error_ms": 8.333
+    },
+    {
+      "event": "right_impact",
+      "movie_seconds": 34.93333333333333,
+      "music_source_seconds": 56.74,
+      "alignment_error_ms": 3.333
+    },
+    {
+      "event": "title_rise",
+      "movie_seconds": 37.11666666666667,
+      "music_source_seconds": 58.92,
+      "alignment_error_ms": 6.667
+    },
+    {
+      "event": "title_impact",
+      "movie_seconds": 37.38333333333333,
+      "music_source_seconds": 59.195,
+      "alignment_error_ms": -1.667
+    }
+  ],
+  "v03_outputs_unchanged": {
+    "new-sound": true,
+    "classic-sound": true
+  },
+  "file": "/Users/a488/Documents/ChatGPT/16days-promo-video/promo/output/v04/watchkeepers-promo-v04.mp4",
+  "bytes": 10743758,
+  "sha256": "5c0724eae044641f324ad03dc9b3706d4a47d21812ac6cefea561ea165ece522",
+  "visual_review": "Inspected current encoded ending-frame-review.png and full-edit-review.png: middle-left-right arrivals, wordmark rise/landing, final readable cover, retained gameplay, purchase and forge. Frames immediately before and at arrivals reviewed. Subjective audiovisual feel remains for user review."
+}

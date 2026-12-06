@@ -1,0 +1,342 @@
+{
+  "fps": 60,
+  "width": 1280,
+  "height": 720,
+  "frames": 2357,
+  "duration_seconds": 39.28333333333333,
+  "clips": [
+    {
+      "scene": "threat",
+      "start_frame": 0,
+      "duration_frames": 434,
+      "source_in": 35,
+      "source_out": 469,
+      "events": {
+        "start": 35,
+        "crack": 35,
+        "emerge": 83,
+        "enemy_attack": 219,
+        "impact": 285,
+        "combat_finished": 423,
+        "end": 468
+      }
+    },
+    {
+      "scene": "defense",
+      "start_frame": 434,
+      "duration_frames": 401,
+      "source_in": 35,
+      "source_out": 436,
+      "events": {
+        "start": 35,
+        "player_attack": 131,
+        "impact": 346,
+        "combat_finished": 502,
+        "end": 553
+      }
+    },
+    {
+      "scene": "elf_bow",
+      "start_frame": 835,
+      "duration_frames": 333,
+      "source_in": 35,
+      "source_out": 368,
+      "events": {
+        "start": 35,
+        "camera_push": 35,
+        "player_attack": 71,
+        "impact": 287,
+        "combat_finished": 443,
+        "end": 479
+      }
+    },
+    {
+      "scene": "sword",
+      "start_frame": 1168,
+      "duration_frames": 270,
+      "source_in": 74,
+      "source_out": 344,
+      "events": {
+        "start": 35,
+        "player_attack": 86,
+        "impact": 254,
+        "combat_finished": 410,
+        "end": 452
+      }
+    },
+    {
+      "scene": "shop",
+      "start_frame": 1438,
+      "duration_frames": 271,
+      "source_in": 35,
+      "source_out": 306,
+      "events": {
+        "start": 35,
+        "purchase": 137,
+        "end": 305
+      }
+    },
+    {
+      "scene": "forge",
+      "start_frame": 1709,
+      "duration_frames": 307,
+      "source_in": 35,
+      "source_out": 342,
+      "events": {
+        "start": 35,
+        "upgrade": 119,
+        "hammer_1": 139,
+        "hammer_2": 157,
+        "hammer_3": 175,
+        "end": 374
+      }
+    },
+    {
+      "scene": "outro_v04",
+      "start_frame": 2016,
+      "duration_frames": 341,
+      "source_in": 35,
+      "source_out": 376,
+      "events": {
+        "start": 35,
+        "center_impact": 51,
+        "left_impact": 85,
+        "right_impact": 115,
+        "title_rise": 246,
+        "title_impact": 262,
+        "end": 375
+      }
+    }
+  ],
+  "removed_scenes": [
+    "druid_bow",
+    "druid_staff"
+  ],
+  "ending": [
+    {
+      "event": "center_impact",
+      "movie_seconds": 33.86666666666667,
+      "music_source_seconds": 55.67,
+      "alignment_error_ms": 6.667
+    },
+    {
+      "event": "left_impact",
+      "movie_seconds": 34.43333333333333,
+      "music_source_seconds": 56.235,
+      "alignment_error_ms": 8.333
+    },
+    {
+      "event": "right_impact",
+      "movie_seconds": 34.93333333333333,
+      "music_source_seconds": 56.74,
+      "alignment_error_ms": 3.333
+    },
+    {
+      "event": "title_rise",
+      "movie_seconds": 37.11666666666667,
+      "music_source_seconds": 58.92,
+      "alignment_error_ms": 6.667
+    },
+    {
+      "event": "title_impact",
+      "movie_seconds": 37.38333333333333,
+      "music_source_seconds": 59.195,
+      "alignment_error_ms": -1.667
+    }
+  ],
+  "music_plan": "music-plan-v04.json",
+  "cues": [
+    {
+      "file": "bcut-magic-portal",
+      "at": 0.8,
+      "duration": 1.85,
+      "gain_db": -6,
+      "source_in": 0.0,
+      "transient_at": 0.8,
+      "label": "emergence",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 4.091667,
+      "duration": 0.46,
+      "gain_db": -5,
+      "source_in": 0.13,
+      "transient_at": 4.166667,
+      "label": "collector hit",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-magic-fire",
+      "at": 11.816667,
+      "duration": 1.55,
+      "gain_db": -9,
+      "source_in": 0.0,
+      "transient_at": 11.816667,
+      "label": "white mage spell",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 12.391667,
+      "duration": 0.46,
+      "gain_db": -8,
+      "source_in": 0.13,
+      "transient_at": 12.416667,
+      "label": "spell contact",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-arrow",
+      "at": 18.036667,
+      "duration": 0.23,
+      "gain_db": 4,
+      "source_in": 0.7,
+      "transient_at": 18.116667,
+      "label": "single elf bow release",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 18.116667,
+      "duration": 0.28,
+      "gain_db": -12,
+      "source_in": 0.13,
+      "transient_at": 18.141667,
+      "label": "elf arrow hit",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 22.391667,
+      "duration": 0.46,
+      "gain_db": -5,
+      "source_in": 0.13,
+      "transient_at": 22.466667,
+      "label": "sword contact",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 25.725,
+      "duration": 0.26,
+      "gain_db": -12,
+      "source_in": 0.13,
+      "transient_at": 25.75,
+      "label": "purchase",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-metal-large",
+      "at": 30.201667,
+      "duration": 0.9,
+      "gain_db": -4,
+      "source_in": 0.13,
+      "transient_at": 30.216667,
+      "label": "ringing anvil 1",
+      "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2"
+    },
+    {
+      "file": "bcut-metal-large",
+      "at": 30.501667,
+      "duration": 0.9,
+      "gain_db": -4,
+      "source_in": 0.13,
+      "transient_at": 30.516667,
+      "label": "ringing anvil 2",
+      "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2"
+    },
+    {
+      "file": "bcut-metal-large",
+      "at": 30.801667,
+      "duration": 0.9,
+      "gain_db": -4,
+      "source_in": 0.13,
+      "transient_at": 30.816667,
+      "label": "ringing anvil 3",
+      "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2"
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 33.841667,
+      "duration": 0.34,
+      "gain_db": -8,
+      "source_in": 0.13,
+      "transient_at": 33.866667,
+      "label": "cover center",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-heavy-b",
+      "at": 33.831667,
+      "duration": 0.4,
+      "gain_db": -11,
+      "source_in": 4.23,
+      "transient_at": 33.866667,
+      "label": "cover low impact center",
+      "filters": "highpass=f=35,lowpass=f=280"
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 34.408333,
+      "duration": 0.34,
+      "gain_db": -8,
+      "source_in": 0.13,
+      "transient_at": 34.433333,
+      "label": "cover left",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-heavy-b",
+      "at": 34.398333,
+      "duration": 0.4,
+      "gain_db": -11,
+      "source_in": 4.23,
+      "transient_at": 34.433333,
+      "label": "cover low impact left",
+      "filters": "highpass=f=35,lowpass=f=280"
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 34.908333,
+      "duration": 0.34,
+      "gain_db": -8,
+      "source_in": 0.13,
+      "transient_at": 34.933333,
+      "label": "cover right",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-heavy-b",
+      "at": 34.898333,
+      "duration": 0.4,
+      "gain_db": -11,
+      "source_in": 4.23,
+      "transient_at": 34.933333,
+      "label": "cover low impact right",
+      "filters": "highpass=f=35,lowpass=f=280"
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 37.308333,
+      "duration": 0.46,
+      "gain_db": -7,
+      "source_in": 0.13,
+      "transient_at": 37.383333,
+      "label": "title transient",
+      "filters": "anull"
+    },
+    {
+      "file": "bcut-heavy-b",
+      "at": 37.348333,
+      "duration": 1.15,
+      "gain_db": -10,
+      "source_in": 4.23,
+      "transient_at": 37.383333,
+      "label": "title low impact tail",
+      "filters": "highpass=f=35,lowpass=f=420"
+    }
+  ],
+  "file": "output/v04/watchkeepers-promo-v04.mp4",
+  "sha256": "5c0724eae044641f324ad03dc9b3706d4a47d21812ac6cefea561ea165ece522"
+}

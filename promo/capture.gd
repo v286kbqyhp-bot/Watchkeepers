@@ -45,6 +45,7 @@ func _run() -> void:
 		"shop": await _shop()
 		"forge": await _forge()
 		"outro": await _outro()
+		"outro_v04": await _outro(true)
 		_: _check(false,"unknown scenario")
 	_mark("end")
 	var f = FileAccess.open(out_dir + "/events.json",FileAccess.WRITE)
@@ -344,7 +345,7 @@ func _land_on_frame(node: Node2D, from: Vector2, target: Vector2, frame: int, tr
 	node.position = target
 	_mark(label)
 
-func _outro() -> void:
+func _outro(actual_cadence := false) -> void:
 	scene = preload("res://title/opening_poster.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -358,15 +359,21 @@ func _outro() -> void:
 	await _wait(0.4)
 	_mark("start")
 	var opening = Engine.get_process_frames()
-	# Music: 110 BPM, phase 0.01 s. Absolute edit impacts: frames 1997, 2030, 2062, 2095.
-	# Frames are explicit so the existing artwork, audible transients and BGM share the same beat.
-	await _land_on_frame(scene.gold,Vector2(0,-540),Vector2.ZERO,opening+15,15,"center_impact")
-	await _land_on_frame(scene.elf,Vector2(-960,0),Vector2.ZERO,opening+48,12,"left_impact")
-	await _land_on_frame(scene.druid,Vector2(960,0),Vector2.ZERO,opening+80,12,"right_impact")
+	var timings = {"center_impact":15,"left_impact":48,"right_impact":80,"title_rise":98,"title_impact":113}
+	var final_frame := 243
+	if actual_cadence:
+		var plan = JSON.parse_string(FileAccess.get_file_as_string("res://../promo/music-plan-v04.json"))
+		for event in plan.events:
+			timings[event.event] = int(event.relative_frame)
+		final_frame = int(plan.outro_last_relative_frame)
+	# v04 uses measured attacks and the original musical rest / two final hits.
+	await _land_on_frame(scene.gold,Vector2(0,-540),Vector2.ZERO,opening+timings.center_impact,15,"center_impact")
+	await _land_on_frame(scene.elf,Vector2(-960,0),Vector2.ZERO,opening+timings.left_impact,12,"left_impact")
+	await _land_on_frame(scene.druid,Vector2(960,0),Vector2.ZERO,opening+timings.right_impact,12,"right_impact")
 	await _snap("01-three-characters")
-	await _until(opening+98)
+	await _until(opening+timings.title_rise)
 	_mark("title_rise")
-	await _land_on_frame(scene.wordmark,Vector2(249,590),Vector2(249,453),opening+113,15,"title_impact")
+	await _land_on_frame(scene.wordmark,Vector2(249,590),Vector2(249,453),opening+timings.title_impact,timings.title_impact-timings.title_rise,"title_impact")
 	var base = scene.board.position
 	for i in range(24):
 		var t = float(i)/24.0
@@ -374,4 +381,4 @@ func _outro() -> void:
 		await process_frame
 	scene.board.position = base
 	await _snap("02-final-cover")
-	await _until(opening+243)
+	await _until(opening+final_frame)
