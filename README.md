@@ -213,6 +213,8 @@ The project uses Godot, Blender, and Pixelorama. OpenAI Codex has assisted with 
 
 开发前先读[项目结构](项目结构.md)、[开发约定](AGENTS.md)与[主策划](docs/design/游戏设计文档.md)。正式工程位于 [game/](game/)，测试位于 [tests/](tests/)，参赛与协作要求见 [docs/requirements.md](docs/requirements.md)。
 
+[Dora 接入与本地检查记录](docs/reviews/submission-20261206/README.md)
+
 上方英文部分提供从仓库根目录运行的基础验证命令。真实渲染与输入检查需要图形环境，具体入口见 `AGENTS.md`；列出命令不代表本次文档更新重新执行了全部游戏测试。
 
 项目使用 Godot、Blender 与 Pixelorama。OpenAI Codex 按开发者要求辅助编写代码、测试、文档及接入素材；逐项来源、修改和 AI 来源信息记录于美术文档。第三方素材保留原有许可证，署名见[素材来源与致谢](docs/art/library/CREDITS.md)，本 README 不改变其授权。

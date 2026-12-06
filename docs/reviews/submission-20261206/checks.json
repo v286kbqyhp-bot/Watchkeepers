@@ -20,7 +20,8 @@
     "links": {
       "README.md": [],
       "LICENSES/README.md": [],
-      "docs/requirements.md": []
+      "docs/requirements.md": [],
+      "docs/reviews/submission-20261206/README.md": []
     },
     "passed": 14,
     "total": 14,
@@ -30,29 +31,58 @@
       ".dora/banner.png": "42c4ddc84c7f18da62a482931e43d764656aa3646d4ffbeed34591a1ab104d11",
       "LICENSE": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
       "LICENSES/CC-BY-4.0.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
-      "README.md": "794790f5f27ccc66928f212a3130e7ac1c7d69af233325e1119c8e8d1b7195ac"
+      "README.md": "810f77f4baf0021f7d0f9165a82bf09ba97fb2af5a3dfde035c9e6893cb79e17"
     }
   },
   "dora_integration": {
     "checks": 31,
     "failures": 0,
+    "isolated_save": true,
     "renderer": "mobile",
     "runtime": "Dora SSR 1.10.2.22 / bundled Godot 4.7.2",
     "viewport": "(1280, 720)",
-    "isolated_save": true
+    "last_runtime_log": {
+      "viewport_resizes": [
+        [
+          800,
+          600
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "gpu_errors": 0,
+      "nonzero_audio_samples_produced": 5924090,
+      "underrun_frames": 0
+    }
   },
   "runtime_snapshot": {
     "file_count": 2089,
-    "sha256": "0201c8e3087ba13ee8f54b30e7120632adb14bd8f34378af9e0f52b17476637c",
-    "changed_after_test": [
-      "battle/presentation/unit_hover_tooltip.gd"
-    ]
+    "sha256": "d99b594db27b6c842591b4926b7ef968a1e0e420fe155c54c107a8df743af4ca",
+    "changed_after_test": []
   },
   "screenshots": {
     "dora-cover.png": "86931795e390f97d040287802cb5d9a122ba3f896c89a6ebe0259d9d5a7257ec",
     "dora-first-mission.png": "69d353d498877d1e546d72397af356558cd768f49f1caf058e944d8ce1d55fe6"
   },
   "windows_runtime_tested": false,
-  "mirrored": false,
-  "submitted": false
+  "native_title_regression": {
+    "checks": 159,
+    "failures": 0,
+    "engine": "Godot 4.7.2 Standard",
+    "renderer": "Compatibility / OpenGL",
+    "driver": "Temporary adaptation of tests/title_screen_test.gd",
+    "driver_sha256": "7454f526c87b49054d90c1fbea404463a7c501d71a9dfaf83f1aeff1a90d115e",
+    "changes": [
+      "real-time max-fps 60",
+      "explicit background drawing",
+      "keyboard comic progression and exit confirmation",
+      "read current campaign tutorials via mouse input"
+    ],
+    "production_test_file_modified": false,
+    "real_time_syllable_audio_tested": false
+  },
+  "atomgit_mirror_performed_in_this_task": false,
+  "official_submission_performed_in_this_task": false
 }
