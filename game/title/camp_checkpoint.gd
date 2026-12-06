@@ -65,6 +65,7 @@ static func restore(camp: Camp, data: Dictionary) -> void:
 	# 背包在整备时就地修改，运行副本与上次落盘的数据分开持有。
 	var copy := data.duplicate(true)
 	copy.camp.merge({"crest_progress": {}, "redeemable_sales": {}, "tutorial_enabled":false, "tutorial_seen":{}})
+	_migrate_crest_names(copy)
 	_migrate_shop(copy)
 	camp.expedition = _build_expedition(copy, camp.character_ids)
 	camp.campaign.index = copy.island_index
@@ -120,7 +121,21 @@ static func read_slot(path: String, defaults: Dictionary) -> Dictionary:
 		if not id is String or not data.camp.tutorial_seen[id] is bool or not data.camp.tutorial_seen[id]: return {}
 	if _build_expedition(data, defaults.loadouts.keys()) == null:
 		return {}
+	_migrate_crest_names(data)
 	return data
+
+static func _migrate_crest_names(data: Dictionary) -> void:
+	var id := "crest_common_druid"
+	var old_name := "普通纹章（德鲁伊）"
+	if data.camp.crest_names.get(id) == old_name:
+		data.camp.crest_names[id] = "普通纹章"
+	for entry in data.camp.redeemable_crests:
+		if entry is Dictionary and entry.get("id") == id and entry.get("name") == old_name:
+			entry.name = "普通纹章"
+	var record: Variant = data.camp.redeemable_sales.get(id, {})
+	if record is Dictionary:
+		var offer: Variant = record.get("offer", {})
+		if offer is Dictionary and offer.get("name") == old_name: offer.name = "普通纹章"
 
 static func _migrate_shop(data: Dictionary) -> void:
 	if data.camp.has("shop_progress"): return

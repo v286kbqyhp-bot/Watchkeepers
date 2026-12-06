@@ -440,9 +440,9 @@ func compute_weapon_combat_profile(weapon_id: String, preview_upgrade_id := "") 
 	var move_delta := 0
 	var safe_collector := false
 
-	# 基础武器生命修正（对齐《武器设计文档》：长弓 -1，法杖 -1，战锤 +1，长剑 0）
+	# 长剑与长弓使用持有者的三点基础生命。
 	match weapon_id:
-		"weapon_bow", "weapon_staff":
+		"weapon_staff":
 			hp_delta = -1
 		"weapon_hammer":
 			hp_delta = 1

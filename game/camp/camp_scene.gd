@@ -62,6 +62,8 @@ const COL_WARN_BORDER := PALETTE.WARN_BORDER
 @export var camp_stage: int = 1
 ## 指定文件可单独审阅一关；留空时按首岛五次出征的顺序进入。
 @export var expedition_level: LevelData
+## 标题场景用普通纹章开始新战役，独立营地保留原有的试装配置。
+@export var starting_elf_crest := "crest_sky_1"
 var campaign := IslandCampaign.new()
 var _departure_balance := 0
 var _battle_receipt := {}
@@ -96,7 +98,6 @@ const WEAPON_NAMES := {
 
 var crest_names: Dictionary = {
 	"crest_common_1": "普通纹章 #1",
-	"crest_sky_1": "天空纹章",
 	"crest_common_2": "普通纹章 #2",
 }
 ## 纹章实例 ID 对应的累计经验与已获得的升级词条，赎回保留同一份记录。
@@ -108,7 +109,7 @@ var character_ids: Array[String] = ["ranger_1", "ranger_2", "ranger_3"]
 var recruited_character_ids: Array[String] = ["ranger_1"]
 var owned_weapons: Array[String] = ["weapon_sword", "weapon_bow", "weapon_staff"]
 var unlocked_blueprints: Array[String] = ["weapon_hammer"]
-var owned_crests: Array[String] = ["crest_common_1", "crest_sky_1"]
+var owned_crests: Array[String] = ["crest_common_1"]
 var weapon_levels: Dictionary = {
 	"weapon_staff": 1,
 	"weapon_bow": 1,
@@ -204,10 +205,13 @@ func _init_fonts() -> void:
 
 
 func _init_expedition_state() -> void:
+	if starting_elf_crest not in owned_crests:
+		owned_crests.append(starting_elf_crest)
+	crest_names[starting_elf_crest] = CrestArt.definition_for(starting_elf_crest).name
 	expedition = EXPEDITION_SCRIPT.create(character_ids, owned_weapons, owned_crests)
 	expedition.equip("ranger_1", "weapon", "weapon_staff")
 	expedition.equip("ranger_1", "crest", "crest_common_1")
-	expedition.equip("ranger_2", "crest", "crest_sky_1")
+	expedition.equip("ranger_2", "crest", starting_elf_crest)
 	forge_state = FORGE_STATE_SCRIPT.create_default(ECONOMY)
 	forge_state.stage = camp_stage
 	forge_state.dust_g = dust_balance_g
@@ -985,7 +989,7 @@ func _meet_companions() -> void:
 	recruit_character("druid")
 	var crest := "crest_common_druid"
 	if crest_names.has(crest): return
-	crest_names[crest] = "普通纹章（德鲁伊）"
+	crest_names[crest] = "普通纹章"
 	owned_crests.append(crest)
 	_rebuild_expedition_preserving_loadouts()
 	if expedition.loadout("ranger_3").crest == null: expedition.equip("ranger_3", "crest", crest)

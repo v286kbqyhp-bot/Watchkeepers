@@ -19,6 +19,7 @@ var acted_label: Label
 var experience: CrestExperienceBar
 var _acted_material: ShaderMaterial
 var heading := Label.new()
+var unit_type_label: Label
 var health := Label.new()
 var attributes := Label.new()
 var _movement := Label.new()
@@ -108,6 +109,9 @@ func _ready() -> void:
 		identity.add_child(top_row)
 		_label(top_row, heading, Field.WHITE)
 		heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		unit_type_label = Label.new()
+		unit_type_label.accessibility_name = "单位类型"
+		_label(top_row, unit_type_label, Field.MUTED)
 		var equip_pill := PanelContainer.new()
 		equip_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		equip_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -239,6 +243,7 @@ func set_details(data: Dictionary, current_statuses: Array, weapon: Dictionary,
 		portrait.material = _acted_material if already_acted else null
 		acted_label.visible = already_acted
 	heading.text = str(data.name)
+	unit_type_label.text = "飞行" if data.unit_type == "空中" else str(data.unit_type)
 	portrait_button.accessibility_name = "%s资料" % data.name
 	experience.set_total(experience_total)
 	health.text = "%d/%d" % [data.health,data.max_health]

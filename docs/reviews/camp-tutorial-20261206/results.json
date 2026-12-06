@@ -1,0 +1,12 @@
+{
+	"complete": true,
+	"failures": 0,
+	"layouts": 20,
+	"steps": [
+		"camp_prep",
+		"camp_forge",
+		"camp_shop",
+		"camp_depart",
+		"camp_party"
+	]
+}

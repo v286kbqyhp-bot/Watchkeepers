@@ -17,6 +17,7 @@ default_font_size = 18
 
 [node name="Watchkeepers" instance=ExtResource("1_camp")]
 script = ExtResource("2_game")
+starting_elf_crest = "crest_common_elf"
 
 [node name="TitleMenu" type="Control" parent="."]
 z_index = 100

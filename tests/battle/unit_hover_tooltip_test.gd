@@ -165,6 +165,7 @@ func run() -> void:
 		check(stage.get_texture().get_image().get_pixelv(rim) != idle_rim, "Hover changes the rendered portrait border at %s" % dimensions)
 		await click(face_rect.get_center())
 		await frames(10)
+		check(left.unit_type_label.is_visible_in_tree() and left.unit_type_label.text == "陆地", "The goblin dossier shows its own ground movement type")
 		check(ui.info_panel.is_visible_in_tree() and ui.info_panel.preview_content is VideoStreamPlayer
 			and ui.info_panel.preview_content.stream.resource_path.ends_with("/goblin-ground-sword.ogv"), "Pressing an enemy portrait plays the goblin's own attack")
 		check(not left.experience.is_visible_in_tree(), "Enemies have no experience bar in the expanded dossier")
@@ -198,12 +199,23 @@ func run() -> void:
 		var meter_width := left.experience.meter.size.x
 		check(absf(left.experience._ticks[0].position.x - meter_width / 3) <= 1 and left.experience._ticks[1].position.x == meter_width - 1, "The two ticks correspond to 25 and 75 total XP")
 
-		var footage = ui.info_panel.preview_content
-		check(footage.size == Vector2(176,152) and footage.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "Recordings occupy their native pixel dimensions")
 		check(is_equal_approx(left.health.global_position.y,left.attributes.global_position.y) and is_equal_approx(left.health.global_position.y,left._movement.global_position.y) and left.health.global_position.x < left.attributes.global_position.x and left.attributes.global_position.x < left._movement.global_position.x, "All three numbers align in a horizontal row")
 		await shot("fixed-action-%dx%d" % [dimensions.x, dimensions.y])
+		check(left.unit_type_label.is_visible_in_tree() and left.unit_type_label.text == "陆地", "The ground player's dossier shows land")
+		ui.roster.edit(ui.actor, "unit_type", "空中")
+		await frames()
+		check(left.unit_type_label.is_visible_in_tree() and left.unit_type_label.text == "飞行" and ui.actor.airborne, "The open dossier follows the player's actual flight state")
+		var type_rect := left.unit_type_label.get_global_rect()
+		check(left.get_global_rect().encloses(type_rect) and not type_rect.intersects(left.heading.get_global_rect()) and not type_rect.intersects(left.equipment.get_global_rect()), "Movement type fits between the name and weapon at %s" % dimensions)
+		await shot("flying-%dx%d" % [dimensions.x, dimensions.y])
+		ui.roster.edit(ui.actor, "unit_type", "陆地")
+		await frames()
+		check(left.unit_type_label.text == "陆地", "Returning to ground updates the same dossier")
+		var footage = ui.info_panel.preview_content
+		check(footage.size == Vector2(176,152) and footage.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "Recordings occupy their native pixel dimensions")
 		await click(ui.attack_button.get_global_rect().get_center())
 		check(ui.targeting and not left.expanded and not footage.is_playing(), "The attack button aims and closes the sheet on the same click")
+		check(not left.unit_type_label.is_visible_in_tree(), "Collapsed portraits do not show a movement type label")
 		ui.cancel_attack()
 		await check_acted_portrait(left)
 		ui.deselect_actor()

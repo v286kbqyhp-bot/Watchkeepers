@@ -19,7 +19,7 @@ func present(camp: Control, ids: Array) -> void:
 			copy = FACILITY_STEPS[id][2]
 		elif id == "camp_party":
 			heading = "三人队伍"
-			copy = "凯尔和布兰已经加入队伍。\n\n点击营地里的角色，可以查看并调整该角色的装备；战备页也可以切换三人的头像。"
+			copy = "凯尔和布兰已经加入队伍。\n\n点击「战备」，在三个头像间切换，为每名队员调整装备。也可以直接点击营地里的角色。"
 		elif id == "camp_depart":
 			heading = "继续出征"
 			var destination: Resource = camp._destination()
@@ -58,4 +58,8 @@ func _targets(id: String) -> Array[Rect2]:
 		if not is_instance_valid(sprite) or not sprite.is_visible_in_tree(): continue
 		var area: Rect2 = sprite.get_global_transform_with_canvas() * _party_rects[cid]
 		group = area if not group.has_area() else group.merge(area)
+	# 窄窗口中原菜单会遮住部分人物，指向现有战备入口，避免高亮被遮挡的角色。
+	if _camp.facility_backplate.get_global_rect().intersects(group):
+		var button: Control = _camp.nav_buttons[FACILITY_STEPS.camp_prep[0]]
+		return [button.get_global_transform_with_canvas() * button.facility_rect()]
 	return [group] if group.has_area() else []

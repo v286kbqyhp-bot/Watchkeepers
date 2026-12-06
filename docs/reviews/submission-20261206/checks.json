@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "static": {
+    "checks": {
+      "fixed_event_banner": true,
+      "dora_and_godot_badges": true,
+      "agpl_badge_and_root_license": true,
+      "cc_by_badge_and_license": true,
+      "bilingual_dora_metadata": true,
+      "dora_entry": true,
+      "formal_main_scene": true,
+      "no_csharp": true,
+      "no_placeholders": true,
+      "rejected_cover_absent": true,
+      "banner_current_actual_capture": true,
+      "ai_tool_scope_and_review": true,
+      "font_license_texts": true,
+      "relative_links_exist": true
+    },
+    "links": {
+      "README.md": [],
+      "LICENSES/README.md": [],
+      "docs/requirements.md": []
+    },
+    "passed": 14,
+    "total": 14,
+    "sha256": {
+      "init.lua": "131ba7d4339b64de805d1a96350fb1d604c871a6e09af252c4366b10da219ca9",
+      ".dora/repo.json": "dbc582e50d4b2dcd424ab8accd5156308f2b24f04d5f8a860ff4a459ea4e3ded",
+      ".dora/banner.png": "42c4ddc84c7f18da62a482931e43d764656aa3646d4ffbeed34591a1ab104d11",
+      "LICENSE": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "LICENSES/CC-BY-4.0.txt": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "README.md": "794790f5f27ccc66928f212a3130e7ac1c7d69af233325e1119c8e8d1b7195ac"
+    }
+  },
+  "dora_integration": {
+    "checks": 31,
+    "failures": 0,
+    "renderer": "mobile",
+    "runtime": "Dora SSR 1.10.2.22 / bundled Godot 4.7.2",
+    "viewport": "(1280, 720)",
+    "isolated_save": true
+  },
+  "runtime_snapshot": {
+    "file_count": 2089,
+    "sha256": "0201c8e3087ba13ee8f54b30e7120632adb14bd8f34378af9e0f52b17476637c",
+    "changed_after_test": [
+      "battle/presentation/unit_hover_tooltip.gd"
+    ]
+  },
+  "screenshots": {
+    "dora-cover.png": "86931795e390f97d040287802cb5d9a122ba3f896c89a6ebe0259d9d5a7257ec",
+    "dora-first-mission.png": "69d353d498877d1e546d72397af356558cd768f49f1caf058e944d8ce1d55fe6"
+  },
+  "windows_runtime_tested": false,
+  "mirrored": false,
+  "submitted": false
+}

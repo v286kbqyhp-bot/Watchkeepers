@@ -204,7 +204,10 @@ func defeat_progress() -> void:
 	camp.close_subscene()
 	await frames()
 	check(camp._destination().level_number == 1 and camp.camp_stage == 1 and camp.recruited_party() == ["ranger_1"], "首战失败回营后仍在第一关，只有艾琳入营")
-	check(camp.unpaid_tax_g == shortfall and camp.dust_balance_g == 0 and camp.attempt_depart() == ERR_UNAVAILABLE, "全毁、零储备时按本关税收与实际采集计算欠税")
+	check(camp.unpaid_tax_g == maxi(0, shortfall) and camp.dust_balance_g == maxi(0, -shortfall), "全毁、零储备时按本关税收与实际采集计算欠税")
+	var departure: Error = camp.attempt_depart()
+	check(departure == (ERR_UNAVAILABLE if shortfall > 0 else OK), "有欠税时补缴，免税时可以直接重试第一关")
+	if departure == OK: camp.close_subscene()
 	while camp.unpaid_tax_g > 0:
 		var buttons: Array = camp.modal_host.find_children("*", "Button", true, false).filter(func(b): return b.text.begins_with("出售"))
 		if not check(not buttons.is_empty(), "可以从已有物品中选择补缴"): break

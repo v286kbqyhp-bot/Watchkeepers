@@ -540,6 +540,8 @@ func _check_backpack_drag() -> void:
 	_check(not empty.drop_corners.visible, "a player without sufficient dust has no payable drop target")
 	await _put_down(accepted)
 	_check(st.find_inventory_index(uid) >= 0 and st.get_slot_entry("weapon_sword",1)==null and not empty.art.has_node("EquipImprint"), "an unaffordable drop leaves inventory and the socket intact")
+	st.next_level = st.next_level.duplicate()
+	st.next_level.tax_override_g = 10
 	forge.set_balance_and_coins(8,2)
 	await _carry(filled,accepted)
 	await _put_down(accepted)
@@ -1025,8 +1027,8 @@ func _run() -> void:
 	_check_health_row(camp_forge, "sword_hp", "生命值 3 → 5")
 	await _click_named(camp_forge, "WeaponTab_weapon_bow")
 	_check(camp_forge.selected_weapon_id == "weapon_bow", "camp index displays the longbow")
-	_check_health_row(camp_forge, "bow_hp", "生命值 2 → 3")
-	_check(camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 2, "reading an upgrade preview leaves the bow at two health")
+	_check_health_row(camp_forge, "bow_hp", "生命值 3 → 4")
+	_check(camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 3, "reading an upgrade preview leaves the bow at three health")
 	await _check_health_frames(camp_forge)
 	await _capture("17-bow.png")
 	camp_forge.switch_mode("craft")
@@ -1043,8 +1045,8 @@ func _run() -> void:
 	await _click_named(camp_forge, "WeaponTab_weapon_bow")
 	var coins_before: int = camp.forge_state.coins
 	await _click_named(camp_forge, "UpgradeAction_weapon_bow_hp")
-	_check_health_row(camp_forge, "bow_hp", "生命值 3")
-	_check(camp.forge_state.coins == coins_before - 1 and camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 3, "paid health matches the displayed preview in camp")
+	_check_health_row(camp_forge, "bow_hp", "生命值 4")
+	_check(camp.forge_state.coins == coins_before - 1 and camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 4, "paid health matches the displayed preview in camp")
 	await _capture("21-bow-hp-upgraded.png")
 	await _click_control(camp_forge.top_back_btn)
 	_check(not camp.subscene_host.visible and camp.ui_stage.visible, "clicking < 返回营地 closes forge subscene and restores camp UI")
@@ -1060,8 +1062,8 @@ func _run() -> void:
 	await _capture("12-night-forge.png")
 	await _click_named(night_forge, "WeaponTab_weapon_bow")
 	await _click_named(night_forge, "UpgradeAction_weapon_bow_hp")
-	_check_health_row(night_forge, "bow_hp", "生命值 2 → 3")
-	_check(camp.upgrade_coins == coins_before and camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 2, "reopening the forge still allows Undo and restores the camp balance and combat attribute")
+	_check_health_row(night_forge, "bow_hp", "生命值 3 → 4")
+	_check(camp.upgrade_coins == coins_before and camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 3, "reopening the forge still allows Undo and restores the camp balance and combat attribute")
 	await _click_control(night_forge.top_back_btn)
 
 	# 11. 锻造强化与符文效果真实打通出征及战斗结算验证（采集器保护、锋锐满血增伤、逆转拉动、天空纹章空中类型、价值出售加成）

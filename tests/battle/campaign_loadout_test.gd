@@ -7,6 +7,12 @@ const Mission := preload("res://levels/island_mission.gd")
 
 func await_result() -> void:
 	for frame in 1500:
+		var chest = ui.turn_hud.chest_reveal
+		if is_instance_valid(chest):
+			if chest.chest_button.is_visible_in_tree() and not chest.chest_button.disabled:
+				await click(chest.chest_button.get_global_rect().get_center())
+			elif chest.book.is_visible_in_tree():
+				await click(chest.settle_button.get_global_rect().get_center())
 		if ui.turn_hud.result_panel.visible and not ui.turn_hud.result_panel.running: return
 		await process_frame
 	check(false, "等待撤离和结算超时")
@@ -62,7 +68,23 @@ func run() -> void:
 	camp.checkpoint_path = path
 	camp.preferences_path = path + ".cfg"
 	root.add_child(camp)
-	var saved: Dictionary = camp._initial_camp.duplicate(true)
+	camp.title_menu.new_game.pressed.emit()
+	var saved := Save.read_slot(path, camp._initial_camp)
+	if not check(not saved.is_empty(), "标题的新游戏实际写入独立存档"):
+		quit(1)
+		return
+	check(saved.loadouts.ranger_2.crest == "crest_common_elf" and "crest_sky_1" not in saved.camp.owned_crests, "凯尔的普通纹章实际写入新档，背包没有开局赠送的天空纹章")
+	camp._show_title()
+	var support: Array = camp._unmet_reinforcements(camp.IslandCampaign.LEVELS[1])
+	var recruits: Array = camp.build_party_combat_profiles(support)
+	var elf: Dictionary = recruits.filter(func(member): return member.template == "elf").front()
+	var druid: Dictionary = recruits.filter(func(member): return member.template == "druid").front()
+	check(elf.crest == "crest_common_elf" and elf.unit_type == "陆地" and elf.weapon == "weapon_sword", "新战役的凯尔以普通纹章和长剑参加第二关")
+	check(druid.unit_type == "陆地" and druid.weapon == "weapon_bow" and druid.max_health == 3, "默认长弓援军三点生命")
+	# 模拟已获得并实际装备天空纹章的存档。
+	saved.camp.tutorial_enabled = false
+	saved.camp.owned_crests.append("crest_sky_1")
+	saved.camp.crest_names["crest_sky_1"] = "天空纹章"
 	saved.camp.dust_balance_g = 19
 	saved.camp.upgrade_coins = 7
 	saved.camp.crest_progress["crest_sky_1"] = {"experience":24, "upgrades":[]}

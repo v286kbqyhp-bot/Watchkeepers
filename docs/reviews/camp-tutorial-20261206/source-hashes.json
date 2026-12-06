@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "temporary_removed": [
+    "tests/tmp_camp_tutorial_check.gd"
+  ],
+  "note": "营地 20 组布局完整通过后，另行验证普通纹章旧名迁移及更新的布兰战备画面。",
+  "sha256": {
+    "game/camp/tutorial_camp_guide.gd": "0229572cfaf01e9dab55fd6ae74928773f166b966df6d1b1d610c2b42a74bf11",
+    "game/camp/tutorial_director.gd": "c0aac54deb1b85c497e0870a413969bb5df8cf7b297a53601e794dbb0d3d7959",
+    "game/camp/tutorial_surface_guide.gd": "1deedd81d8e2c706342e99f6f3648b6d273b14a1150310eddd05dbe0b388dfc8",
+    "game/battle/presentation/spotlight_guide.gd": "fd8aa3740a354136009c678c8ad125aebb58cee6a3277572aa8ebc5b55503168",
+    "game/camp/camp_scene.gd": "79413a9dd64f7a6b125e8f21acff750a65573e1104b39259c06741a62ac923a2",
+    "game/title/camp_checkpoint.gd": "18758f32a548dee6c9cd358b883ad0d3d4f2fd9d461ff8cb61d1220e290fc4a8",
+    "game/title/title_screen.gd": "4a5ce049270ba35659d469aa497ce01d30bcc359403f4579705ad96b6c696282",
+    "game/camp/battle_prep_panel.gd": "b8c57957ba59a3d99fc068a95dee96052504bce7fea8316cb3200d19fbcefc51",
+    "tests/tmp_camp_tutorial_check.gd": "292063c1246865c7a0f393f36e0286cb77b5282c3bd838663d84c820bf0825fb"
+  }
+}
