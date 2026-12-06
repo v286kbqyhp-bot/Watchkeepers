@@ -1,0 +1,35 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "crack",
+			"frame": 35
+		},
+		{
+			"event": "emerge",
+			"frame": 83
+		},
+		{
+			"event": "enemy_attack",
+			"frame": 219
+		},
+		{
+			"event": "impact",
+			"frame": 285
+		},
+		{
+			"event": "combat_finished",
+			"frame": 423
+		},
+		{
+			"event": "end",
+			"frame": 468
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "threat"
+}

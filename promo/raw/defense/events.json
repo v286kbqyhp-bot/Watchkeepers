@@ -1,0 +1,27 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "player_attack",
+			"frame": 131
+		},
+		{
+			"event": "impact",
+			"frame": 346
+		},
+		{
+			"event": "combat_finished",
+			"frame": 502
+		},
+		{
+			"event": "end",
+			"frame": 553
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "defense"
+}

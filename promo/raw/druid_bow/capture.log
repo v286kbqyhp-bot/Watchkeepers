@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 60 FPS...
+PROMO_LEVEL_ERRORS []
+PROMO_EVENT druid_bow start 35
+PROMO_EVENT druid_bow camera_push 35
+PROMO_EVENT druid_bow player_attack 71
+PROMO_CHECK druid bow attack starts through real combat true
+PROMO_EVENT druid_bow impact 263
+PROMO_CHECK combat completed true
+PROMO_EVENT druid_bow combat_finished 419
+PROMO_CHECK druid arrow defeats the original target true
+PROMO_CHECK druid bow consumes the actual turn action true
+PROMO_EVENT druid_bow end 455
+PROMO_COMPLETE druid_bow failed=false frame=455
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/a488/Documents/ChatGPT/16days-promo-video/promo/raw/druid_bow/capture.avi
+456 frames at 60 FPS (movie length: 00:00:07:36), recorded in 00:00:25 (28% of real-time speed).
+CPU render time: 0.21 seconds (average: 0.46 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 5.57 seconds (average: 12.21 ms/frame)
+--------------------------------------------------------------------------------

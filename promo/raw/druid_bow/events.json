@@ -1,0 +1,31 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "camera_push",
+			"frame": 35
+		},
+		{
+			"event": "player_attack",
+			"frame": 71
+		},
+		{
+			"event": "impact",
+			"frame": 263
+		},
+		{
+			"event": "combat_finished",
+			"frame": 419
+		},
+		{
+			"event": "end",
+			"frame": 455
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "druid_bow"
+}

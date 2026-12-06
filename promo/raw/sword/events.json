@@ -1,0 +1,27 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "player_attack",
+			"frame": 86
+		},
+		{
+			"event": "impact",
+			"frame": 254
+		},
+		{
+			"event": "combat_finished",
+			"frame": 410
+		},
+		{
+			"event": "end",
+			"frame": 452
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "sword"
+}

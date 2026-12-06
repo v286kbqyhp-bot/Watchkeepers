@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 60 FPS...
+PROMO_LEVEL_ERRORS []
+PROMO_EVENT defense start 35
+PROMO_CHECK white robed guardian selected true
+PROMO_EVENT defense player_attack 131
+PROMO_CHECK staff attack started through board click true
+PROMO_EVENT defense impact 346
+PROMO_CHECK combat completed true
+PROMO_EVENT defense combat_finished 502
+PROMO_CHECK collector protected true
+PROMO_CHECK existing staff pushes adjacent goblin true
+PROMO_EVENT defense end 553
+PROMO_COMPLETE defense failed=false frame=553
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/a488/Documents/ChatGPT/16days-promo-video/promo/raw/defense/capture.avi
+554 frames at 60 FPS (movie length: 00:00:09:14), recorded in 00:00:07 (128% of real-time speed).
+CPU render time: 0.13 seconds (average: 0.23 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 2.19 seconds (average: 3.96 ms/frame)
+--------------------------------------------------------------------------------

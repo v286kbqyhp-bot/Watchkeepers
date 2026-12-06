@@ -1,0 +1,31 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "camera_push",
+			"frame": 35
+		},
+		{
+			"event": "player_attack",
+			"frame": 71
+		},
+		{
+			"event": "impact",
+			"frame": 287
+		},
+		{
+			"event": "combat_finished",
+			"frame": 443
+		},
+		{
+			"event": "end",
+			"frame": 479
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "elf_bow"
+}

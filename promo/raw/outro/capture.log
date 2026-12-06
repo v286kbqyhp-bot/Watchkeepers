@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 60 FPS...
+PROMO_EVENT outro start 35
+PROMO_EVENT outro center_impact 50
+PROMO_EVENT outro left_impact 83
+PROMO_EVENT outro right_impact 115
+PROMO_EVENT outro title_rise 133
+PROMO_EVENT outro title_impact 148
+PROMO_EVENT outro end 278
+PROMO_COMPLETE outro failed=false frame=278
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/a488/Documents/ChatGPT/16days-promo-video/promo/raw/outro/capture.avi
+279 frames at 60 FPS (movie length: 00:00:04:39), recorded in 00:00:06 (66% of real-time speed).
+CPU render time: 0.04 seconds (average: 0.16 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 1.64 seconds (average: 5.90 ms/frame)
+--------------------------------------------------------------------------------

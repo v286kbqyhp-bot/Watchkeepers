@@ -1,0 +1,31 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "upgrade",
+			"frame": 119
+		},
+		{
+			"event": "hammer_1",
+			"frame": 139
+		},
+		{
+			"event": "hammer_2",
+			"frame": 157
+		},
+		{
+			"event": "hammer_3",
+			"frame": 175
+		},
+		{
+			"event": "end",
+			"frame": 374
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "forge"
+}

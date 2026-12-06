@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-06",
+  "branch": "codex/promo-video-20261206",
+  "merge_to_main": false,
+  "accepted_video": "promo/output/v04/watchkeepers-promo-v04.mp4",
+  "bilibili_title": "终于完成了我人生第一个GJ作品",
+  "bilibili_status": "已上传至用户 Safari 的投稿页面；用户明确接手最终投稿，尚未记录发布地址。",
+  "local_cleanup": "推送并核对远端提交之后删除宣传片本地工作树与分支；正式音效在主工作树单独提交。",
+  "assets": [
+    {
+      "file": "promo/output/watchkeepers-promo-v01.mp4",
+      "bytes": 6280836,
+      "sha256": "c103d8091347aa08fc1f9a58bb873a9d03e8827e982d33d28be4e204284eaa36"
+    },
+    {
+      "file": "promo/output/watchkeepers-promo-v02-beats.mp4",
+      "bytes": 6090996,
+      "sha256": "06ecad206b41fb3eeff799cd24b479a35f767e9fc383c5dc036f370d8898177b"
+    },
+    {
+      "file": "promo/output/v03/watchkeepers-promo-v03-new-sound.mp4",
+      "bytes": 21811792,
+      "sha256": "43f00570a79c658f2cccc0045606bc4631742cd8e7de7f334df65cecdc3378b1"
+    },
+    {
+      "file": "promo/output/v03/watchkeepers-promo-v03-classic-sound.mp4",
+      "bytes": 21812603,
+      "sha256": "7f372421d308a597cd0d3f94466ae3042513271a6b323ab0249cf483bbd073a0"
+    },
+    {
+      "file": "promo/output/v04/watchkeepers-promo-v04.mp4",
+      "bytes": 10743758,
+      "sha256": "5c0724eae044641f324ad03dc9b3706d4a47d21812ac6cefea561ea165ece522"
+    },
+    {
+      "file": "promo/raw/defense/capture.avi",
+      "bytes": 72197518,
+      "sha256": "0ec6abdcfb00f246fbb0807fdd6c39abce70c37dad4c7eab6469dc4fb9fb0dc5"
+    },
+    {
+      "file": "promo/raw/druid_bow/capture.avi",
+      "bytes": 44053034,
+      "sha256": "ccda04125f646478ff0fc4f9c0f5ac560e97c67071d474d9454093121f64372a"
+    },
+    {
+      "file": "promo/raw/druid_staff/capture.avi",
+      "bytes": 47736884,
+      "sha256": "3b914e232de471fe7b70b420ef217c898478ec5ac7410eb3a7cae1e0701a993f"
+    },
+    {
+      "file": "promo/raw/elf_bow/capture.avi",
+      "bytes": 46601858,
+      "sha256": "38c4f4f5942cd3f15c802b23fe774a8db83e3b30624c68ed2780e8023a72f2cc"
+    },
+    {
+      "file": "promo/raw/forge/capture.avi",
+      "bytes": 35662702,
+      "sha256": "906b416fa773d6389c9b40690a98efc0d201ec57b02c38f01514df3f0ed32ad9"
+    },
+    {
+      "file": "promo/raw/outro/capture.avi",
+      "bytes": 25655286,
+      "sha256": "826439f0dacfa47805aaeee16b1d6f8b9bcd95fb17beb04ef9ce1703830920d5"
+    },
+    {
+      "file": "promo/raw/outro_v04/capture.avi",
+      "bytes": 35755930,
+      "sha256": "6cf01015657ec9c819e1349f99612cac110027578dfe8853abfe7ca6005efc72"
+    },
+    {
+      "file": "promo/raw/shop/capture.avi",
+      "bytes": 31796910,
+      "sha256": "d3c9e9675e18fc8179ed4d140c4157985541bc7e60015084bc3d9dad06e1c43b"
+    },
+    {
+      "file": "promo/raw/sword/capture.avi",
+      "bytes": 58671240,
+      "sha256": "ba86f08f1d0d710a0b32631ab18817a8f0c3e4aee11901473e0b49c4c0f2ef85"
+    },
+    {
+      "file": "promo/raw/threat/capture.avi",
+      "bytes": 60241578,
+      "sha256": "2c49754f37dcb3af3c193850aa72bf88e80fd8aef378ef5f78ef1021485d445e"
+    },
+    {
+      "file": "promo/audio/bcut-arrow.m4a",
+      "bytes": 16420,
+      "sha256": "0d31f0ebc4a7ce7de000b2145a3554d84751e1ac8496c7ee06d3c563d62b5d91"
+    },
+    {
+      "file": "promo/audio/bcut-heavy-a.mp3",
+      "bytes": 330307,
+      "sha256": "2e9c60682b804fa018a392fa59958c74ed312fdca937b61dd37a1e72e0633192"
+    },
+    {
+      "file": "promo/audio/bcut-heavy-b.mp3",
+      "bytes": 294781,
+      "sha256": "87503ee74d9de34ae67a154fd5053c7d37468182e8d835ccf964e3f3d4135296"
+    },
+    {
+      "file": "promo/audio/bcut-impact-a.m4a",
+      "bytes": 11117,
+      "sha256": "cd4039f20731a7e7b476f603ceab96cfe15c5bde70b00a88c91149a0b4991de5"
+    },
+    {
+      "file": "promo/audio/bcut-impact-b.m4a",
+      "bytes": 10763,
+      "sha256": "fd4e34f3f69e6ed60ca40cf8ba2572a4bf10dd83c04706222bfd21b6be367267"
+    },
+    {
+      "file": "promo/audio/bcut-magic-fire.m4a",
+      "bytes": 135204,
+      "sha256": "5e3cfbf3d7b03a2558e2c7bcf9e298e22709eaa0fe89a631ea4aba963e2fff6a"
+    },
+    {
+      "file": "promo/audio/bcut-magic-portal.m4a",
+      "bytes": 75812,
+      "sha256": "35536b3380261ba179a607ab993753bdaa66d475c0f2992d2cded87993f40e26"
+    },
+    {
+      "file": "promo/audio/bcut-metal-large.m4a",
+      "bytes": 19248,
+      "sha256": "4aaf4b78cb6f8eb3d13d3c76e37eccefab1940ddae88fb21945b1bf277d7cae9"
+    },
+    {
+      "file": "promo/audio/bcut-metal-small.m4a",
+      "bytes": 14652,
+      "sha256": "62f1787c3627efd2e04dc16f9e2bf0645db29e0fad7b8ffed42f214f8ff66880"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "center_impact",
+			"frame": 51
+		},
+		{
+			"event": "left_impact",
+			"frame": 85
+		},
+		{
+			"event": "right_impact",
+			"frame": 115
+		},
+		{
+			"event": "title_rise",
+			"frame": 246
+		},
+		{
+			"event": "title_impact",
+			"frame": 262
+		},
+		{
+			"event": "end",
+			"frame": 375
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "outro_v04"
+}

@@ -1,0 +1,19 @@
+{
+	"events": [
+		{
+			"event": "start",
+			"frame": 35
+		},
+		{
+			"event": "purchase",
+			"frame": 137
+		},
+		{
+			"event": "end",
+			"frame": 305
+		}
+	],
+	"failed": false,
+	"fps": 60,
+	"scenario": "shop"
+}
