@@ -63,6 +63,41 @@ func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(stage.get_texture().get_image().save_png(path.path_join(name + ".png")) == OK, "Save " + name)
 
+func check_acted_portrait(left: Dossier) -> void:
+	hover(body(ui.actor))
+	ui.roster.edit(ui.actor, "health", 2)
+	await frames()
+	var rect := Rect2i(left.portrait.get_global_rect())
+	RenderingServer.force_draw(false)
+	var original := stage.get_texture().get_image().get_region(rect)
+	ui.begin_heal()
+	await click(body(ui.actor))
+	check(left.acted_label.is_visible_in_tree() and left.health.text == "3/3" and left._movement.text == "%d格" % ui.roster.records[ui.actor].movement_power, "Spent portrait keeps health and movement power without remaining moves")
+	check(Rect2i(left.portrait.get_global_rect()) == rect and left.portrait.size.x >= left.acted_label.get_combined_minimum_size().x and left.portrait.size.y >= left.acted_label.get_combined_minimum_size().y, "The caption fits inside the existing portrait at %s" % stage.size)
+	RenderingServer.force_draw(false)
+	var spent := stage.get_texture().get_image().get_region(rect)
+	await shot("acted-player-%dx%d" % [stage.size.x, stage.size.y])
+	ui.undo_last_action()
+	await frames()
+	RenderingServer.force_draw(false)
+	var restored := stage.get_texture().get_image().get_region(rect)
+	var grayed_pixels := 0
+	var restored_pixels := 0
+	var caption_pixels := 0
+	for y in rect.size.y:
+		for x in rect.size.x:
+			var before := original.get_pixel(x, y)
+			var after := spent.get_pixel(x, y)
+			if before.s > 0.2 and before.v > 0.2 and after.s < 0.03 and after.v > 0.12:
+				grayed_pixels += 1
+				if restored.get_pixel(x, y).is_equal_approx(before):
+					restored_pixels += 1
+			if after.is_equal_approx(Dossier.Field.WHITE) and not before.is_equal_approx(after):
+				caption_pixels += 1
+	check(grayed_pixels > 40 and caption_pixels > 15, "Rendered portrait is gray and the caption is legible at %s" % stage.size)
+	check(not left.acted_label.visible and ui.selected and restored_pixels == grayed_pixels, "Undo restores the selected player's original portrait pixels")
+	ui.roster.edit(ui.actor, "health", 3)
+
 func run() -> void:
 	stage.size = Vector2i(1280,720)
 	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -85,7 +120,9 @@ func run() -> void:
 		await frames()
 		hover(body(ui.actor))
 		await create_timer(ui.unit_hover_delay + .1).timeout
-		check(left.visible and not left.column.is_visible_in_tree(), "An unselected player's card stays blank on hover")
+		check(left.portrait_button.is_visible_in_tree() and not left.experience.is_visible_in_tree()
+			and not left.identity.is_visible_in_tree() and not ui.info_panel.is_visible_in_tree(), "The initial dock shows only the portrait")
+		var portrait_rect := left.portrait_button.get_global_rect()
 		if not ui.selected: await click(body(ui.actor))
 		check(ui.selected, "The dossier allows selecting the actor")
 		check(left.column.is_visible_in_tree() and left.portrait.texture.resource_path.ends_with("elf.png"), "Selecting reveals the player's own portrait")
@@ -97,16 +134,16 @@ func run() -> void:
 		await create_timer(ui.terrain_hover_delay * .3).timeout
 		check(left.is_visible_in_tree() and not right.visible, "Passing over a tile preserves the selected dossier")
 		await inspect_ground()
-		check(not left.visible and right.visible and ui.selected, "Ground replaces the unit card without dropping selection")
+		check(left.visible and not left.expanded and right.visible and ui.selected, "Ground can be inspected beside the pinned portrait")
 		var tile_rect: Rect2 = right.get_global_rect()
-		check(is_equal_approx(unit_rect.end.y,tile_rect.end.y) and is_equal_approx(unit_rect.position.x,tile_rect.position.x), "Unit and terrain share the lower-left baseline")
+		check(is_equal_approx(unit_rect.end.y,tile_rect.end.y) and unit_rect.end.x <= tile_rect.position.x, "Ground information clears the pinned portrait on the same baseline")
 		for bounds in [unit_rect,tile_rect]:
 			check(Rect2(Vector2.ZERO, Vector2(dimensions)).encloses(bounds) and not bounds.intersects(ui.end_turn_button.get_global_rect()), "Dossier %s clears phase button %s at %s" % [bounds, ui.end_turn_button.get_global_rect(), dimensions])
 			check(not bounds.intersects(ui.turn_hud.mission_panel.get_global_rect()), "Mission and dossier have separate space")
 		for card in [left,right]:
 			check(card.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Fixed dossier does not consume board input")
-			check(card.get_theme_stylebox("panel").texture == card.Field.PAPER and card.description.get_theme_color("font_color") == card.Field.FADED, "Both dossiers use printed ink on the new sheet")
-		check(left.health.text == "3/3" and left._movement.text == "1" and left.status_box.visible and left._status_icons.get_child_count()==0, "Unit profile uses health, movement and live status")
+			check(card.description.get_theme_color("font_color") == card.Field.FADED, "The dossier uses the field type colors")
+		check(left.health.text == "3/3" and left._movement.text == "%d格" % ui.roster.records[ui.actor].movement_power and left.status_box.visible and left._status_icons.get_child_count()==0, "Unit profile uses health, movement power and live status")
 		check(left.equipment.text.contains("长剑") and not left.description.visible, "Equipment name appears without range prose")
 		await shot("terrain-%dx%d" % [dimensions.x, dimensions.y])
 		hover(body(ui.enemy))
@@ -116,23 +153,75 @@ func run() -> void:
 		await click(body(ui.enemy))
 		check(not ui.selected and ui.observed_enemy == ui.enemy and left.heading.text == ui.roster.records[ui.enemy].name, "Clicking an enemy explicitly switches the left profile")
 		check(left.portrait.texture != null and left.portrait.texture.resource_path.ends_with("goblin.png"), "The selected enemy uses its own portrait")
+		check(not left.experience.is_visible_in_tree(), "Enemy portraits do not inherit the previous player's experience")
+		var face_rect := left.portrait_button.get_global_rect()
+		var rim := Vector2i(face_rect.position.x + 1, face_rect.get_center().y)
+		await RenderingServer.frame_post_draw
+		var idle_rim := stage.get_texture().get_image().get_pixelv(rim)
+		hover(face_rect.get_center())
+		await frames()
+		check(left.portrait_button.is_hovered() and not left.expanded, "Hover highlights the portrait without opening the card")
+		await RenderingServer.frame_post_draw
+		check(stage.get_texture().get_image().get_pixelv(rim) != idle_rim, "Hover changes the rendered portrait border at %s" % dimensions)
+		await click(face_rect.get_center())
+		await frames(10)
+		check(ui.info_panel.is_visible_in_tree() and ui.info_panel.preview_content is VideoStreamPlayer
+			and ui.info_panel.preview_content.stream.resource_path.ends_with("/goblin-ground-sword.ogv"), "Pressing an enemy portrait plays the goblin's own attack")
+		check(not left.experience.is_visible_in_tree(), "Enemies have no experience bar in the expanded dossier")
+		check(left.expanded and left.identity.is_visible_in_tree() and face_rect.is_equal_approx(left.portrait_button.get_global_rect()), "The open sheet keeps the portrait anchored")
+		hover(exposed_cell())
+		await create_timer(ui.terrain_hover_delay + .1).timeout
+		check(left.expanded and not right.visible, "Hovering over the battlefield keeps the open dossier")
+		await click(ui.turn_hud.settings_button.get_global_rect().get_center())
+		await frames()
+		check(ui.turn_hud.settings_overlay.visible and left.expanded, "Clicking settings preserves the open sheet")
+		ui.turn_hud.close_settings()
+		await frames()
+		await click(exposed_cell())
+		check(not left.expanded and not ui.info_panel.is_visible_in_tree(), "A board click collapses the attack recording")
 		await inspect_ground()
-		check(ui.observed_enemy == ui.enemy and right.visible and not left.visible, "Reading terrain retains the observed enemy")
+		check(right.visible and left.visible and left.portrait.texture.resource_path.ends_with("/goblin.png"), "Reading terrain retains the last inspected portrait")
 		await click(body(ui.actor))
 		await create_timer(.3).timeout
 		hover(ui.attack_button.get_global_rect().get_center())
 		await frames(8)
-		check(not ui.info_panel.is_visible_in_tree() and not left.description.visible, "Attack hover opens no stock animation or range paragraph")
+		check(not left.expanded and not ui.info_panel.is_visible_in_tree(), "Hovering an attack button cannot open the dossier")
+		await shot("portrait-only-%dx%d" % [dimensions.x, dimensions.y])
+		await click(left.portrait_button.get_global_rect().get_center())
+		await frames()
+		check(left.expanded and ui.info_panel.preview_content is VideoStreamPlayer and ui.info_panel.preview_content.is_playing(), "Clicking the player's portrait plays the recording")
+		check(left.experience.is_visible_in_tree() and left.experience.meter.value == 0
+			and left.portrait_button.get_global_rect().is_equal_approx(portrait_rect), "Opening the dossier reveals XP and keeps the portrait anchored")
+		var experience_rect := left.experience.get_global_rect()
+		check(experience_rect.position.y >= left.stats_grid.get_global_rect().end.y and experience_rect.position.x >= portrait_rect.end.x and left.get_global_rect().encloses(experience_rect), "XP stays inside the attributes column beneath all stats")
+		check(not left.experience.meter.show_percentage and left.experience._labels[0].text == "LV1" and left.experience._labels[1].text == "LV2", "The bar shows only the two level marks")
+		var meter_width := left.experience.meter.size.x
+		check(absf(left.experience._ticks[0].position.x - meter_width / 3) <= 1 and left.experience._ticks[1].position.x == meter_width - 1, "The two ticks correspond to 25 and 75 total XP")
+
+		var footage = ui.info_panel.preview_content
+		check(footage.size == Vector2(176,152) and footage.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "Recordings occupy their native pixel dimensions")
 		check(is_equal_approx(left.health.global_position.y,left.attributes.global_position.y) and is_equal_approx(left.health.global_position.y,left._movement.global_position.y) and left.health.global_position.x < left.attributes.global_position.x and left.attributes.global_position.x < left._movement.global_position.x, "All three numbers align in a horizontal row")
 		await shot("fixed-action-%dx%d" % [dimensions.x, dimensions.y])
 		await click(ui.attack_button.get_global_rect().get_center())
-		check(ui.targeting, "Foot attack control still enters aiming")
+		check(ui.targeting and not left.expanded and not footage.is_playing(), "The attack button aims and closes the sheet on the same click")
 		ui.cancel_attack()
+		await check_acted_portrait(left)
 		ui.deselect_actor()
 		hover(Vector2.ZERO)
 		await frames()
-		check(left.visible and not left.column.is_visible_in_tree() and not right.visible, "Deselecting leaves the lower-left sheet blank")
+		check(left.portrait.is_visible_in_tree() and not left.identity.is_visible_in_tree() and not right.visible, "Deselecting keeps only the portrait")
 	await click(body(ui.actor))
+	await click(left.portrait_button.get_global_rect().get_center())
+	await click(body(ui.enemy))
+	check(not left.expanded and ui.observed_enemy == ui.enemy and left.portrait.texture.resource_path.ends_with("/goblin.png"), "One battlefield click closes a player's sheet and selects the enemy")
+	await click(body(ui.actor))
+	await click(left.portrait_button.get_global_rect().get_center())
+	var destination := Vector2i(2,4)
+	await click(ui._screen_point(Board.to_world(destination)))
+	check(not left.expanded and ui.source_cell == destination, "One battlefield click closes the sheet and moves to the chosen cell")
+	await create_timer(.5).timeout
+	ui.undo_last_action()
+	await frames()
 	await inspect_ground()
 	ui.roster.edit(ui.actor, "health", 2)
 	hover(Vector2.ZERO)
@@ -179,12 +268,14 @@ func check_party_dock(party_size: int) -> void:
 		stage.size = dimensions
 		await frames(8)
 		await inspect_ground()
-		check(ui.terrain_panel.visible and not ui.unit_tooltip.visible, "Pointing to a deployment tile inspects the terrain")
+		check(ui.terrain_panel.visible and ui.unit_tooltip.portrait_button.is_visible_in_tree(), "Terrain inspection leaves the deployment portrait available")
 		await click(ui.deployment.buttons[ui.deployment.selected_unit].get_global_rect().get_center())
 		await create_timer(ui.unit_hover_delay + .1).timeout
+		await click(ui.unit_tooltip.portrait_button.get_global_rect().get_center())
+		await frames()
 		var left: Rect2 = ui.unit_tooltip.get_global_rect()
-		check(ui.unit_tooltip.visible and ui.unit_tooltip.portrait.texture != null, "Selected deployment member has a portrait")
-		check(left.position.y >= ui.turn_hud.settings_button.get_global_rect().end.y and left.end.y < ui.deployment.palette.get_global_rect().position.y and not left.intersects(ui.panel.get_global_rect()), "Deployment information clears the top commands, whole party roster and footer")
+		check(ui.unit_tooltip.expanded and ui.unit_tooltip.visible and ui.unit_tooltip.portrait.texture != null, "Selected deployment member has a portrait")
+		check(left.position.y >= ui.turn_hud.settings_button.get_global_rect().end.y and not left.intersects(ui.deployment.palette.get_global_rect()) and not left.intersects(ui.panel.get_global_rect()), "Deployment information clears the top commands, whole party roster and footer")
 		for button in ui.deployment.palette.get_children():
 			if button is Button and button.visible:
 				check(not left.intersects(button.get_global_rect()), "Dossier leaves player and redeploy buttons exposed")
@@ -192,3 +283,4 @@ func check_party_dock(party_size: int) -> void:
 		var last: Node2D = ui.deployment.units.back()
 		await click(ui.deployment.buttons[last].get_global_rect().get_center())
 		check(ui.deployment.selected_unit == last and ui.unit_tooltip.heading.text == ui.roster.records[last].name, "Roster click changes the visible person")
+		await click(ui.unit_tooltip.portrait_button.get_global_rect().get_center())

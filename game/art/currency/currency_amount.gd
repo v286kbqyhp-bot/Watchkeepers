@@ -6,10 +6,11 @@ const FONT := preload("res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.
 const WAVE := preload("res://art/ui/float_text_effect.gd")
 const DescriptionTitle := preload("res://art/ui/description_title.gd")
 const PALETTE := preload("res://camp/camp_palette.gd")
+const TooltipSkin := preload("res://art/ui/tooltip_skin.gd")
 const TITLES := {&"dust": "水晶", &"coin": "强化硬币"}
 const DETAILS := {
 	&"dust": "保护采集器可带回水晶粉尘。水晶与粉尘按克等值。\n可以用来缴税、购物，也可以在铁匠铺锻造武器或装配符文。",
-	&"coin": "在铁匠铺花 1 枚硬币，可强化一项武器能力或已装配的符文能力。\n硬币可用水晶粉尘购买。完整拆下已强化的符文，会返还投入的硬币。",
+	&"coin": "在铁匠铺花 1 枚硬币，可强化一项武器能力或已装配的符文能力。\n撤回强化或完整拆下已强化的符文，可取回投入的硬币。硬币也可用水晶粉尘购买。",
 }
 
 var denomination: StringName
@@ -100,15 +101,7 @@ func pulse_digits() -> void:
 func _make_custom_tooltip(_for_text: String) -> Object:
 	var tip := PanelContainer.new()
 	tip.name = "CurrencyTooltip"
-	var surface := StyleBoxFlat.new()
-	surface.bg_color = PALETTE.SURFACE_BAY
-	surface.border_color = PALETTE.BRASS_SUBTLE
-	surface.set_border_width_all(1)
-	surface.content_margin_left = 12
-	surface.content_margin_right = 12
-	surface.content_margin_top = 8
-	surface.content_margin_bottom = 9
-	tip.add_theme_stylebox_override("panel", surface)
+	tip.add_theme_stylebox_override("panel", TooltipSkin.panel())
 	var column := VBoxContainer.new()
 	tip.add_child(column)
 	var ink: Color = PALETTE.DUST_TEXT if denomination == &"dust" else PALETTE.COIN_TEXT

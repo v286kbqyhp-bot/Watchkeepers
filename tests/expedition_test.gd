@@ -50,7 +50,12 @@ func _initialize() -> void:
 			check(camp.equip("b", slot, item) == ERR_ALREADY_IN_USE, "item in use")
 			check(camp.equip("b", slot, "missing") == ERR_DOES_NOT_EXIST, "unknown item")
 			check(camp.equip("a", slot, null) == OK, "unequip")
-			check(camp.depart(["a"]) == ERR_UNCONFIGURED, "incomplete loadout")
+			if slot == "crest":
+				check(camp.depart(["a"]) == ERR_UNCONFIGURED, "a crest is required")
+			else:
+				check(camp.depart(["a"]) == OK, "an unarmed character with a crest can depart")
+				check(camp.party_snapshot()[0].weapon == null, "no weapon is added during departure")
+				check(camp.return_to_camp() == OK, "return unarmed")
 			check(camp.equip("b", slot, item) == OK, "transfer")
 	print("Expedition test failures: ", failures)
 	quit(1 if failures else 0)

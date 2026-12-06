@@ -23,12 +23,14 @@ const TurnHud = preload("res://battle/presentation/battle_turn_hud.gd")
 var roster: RefCounted
 const Combat = preload("res://battle/units/battle_combat.gd")
 const ATTACK_BLOCK_HINTS := {
+	&"unarmed": "未装备武器，无法攻击。",
 	&"spent": "本回合攻击次数已用完，下一回合恢复。",
 	&"pit": "地洞中无法攻击，离开地洞后可攻击。",
 	&"dust": "沙尘中无法攻击，请先离开沙尘格。",
 	&"dying": "濒死角色无法攻击。",
 }
 const ATTACK_NOTICES := {
+	&"unarmed": "未装备武器",
 	&"spent": "本回合已行动",
 	&"pit": "地洞中无法攻击",
 	&"dust": "沙尘中无法攻击",
@@ -80,9 +82,12 @@ var host: Control
 const InfoPanel = preload("res://battle/presentation/action_info_panel.gd")
 var info_panel: InfoPanel
 const HoverDescriptions = preload("res://battle/presentation/hover_descriptions.gd")
+const GoblinRules = preload("res://battle/ai/goblin_rules.gd")
 const UnitTooltip = preload("res://battle/presentation/unit_hover_tooltip.gd")
 var unit_tooltip: UnitTooltip
+var _expanded_dossier_height := 0.0
 var terrain_panel: UnitTooltip
+var _last_inspected: Node2D
 var hovered_unit: Node2D
 var hover_key := ""
 var unit_hover_time := 0.0
@@ -90,7 +95,7 @@ var unit_hover_mouse_inside := true
 # 秒；连续停留达到此值后展示，离开即时隐藏，不使用延迟关闭。
 @export var unit_hover_delay := 0.3
 @export var terrain_hover_delay := 0.75
-@export var actor_display_name := "精灵"
+@export var actor_display_name := UnitRoster.Catalog.ELF_NAME
 @export var actor_unit_type := "陆地"
 @export var enemy_display_name := "掠夺地精"
 @export var enemy_unit_type := "陆地"
@@ -108,6 +113,7 @@ var targeting := false
 var over_enemy := false
 var attack_button: ActionBall
 var heal_button: ActionBall
+var _command_diameter := 40.0
 var _last_hint_text := ""
 var skill_button: ActionBall
 var cancel_button: ActionBall
@@ -121,6 +127,7 @@ var _footer_area := Vector2.ZERO
 var hud_canvas := Control.new()
 var turn_hud: TurnHud
 var expedition_receipt: Callable
+var collected_chest: Dictionary = {}
 var _return_button: Button
 var redeploy_button: Button
 var hint: Label
@@ -202,6 +209,7 @@ func _ready() -> void:
 	roster.interaction = self
 	combat = Combat.new()
 	combat.interaction = self
+	combat.kill_experience_awarded.connect(_show_kill_experience)
 	goblin_phase = preload("res://battle/ai/goblin_phase.gd").new()
 	goblin_phase.interaction = self
 	add_child(goblin_phase)
@@ -263,7 +271,7 @@ func _ready() -> void:
 	turn_hud.name = "BattleTurnHud"
 	hud_canvas.add_child(turn_hud)
 	turn_hud.set_mission(host.level)
-	blocking_controls.append_array([turn_hud.settings_button,turn_hud.budget,turn_hud.budget.popup,turn_hud.round_panel,turn_hud.order_panel,turn_hud.mission_panel,turn_hud.order_popup,turn_hud.settings_overlay])
+	blocking_controls.append_array([turn_hud.settings_button,turn_hud.budget,turn_hud.budget.popup,turn_hud.round_panel,turn_hud.round_popup,turn_hud.order_panel,turn_hud.mission_panel,turn_hud.order_popup,turn_hud.settings_overlay])
 	turn_hud.order_hover_changed.connect(_refresh_attack_order)
 	restart_button.name = "RestartLevelButton"
 	restart_button.text = "重置  R"
@@ -313,6 +321,8 @@ func _ready() -> void:
 	info_panel = InfoPanel.new()
 	info_panel.name = "ActionInfoPanel"
 	unit_tooltip.column.add_child(info_panel)
+	unit_tooltip.column.move_child(info_panel, 0)
+	unit_tooltip.portrait_button.pressed.connect(_toggle_unit_dossier)
 	terrain_panel = UnitTooltip.new()
 	terrain_panel.name = "TileInformation"
 	terrain_panel.terrain = true
@@ -321,10 +331,8 @@ func _ready() -> void:
 	get_window().mouse_exited.connect(_on_unit_hover_mouse_exit)
 	get_window().mouse_entered.connect(func(): unit_hover_mouse_inside = true)
 	get_window().focus_exited.connect(_on_collector_focus_exit)
-	var party: Array[Dictionary] = []
-	if not editor_only: party = host.level.enabled_party()
 	unit_state_changed.connect(refresh_attack_range)
-	roster.load_entries(host.level.initial_units(), party)
+	host.load_opening_roster(roster)
 	if editor_only:
 		input_suspended = true
 		panel.hide()
@@ -339,6 +347,23 @@ func _ready() -> void:
 	_refresh_forecast()
 	_update_end_turn_button()
 
+func _show_kill_experience(cell: Vector2i, amount: int, shared: bool) -> void:
+	var notice := ActionNotice.new()
+	notice.name = "KillExperience"
+	add_child(notice, true)
+	var message := "每人 +%d EXP" if shared else "+%d EXP"
+	notice.show_at_world(Board.to_world(cell), message % amount)
+
+func clear_kill_notices() -> void:
+	for child in get_children():
+		if child is ActionNotice and child != action_notice: child.dismiss()
+
+func collect_chest(cell: Vector2i) -> void:
+	var board: Board = host.view.get_child(0).state
+	if not collected_chest.is_empty() or not board.chests.has(cell) or goblin_phase.is_finished() or is_deploying(): return
+	collected_chest = board.chests[cell]
+	board.remove_chest(cell)
+
 func _show_battle_result(result: StringName) -> void:
 	var mission: Resource = host.level.mission
 	var receipt: Dictionary
@@ -346,7 +371,8 @@ func _show_battle_result(result: StringName) -> void:
 		receipt = expedition_receipt.call()
 	else:
 		receipt = Economy.battle_receipt(harvest_projection(), result, mission,
-			goblin_phase.mission_goals(), RandomNumberGenerator.new())
+			goblin_phase.mission_goals(), RandomNumberGenerator.new(), host.preview_setup.get("dust", -1),
+			host.preview_setup.get("weapons", []), collected_chest)
 	var portraits: Array[Texture2D] = []
 	if result == &"victory":
 		for unit in roster.records:
@@ -355,7 +381,7 @@ func _show_battle_result(result: StringName) -> void:
 	var reason := hint.text
 	if _return_button == null and get_tree().current_scene == host:
 		add_return_button("ReturnToCampButton", "返回营地", func():
-			get_tree().change_scene_to_file("res://camp/camp_scene.tscn"))
+			preload("res://art/ui/screen_fade.gd").change_scene(self, "res://camp/camp_scene.tscn"))
 	panel.hide()
 	turn_reminder.hide()
 	unit_tooltip.hide()
@@ -363,6 +389,7 @@ func _show_battle_result(result: StringName) -> void:
 	turn_hud.end_battle_hud()
 	update_status_icons()
 	await host.play_evacuation()
+	await turn_hud.reveal_chest(receipt.get("chest", {}))
 	turn_hud.result_panel.screen_shake.connect(host.set_result_shake)
 	turn_hud.result_panel.banner_landed.connect(host.play_settlement_music.bind(result), CONNECT_ONE_SHOT)
 	turn_hud.result_panel.present(receipt, turn_hud.stage_label.text, goblin_phase.completed_rounds,
@@ -410,8 +437,8 @@ func add_return_button(id: String, caption: String, action: Callable, results_on
 	_return_button = back
 	back.name = id
 	back.text = caption
-	back.visible = not results_only
 	back.add_theme_font_size_override("font_size", TurnHud.Field.Types.BODY)
+	back.visible = not results_only
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(action)
 	var footer := end_turn_button.get_parent()
@@ -422,11 +449,12 @@ func add_return_button(id: String, caption: String, action: Callable, results_on
 	return back
 
 func _fit_hud_canvas() -> void:
-	# 同商店按 1280×720 的短边比例适配。小窗口继续使用自己的紧凑布局。
+	# 按逻辑视口计算；Godot 负责最后的窗口和高分屏拉伸。
 	var fit := minf(size.x / 1280.0, size.y / 720.0)
-	var factor := maxf(1.0, 1.25 * fit)
+	var factor := maxf(1.0, fit)
 	hud_canvas.scale = Vector2.ONE * factor
 	hud_canvas.size = size / factor
+	_command_diameter = maxf(34.0, 40.0 * fit)
 
 func _layout_footer() -> void:
 	var right := _available_right_edge(16)
@@ -438,7 +466,7 @@ func _layout_footer() -> void:
 	panel.offset_left = left
 	panel.offset_right = right - hud_canvas.size.x
 	panel.offset_bottom = -8 if compact else -14
-	var height := (40 if compact else 44)
+	var height := 34 if compact else 42
 	panel.offset_top = panel.offset_bottom - height
 	var row: HBoxContainer = end_turn_button.get_parent()
 	row.add_theme_constant_override("separation", 5 if compact else 8)
@@ -459,11 +487,12 @@ func _update_end_turn_button() -> void:
 	end_turn_button.text = "地精行动中…" if goblin_phase.busy or goblin_phase.advancing else "结束回合"
 	end_turn_button.accessibility_description = "先退出编辑模式" if input_suspended else "结算地精预告攻击，自动进入下一回合；地精移动并预告后，轮到玩家行动"
 	if is_deploying():
-		end_turn_button.text = "完成部署"
+		end_turn_button.text = "传送"
 		disabled = not deployment.ready_to_finish()
-		end_turn_button.accessibility_description = "部署全部角色后，地精先行动并预告"
+		end_turn_button.accessibility_description = "全部角色就位后，传送队员和采集器到战场"
+		if deployment.support_deployment: end_turn_button.accessibility_description = "传送已就位的援军，继续战斗"
 	elif goblin_phase.phase == "deployment":
-		end_turn_button.text = "完成部署"
+		end_turn_button.text = "传送"
 	elif goblin_phase.is_final_round():
 		end_turn_button.accessibility_description = "结算最后一轮敌方攻击"
 	if goblin_phase.is_finished():
@@ -483,11 +512,11 @@ func _update_end_turn_button() -> void:
 	end_turn_button.symbol = FieldBadge.ADVANCE if pending.is_empty() else FieldBadge.PENDING
 	turn_reminder.update_members(pending,roster.records)
 	var phase_rect: Rect2 = hud_canvas.get_global_transform().affine_inverse() * end_turn_button.get_global_rect()
-	turn_reminder.place(phase_rect,end_turn_button.text,end_turn_button.is_hovered())
-	if turn_hud.settings_overlay.visible or goblin_phase.is_finished(): turn_reminder.hide()
+	var hover_pending := end_turn_button.is_hovered() and not end_turn_button.disabled and not turn_hud.settings_overlay.visible
+	turn_reminder.place(phase_rect, hover_pending)
 	if _last_hint_text != hint.text:
 		_last_hint_text = hint.text
-		# 资料已显示移动力和剩余次数。实际的限制、瞄准和撤回反馈仍就地给出。
+		# 资料只显示移动力。实际的限制、瞄准和撤回反馈仍就地给出。
 		hint.self_modulate.a = 0.0 if hint.text.begins_with("移动力 ") and hint.text.count(" · ") == 2 else 1.0
 		hint.accessibility_description = hint.text
 		if host.level.mission != null: hint.accessibility_description += "\n" + host.level.mission.briefing()
@@ -529,7 +558,7 @@ func begin_attack() -> void:
 	refresh_attack_range()
 	move_overlay.hide()
 	attack_overlay.show()
-	hint.text = "紫色格可选 · 指向格子查看红色四角框 · 右键 / Esc 取消"
+	hint.text = "紫色格可选 · 指向格子查看红色四角框 · 右键取消"
 	queue_redraw()
 
 func cancel_attack() -> void:
@@ -579,10 +608,14 @@ func _screen_point(point: Vector2) -> Vector2:
 
 func _over_board(point: Vector2) -> bool:
 	var gpoint := get_global_transform() * point
-	var over_stats := false
+	if not Rect2(Vector2.ZERO, size).has_point(point): return false
+	if is_instance_valid(unit_tooltip) and unit_tooltip.contains_pointer(gpoint): return false
 	for control in blocking_controls:
-		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(gpoint): over_stats = true
-	return Rect2(Vector2.ZERO,size).has_point(point) and not (panel.is_visible_in_tree() and panel.get_global_rect().has_point(gpoint)) and not over_stats
+		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(gpoint): return false
+	if panel.is_visible_in_tree() and panel.get_global_rect().has_point(gpoint):
+		for control in end_turn_button.get_parent().get_children():
+			if control is BaseButton and control.is_visible_in_tree() and control.get_global_rect().has_point(gpoint): return false
+	return true
 
 func _unit_head_position(unit: Node2D) -> Vector2:
 	return unit.get_ui_head_position() if is_instance_valid(unit) else Vector2.ZERO
@@ -610,6 +643,7 @@ func _process(delta: float) -> void:
 	var point := get_local_mouse_position()
 	update_status_icons()
 	if is_deploying():
+		update_info_panel(point)
 		_update_unit_tooltip(delta,point)
 		queue_redraw()
 		return
@@ -619,6 +653,7 @@ func _process(delta: float) -> void:
 	refresh_enemy_movement_range()
 	_update_selection_tile()
 	if not is_instance_valid(actor) or input_suspended:
+		update_info_panel(point)
 		_update_unit_tooltip(delta,point)
 		queue_redraw()
 		return
@@ -660,13 +695,12 @@ func _layout_action_balls() -> void:
 	var arc_origin := _screen_point(_unit_foot_position(actor))
 	var hud_scale := hud_canvas.scale.x
 	var diameter := attack_button.size.x
-	var ball_scale := 40.0 * hud_scale / diameter
+	var ball_scale := _command_diameter / diameter
 	var cell_step := _screen_point(Board.to_world(Vector2.RIGHT)) - _screen_point(Board.to_world(Vector2.ZERO))
 	var side_clearance := (absf(cell_step.x) + 2.0 * hud_scale) / ball_scale + diameter * 0.5
 	var pop := smoothstep(0.0, 1.0, pop_time)
 	var shrink := smoothstep(0.0, 1.0, action_visibility)
-	var body_height := arc_origin.y - _screen_point(_unit_head_position(actor)).y
-	action_arc.set_layout(action_balls.size(), body_height / ball_scale, side_clearance)
+	action_arc.set_layout(action_balls.size(), side_clearance)
 	var arc_scale := ball_scale * pop
 	var bounds := Rect2(arc_origin + action_arc.bounds.position * arc_scale, action_arc.bounds.size * arc_scale)
 	for i in range(action_balls.size()):
@@ -738,14 +772,19 @@ func _attack_cell_at(point: Vector2) -> Vector2i:
 	return Board.from_world(world_point)
 
 func _input(event: InputEvent) -> void:
-	if goblin_phase != null and goblin_phase.is_finished():
-		if event.is_action(&"ui_cancel"): get_viewport().set_input_as_handled()
-		return
-	if turn_hud and turn_hud.settings_overlay.is_visible_in_tree():
+	if turn_hud and turn_hud.settings_overlay.is_visible_in_tree(): return
+	if turn_hud and is_instance_valid(turn_hud.chest_reveal):
 		if event.is_action_pressed(&"ui_cancel"):
-			turn_hud.close_settings()
 			get_viewport().set_input_as_handled()
+			turn_hud.chest_reveal.advance()
 		return
+	if not editor_only and turn_hud and event.is_action_pressed(&"ui_cancel"):
+		_held_command = null
+		_update_command_feedback(-1)
+		turn_hud.open_settings()
+		get_viewport().set_input_as_handled()
+		return
+	if goblin_phase != null and goblin_phase.is_finished(): return
 	if event is InputEventMouse:
 		# 编辑器嵌入视口收到自己的鼠标事件时，宿主窗口的 mouse_entered 未必触发。
 		unit_hover_mouse_inside = get_viewport().get_visible_rect().has_point(event.position)
@@ -755,6 +794,7 @@ func _input(event: InputEvent) -> void:
 		var point: Vector2 = get_global_transform().affine_inverse() * event.position
 		var index := _ball_at(point)
 		if not event.canceled and index >= 0 and action_balls[index] == original:
+			_close_unit_dossier()
 			_activate_command(original)
 			if not selected or targeting or combat.has_acted_this_round(actor):
 				_release_rise_left = ActionBall.RELEASE_RISE_SECONDS
@@ -764,6 +804,12 @@ func _input(event: InputEvent) -> void:
 	if turn_hud and turn_hud.settings_button.is_visible_in_tree():
 		if event is InputEventMouseButton and turn_hud.settings_button.get_global_rect().has_point(event.position): return
 		if event.is_action(&"ui_accept") and turn_hud.settings_button.has_focus(): return
+	if not editor_only and event is InputEventMouseButton and is_instance_valid(unit_tooltip):
+		if unit_tooltip.contains_pointer(event.position):
+			return
+		var local_point: Vector2 = get_global_transform().affine_inverse() * event.position
+		if event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT] and _over_board(local_point) and _ball_at(local_point) < 0:
+			_close_unit_dossier()
 	if (combat != null and combat.busy) or (goblin_phase != null and (goblin_phase.busy or goblin_phase.advancing)):
 		if not end_turn_button.disabled:
 			if event is InputEventMouseButton and (end_turn_button.button_pressed or end_turn_button.get_global_rect().has_point(event.position)):
@@ -789,11 +835,6 @@ func _input(event: InputEvent) -> void:
 		undo_last_action()
 		get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		_held_command = null
-		cancel_attack()
-		_clear_enemy_range()
-		get_viewport().set_input_as_handled()
 	if event is InputEventMouseButton:
 		for control in blocking_controls:
 			if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(event.position): return
@@ -816,16 +857,13 @@ func _input(event: InputEvent) -> void:
 		var point := _world_point(get_global_transform().affine_inverse()*event.position)
 		var picked: Node2D = roster.pick(point)
 		if picked == null: picked = roster.unit_at(Board.from_world(point))
-		if not targeting and combat.has_acted_this_round(picked) and roster.records[picked].moves_left <= 0:
-			deselect_actor()
-			action_notice.show_for(roster.records[picked].row, ATTACK_NOTICES[&"spent"])
-			get_viewport().set_input_as_handled()
-			return
+		var already_acted: bool = combat.has_acted_this_round(picked)
 		if not targeting and picked != null and roster.records[picked].kind == "goblin":
 			if selected: deselect_actor()
 			show_enemy_movement_range(picked)
 			get_viewport().set_input_as_handled()
-		elif not targeting and picked != null and roster.records[picked].kind == "player" and (picked != actor or not selected):
+		elif (not targeting and picked != null and roster.records[picked].kind == "player"
+				and (picked != actor or not selected or already_acted)):
 			_clear_enemy_range()
 			if picked != actor: roster.activate(picked)
 			active_unit_changed.emit(picked)
@@ -835,6 +873,9 @@ func _input(event: InputEvent) -> void:
 			actor.selected = true
 			cancel_attack()
 			hint.text = movement_hint()
+			_clear_unit_hover()
+			if already_acted:
+				action_notice.show_for(roster.records[picked].row, ATTACK_NOTICES[&"spent"])
 			get_viewport().set_input_as_handled()
 		elif targeting:
 			refresh_attack_range()
@@ -849,9 +890,11 @@ func _input(event: InputEvent) -> void:
 
 		elif selected and not targeting and is_instance_valid(actor):
 			var cell := Board.from_world(point)
+			var chest_cell: Vector2i = host.view.get_child(0).chest_at(point)
+			if picked == null and Board.inside(chest_cell): cell = chest_cell
 			if not _movement_locked_after_attack() and moves_left > 0 and reachable.has(cell):
 				var path := _build_cell_path(source_cell, cell)
-				turn_history.record_move(self, actor)
+				turn_history.record_move(self, actor, cell)
 				action_history.append({"cell":source_cell,"moves_left":moves_left})
 				moves_left -= 1
 				roster.records[actor].moves_left = moves_left
@@ -902,10 +945,7 @@ func begin_heal() -> void:
 		return
 	_refresh_attack_button()
 	info_panel.hide()
-	if moves_left == 0:
-		deselect_actor(true)
-	else:
-		hint.text = "已治疗 · 可选择绿色格移动"
+	hint.text = movement_hint() if moves_left == 0 else "已治疗 · 可选择绿色格移动"
 	action_notice.show_for(row, "生命 +%d" % healed)
 
 func begin_skill() -> void:
@@ -942,7 +982,7 @@ func attack_description() -> String:
 		"weapon_hammer":
 			effect = "命中前方横排三格，%s单位 1 格。" % direction
 		_: return ""
-	var damage := ("目标格 " if weapon_id == "weapon_staff" else "") + "%d（试算）。" % current_attack_power()
+	var damage := ("目标格 " if weapon_id == "weapon_staff" else "") + ForgeCatalog.attack_text(current_attack_power(), modifiers) + "。"
 	var full_health_bonus := int(modifiers.get("sharp_full_hp_bonus", 0))
 	if full_health_bonus > 0:
 		damage += "攻击满生命值单位时，直接伤害 +%d。" % full_health_bonus
@@ -950,28 +990,32 @@ func attack_description() -> String:
 		effect += "本武器攻击不伤害水晶采集器。"
 	return "选择范围：%s\n伤害：%s\n效果：%s" % [reach, damage, effect]
 
+func _toggle_unit_dossier() -> void:
+	if not is_instance_valid(_pinned_unit()): return
+	if unit_tooltip.expanded:
+		_close_unit_dossier()
+		return
+	unit_tooltip.set_expanded(true)
+	terrain_panel.hide()
+	update_info_panel(get_local_mouse_position())
+	_place_dossiers()
+
+func _close_unit_dossier() -> void:
+	if not unit_tooltip.expanded: return
+	unit_tooltip.set_expanded(false)
+	unit_tooltip.portrait_button.release_focus()
+	info_panel.hide()
+	_place_dossiers()
+
 func update_info_panel(point: Vector2) -> void:
-	var index := _ball_at(point)
-	var ball: ActionBall = action_balls[index] if index >= 0 else null
-	if ball == null and info_panel.is_visible_in_tree() and info_panel.get_global_rect().has_point(get_global_transform() * point):
-		match info_panel.content_key:
-			"heal": ball = heal_button
-			"skill": ball = skill_button
-			_: ball = attack_button
-	if not selected or targeting or combat.busy or combat.has_acted_this_round(actor) or ball == null or ball == cancel_button:
+	var inspected := _pinned_unit()
+	if not unit_tooltip.expanded or not is_instance_valid(inspected):
 		info_panel.hide()
 		return
-	if ball == attack_button:
-		var reason: String = ATTACK_BLOCK_HINTS.get(combat.attack_block_reason(actor), "")
-		if not reason.is_empty():
-			info_panel.show_info("blocked","无法攻击",reason)
-		elif attack_previews.get(weapon_id) != null:
-			info_panel.show_info(weapon_id,"攻击效果","",attack_previews[weapon_id])
-		else:
-			info_panel.hide()
-			return
-	elif ball == heal_button:
-		var detail := "为自己恢复 %d 点生命，最多回到满血。占用本回合的攻击机会，保留剩余移动。" % Combat.base_healing(actor_max_health)
+	var index := _ball_at(point)
+	var ball: ActionBall = action_balls[index] if index >= 0 else null
+	if ball == heal_button:
+		var detail := "为自己恢复 %d 点生命，最多回到满血。占用本回合的攻击机会，保留剩余移动。" % Combat.SELF_HEAL_HP
 		var reason: StringName = combat.heal_block_reason(actor)
 		if HEAL_NOTICES.has(reason): detail = HEAL_NOTICES[reason] + "。\n" + detail
 		info_panel.show_info("heal", "治疗", detail)
@@ -979,8 +1023,31 @@ func update_info_panel(point: Vector2) -> void:
 		var rune := ForgeCatalog.get_rune("rune_xi")
 		var detail: String = rune.upgraded_desc if _active_weapon_modifiers().get("slime_damage", false) else rune.base_desc
 		info_panel.show_info("skill", rune.name, detail + "\n" + PULL_UNAVAILABLE + "。")
-	_show_unit_dossier(actor)
-	_place_dossiers()
+	elif ball == attack_button and ATTACK_BLOCK_HINTS.has(combat.attack_block_reason(inspected)):
+		info_panel.show_info("blocked", "无法攻击", ATTACK_BLOCK_HINTS[combat.attack_block_reason(inspected)])
+	else:
+		_show_attack_demo(inspected)
+
+func _show_attack_demo(unit: Node2D) -> void:
+	var data: Dictionary = roster.records[unit]
+	var weapon := str(data.weapon)
+	var air: bool = unit.airborne
+	if data.kind == "goblin":
+		weapon = GoblinRules.profile(data).get("animation", "")
+		air = unit.character_id == "dragon"
+	elif unit == actor:
+		weapon = weapon_id
+	if weapon.is_empty():
+		info_panel.hide()
+		return
+	var supplied: PackedScene = attack_previews.get(weapon) if data.kind == "player" else null
+	var modifiers: Dictionary = data.get("forge_modifiers", {})
+	var pull: bool = data.kind == "player" and modifiers.get("pull_instead_of_push", false)
+	var path := HoverDescriptions.attack_recording(unit.character_id, weapon, air, pull) if supplied == null else ""
+	var condition := ""
+	if int(modifiers.get("sharp_full_hp_bonus", 0)) > 0:
+		condition = "锋锐对满血单位额外造成 %d 点伤害。" % modifiers.sharp_full_hp_bonus
+	info_panel.show_info(weapon, "攻击演示", condition, supplied, path)
 
 func _on_unit_hover_mouse_exit() -> void:
 	unit_hover_mouse_inside = false
@@ -1008,12 +1075,16 @@ func _clear_unit_hover() -> void:
 
 func _pinned_unit() -> Node2D:
 	if editor_only or turn_hud.settings_overlay.visible or turn_hud.result_panel.visible: return null
-	if is_deploying(): return deployment.selected_unit if deployment.member_inspected else null
+	if is_deploying(): return deployment.selected_unit
 	if is_instance_valid(observed_enemy): return observed_enemy
-	return actor if selected else null
+	if selected: return actor
+	if is_instance_valid(_last_inspected) and roster.records.has(_last_inspected): return _last_inspected
+	return actor
 
 func _hover_target_at(point: Vector2) -> Dictionary:
 	var global_point := get_global_transform() * point
+	if unit_tooltip.contains_pointer(global_point):
+		return {}
 	if is_deploying():
 		for unit: Node2D in deployment.buttons:
 			if deployment.buttons[unit].get_global_rect().has_point(global_point):
@@ -1021,6 +1092,11 @@ func _hover_target_at(point: Vector2) -> Dictionary:
 	if not _over_board(point) or _ball_at(point) >= 0: return {}
 	var world_point := _world_point(point)
 	var ground_cell := Board.from_world(world_point)
+	var waves = goblin_phase.reinforcements
+	if waves != null:
+		var marked_cell: Vector2i = waves.marker_cell_at(world_point)
+		if Board.inside(marked_cell):
+			return {"key":"cell:%d:%d" % [marked_cell.x, marked_cell.y], "kind":"cell", "cell":marked_cell}
 	for unit: Node2D in roster.records:
 		var row: Node2D = roster.records[unit].row
 		if not row.is_visible_in_tree(): continue
@@ -1034,7 +1110,7 @@ func _hover_target_at(point: Vector2) -> Dictionary:
 	var cell := _attack_cell_at(point)
 	if not Board.inside(cell): return {}
 	var unit: Node2D = roster.pick(world_point)
-	if unit == null: unit = roster.unit_at(cell)
+	if unit == null and (waves == null or not waves.warns_at(cell)): unit = roster.unit_at(cell)
 	if is_instance_valid(unit) and unit.anim_state != "emerging" and Board.from_world(unit.position) == cell:
 		return {"key":"unit:%s" % unit.get_instance_id(), "kind":"unit", "unit":unit,
 			"cell":ground_cell}
@@ -1059,15 +1135,13 @@ func _advance_hover(delta: float, target: Dictionary) -> void:
 	hovered_unit = target.get("unit")
 	if is_instance_valid(unit) and hovered_unit == unit and unit_hover_time >= unit_hover_delay:
 		status_key = str(target.get("status", ""))
-	if target.get("kind","") == "cell" and unit_hover_time >= terrain_hover_delay and Board.inside(target.cell):
-		unit_tooltip.hide()
-		info_panel.hide()
+	_show_unit_dossier(unit, status_key)
+	if not unit_tooltip.expanded and target.get("kind","") == "cell" and unit_hover_time >= terrain_hover_delay and Board.inside(target.cell):
 		terrain_panel.set_explanation(_terrain_explanation(target.cell))
 		terrain_panel.inspect_cell(host.view,target.cell,host.view.get_child(0).state)
 		terrain_panel.show()
 	else:
 		terrain_panel.hide()
-		_show_unit_dossier(unit, status_key)
 	_place_dossiers()
 
 func _show_unit_dossier(unit: Node2D, status_key := "") -> void:
@@ -1077,6 +1151,7 @@ func _show_unit_dossier(unit: Node2D, status_key := "") -> void:
 		else:
 			unit_tooltip.show_blank()
 		return
+	_last_inspected = unit
 	var data: Dictionary = roster.records[unit]
 	var weapon_data := data
 	if unit == actor and data.kind == "player" and str(data.weapon) != weapon_id:
@@ -1085,7 +1160,14 @@ func _show_unit_dossier(unit: Node2D, status_key := "") -> void:
 	if data.kind == "goblin":
 		moves = int(goblin_phase.phase in ["ready","deployment","planning"] and not goblin_phase.last_plans.any(func(plan): return plan.unit_id == data.id))
 	if data.movement_locked_after_attack or data.health <= 0: moves = 0
-	unit_tooltip.set_details(data,data.row.statuses,HoverDescriptions.equipment(weapon_data),status_key,moves)
+	var full_health_target := true
+	if targeting and unit == actor:
+		var point := get_local_mouse_position()
+		var cell := _attack_cell_at(point)
+		if _over_board(point) and cell in attack_cells: full_health_target = _full_health_target_at(cell)
+	var experience_total: int = combat.current_crest_experience(data) if data.kind == "player" else -1
+	unit_tooltip.set_details(data, data.row.statuses, HoverDescriptions.equipment(weapon_data),
+		status_key, moves, combat.has_acted_this_round(unit), full_health_target, experience_total)
 	unit_tooltip.show()
 
 func _dossier_width() -> int:
@@ -1095,20 +1177,17 @@ func _dossier_compact() -> bool:
 	return hud_canvas.size.x < 740 or hud_canvas.size.y < 480
 
 func _visible_dossier_width() -> float:
-	var width := float(_dossier_width())
+	var width := 0.0
 	for card: UnitTooltip in [unit_tooltip, terrain_panel]:
-		if is_instance_valid(card) and card.visible: width = maxf(width, card.size.x)
+		if is_instance_valid(card) and card.visible: width = maxf(width, card.position.x + card.size.x)
 	return width
-
-func _dossier_bottom(gap: float) -> float:
-	return hud_canvas.size.y - gap
 
 func _place_dossiers() -> void:
 	if not unit_tooltip.visible and not terrain_panel.visible: return
 	var compact := _dossier_compact()
 	var gap := (7.0 if compact else 12.0)
 	var width := _dossier_width()
-	info_panel.set_compact(compact)
+	info_panel.set_compact(width < 265)
 	for card: UnitTooltip in [unit_tooltip, terrain_panel]:
 		if not card.visible: continue
 		card.fit_width(width, compact)
@@ -1117,25 +1196,32 @@ func _place_dossiers() -> void:
 			var text_width := maxf(width, card.get_combined_minimum_size().x) - margin
 			info_panel.description.size.x = text_width
 		card.reset_size()
-		var bottom := _dossier_bottom(gap)
-		if is_deploying() and deployment.palette.is_visible_in_tree():
-			var palette_rect: Rect2 = hud_canvas.get_global_transform().affine_inverse() * deployment.palette.get_global_rect()
-			bottom = minf(bottom, palette_rect.position.y - gap)
-		card.position = Vector2(gap, bottom - card.size.y).round()
+		var bottom := hud_canvas.size.y - gap
+		var left := gap
+		if card == terrain_panel and unit_tooltip.visible: left += unit_tooltip.size.x + gap
+		card.position = Vector2(left, bottom - card.size.y).round()
+	if is_deploying() and deployment.palette.is_visible_in_tree():
+		var dock_x := 24.0
+		for card: UnitTooltip in [unit_tooltip, terrain_panel]:
+			if card.visible and card.position.y < deployment.palette.position.y + deployment.palette.size.y:
+				dock_x = maxf(dock_x, card.position.x + card.size.x + gap)
+		deployment.palette.position.x = dock_x
+	if unit_tooltip.expanded:
+		_expanded_dossier_height = maxf(_expanded_dossier_height, unit_tooltip.size.y)
+	else:
+		_expanded_dossier_height = 0.0
 	_layout_footer()
 
 func _action_room_beside_dossiers(bounds: Rect2, safe: Rect2) -> Rect2:
 	if not selected: return safe
-	var compact := _dossier_compact()
-	var gap := (7.0 if compact else 12.0)
-	var width := _visible_dossier_width()
-	var bottom := _dossier_bottom(gap)
-	# 圆钮停靠采用展开说明时的最大高度，防止移到按钮后圆钮又换边。
-	if bounds.end.y > (bottom - 236) * hud_canvas.scale.y:
-		var right := safe.end.x
-		var card_right := width + gap
-		safe.position.x = maxf(safe.position.x, (card_right + 1.0) * hud_canvas.scale.x)
-		safe.end.x = maxf(safe.position.x + bounds.size.x, right)
+	var right := safe.end.x
+	for card: UnitTooltip in [unit_tooltip, terrain_panel]:
+		if not card.visible: continue
+		var height := maxf(card.size.y, _expanded_dossier_height) if card == unit_tooltip else card.size.y
+		var top := (card.position.y + card.size.y - height - 4.0) * hud_canvas.scale.y
+		if bounds.end.y > top:
+			safe.position.x = maxf(safe.position.x, (card.position.x + card.size.x + 4.0) * hud_canvas.scale.x)
+	safe.end.x = maxf(safe.position.x + bounds.size.x, right)
 	return safe
 
 func set_weapon(value: String) -> void:
@@ -1316,6 +1402,13 @@ func _build_cell_path(from_cell: Vector2i, to_cell: Vector2i) -> Array[Vector2i]
 func _terrain_explanation(cell: Vector2i) -> Dictionary:
 	if cell in goblin_phase.quake_warning:
 		return {"title":"地震预警", "body":"本轮敌方出手前塌陷。陆地单位会坠落，空中单位可安全停留。"}
+	var waves = goblin_phase.reinforcements
+	if waves != null and waves.warns_at(cell):
+		var template: String = waves.pending[cell]
+		var enemy_name: String = "地精" if template == "goblin_raider" else UnitRoster.defaults(template).name
+		var blocked: bool = roster.unit_at(cell) != null or not waves.state.terrain_kind(cell).is_empty()
+		var body := "洞口已被堵住，%s暂时无法钻出。" if blocked else "这里下一回合会钻出%s。"
+		return {"title":"出怪点", "body":body % enemy_name}
 	var details := HoverDescriptions.terrain(host.view.get_child(0).state.get_cell(cell))
 	var mission: Resource = host.level.mission
 	if mission != null and cell == mission.defended_cell and "protect_cell" in mission.bonus_goals and not details.is_empty():
@@ -1457,18 +1550,26 @@ func _ribbon_points(unit: Node2D, cell: Vector2i, straight: bool, cursor := Vect
 	return PackedVector2Array([start, control, end])
 
 func attack_power_hint(point: Vector2) -> Dictionary:
-	# 攻击力与攻击说明读取同一单位实例；不推导潮湿倍率或最终伤害。
 	var curve := _attack_curve_points(point)
-	if curve.is_empty() or _attack_cell_at(point) not in attack_cells: return {}
+	if curve.is_empty(): return {}
+	var cell := _attack_cell_at(point)
+	if cell not in attack_cells: return {}
 	var span := ribbon_span()
 	if span.z <= .001 or span.y <= .001: return {}
 	var factor: float = host.display.size.x / float(host.view.size.x)
 	var pixel_size := maxi(3,roundi(12.*factor/PixelDigits.HEIGHT))
-	var text := str(current_attack_power())
+	var text := ForgeCatalog.attack_text(current_attack_power(), _active_weapon_modifiers(), _full_health_target_at(cell))
 	var extent := PixelDigits.measure(text,pixel_size)
 	# 固定在整条箭身中段上方，避免随箭头重绘动画左右漂移。
-	var position := _curve(curve[0],curve[1],curve[2],.5)-Vector2(extent.x*.5,extent.y+7.*factor)
+	var span_vector: Vector2 = curve[2] - curve[0]
+	var half_span := minf(0.5, extent.x * 0.5 / maxf(1.0, absf(span_vector.x)))
+	var lift := half_span * absf(span_vector.y)
+	var position := _curve(curve[0],curve[1],curve[2],.5)-Vector2(extent.x*.5,extent.y+7.*factor+lift)
 	return {"text":text,"position":position.round(),"size":extent,"pixel_size":pixel_size,"color":Color(.94,.09,.12,span.z)}
+
+func _full_health_target_at(cell: Vector2i) -> bool:
+	var target: Node2D = roster.unit_at(cell)
+	return target != null and ForgeCatalog.full_health_unit(roster.records[target])
 
 func _draw() -> void:
 	if editor_only: return
@@ -1530,72 +1631,4 @@ func _draw_attack_ribbon(mouse_point: Vector2) -> void:
 		PixelDigits.paint(self,power.position,power.text,power.pixel_size,power.color)
 
 func _draw_curve_ribbon(curve: PackedVector2Array, span: Vector3) -> void:
-	var start := curve[0]
-	var control := curve[1]
-	var end := curve[2]
-	var distance := start.distance_to(end)
-	if span.z <= .001 or span.y <= .001:
-		return
-	var scale_factor: float = host.display.size.x / float(host.view.size.x)
-	# 弯箭沿弧长查尖端，直箭只需首尾两点。
-	var straight := control.is_equal_approx(start.lerp(end, .5))
-	var samples := 1 if straight else 100
-	var lengths := PackedFloat32Array([0.])
-	var previous := start
-	for i in range(1, samples + 1):
-		var point := _curve(start,control,end,float(i) / samples)
-		lengths.append(lengths[-1]+previous.distance_to(point))
-		previous = point
-	var visible_length := lengths[-1]*span.y
-	if visible_length < 1.:
-		return
-	var width := minf(minf(clampf(scale_factor*4.,6.,16.),distance*.07),visible_length*.12)
-	var tip_t := _parameter_at_distance(lengths,visible_length)
-	var tip := _curve(start,control,end,tip_t)
-	var head_length := minf(width*2.5,visible_length*.45)
-	var body_end := _parameter_at_distance(lengths,visible_length-head_length)
-	var base := _curve(start,control,end,body_end)
-	var tangent := (tip-base).normalized()
-	var normal := tangent.orthogonal()
-	var left := PackedVector2Array()
-	var right := PackedVector2Array()
-	var middle := PackedVector2Array()
-	# 带身由完整多边形构成，不叠黑线；顶面与暗红厚度面表达纸片体积。
-	var sections := 1 if straight else 48
-	for i in range(sections + 1):
-		var fraction := float(i) / sections
-		var t := lerpf(span.x,body_end,fraction)
-		var point := _curve(start,control,end,t)
-		var direction := (2.*(1.-t)*(control-start)+2.*t*(end-control)).normalized()
-		var side := direction.orthogonal()
-		var taper := lerpf(.72,1.,fraction)
-		if i == sections:
-			point = base
-			side = normal
-		middle.append(point)
-		left.append(point+side*width*taper)
-		right.append(point-side*width*taper)
-	var outline := PackedVector2Array(left)
-	outline.append(base+normal*width*1.9)
-	outline.append(tip)
-	outline.append(base-normal*width*1.9)
-	for i in range(right.size()-1,-1,-1):
-		outline.append(right[i])
-	var lower := PackedVector2Array()
-	for point in outline:
-		lower.append(point+Vector2(0,maxf(2.,scale_factor*1.4)))
-	draw_colored_polygon(lower,Color(.62,.035,.055,span.z*.95))
-	draw_colored_polygon(outline,Color(.94,.09,.12,span.z))
-	# 高光用局部三角形带，避免短箭头时整片轮廓退化导致三角化失败。
-	for i in range(left.size()-1):
-		for triangle in [PackedVector2Array([left[i],left[i+1],middle[i]]), PackedVector2Array([middle[i],left[i+1],middle[i+1]])]:
-			if absf((triangle[1]-triangle[0]).cross(triangle[2]-triangle[0])) > 0.0001:
-				draw_primitive(triangle,PackedColorArray([Color(1.,.25,.26,span.z)]),PackedVector2Array())
-	draw_colored_polygon(PackedVector2Array([base+normal*width*1.9,tip,base]),Color(1.,.28,.28,span.z))
-
-func _parameter_at_distance(lengths: PackedFloat32Array, distance: float) -> float:
-	for i in range(1,lengths.size()):
-		if lengths[i] >= distance:
-			var portion := (distance-lengths[i-1])/maxf(lengths[i]-lengths[i-1],.001)
-			return (i-1+portion)/float(lengths.size()-1)
-	return 1.
+	preload("res://battle/presentation/attack_ribbon.gd").paint(self, curve, span, host.display.size.x / float(host.view.size.x))

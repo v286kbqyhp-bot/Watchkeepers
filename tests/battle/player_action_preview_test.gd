@@ -85,19 +85,26 @@ func run() -> void:
 	quit(1 if failures else 0)
 
 func verify_info() -> void:
+	await click(ui.unit_tooltip.portrait_button.get_global_rect().get_center())
 	hover(ui.attack_button.get_global_rect().get_center())
 	await settle()
 	var panel = ui.info_panel
-	check(not panel.visible and panel.preview_content == null and ui.unit_tooltip.attributes.text=="2", "First staff has a scalar attack value and no built-in demonstration")
+	var first_recording: VideoStreamPlayer = panel.preview_content
+	check(panel.is_visible_in_tree() and first_recording != null and first_recording.is_playing()
+		and first_recording.stream.resource_path.ends_with("/elf-ground-staff.ogv") and ui.unit_tooltip.attributes.text == "2",
+		"Hover plays the selected elf's staff recording alongside her attack power")
+	await capture("elf-staff")
 	await click(ui._screen_point(Board.to_world(ALLY)))
 	await create_timer(.25).timeout
+	await click(ui.unit_tooltip.portrait_button.get_global_rect().get_center())
 	hover(ui.attack_button.get_global_rect().get_center())
 	await settle()
 	check(ui.source_cell==ALLY and ui.unit_tooltip.attributes.text=="4","The second player's card shows that player's damage")
 	check(ui.selection_tile.visible and ui.selection_tile.position==Board.to_world(ALLY),"Selection follows the new actor")
 	ui.roster.edit(ui.actor,"attack_power",5)
 	await settle()
-	check(ui.unit_tooltip.attributes.text=="5" and not panel.visible,"Editing power updates the number without playing a pose")
+	check(ui.unit_tooltip.attributes.text=="5" and panel.preview_content.stream.resource_path.ends_with("/druid-ground-staff.ogv"),
+		"Live power edits preserve the new character's recorded attack")
 	var forge := Forge.new()
 	forge.get_slots("weapon_staff")[0] = {"rune_id":"rune_tough", "upgraded":false}
 	forge.get_slots("weapon_staff")[1] = {"rune_id":"rune_sharp", "upgraded":false}
@@ -110,11 +117,15 @@ func verify_info() -> void:
 		await settle()
 		hover(ui.attack_button.get_global_rect().get_center())
 		await settle()
-		check(not ui.unit_tooltip.description.visible and not panel.visible,"No range text in either window")
+		check(not ui.unit_tooltip.description.visible and panel.preview_content.is_playing() and
+			ui.unit_tooltip.attributes.text == "5（+1）" and panel.description.text.contains("满血"), "Conditional damage accompanies the playing clip")
 	for weapon in ui.WeaponTargeting.IDS:
 		ui.set_weapon(weapon)
 		await settle()
-		check(not panel.preview_slot.is_visible_in_tree() and not panel.visible,"No automatic attack replay for " + weapon)
+		hover(ui.attack_button.get_global_rect().get_center())
+		await settle()
+		check(panel.preview_slot.is_visible_in_tree() and panel.preview_content.stream.resource_path.ends_with("druid-ground-%s-pull.ogv" % weapon.trim_prefix("weapon_")),
+			"Switching weapons plays the matching recording for " + weapon)
 	var supplied := PackedScene.new()
 	var custom := TextureRect.new()
 	custom.texture = preload("res://forge/art/sprites/Weapon_hammer.png")
@@ -135,9 +146,10 @@ func verify_info() -> void:
 	await settle()
 	await click(ui._screen_point(Board.to_world(ORIGIN)))
 	await create_timer(0.25).timeout
+	await click(ui.unit_tooltip.portrait_button.get_global_rect().get_center())
 	hover(ui.attack_button.get_global_rect().get_center())
 	await settle()
-	check(ui.attack_description().contains("向外推") and not ui.attack_description().contains("+1") and not panel.visible,
+	check(ui.attack_description().contains("向外推") and not ui.attack_description().contains("+1") and panel.preview_content.stream.resource_path.ends_with("elf-ground-staff.ogv"),
 		"Switching back restores the unmodified staff")
 
 func verify_staff_cast() -> void:
@@ -158,7 +170,7 @@ func verify_staff_cast() -> void:
 		await process_frame
 	check(not ui.combat.busy and ui.last_attack_cell == aim and board.terrain_health(aim) == 1 and
 		ui.roster.records[target].health == 2, "Actual cast pulls into the protected collector, only the goblin takes collision damage")
-	check(not ui.selection_tile.visible, "Completing the attack clears the selected tile")
+	check(ui.selected and ui.selection_tile.visible and not ui.unit_tooltip.expanded, "After an attack the actor stays selected with its portrait collapsed")
 	ui.roster.remove(target)
 	board.set_cell(aim, {"surface":"plain"})
 

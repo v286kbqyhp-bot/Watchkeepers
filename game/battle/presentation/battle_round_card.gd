@@ -22,6 +22,7 @@ func _ready() -> void:
 	plate.add_theme_stylebox_override("panel", preload("res://battle/presentation/field_skin.gd").paper(12, 4))
 	column.add_child(plate)
 	style_label(plate, round_label, Types.HEADING, Palette.TEXT_PRIMARY)
+	round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(details)
 	style_label(details, stage_label, Types.CAPTION, Palette.COIN_TEXT)

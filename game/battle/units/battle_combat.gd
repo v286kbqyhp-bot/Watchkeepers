@@ -4,10 +4,18 @@ const Board = preload("res://battle/board/board_state.gd")
 const Weapons = preload("res://battle/targeting/weapon_targeting.gd")
 const Push = preload("res://battle/targeting/push_prediction.gd")
 const GoblinRules = preload("res://battle/ai/goblin_rules.gd")
+const SHARED_KILL_EXP := 1
+const SELF_HEAL_HP := 1
+## 纹章的两次升级取累计经验，来自主策划「纹章升级」。
+const CREST_LEVEL_1_EXP := 25
+const CREST_LEVEL_2_EXP := 75
+signal kill_experience_awarded(cell: Vector2i, amount: int, shared: bool)
 var interaction
 var busy := false
 var pending := {}
 var last_result := {}
+var goblin_kills := {}
+var blocked_goblin_kills := 0
 ## 坠落者立即离开棋盘。本次出征保存其身份，供关后归队、纹章赎回及附加目标结算。
 var fallen_party: Array[String] = []
 var _reaction_timer: SceneTreeTimer
@@ -22,6 +30,7 @@ func attack_block_reason(unit: Node2D) -> StringName:
 	var data: Dictionary = interaction.roster.records[unit]
 	var reason := GoblinRules.attack_block_reason(data, interaction.host.view.get_child(0).state, Board.from_world(unit.position))
 	if reason != &"" or data.kind != "player": return reason
+	if data.weapon.is_empty(): return &"unarmed"
 	return _player_action_block_reason(unit, data)
 
 func _player_action_block_reason(unit: Node2D, data: Dictionary) -> StringName:
@@ -33,9 +42,6 @@ func _player_action_block_reason(unit: Node2D, data: Dictionary) -> StringName:
 
 func can_attack(unit: Node2D) -> bool:
 	return attack_block_reason(unit) == &""
-
-static func base_healing(max_health: int) -> int:
-	return ceili(max_health / 3.0)
 
 func heal_block_reason(unit: Node2D) -> StringName:
 	if not interaction.roster.records.has(unit): return &"unavailable"
@@ -55,7 +61,7 @@ func heal_self(unit: Node2D) -> int:
 	if heal_block_reason(unit) != &"": return 0
 	interaction.turn_history.record_combat(interaction, "治疗")
 	var data: Dictionary = roster.records[unit]
-	var healed := mini(base_healing(data.max_health), data.max_health - data.health)
+	var healed := mini(SELF_HEAL_HP, data.max_health - data.health)
 	data.last_attack_round = interaction.goblin_phase.round_index
 	data.health += healed
 	# 治疗消费出手机会，保留剩余移动。整队撤回由 turn_history 记录。
@@ -159,11 +165,9 @@ func _complete() -> void:
 	if not is_instance_valid(interaction): return
 	for unit in interaction.roster.records.keys():
 		var data: Dictionary = interaction.roster.records[unit]
-		if data.kind == "goblin" and data.health <= 0: interaction.roster.remove(unit,false)
+		if data.kind == "goblin" and data.health <= 0: _remove_defeated(unit)
 	busy = false
 	pending.clear()
-	if interaction.selected and has_acted_this_round(interaction.actor):
-		interaction.deselect_actor()
 	interaction.roster.refresh()
 
 func resolve(weapon: String, origin: Vector2i, aim: Vector2i, power: int, rules: Dictionary = {}, modifiers: Dictionary = {}) -> Dictionary:
@@ -171,9 +175,9 @@ func resolve(weapon: String, origin: Vector2i, aim: Vector2i, power: int, rules:
 	var world = interaction.host.view.get_child(0)
 	var state = world.state
 	var units: Dictionary = roster.occupied()
+	var attacker: Dictionary = roster.records.get(units.get(origin), {}) if rules.is_empty() else {}
 	var pull := bool(modifiers.get("pull_instead_of_push", false))
 	var safe_collector := bool(modifiers.get("safe_collector", false))
-	var sharp_full_hp_bonus := int(modifiers.get("sharp_full_hp_bonus", 0))
 	var pushes := Push.predict(weapon,origin,aim,state,units,roster.fixed_cells(),pull)
 	var hits: Array[Dictionary] = []
 	if not rules.is_empty():
@@ -190,7 +194,7 @@ func resolve(weapon: String, origin: Vector2i, aim: Vector2i, power: int, rules:
 		if units.has(cell):
 			var target_unit: Node2D = units[cell]
 			var target_rec: Dictionary = roster.records[target_unit]
-			var hit_power := damage + (sharp_full_hp_bonus if target_rec.health >= target_rec.max_health else 0)
+			var hit_power := ForgeCatalog.direct_power(damage, modifiers, ForgeCatalog.full_health_unit(target_rec))
 			_hurt(target_unit,hit_power,result,origin)
 		else:
 			if not (safe_collector and state.terrain_kind(cell) == "collector"):
@@ -251,9 +255,46 @@ func resolve(weapon: String, origin: Vector2i, aim: Vector2i, power: int, rules:
 		# 受击和倒地使用命中前的朝向，伤害来源仍保留在结算记录里。
 		if unit in fallen or _play_hit_reaction(unit, result.damage[unit]):
 			result.defeated.append(unit)
+			if result.damage[unit] > 0:
+				_credit_goblin_kill(unit, attacker)
 	for unit in fallen: _remove_fallen(unit)
 	roster.refresh()
 	return result
+
+static func direct_kill_experience(crest: String) -> int:
+	return 5 if crest == "crest_veteran" or crest.begins_with("crest_veteran_") else 3
+
+func crest_experience_earned(member: String, crest: String) -> int:
+	return direct_kill_experience(crest) * int(goblin_kills.get(member, 0)) + SHARED_KILL_EXP * blocked_goblin_kills
+
+static func _experience_member(data: Dictionary) -> String:
+	var member := str(data.get("party_id", ""))
+	# 独立战斗和编辑器试玩以本场稳定的单位编号记账。
+	return str(data.id) if member.is_empty() else member
+
+func current_crest_experience(data: Dictionary) -> int:
+	return int(data.get("starting_crest_experience", 0)) + crest_experience_earned(
+		_experience_member(data), str(data.get("crest", "")))
+
+func _credit_goblin_kill(unit: Node2D, attacker: Dictionary, shared := false) -> void:
+	var victim: Dictionary = interaction.roster.records[unit]
+	if victim.kind != "goblin" or victim.has("kill_experience"): return
+	var amount := SHARED_KILL_EXP
+	if shared:
+		blocked_goblin_kills += 1
+	elif attacker.get("kind") == "player":
+		var member := _experience_member(attacker)
+		goblin_kills[member] = int(goblin_kills.get(member, 0)) + 1
+		amount = direct_kill_experience(str(attacker.get("crest", "")))
+	else:
+		return
+	victim.kill_experience = {"amount":amount, "shared":shared}
+
+func _remove_defeated(unit: Node2D) -> void:
+	var cell := Board.from_world(unit.position)
+	var reward: Dictionary = interaction.roster.records[unit].get("kill_experience", {})
+	if interaction.roster.remove(unit, false) and not reward.is_empty():
+		kill_experience_awarded.emit(cell, reward.amount, reward.shared)
 
 func _play_hit_reaction(unit: Node2D, damage: int) -> bool:
 	var data: Dictionary = interaction.roster.records[unit]
@@ -277,7 +318,7 @@ func _remove_fallen(unit: Node2D) -> void:
 		fallen_party.append(str(data.get("party_id", data.template)))
 	unit.hide()
 	data.row.hide()
-	interaction.roster.remove(unit, false)
+	_remove_defeated(unit)
 
 ## 也处理关卡已有的坑，及地形在站立单位脚下变成坑的情况。
 func settle_pit_occupant(cell: Vector2i) -> void:
@@ -292,13 +333,14 @@ func settle_pit_occupant(cell: Vector2i) -> void:
 		_apply_environment_damage(unit, data.health)
 
 func damage_spawn_blocker(unit: Node2D) -> void:
-	await _apply_environment_damage(unit, 1)
+	await _apply_environment_damage(unit, 1, true)
 
-func _apply_environment_damage(unit: Node2D, amount: int) -> void:
+func _apply_environment_damage(unit: Node2D, amount: int, spawn_block := false) -> void:
 	var data: Dictionary = interaction.roster.records[unit]
 	if data.health <= 0 or amount <= 0: return
 	data.health = maxi(0, data.health - amount)
 	var defeated := _play_hit_reaction(unit, amount)
+	if defeated and spawn_block: _credit_goblin_kill(unit, {}, true)
 	interaction.roster.refresh()
 	if defeated and pending.get("attacker") == unit:
 		# 坠落打断出手动画，其原有命中和结束回调不再负责这次攻击。
@@ -310,7 +352,7 @@ func _apply_environment_damage(unit: Node2D, amount: int) -> void:
 		if wait_time <= 0.0: break
 		await interaction.get_tree().create_timer(wait_time).timeout
 	if defeated and data.kind == "goblin" and is_instance_valid(interaction) and is_instance_valid(unit) and interaction.roster.records.has(unit):
-		interaction.roster.remove(unit, false)
+		_remove_defeated(unit)
 
 func damage_spawn_obstacle(cell: Vector2i) -> void:
 	_hurt_terrain(cell, 1, interaction.host.view.get_child(0).state)

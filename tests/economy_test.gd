@@ -32,7 +32,5 @@ func _initialize() -> void:
 	b.warning_percent = 80
 	check(b.needs_warning(7, 10, false) and not b.needs_warning(8, 10, false), "threshold")
 	check(not b.needs_warning(7, 10, true), "one warning per visit")
-	b.redemption_multiplier = 1.1
-	check(b.redeem_g(10) == 11 and b.redeem_g(6) == 7, "redemption")
 	print("Economy test failures: ", failures)
 	quit(1 if failures else 0)

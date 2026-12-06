@@ -1,6 +1,6 @@
 extends SceneTree
-## 在正式战场按住并松开阶段按钮，检查真实光束像素与两端的交接。
-const Battle := preload("res://battle/battle_scene.tscn")
+## 从编辑器启动正式战场，检查光束像素、矿晶收回与试玩隔离。
+const Editor := preload("res://level_editor/level_editor.tscn")
 const Level := preload("res://levels/first_island/02.tres")
 const Board := preload("res://battle/board/board_state.gd")
 const Transfer := preload("res://battle/presentation/battle_transfer.gd")
@@ -50,12 +50,13 @@ func beam_span(battle: Control, foot: Vector2) -> int:
 	return count
 
 func visible_crystal_pixels(battle: Control, deposit: Sprite2D) -> int:
+	var was_visible := deposit.visible
 	RenderingServer.force_draw(false)
 	var with_deposit: Image = battle.view.get_texture().get_image()
 	deposit.hide()
 	RenderingServer.force_draw(false)
 	var without_deposit: Image = battle.view.get_texture().get_image()
-	deposit.show()
+	deposit.visible = was_visible
 	var area := Rect2i(deposit.get_global_transform_with_canvas() * deposit.get_rect())
 	area = area.intersection(Rect2i(Vector2i.ZERO, with_deposit.get_size()))
 	var count := 0
@@ -71,8 +72,9 @@ func observe_arrival(battle: Control, ui: Control, collector: Node2D, deposit: S
 	var normal_scale := collector.scale.x
 	var start_enemy := enemy.position
 	var deposit_transform := deposit.global_transform
+	check(ui.end_turn_button.text == "传送" and ui.end_turn_button.accessibility_name == "传送" and not ui.end_turn_button.disabled, "全员就位后可以点击传送")
 	await click(ui.end_turn_button.get_global_rect().get_center())
-	check(not ui.deployment.active and ui.end_turn_button.disabled and fx.running, "松开完成部署才启动光束")
+	check(not ui.deployment.active and ui.end_turn_button.disabled and fx.running, "松开传送按钮后启动光束")
 	var early_span := -1
 	var middle_span := -1
 	var silhouette_visible := false
@@ -117,6 +119,10 @@ func observe_evacuation(battle: Control, ui: Control, collector: Node2D, enemy: 
 	ui.combat.resolve("weapon_bow", cell + Vector2i.UP, cell, 12)
 	await frames(2)
 	var wreck: Node2D = world.collectors[WRECK_SITE]
+	var wreck_deposit: Sprite2D = world.collector_deposits[WRECK_SITE]
+	var recovered_deposits: Array[Sprite2D] = []
+	for site in world.collector_deposits:
+		if site != WRECK_SITE: recovered_deposits.append(world.collector_deposits[site])
 	check(wreck.visual_state == "destroyed" and ui.roster.records[downed].health == 0, "本局已有残骸和仍在场的濒死友方")
 	for frame in 300:
 		if downed.reaction_remaining() <= 0.0: break
@@ -126,6 +132,7 @@ func observe_evacuation(battle: Control, ui: Control, collector: Node2D, enemy: 
 	var watched := false
 	var stayed_hidden := true
 	var departed_in_reverse := false
+	var ore_recovered := true
 	var settled_frames := 0
 	var shot := 0
 	await click(ui.end_turn_button.get_global_rect().get_center())
@@ -136,6 +143,7 @@ func observe_evacuation(battle: Control, ui: Control, collector: Node2D, enemy: 
 				check(fx.is_playing(collector) and not fx.is_playing(wreck) and not fx.is_playing(enemy), "只撤走未毁采集器和友方")
 				watched = true
 			stayed_hidden = stayed_hidden and not sheet.visible
+			ore_recovered = ore_recovered and recovered_deposits.all(func(deposit): return not deposit.visible)
 			if fx.is_playing(collector):
 				var kind := fx._passages[collector.get_instance_id()]
 				departed_in_reverse = departed_in_reverse or (kind.departing and collector.scale.x < 0.7 * size_before and collector.modulate.a > 0.8)
@@ -150,6 +158,8 @@ func observe_evacuation(battle: Control, ui: Control, collector: Node2D, enemy: 
 		"倒放撤离结束后才播胜利结算")
 	check(party.all(func(unit): return not unit.visible) and not collector.visible and wreck.visible and enemy.visible,
 		"友方和完好的采集器消失，残骸和敌人留在棋盘")
+	check(ore_recovered and recovered_deposits.all(func(deposit): return not deposit.visible) and wreck_deposit.visible,
+		"回收过程中及结算后，撤离格不露出矿晶，毁坏格保留矿晶")
 	var forecast: Dictionary = ui.harvest_projection()
 	check(world.state.cells == state_before and forecast.surviving == 2 and sheet._rows.front().target == forecast.harvest,
 		"撤离只影响画面，结算仍按实际存活台数")
@@ -167,17 +177,27 @@ func run() -> void:
 	root.add_child(display)
 	display.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not capture_dir.is_empty(): DirAccess.make_dir_recursive_absolute(capture_dir)
-	var battle := Battle.instantiate()
+	var editor := Editor.instantiate()
 	var level: Resource = Level.duplicate(true)
 	level.turn_limit = 1
 	level.reinforcement_waves.clear()
 	for entry: Dictionary in level.units:
 		entry.movement_power = 0
 		entry.attack_power = 0
-	battle.level = level
-	stage.add_child(battle)
+	editor.level = level
+	stage.add_child(editor)
 	await frames(6)
+	var draft = editor.view.get_child(0)
+	var original_cells: Dictionary = draft.state.cells.duplicate(true)
+	await click(editor.playtest_button.get_global_rect().get_center())
+	await frames(6)
+	var battle: Control = editor.playtest_scene
+	if battle == null:
+		push_error("试运行按钮没有启动战场")
+		quit(1)
+		return
 	var ui: Control = battle.get_node("AttackInteraction")
+	check(ui.end_turn_button.text == "传送" and ui.end_turn_button.disabled, "尚未就位时显示禁用的传送按钮")
 	for cell in PLACEMENTS:
 		await click(ui._screen_point(Board.to_world(Vector2(cell))))
 		await frames(3)
@@ -199,18 +219,24 @@ func run() -> void:
 		var covered_pixels := visible_crystal_pixels(battle, deposit)
 		check(covered_pixels * 4 < open_pixels, "采集器落位后盖住下方的晶体 %d → %d 像素" % [open_pixels, covered_pixels])
 		await observe_evacuation(battle, ui, collector, enemy)
-		check(visible_crystal_pixels(battle, deposit) >= open_pixels * 0.9, "撤离只带走采集器，原位的矿晶重新露出")
+		check(visible_crystal_pixels(battle, deposit) == 0, "结算时已撤离采集格的青蓝矿晶归零")
 	else:
 		await ui.deployment.finish()
 		check(collector.visible and not battle.transfer_fx.running, "启用减少动态效果时立即完成登场")
 		await ui.goblin_phase.end_turn()
-		check(ui.turn_hud.result_panel.visible and not collector.visible, "启用减少动态效果时立即撤离并结算")
+		check(ui.turn_hud.result_panel.visible and not collector.visible and not deposit.visible,
+			"启用减少动态效果时，采集器和矿晶一起撤离后结算")
 	var music: AudioStreamPlayer = battle.get_node("BattleMusic")
 	var deadline := Time.get_ticks_msec() + ceili(music.stream.get_length() * 1000.0) + 1000
 	while music.playing and Time.get_ticks_msec() < deadline:
 		await process_frame
 	check(not music.playing, "胜利短曲自然播完，只播放一次")
-	battle.free()
+	await click(editor.return_to_editor_button.get_global_rect().get_center())
+	await frames(5)
+	check(not is_instance_valid(editor.playtest_scene) and draft.state.cells == original_cells
+		and draft.collector_deposits.values().all(func(crystal): return crystal.is_visible_in_tree()),
+		"返回编辑恢复草稿里的原始矿晶和采集器配置")
+	editor.free()
 	await frames(2)
 	print("Battle transfer failures=", failures)
 	quit(0 if failures == 0 else 1)

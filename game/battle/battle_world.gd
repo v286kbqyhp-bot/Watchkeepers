@@ -9,9 +9,11 @@ const Deployment = preload("res://battle/presentation/deployment_overlay.gd")
 const AttackIntent = preload("res://battle/presentation/attack_intent_overlay.gd")
 const GroundCrack = preload("res://battle/terrain/cracks/ground_crack_effect.gd")
 const CrystalCollector = preload("res://battle/units/crystal_collector.gd")
+const TreasureChest := preload("res://battle/units/treasure_chest.gd")
 const CRYSTAL_DEPOSIT := preload("res://battle/art/terrain/crystal-deposit.png")
 const CRYSTAL_DEPOSIT_FOOT := Vector2(16, 26)
 var collectors: Dictionary = {}
+var chest_views: Dictionary[Vector2i, TreasureChest] = {}
 var collector_deposits: Dictionary[Vector2i, Sprite2D] = {}
 const RockView = preload("res://battle/obstacles/rock_view.gd")
 const PitLayer = preload("res://battle/terrain/pit/pit_layer.gd")
@@ -86,9 +88,33 @@ func _ready() -> void:
 	sandstorm.name = "SandstormLayer"
 	add_child(sandstorm)
 	state.cell_changed.connect(_queue_refresh)
+	state.chest_changed.connect(_sync_chest)
+	for cell: Vector2i in state.chests: _sync_chest(cell)
 	state.deployment_changed.connect(_sync_phase)
 	refresh()
 	_sync_phase()
+
+func _sync_chest(cell: Vector2i) -> void:
+	if state.chests.has(cell):
+		if chest_views.has(cell): return
+		var chest := TreasureChest.new()
+		chest.position = Board.to_world(cell)
+		world_objects.add_child(chest)
+		chest_views[cell] = chest
+	elif chest_views.has(cell):
+		chest_views[cell].hide()
+		chest_views[cell].queue_free()
+		chest_views.erase(cell)
+
+func chest_at(point: Vector2) -> Vector2i:
+	var nearest := Vector2i(-1, -1)
+	var front_y := -INF
+	for cell: Vector2i in chest_views:
+		var chest := chest_views[cell]
+		if chest.visible and chest.position.y >= front_y and chest.sprite.is_pixel_opaque(chest.sprite.to_local(point)):
+			nearest = cell
+			front_y = chest.position.y
+	return nearest
 
 func _queue_refresh(_cell: Vector2i) -> void:
 	# 同一帧批量改格只刷新一次。
@@ -181,6 +207,8 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	pits.set_time(elapsed)
 	ground_material.set_shader_parameter("clock",elapsed)
+	if ground.river_material != null:
+		ground.river_material.set_shader_parameter("clock", elapsed)
 
 func play_ground_crack(cell: Vector2i) -> bool:
 	# 本轮仅验证普通地面的视觉，不据此决定正式出怪合法性。

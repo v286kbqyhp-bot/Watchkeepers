@@ -14,6 +14,9 @@ const GLYPHS := {
 	"7": [31,1,2,4,8,8,8],
 	"8": [14,17,17,14,17,17,14],
 	"9": [14,17,17,15,1,1,14],
+	"（": [2,4,8,8,8,4,2],
+	"+": [0,4,4,31,4,4,0],
+	"）": [8,4,2,2,2,4,8],
 }
 static func measure(text: String, pixel_size: int) -> Vector2:
 	return Vector2(maxi(0,text.length()*ADVANCE-1)*pixel_size,HEIGHT*pixel_size)

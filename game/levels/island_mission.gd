@@ -3,7 +3,7 @@ extends Resource
 const Board = preload("res://battle/board/board_state.gd")
 const Rewards = preload("res://levels/mission_rewards.gd")
 const ENEMIES := ["goblin_raider", "goblin_archer", "dragon"]
-const GOALS := {"protect_all":"保住全部采集器", "all_standing":"全体出战者站着归队", "no_falls":"全队无人坠入断层"}
+const GOALS := {"protect_all":"保住全部水晶采集器", "all_standing":"不要有角色死亡", "no_falls":"全队无人坠入断层"}
 
 @export var opening_tip := ""
 @export var enemy_pool: Array[String] = []

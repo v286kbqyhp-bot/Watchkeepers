@@ -29,7 +29,6 @@ var line_index := 0
 var character_index := 0
 var sound_count := 0
 var wait_time := 0.0
-var next_icon: Control
 var _entry: Tween
 var _font: FontFile
 
@@ -51,11 +50,6 @@ func _ready() -> void:
 		sound_count += 1
 		syllable_spoken.emit(current_speaker, kind, voice)
 	)
-	next_icon = preload("res://title/comic_continue.gd").new()
-	next_icon.position = Vector2(852, 478)
-	next_icon.size = Vector2(72, 52)
-	next_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(next_icon)
 	stop()
 
 
@@ -136,7 +130,6 @@ func _show_panel() -> void:
 	line_index = 0
 	character_index = 0
 	wait_time = 0.0
-	next_icon.hide()
 	state = State.ENTERING
 	actors.position.y = 12.0 / fit
 	actors.modulate.a = 0.0
@@ -210,7 +203,6 @@ func _begin_dialogue() -> void:
 		wait_time = float(data.get("finish_after", 0.0))
 	else:
 		state = State.TYPING
-	next_icon.visible = state != State.ENDING
 
 
 func _process(delta: float) -> void:

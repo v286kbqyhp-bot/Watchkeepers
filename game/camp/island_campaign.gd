@@ -20,7 +20,7 @@ func destination() -> Resource:
 func receipt(ui: Control, balance_at_departure: int, known_weapons: Array = []) -> Dictionary:
 	var phase = ui.goblin_phase
 	return Economy.battle_receipt(ui.harvest_projection(), phase.outcome, ui.host.level.mission,
-		phase.mission_goals(), rng, balance_at_departure, known_weapons)
+		phase.mission_goals(), rng, balance_at_departure, known_weapons, ui.collected_chest)
 
 static func receipt_text(result: Dictionary) -> String:
 	var names := PackedStringArray()

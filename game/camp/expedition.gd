@@ -51,7 +51,7 @@ func depart(ids: Array) -> Error:
 		if selected.has(id) or not _equipment.has(id):
 			return ERR_INVALID_PARAMETER
 		var gear: Dictionary = _equipment[id]
-		if gear.weapon == null or gear.crest == null:
+		if gear.crest == null:
 			return ERR_UNCONFIGURED
 		selected[id] = true
 		members.append({"id": id, "weapon": gear.weapon, "crest": gear.crest})

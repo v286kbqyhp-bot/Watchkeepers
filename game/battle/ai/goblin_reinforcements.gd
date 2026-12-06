@@ -1,6 +1,8 @@
 extends Node2D
 ## 普通难度首岛的增援。地下预告属于本场运行副本，末轮由关卡指定。
 const GroundCrack = preload("res://battle/terrain/cracks/ground_crack_effect.gd")
+const Board = preload("res://battle/board/board_state.gd")
+const Field = preload("res://battle/presentation/field_skin.gd")
 const Level = preload("res://levels/level_data.gd")
 const TEMPLATES: Array[String] = ["goblin_raider", "goblin_archer", "dragon"]
 const MAJOR_LIMIT := 6
@@ -9,13 +11,17 @@ const PER_TURN := [2, 3]
 const ENEMY_ZONE := Rect2i(5, 2, 3, 4)
 const NO_CELL := Vector2i(-1, -1)
 const EMERGE_INTERVAL := 1.0
+const MARK_OFFSET := Vector2(-Field.EXCLAMATION_SIZE.x * 0.5, -Field.EXCLAMATION_SIZE.y - Board.HALF_TILE.y + 2.0)
+const MARK_YELLOW := Color(1.0, 0.84, 0.32)
 
 var interaction: Control
 var state: Resource
 var rng: RandomNumberGenerator
 var pending: Dictionary[Vector2i, String] = {}
 var _pending_entries: Dictionary[Vector2i, Dictionary] = {}
+var _source_waves: Dictionary[Vector2i, int] = {}
 var effects: Dictionary[Vector2i, GroundCrack] = {}
+@onready var _marks := Node2D.new()
 var _weak_left := 0
 var _draws_left := 0
 var _drawn: Dictionary[String, int] = {}
@@ -24,7 +30,29 @@ var mission: Resource
 func _ready() -> void:
 	z_index = -1
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# 洞口可能被单位踩住或被前排岩石遮挡，提示符仍要可见。
+	_marks.name = "EmergenceMarks"
+	_marks.z_index = 4
+	_marks.draw.connect(_draw_marks)
+	add_child(_marks)
 	state.cell_changed.connect(_on_cell_changed)
+
+func _draw_marks() -> void:
+	for cell in pending:
+		if not warns_at(cell): continue
+		var origin := Board.to_world(cell) + MARK_OFFSET
+		Field.draw_exclamation(_marks, origin + Vector2.ONE, Field.INK)
+		Field.draw_exclamation(_marks, origin, MARK_YELLOW)
+
+func warns_at(cell: Vector2i) -> bool:
+	# 已堵的旧洞有可能赶上地震，这轮会先塌陷。
+	return pending.has(cell) and cell not in interaction.goblin_phase.quake_warning
+
+func marker_cell_at(world_point: Vector2) -> Vector2i:
+	# 图标在裂纹上方。先从图标中心反推洞口，再检查实际鼠标命中范围。
+	var cell := Board.from_world(world_point - MARK_OFFSET - Field.EXCLAMATION_SIZE * 0.5)
+	var face := Rect2(Board.to_world(cell) + MARK_OFFSET, Field.EXCLAMATION_SIZE)
+	return cell if warns_at(cell) and face.grow(2).has_point(world_point) else NO_CELL
 
 func _living_count() -> int:
 	var count := 0
@@ -104,6 +132,7 @@ func _place_new_enemy(template: String, cell: Vector2i, entry: Dictionary = {}) 
 	return unit
 
 func plan(round_index: int) -> void:
+	_marks.queue_redraw()
 	if round_index >= interaction.goblin_phase.turn_limit:
 		clear_pending()
 	else:
@@ -117,6 +146,7 @@ func plan(round_index: int) -> void:
 				if pending.has(cell) or not Level.can_emerge(state, cell) or cell in interaction.goblin_phase.quake_warning: continue
 				# 已有单位也照常显示固定裂纹，结束回合时结算堵洞。
 				_pending_entries[cell] = entry
+				_source_waves[cell] = round_index + 1
 				pending[cell] = entry.template
 				_show_warning(cell)
 			return
@@ -128,6 +158,7 @@ func plan(round_index: int) -> void:
 		var batch := _draw_batch(mini(quota, maxi(0, MAJOR_LIMIT - major)), round_index == 1)
 		for cell in batch:
 			pending[cell] = batch[cell]
+			_source_waves[cell] = round_index + 1
 			_show_warning(cell)
 
 func _draw_batch(amount: int, turn_zero: bool) -> Dictionary[Vector2i, String]:
@@ -158,9 +189,14 @@ func _clear_effect(cell: Vector2i, effect: GroundCrack) -> void:
 		effect.hide()
 		effect.queue_free()
 
-func _cancel_site(cell: Vector2i) -> void:
+func _remove_pending(cell: Vector2i) -> void:
 	pending.erase(cell)
 	_pending_entries.erase(cell)
+	_source_waves.erase(cell)
+	_marks.queue_redraw()
+
+func _cancel_site(cell: Vector2i) -> void:
+	_remove_pending(cell)
 	if effects.has(cell):
 		_clear_effect(cell, effects[cell])
 
@@ -168,9 +204,10 @@ func clear_pending() -> void:
 	for cell: Vector2i in pending.keys():
 		_cancel_site(cell)
 
-func emerge() -> void:
+func emerge() -> PackedInt32Array:
 	var sites := pending.keys()
 	var emerging: Array[Node2D] = []
+	var emerged_waves := PackedInt32Array()
 	for i in sites.size():
 		var cell: Vector2i = sites[i]
 		if not pending.has(cell): continue
@@ -192,8 +229,9 @@ func emerge() -> void:
 			continue
 		var newborn := _place_new_enemy(pending[cell], cell, _pending_entries.get(cell, {}))
 		if newborn == null: continue
-		pending.erase(cell)
-		_pending_entries.erase(cell)
+		var wave := _source_waves.get(cell, 0) as int
+		if wave not in emerged_waves: emerged_waves.append(wave)
+		_remove_pending(cell)
 		emerging.append(newborn)
 		newborn.emergence_finished.connect(effect.finish_emergence, CONNECT_ONE_SHOT)
 		newborn.begin_emergence()
@@ -202,6 +240,7 @@ func emerge() -> void:
 	for unit in emerging:
 		if is_instance_valid(unit) and unit.anim_state == "emerging":
 			await unit.emergence_finished
+	return emerged_waves
 
 func _on_cell_changed(cell: Vector2i) -> void:
 	if effects.has(cell) and state.get_cell(cell).get("surface", "") in ["water", "pit", "chasm"]:

@@ -8,12 +8,12 @@ func check(value: bool, message: String) -> void:
 		push_error(message)
 func settle() -> void:
 	for i in range(4): await process_frame
-func click_at(point: Vector2) -> void:
+func click_at(point: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	Input.warp_mouse(point)
 	await settle()
 	for pressed in [true,false]:
 		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_index = button
 		event.position = point
 		event.global_position = point
 		event.pressed = pressed
@@ -84,11 +84,8 @@ func run() -> void:
 	Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
 	await settle()
 	check(ui.over_enemy,"Attack still targets enemy")
-	# 瞄准后操作球收起，先通过 Esc 恢复操作菜单。
-	var escape := InputEventKey.new()
-	escape.keycode = KEY_ESCAPE
-	escape.pressed = true
-	Input.parse_input_event(escape)
+	# 瞄准后操作球收起，右键取消并恢复操作菜单。
+	await click_at(ui._screen_point(ui.actor.position), MOUSE_BUTTON_RIGHT)
 	await create_timer(.3).timeout
 	await click_at(ui.cancel_button.get_global_rect().get_center())
 	await settle()

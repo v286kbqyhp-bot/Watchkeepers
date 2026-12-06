@@ -5,7 +5,6 @@ const Checkpoint := preload("res://title/camp_checkpoint.gd")
 const TitleMenu := preload("res://title/title_menu.gd")
 
 var checkpoint_path := "user://watchkeepers-camp.save"
-var preferences_path := "user://watchkeepers-display.cfg"
 var _initial_camp: Dictionary
 var _saved_camp: Dictionary
 var _playing := false
@@ -22,12 +21,15 @@ func _ready() -> void:
 	title_menu.replace_requested.connect(_new_game)
 	title_menu.continue_requested.connect(_continue_game)
 	title_menu.prologue_finished.connect(_finish_prologue)
+	title_menu.prologue_cancelled.connect(_show_title)
 	title_menu.quit_requested.connect(get_tree().quit)
 	title_menu.setup(preferences_path)
+	title_menu.prologue_settings.navigation_provider = _settings_navigation
 	_show_title()
 
 
 func _show_title() -> void:
+	if _playing or title_menu.in_prologue(): ScreenFade.begin(self)
 	_playing = false
 	ui_stage.hide()
 	if title_menu.use_pixel_poster:
@@ -79,6 +81,7 @@ func _continue_game() -> void:
 
 
 func _enter_camp(data: Dictionary, first_battle := false) -> void:
+	ScreenFade.begin(self)
 	_cover_music.stop()
 	Checkpoint.restore(self, data)
 	_saved_camp = data
@@ -139,14 +142,36 @@ func _save_checkpoint() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_cancel") or (not title_menu.visible and super._is_overlay_open()):
+	if not title_menu.visible:
 		super._unhandled_input(event)
-		return
-	if title_menu.visible:
+	elif event.is_action_pressed(&"ui_cancel"):
 		title_menu.cancel()
-	elif _save_checkpoint():
-		_show_title()
-	get_viewport().set_input_as_handled()
+		get_viewport().set_input_as_handled()
+
+
+func _settings_navigation() -> Dictionary:
+	var actions := super._settings_navigation()
+	if not _playing: actions.camp = Callable()
+	return actions
+
+
+func _return_to_main_menu() -> void:
+	if _playing and not _save_checkpoint(): return
+	ScreenFade.begin(self)
+	# 返回标题与关闭窗口一样，只保存营地状态；未回营的战斗不在这里结算。
+	_close_modal()
+	for child in subscene_host.get_children(): child.queue_free()
+	active_subscene = null
+	active_subscene_kind = ""
+	subscene_host.hide()
+	expedition.return_to_camp()
+	_battle_receipt.clear()
+	_reinforcement_party.clear()
+	_show_title()
+
+
+func _quit_game() -> void:
+	if not _playing or _save_checkpoint(): get_tree().quit()
 
 
 func _notification(what: int) -> void:

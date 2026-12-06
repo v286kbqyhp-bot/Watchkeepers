@@ -46,6 +46,7 @@ func run() -> void:
 		return
 	if not output.is_empty():
 		DirAccess.make_dir_recursive_absolute(output)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root.size = Vector2i(1280, 720)
 	camp = CAMP.instantiate()
 	root.add_child(camp)
@@ -77,7 +78,9 @@ func run() -> void:
 		shadows.show()
 		var ground := Rect2i(318,425,415,105)
 		check(with_shadows.get_region(ground).get_data() != without.get_region(ground).get_data(), "正式营地地面有树影 " + str(sample))
-		for rect in [Rect2i(camp.nav_buttons[0].get_global_rect()).grow(-8), Rect2i(1020, 325, 42, 65), Rect2i(580, 393, 11, 13)]:
+		var tab: Rect2 = camp.nav_buttons[0].get_global_rect()
+		var label_area := Rect2i(tab.get_center() - Vector2(40, 15), Vector2(80, 30))
+		for rect in [label_area, Rect2i(1020, 325, 42, 65), Rect2i(580, 393, 11, 13)]:
 			check(with_shadows.get_region(rect).get_data() == without.get_region(rect).get_data(), "树影位于角色、前景及导航下方 " + str(rect))
 
 	await check_stage_casters()
@@ -153,9 +156,8 @@ func run() -> void:
 	quit(failures)
 
 func check_left_trees(batch: MultiMeshInstance2D, original_art: Texture2D, masks: Dictionary, normal: Image, phase: String) -> void:
-	var start := Vector2i(world.to_global(Vector2(0, 230))).max(Vector2i.ZERO)
-	var end := Vector2i(int(world.to_global(Vector2(310, 0)).x), int(camp.nav_backdrop.get_global_rect().position.y) - 2)
-	var area := Rect2i(start, end - start).intersection(Rect2i(Vector2i.ZERO, normal.get_size()))
+	var meadow := world.global_transform * Rect2(0, 230, 310, 82)
+	var area := Rect2i(meadow).intersection(Rect2i(Vector2i.ZERO, normal.get_size()))
 	for id: String in masks:
 		batch.texture = masks[id]
 		var without := await capture()
@@ -167,8 +169,8 @@ func check_left_trees(batch: MultiMeshInstance2D, original_art: Texture2D, masks
 					hits += 1
 		var label := "%s %s %s" % [id, phase, normal.get_size()]
 		print("Left visible meadow on 2px grid ", label, ": ", hits)
-		# 正常镜头中这两棵树的根在导航之后。另将两棵树移入镜头逐一测量影尖。
-		check(hits == 0, "近树的影子不能从底栏后面倒伸进前方可见草地 " + label)
+		# 近树的根在草地采样区之外，另将两棵树移入镜头逐一测量影尖。
+		check(hits == 0, "近树的影子不能倒伸进前方可见草地 " + label)
 
 func check_stage_casters() -> void:
 	var stage := shadows.get_node("StageCasters")
@@ -221,7 +223,6 @@ func check_sunlit_ground() -> void:
 	var dark := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
 	var closed := ImageTexture.create_from_image(dark)
 	var meadow := Rect2i(world.global_transform * Rect2(0, 155, 640, 153)).intersection(Rect2i(Vector2i.ZERO, root.size))
-	var bottom := mini(meadow.end.y, int(camp.nav_backdrop.get_global_rect().position.y))
 	for hour: float in [7.5, 16.5]:
 		cycle.set_hour(hour)
 		var lit := await capture()
@@ -230,7 +231,7 @@ func check_sunlit_ground() -> void:
 		shadows.shade.set_shader_parameter("sun_mask", tile.texture)
 		var hits := 0
 		var outside := 0
-		for y in range(meadow.position.y, bottom, 2):
+		for y in range(meadow.position.y, meadow.end.y, 2):
 			for x in range(meadow.position.x, meadow.end.x, 2):
 				if without.get_pixel(x,y).g8 - lit.get_pixel(x,y).g8 < 5:
 					continue

@@ -60,6 +60,7 @@ func run() -> void:
 	var board = battle.view.get_child(0).state
 	var hero: Node2D = roster.unit_at(ORIGIN)
 	var ally: Node2D = roster.unit_at(ALLY)
+	roster.records[hero]["party_id"] = "ranger_2"
 	var enemy: Node2D = roster.unit_at(ENEMY)
 	var enemy_id: int = roster.records[enemy].id
 	var ally_id: int = roster.records[ally].id
@@ -79,7 +80,8 @@ func run() -> void:
 	ui.begin_attack()
 	await click(ui._screen_point(Board.to_world(ENEMY)))
 	await finish_attack()
-	check(not ui.selected and not is_instance_valid(enemy) and not ui.undo_move_button.disabled, "Attack deselects the hero, frees the dead goblin and enables undo")
+	check(ui.selected and ui.actor == hero and not is_instance_valid(enemy) and not ui.undo_move_button.disabled, "A lethal attack keeps the hero selected, frees the dead goblin and enables undo")
+	check(ui.combat.goblin_kills == {"ranger_2": 1}, "One lethal attack credits its wearer, including actual collision casualties")
 	check(board.terrain_health(ROCK) == 1 and board.get_cell(ENEMY).get("sand_dust", false), "The same committed hit cracks the rock and raises dust")
 	await click(ui._screen_point(ally.position))
 	var prior_hp: int = roster.records[ally].health
@@ -91,6 +93,7 @@ func run() -> void:
 	await click(ui._screen_point(ally.position))
 	await click(ui.undo_move_button.get_global_rect().get_center())
 	check(ui.selected and ui.actor == ally, "Undo another character's attack while keeping the current selection")
+	check(ui.combat.goblin_kills.is_empty(), "Undo removes the kill so the same goblin cannot earn double crest XP")
 	enemy = roster.unit_at(ENEMY)
 	check(is_instance_valid(enemy) and roster.records[enemy].id == enemy_id and roster.records[enemy].health == 1, "Undo via the button restores the removed unit with its original ID and health")
 	check(board.terrain_health(ROCK) == 2 and not board.get_cell(ENEMY).get("sand_dust", false), "Undo restores rock durability and clears only the attack's dust")

@@ -10,6 +10,7 @@ func check(ok: bool, label: String) -> void:
 	if not ok: failures += 1; push_error(label)
 func settle() -> void:
 	for i in range(5): await process_frame
+	while stage.has_meta(&"screen_fade"): await process_frame
 func click(button: Button) -> void:
 	await click_at(button.get_global_rect().get_center())
 func left_at(p: Vector2, down: bool) -> void:
@@ -61,7 +62,10 @@ func check_crest_face(button: Button, gray: bool) -> void:
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var local := inverse * (Vector2(x + 0.5, y + 0.5) + snap_delta)
-			var uv := Vector2i(((local - face.position) / face.size * Vector2(source.get_size())).floor())
+			var texel := (local - face.position) / face.size * Vector2(source.get_size())
+			# 最近邻在两源像素的交线上可任取一侧，只对照落在像素内部的采样。
+			if absf(texel.x - roundf(texel.x)) < 0.001 or absf(texel.y - roundf(texel.y)) < 0.001: continue
+			var uv := Vector2i(texel.floor())
 			if not Rect2i(Vector2i.ZERO, source.get_size()).has_point(uv): continue
 			if (Vector2(uv) + Vector2(0.5, 0.5)).distance_to(Vector2(source.get_size()) * 0.5) > 19.5: continue # 外圈沿正圆显示，中心图案保留原图集像素。
 			var expected := source.get_pixelv(uv)
@@ -71,13 +75,15 @@ func check_crest_face(button: Button, gray: bool) -> void:
 			if maxf(absf(pixel.r - expected.r), maxf(absf(pixel.g - expected.g), absf(pixel.b - expected.b))) < 0.02:
 				matching += 1
 			compared += 1
-	check(compared > 30 and matching > compared * 0.93, "GPU button reproduces the authored symbol in its active or grayscale state (%d/%d)" % [matching, compared])
+	check(compared > 300 and matching > compared * 0.93, "GPU button reproduces the authored symbol in its active or grayscale state (%d/%d)" % [matching, compared])
 
 func check_spent_notice(ui: Control, point: Vector2, unit: Node2D, area: Rect2i) -> void:
 	var notice: Label = ui.action_notice
 	left_at(point, true)
 	check(notice.visible and notice.head_row == ui.roster.records[unit].row and notice.text == "本回合已行动", "A press displays the notice above the clicked player")
-	check(not ui.selected and not ui.action_arc.visible and ui.action_balls.all(func(ball): return not ball.visible), "Clicking a spent player leaves the arc and all commands closed")
+	check(ui.selected and ui.actor == unit and unit.selected and not ui.action_arc.visible and ui.action_balls.all(func(ball): return not ball.visible), "Clicking a spent player selects that unit with its commands closed")
+	var dossier = ui.unit_tooltip
+	check(dossier.acted_label.is_visible_in_tree() and dossier.heading.text == ui.roster.records[unit].name and dossier.health.text == "%d/%d" % [ui.roster.records[unit].health, ui.roster.records[unit].max_health], "Mouse-down immediately pins the spent player's portrait and live stats")
 	var start_y := notice.position.y
 	var first := notice.get_global_rect()
 	check(absf(first.get_center().x - notice.head_row.position.x) < 2 and first.end.y < notice.head_row.position.y, "The caption is centered above this player's health")
@@ -100,7 +106,7 @@ func check_spent_notice(ui: Control, point: Vector2, unit: Node2D, area: Rect2i)
 	check(notice.visible and notice.age == 0 and is_equal_approx(notice.modulate.a, 1.0), "A new press restarts feedback once")
 	left_at(point, false)
 	await create_timer(1.0).timeout
-	check(not notice.visible and not notice.is_processing() and not ui.selected, "An idle pointer lets the feedback disappear completely")
+	check(not notice.visible and not notice.is_processing() and ui.selected and ui.selection_tile.visible and dossier.acted_label.is_visible_in_tree(), "After the caption fades, selection and the spent portrait remain")
 	capture_commands(area, "action-notice-cleared")
 
 func check_player_attack_turn() -> void:
@@ -186,9 +192,9 @@ func check_player_attack_turn() -> void:
 	check(ui.attack_button.disabled and not ui.combat.can_attack(caster),"A confirmed cast immediately spends this player's attack")
 	await drain(ui)
 	check(ui.roster.records[victim].health == 7, "First cast hits once")
-	check(not ui.action_notice.visible and not ui.selected and ui.action_balls.all(func(b): return not b.visible), "Finishing a cast does not reopen commands or show an unrequested notice")
+	check(not ui.action_notice.visible and ui.selected and ui.unit_tooltip.acted_label.is_visible_in_tree() and ui.action_balls.all(func(b): return not b.visible), "Finishing a cast keeps the spent dossier selected and closes commands")
 	await click_at(partner_point)
-	check(not ui.attack_button.disabled and ui.combat.can_attack(partner),"Switching to a teammate shows an independent attack")
+	check(not ui.unit_tooltip.acted_label.visible and not ui.attack_button.disabled and ui.combat.can_attack(partner),"Switching to a ready teammate restores the color portrait and independent attack")
 	await check_spent_notice(ui, caster_point, caster, area)
 	await click_at(target_point)
 	await drain(ui)
@@ -204,7 +210,7 @@ func check_player_attack_turn() -> void:
 	await click(ui.end_turn_button)
 	await drain(ui)
 	await click_at(caster_point)
-	check(ui.goblin_phase.round_index == 2 and not ui.attack_button.disabled and not ui.attack_button.gray and ui.combat.can_attack(partner),"Next player turn restores both characters' attacks")
+	check(ui.goblin_phase.round_index == 2 and not ui.unit_tooltip.acted_label.visible and ui.unit_tooltip.portrait.material == null and not ui.attack_button.disabled and not ui.attack_button.gray and ui.combat.can_attack(partner),"Next player turn restores portrait color and both characters' attacks")
 	await click(ui.attack_button)
 	await click_at(target_point)
 	await drain(ui)
@@ -235,11 +241,13 @@ func check_healing(ui: Control, caster: Node2D, partner: Node2D) -> void:
 	check(ui.combat.heal_block_reason(caster) == &"dust" and ui.actor_health == 1 and not ui.combat.has_acted_this_round(caster), "Dust prevents healing without spending the action")
 	ui.roster.edit(caster, "statuses", [])
 	await settle()
+	# 当前资料默认收起，说明需从实际头像入口展开后才能查看。
+	if not ui.unit_tooltip.expanded: await click(ui.unit_tooltip.portrait_button)
 	ui.update_info_panel(ui.heal_button.get_global_rect().get_center())
-	check(ui.info_panel.content_key == "heal" and ui.info_panel.description.text.contains("2 点"), "Heal shows this player's rounded recovery amount")
+	check(ui.info_panel.content_key == "heal" and ui.info_panel.description.text.contains("恢复 1 点"), "Heal advertises exactly one HP")
 	check_crest_face(ui.heal_button, false)
 	await click(ui.heal_button)
-	check(ui.actor_health == 3 and ui.roster.records[partner].health == before and ui.action_notice.text == "生命 +2", "A five-HP player heals two, on self only")
+	check(ui.actor_health == 2 and ui.roster.records[partner].health == before and ui.action_notice.text == "生命 +1", "A five-HP player at one health heals exactly one, on self only")
 	check(ui._ball_at(ui.heal_button.get_global_rect().get_center()) == -1, "Healing immediately retires the hit area as the face springs back")
 	await create_timer(0.25).timeout
 	check(ui.moves_left == 1 and not ui.action_arc.visible and not ui.attack_button.visible and not ui.heal_button.visible and not ui.combat.can_attack(caster), "Healing closes the arc and commands and keeps the independent move")
@@ -258,7 +266,7 @@ func check_healing(ui: Control, caster: Node2D, partner: Node2D) -> void:
 	await click_at(ui._screen_point(Board.to_world(next_cell)))
 	await drain(ui)
 	await click(ui.heal_button)
-	check(ui.roster.records[partner].health == 5 and ui.action_notice.text == "生命 +1" and not ui.selected, "Moving first still permits healing, capped at max HP")
+	check(ui.roster.records[partner].health == 5 and ui.action_notice.text == "生命 +1" and ui.selected and ui.unit_tooltip.acted_label.is_visible_in_tree(), "Moving then healing keeps the spent dossier and caps health")
 	ui.roster.edit(caster, "health", 0)
 	check(ui.combat.heal_block_reason(caster) == &"dying" and ui.combat.heal_self(caster) == 0, "A dying character cannot self-heal")
 

@@ -83,7 +83,10 @@ func check_ribbon_motion(dimensions: Vector2i) -> void:
 	await capture("pulse-high-%d" % dimensions.x)
 
 func run() -> void:
+	# 像素采样使用实际窗口坐标，避免项目 1280 逻辑画布在小窗口中额外缩放。
+	root.content_scale_size = Vector2i.ZERO
 	root.size = Vector2i(1280,720)
+	if OS.has_environment("ENEMY_INTENT_CAPTURE_DIR"): folder = OS.get_environment("ENEMY_INTENT_CAPTURE_DIR")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	var level := Level.new()
 	level.units.assign([{"template":"elf","cell":Vector2i(3,3)}, {"template":"elf","cell":Vector2i(1,4)},

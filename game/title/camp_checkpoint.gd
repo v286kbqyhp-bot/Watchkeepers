@@ -8,8 +8,8 @@ const VERSION := 1
 const DIGEST_BYTES := 32
 const CAMP_FIELDS := [
 	"camp_stage", "dust_balance_g", "upgrade_coins", "unpaid_tax_g",
-	"recruited_character_ids", "selected_for_depart", "owned_weapons", "unlocked_blueprints",
-	"owned_crests", "crest_names", "weapon_levels", "redeemable_crests",
+	"recruited_character_ids", "owned_weapons", "unlocked_blueprints",
+	"owned_crests", "crest_names", "crest_progress", "weapon_levels", "redeemable_crests", "redeemable_sales",
 ]
 const FORGE_FIELDS := [
 	"weapon_upgrades", "weapon_rune_slots", "rune_inventory", "_uid_counter", "warned_this_visit",
@@ -62,6 +62,7 @@ static func _build_expedition(data: Dictionary, characters: Array) -> RefCounted
 static func restore(camp: Camp, data: Dictionary) -> void:
 	# 背包在整备时就地修改，运行副本与上次落盘的数据分开持有。
 	var copy := data.duplicate(true)
+	copy.camp.merge({"crest_progress": {}, "redeemable_sales": {}})
 	camp.expedition = _build_expedition(copy, camp.character_ids)
 	camp.campaign.index = copy.island_index
 	camp.campaign.rng.state = copy.reward_rng
@@ -100,11 +101,29 @@ static func read_slot(path: String, defaults: Dictionary) -> Dictionary:
 		return {}
 	if not data.get("reward_rng") is int or not data.get("loadouts") is Dictionary:
 		return {}
+	if data.get("camp") is Dictionary:
+		data.camp.merge({"crest_progress": {}, "redeemable_sales": {}})
 	if not _matches_fields(data.get("camp"), defaults.camp) or not _matches_fields(data.get("forge"), defaults.forge):
+		return {}
+	if not _valid_crest_progress(data.camp.crest_progress):
 		return {}
 	if _build_expedition(data, defaults.loadouts.keys()) == null:
 		return {}
 	return data
+
+
+static func _valid_crest_progress(progress: Dictionary) -> bool:
+	for id in progress:
+		var entry: Variant = progress[id]
+		if not id is String or not entry is Dictionary:
+			return false
+		var experience: Variant = entry.get("experience", 0)
+		var upgrades: Variant = entry.get("upgrades", [])
+		if not experience is int or experience < 0 or not upgrades is Array:
+			return false
+		if upgrades.any(func(upgrade): return not upgrade is String or upgrade.is_empty()):
+			return false
+	return true
 
 
 static func write_slot(path: String, data: Dictionary) -> Error:

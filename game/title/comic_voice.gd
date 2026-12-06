@@ -54,13 +54,17 @@ func _process(delta: float) -> void:
 		quick_count = 0
 	else:
 		quick_count += 1
-	var candidates: Array = banks[current_voice][kind].duplicate()
+	play_syllable(current_voice, kind)
+	# A short connected gap for the prologue's running speech.
+	cooldown = player.stream.get_length() + rng.randf_range(0.014, 0.033)
+
+## A timed line can play exactly one of the same authored sounds on a revealed character.
+func play_syllable(voice: int, kind: String) -> void:
+	var candidates: Array = banks[voice][kind].duplicate()
 	candidates.erase(last_sample)
 	var sample: String = candidates[rng.randi_range(0, candidates.size()-1)]
 	last_sample = sample
 	player.stream = load(sample)
 	player.pitch_scale = 1.0
 	player.play()
-	# A short connected gap, rather than the previous fixed 270 ms metronome.
-	cooldown = player.stream.get_length() + rng.randf_range(0.014, 0.033)
-	syllable_played.emit(current_voice, kind, sample)
+	syllable_played.emit(voice, kind, sample)

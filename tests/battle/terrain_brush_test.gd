@@ -44,7 +44,8 @@ func shot() -> Image:
 	return image
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	folder = ProjectSettings.globalize_path("res://../docs/art/battle/terrain-brush")
+	folder = OS.get_environment("TERRAIN_BRUSH_CAPTURE_DIR")
+	if folder.is_empty(): folder = ProjectSettings.globalize_path("res://../docs/art/battle/terrain-brush")
 	DirAccess.make_dir_recursive_absolute(folder)
 	scene = load("res://level_editor/level_editor.tscn").instantiate()
 	scene.level = preload("res://levels/default_level.tres")
@@ -59,6 +60,11 @@ func run() -> void:
 	gm.brush_preview.pointer_inside = true
 	gm.tabs.current_tab = 1
 	await settle()
+	var sidebar: Rect2 = gm.get_global_rect()
+	check(sidebar.size.x <= 224 and sidebar.size.y <= 568 and is_equal_approx(sidebar.end.x, 1272), "The compact editor keeps its right margin")
+	for corner: Vector2 in Board.diamond(Board.CENTER, Board.SIDE):
+		var screen: Vector2 = ui._screen_point(corner)
+		check(ui.get_rect().has_point(screen) and screen.x < sidebar.position.x, "All four board tips remain visible beside the open tools")
 	await click(gm.terrain_buttons.water.get_global_rect().get_center())
 	check(gm.editing and gm.tool == "paint" and gm.brush_surface == "water","One palette click arms water brush")
 	check(gm.terrain_buttons.water.button_pressed,"Active brush visibly selected")

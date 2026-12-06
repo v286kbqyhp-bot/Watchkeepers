@@ -1,5 +1,5 @@
 extends SceneTree
-## 从关卡设计页保存同一份关卡，经试玩与营地实打七轮，观察末轮伤害和战果信号。
+## 通过编辑侧栏保存总回合数，经试玩与营地实打七轮，观察末轮伤害和战果信号。
 const Level = preload("res://levels/level_data.gd")
 const Files = preload("res://level_editor/level_files.gd")
 const Editor = preload("res://level_editor/level_editor.tscn")
@@ -66,7 +66,7 @@ func enter_digit(field: LineEdit, digit: String) -> void:
 func check_hover_drop(hud: Control, record_motion := false) -> void:
 	hover(hud.round_panel.get_global_rect().get_center())
 	await settle()
-	check(hud.round_hovered and hud.remaining_label.is_visible_in_tree() and hud._mission.is_visible_in_tree() and not hud.order_popup.is_visible_in_tree() and ui.attack_order_numbers().is_empty(), "Hovering the round counter gives stage and remaining turns in the task dock")
+	check(hud.round_hovered and hud.remaining_label.is_visible_in_tree() and hud.round_popup.is_visible_in_tree() and not hud.order_popup.is_visible_in_tree() and ui.attack_order_numbers().is_empty(), "Hovering the round counter gives stage and remaining turns in its own popup")
 	var folder := OS.get_environment("ROUND_OBJECTIVE_CAPTURE_DIR") if record_motion else ""
 	var frames: Array[Image] = []
 	var area := Rect2i(300, 4, 964, 400)
@@ -86,7 +86,7 @@ func check_hover_drop(hud: Control, record_motion := false) -> void:
 	check(hud.order_hovered and hud._revealed == 1 and (reduced or partial), "An actual mouse entry reveals progressively clipped rows under the attack tab")
 	var trigger: Rect2 = hud.order_panel.get_global_rect()
 	var popup: Rect2 = hud.order_popup.get_global_rect()
-	check(popup.position.y >= trigger.end.y and popup.end.x >= trigger.position.x and not popup.intersects(hud.mission_panel.get_global_rect()), "Order opens directly below the sword and leaves the objectives readable")
+	check(popup.position.y >= trigger.end.y and popup.end.x >= trigger.position.x and (not hud.mission_panel.visible or not popup.intersects(hud.mission_panel.get_global_rect())), "Order opens directly below the sword and leaves the objectives readable")
 	hover(popup.get_center())
 	check(not hud.order_popup.visible and ui.attack_order_numbers().is_empty(), "Moving onto the floating sheet immediately closes it and clears board numbers")
 	if not folder.is_empty():
@@ -144,22 +144,26 @@ func layout(footer: Control) -> void:
 		var bounds := Rect2(Vector2.ZERO, Vector2(dims))
 		var round_rect: Rect2 = hud.round_panel.get_global_rect()
 		var order_rect: Rect2 = hud.order_panel.get_global_rect()
-		var prior := -1.0
+		var occupied: Array[Rect2] = []
+		if hud.mission_panel.visible: occupied.append(hud.mission_panel.get_global_rect())
 		for item: Control in [hud.settings_button, hud.budget, hud.order_panel, hud.round_panel]:
 			var rect := item.get_global_rect()
-			check(bounds.encloses(rect) and rect.position.x > prior and rect.position.y < hud._strip.get_global_rect().end.y and rect.end.y <= hud._strip.get_global_rect().end.y + 1, "Settings, forecast, order and round fit across the top at %s" % dims)
-			prior = rect.end.x
+			check(bounds.encloses(rect) and occupied.all(func(area): return not area.intersects(rect)), "The four top controls clear the right-hand tasks and each other at %s" % dims)
+			occupied.append(rect)
 		check_forecast_bar(hud.budget)
 		check(hud.round_panel.get_theme_stylebox("panel") is StyleBoxEmpty and hud.order_panel.get_theme_stylebox("panel") is StyleBoxEmpty and hud.mission_panel.get_theme_stylebox("panel").texture == hud.Field.PAPER and hud._sheet.get_theme_stylebox("panel").texture == hud.Field.CLOTH, "Unboxed sword and round, paper objective and cloth order popup")
 		check(hud.order_label.get_theme_font("font") == hud.Field.FONT and hud.round_label.get_theme_font("font") == hud.Field.HEADING and hud.order_label.get_theme_font_size("font_size") < hud.round_label.get_theme_font_size("font_size"), "The attack order lettering is smaller than the bold round reading")
 		check(hud._sword.get_global_rect().size.x >= 16 and hud.order_panel.get_global_rect().encloses(hud._sword.get_global_rect()) and hud.order_label.get_global_rect().position.x >= hud._sword.get_global_rect().end.x - 1, "The attack order badge pairs the sword icon beside its title")
 		var footer_button: Rect2 = ui.end_turn_button.get_global_rect()
-		var hud_scale := maxf(1.0, 1.25 * minf(dims.x / 1280.0, dims.y / 720.0))
-		check(footer_button.size.y >= 40 * hud_scale - 0.1 and footer_button.end.x >= dims.x - 26 * hud_scale and footer_button.end.y >= dims.y - 18 * hud_scale, "The enlarged active phase button stays in the bottom-right corner at %s" % dims)
-		check(bounds.encloses(round_rect) and bounds.encloses(order_rect) and round_rect.position.x - order_rect.end.x >= 8, "Distinct visible charts at %s" % dims)
+		var hud_scale := maxf(1.0, minf(dims.x / 1280.0, dims.y / 720.0))
+		var phase_size := Vector2(104, 34) if dims.x == 640 else Vector2(136, 42)
+		check(footer_button.size.is_equal_approx(phase_size * hud_scale) and footer_button.end.x >= dims.x - 26 * hud_scale and footer_button.end.y >= dims.y - 18 * hud_scale, "The phase button fits its reference rectangle in the bottom-right corner at %s" % dims)
+		check(bounds.encloses(round_rect) and bounds.encloses(order_rect) and not round_rect.intersects(order_rect), "Distinct visible charts at %s" % dims)
 		check(bounds.encloses(ui.panel.get_global_rect()) and bounds.encloses(footer.get_global_rect()), "Footer fits at %s" % dims)
 		check(ui.hint.size.y >= ui.hint.get_line_height(), "A visible line remains for the command hint at %s" % dims)
 		var gap := Vector2((order_rect.end.x + round_rect.position.x) / 2, order_rect.get_center().y)
+		if round_rect.end.y <= order_rect.position.y:
+			gap = Vector2(order_rect.get_center().x, (round_rect.end.y + order_rect.position.y) * 0.5)
 		hover(gap)
 		check(ui._over_board(gap) and not hud.order_hovered, "Space between charts passes through to the board")
 		hover(order_rect.get_center())
@@ -171,25 +175,25 @@ func battle_settings() -> void:
 	var hud = ui.turn_hud
 	var config := "user://hud-options-%d.cfg" % OS.get_process_id()
 	hud.preferences_path = config
-	await click(hud.settings_button.get_global_rect().position + Vector2(2, 2))
-	check(not hud.settings_overlay.visible, "The transparent corner of the circular settings icon passes through")
 	await click(hud.settings_button.get_global_rect().get_center())
-	check(hud.settings_overlay.is_visible_in_tree() and hud.display_options.mode.has_focus(), "Battle settings open with the display-mode control focused")
+	check(hud.settings_overlay.is_visible_in_tree() and hud.display_options.screen_size.has_focus(), "Battle settings open with the screen-size control focused")
+	await capture("battle-settings")
 	var unit: Node2D = ui.deployment.selected_unit
-	var tile: Vector2 = ui._screen_point(ui.Board.to_world(HeroCell))
-	await click(tile)
-	await click(ui.deployment.buttons[ui.deployment.units.back()].get_global_rect().get_center())
-	check(ui.is_deploying() and ui.deployment.selected_unit == unit and not ui.roster.records[unit].deployed, "An open settings panel intercepts board and deployment-palette clicks")
-	var sizes: OptionButton = hud.display_options.window_sizes
+	var outside: Vector2 = ui.deployment.buttons[ui.deployment.units.back()].get_global_rect().get_center()
+	await click(outside)
+	check(not hud.settings_overlay.visible and ui.is_deploying() and ui.deployment.selected_unit == unit and not ui.roster.records[unit].deployed, "An outside click closes settings without changing deployment")
+	await click(hud.settings_button.get_global_rect().get_center())
+	var sizes: OptionButton = hud.display_options.screen_size
 	sizes.item_selected.emit(sizes.selected)
 	var saved := ConfigFile.new()
 	check(saved.load(config) == OK and saved.get_value("display", "window_size") == root.size, "Battle options use the shared display preference format")
-	await click(hud.display_options.get_node("Rows/ResumeBattle").get_global_rect().get_center())
+	await click(hud.display_options.close_button.get_global_rect().get_center())
 	check(not hud.settings_overlay.visible and hud.settings_button.has_focus(), "Return from settings keeps the same battle and restores button focus")
-	await click(hud.settings_button.get_global_rect().get_center())
 	var key := InputEventKey.new()
 	key.keycode = KEY_ESCAPE
 	key.pressed = true
+	stage.push_input(key, true)
+	check(hud.settings_overlay.visible and ui.is_deploying(), "Escape opens settings during deployment")
 	stage.push_input(key, true)
 	check(not hud.settings_overlay.visible and ui.is_deploying(), "Escape returns to the same deployment")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(config))
@@ -227,9 +231,74 @@ func check_segment_pixels(gauge: Control, shares: Vector3i) -> void:
 				check(rect.position.x >= left and rect.end.x <= right and absf(rect.get_center().x - sample.x) <= 1, "Each visible amount stays centered inside its own color")
 		left = right
 
+func check_mission_list(hud: Control, requirements: Array) -> float:
+	var card: Control = hud.mission_panel
+	var bounds := card.get_global_rect()
+	var header: Rect2 = card.title.get_global_rect()
+	var badge: Rect2 = hud.round_panel.get_global_rect()
+	check(absf(bounds.end.x - badge.end.x) <= 1.5 and bounds.position.y >= badge.end.y and bounds.position.x > stage.size.x * 0.5, "The mission card stays on the right beneath the round badge")
+	check(card.title.text == "任务" and card.title.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER and absf(header.get_center().x - bounds.get_center().x) <= 1, "The heading is centered inside the card")
+	check(card.is_visible_in_tree() and card.rows.columns == 2 and card.rows.get_child_count() == requirements.size() * 2 and is_equal_approx(card.size.y, card.get_combined_minimum_size().y), "Only the objective and reward columns occupy the card")
+	var req_x := 0.0
+	var reward_right := 0.0
+	var last_y := header.end.y
+	for i in requirements.size():
+		var requirement: Label = card.rows.get_child(i * 2)
+		var reward: Control = card.rows.get_child(i * 2 + 1)
+		var icon: TextureRect = reward.get_child(0)
+		var amount: Label = reward.get_child(1)
+		check(requirement.text == requirements[i] and reward.accessibility_name == "强化硬币 ×1", "The exact bonus requirement is paired with its coin in row %d" % (i + 1))
+		check(reward.get_child_count() == 2 and icon.texture.atlas == hud.Book.glyph(&"coin").atlas and amount.text == "×1", "Only the actual coin icon and quantity are drawn")
+		var rect := requirement.get_global_rect()
+		var value_rect := amount.get_global_rect()
+		check(rect.position.y >= last_y - 1 and rect.end.x < value_rect.position.x and bounds.encloses(value_rect), "The reward stays to the right of its own row")
+		check(i == 0 or (is_equal_approx(rect.position.x, req_x) and is_equal_approx(value_rect.end.x, reward_right)), "The requirements and the rightmost amounts align in columns")
+		req_x = rect.position.x
+		reward_right = value_rect.end.x
+		last_y = rect.end.y
+	return bounds.size.y
+
+func mission_sizes(hud: Control, first: Level) -> void:
+	var no_bonus: Level = first.duplicate(true)
+	no_bonus.mission.bonus_goals.clear()
+	var fifth: Level = preload("res://levels/first_island/05.tres")
+	var extra: Level = fifth.duplicate(true)
+	extra.mission.bonus_goals.append("no_falls")
+	var original := stage.size
+	for extent: Vector2i in [Vector2i(640, 360), Vector2i(1280, 720)]:
+		stage.size = extent
+		hud.set_mission(extra)
+		await settle()
+		var three := check_mission_list(hud, ["保住全部水晶采集器", "不要有角色死亡", "全队无人坠入断层"])
+		hud.set_mission(fifth)
+		await settle()
+		var two := check_mission_list(hud, ["保住全部水晶采集器", "不要有角色死亡"])
+		var card: Rect2 = hud.mission_panel.get_global_rect()
+		hud.set_mission(first)
+		await settle()
+		var one := check_mission_list(hud, ["保住全部水晶采集器"])
+		check(three > two and two > one and absf((three - two) - (two - one)) < 1, "Adding or removing a task changes the height by one line")
+		var diamond := PackedVector2Array()
+		for corner in ui.Board.diamond(ui.Board.CENTER, ui.Board.SIDE):
+			diamond.append(ui._screen_point(corner))
+		var card_polygon := PackedVector2Array([card.position, Vector2(card.end.x, card.position.y), card.end, Vector2(card.position.x, card.end.y)])
+		check(Geometry2D.intersect_polygons(diamond, card_polygon).is_empty(), "The task card clears the playable diamond")
+		for empty_level: Level in [no_bonus, Level.new()]:
+			hud.set_mission(empty_level)
+			await settle()
+			check(not hud.mission_panel.is_visible_in_tree() and hud.mission_panel.rows.get_child_count() == 0 and ui._over_board(card.get_center()), "A level without bonus goals leaves the board visible and receives pointer input at the former card")
+	stage.size = original
+	hud.set_mission(first)
+	await settle()
+
 func forecast_and_objectives() -> void:
 	var battle = Battle.instantiate()
-	battle.level = preload("res://levels/first_island/01.tres")
+	# 两台中损失一台的收支样例使用独立地图，作者可继续增删首关采集器。
+	var fixture: Level = preload("res://levels/first_island/01.tres").duplicate(true)
+	fixture.cells = {Vector2i(2,2): {"collector":true}, Vector2i(3,4): {"collector":true}}
+	fixture.units.clear()
+	fixture.reinforcement_waves.clear()
+	battle.level = fixture
 	stage.add_child(battle)
 	battle.start_deployment(true)
 	ui = battle.get_node("AttackInteraction")
@@ -238,20 +307,21 @@ func forecast_and_objectives() -> void:
 	var board: Resource = battle.view.get_child(0).state
 	var party: Dictionary = ui.roster.records[ui.deployment.selected_unit]
 	check(party.name == "艾琳" and ui.deployment.buttons[ui.deployment.selected_unit].text == "艾琳", "The roster and placement button use the existing camp character name")
-	check(hud._mission_bonus.text.contains(battle.level.mission.goal_text(battle.level.mission.bonus_goals[0])), "The right-hand dock reads the actual mission goal")
+	check(hud.mission_panel.rows.get_child(0).text == battle.level.mission.goal_text(battle.level.mission.bonus_goals[0]), "The task list reads the actual bonus requirement")
+	await mission_sizes(hud, battle.level)
 	var sites: Array[Vector2i] = board.flag_cells("collector")
 	var tax: int = ui.Economy.tax_g(battle.level.level_number)
 	var gross: int = ui.Economy.harvest_g(battle.level.level_number, sites.size(), sites.size(), false)
 	var budget = hud.budget
 	var gauge = budget.gauge
 	check(budget.find_children("*", "Label", true, false).size() == 3, "Only the three segment amounts belong to the normal forecast")
-	check(not budget.popup.visible and gauge.tax_label.text == str(tax) and gauge.net_label.text == ("+%d" % (gross - tax)) and not gauge.loss_label.visible, "Intact harvest allocates tax first, then net income, with no loss segment")
+	check(not budget.popup.visible and gauge.tax_label.text == ("−%d" % tax) and gauge.net_label.text == ("+%d" % (gross - tax)) and not gauge.loss_label.visible, "Intact harvest allocates tax first, then net income, with no loss segment")
 	check_forecast_bar(budget)
 	await capture("camp-deployment")
 	ui.combat._hurt_terrain(sites.front(), 1, board)
 	var partial: int = ui.Economy.harvest_g(battle.level.level_number, sites.size()-1, sites.size(), false)
-	check(hud._collector_count.text == "采集器 %d/%d" % [sites.size()-1, sites.size()], "The real destroyed collector updates the objective")
-	check(gauge.tax_label.text == str(tax) and gauge.net_label.text == ("+%d" % (partial - tax)) and gauge.loss_label.text == ("−%d" % (gross - partial)), "Tax, net and missed harvest partition the same full yield exactly once")
+	check(ui.harvest_projection().surviving == sites.size() - 1 and hud.mission_panel.rows.get_child_count() == 2, "A destroyed collector changes harvest without adding a task row")
+	check(gauge.tax_label.text == ("−%d" % tax) and gauge.net_label.text == ("+%d" % (partial - tax)) and gauge.loss_label.text == ("−%d" % (gross - partial)), "Tax, net and missed harvest partition the same full yield exactly once")
 	check(budget.accessibility_description.contains("未采集 −15"), "The spoken loss preserves the same minus sign as the bar")
 	check_forecast_bar(budget)
 	await settle()
@@ -294,7 +364,7 @@ func forecast_and_objectives() -> void:
 	hover(hud.round_panel.get_global_rect().get_center())
 	await settle()
 	check(not hud.budget.popup.visible, "The breakdown closes on leaving the forecast")
-	check(hud._mission_tip.is_visible_in_tree() and hud._mission_tip.text == battle.level.mission.opening_tip, "Round details expose the saved mission briefing at the dock")
+	check(hud._round_tip.is_visible_in_tree() and hud._round_tip.text == battle.level.mission.opening_tip and not hud.mission_panel.is_ancestor_of(hud._round_tip), "The saved briefing opens with the round counter and stays outside the task list")
 	battle.free()
 	await settle()
 
@@ -405,27 +475,27 @@ func run() -> void:
 	invalid.level_number = 0
 	invalid.turn_limit = 0
 	check(invalid.validation_errors().size() == 2, "Reject nonpositive stage and duration")
+	original.level_number = 3
 	var editor = Editor.instantiate()
 	editor.level = original
 	stage.add_child(editor)
 	await settle()
 	var tools = editor.editor_panel
 	var tabs: TabBar = tools.tabs.get_tab_bar()
-	await click(tabs.get_global_transform() * tabs.get_tab_rect(2).get_center())
-	check(tools.tabs.current_tab == 2 and tools.tabs.get_tab_title(2) == "关卡设计", "Open the level design tab with the mouse")
-	var n: LineEdit = tools.level_number_spin.get_line_edit()
+	check(tools.tabs.get_tab_count() == 2 and tools.tabs.get_tab_title(0) == "单位" and tools.tabs.get_tab_title(1) == "地形", "The sidebar has just unit and terrain tabs")
+	await click(tabs.get_global_transform() * tabs.get_tab_rect(1).get_center())
+	check(tools.tabs.current_tab == 1 and tools.wave_picker.is_visible_in_tree(), "Switching to terrain keeps the wave controls available")
 	var t: LineEdit = tools.turn_limit_spin.get_line_edit()
-	await enter_digit(n, "3")
 	await enter_digit(t, "7")
-	check(editor.save_level_file(path), "Save while the second field still has focus")
+	check(editor.save_level_file(path), "Save while the duration still has focus")
 	await settle()
-	var card = tools.tabs.get_current_tab_control().find_children("*", "PanelContainer", true, false).filter(func(c): return c.get_script() == RoundCard)
-	check(card.size() == 1 and card[0].stage_label.text == "第三关" and card[0].round_label.text == "回合 1/7", "The actual battle card previews editor fields")
-	await capture("editor-design")
-	check(original.turn_limit == 4 and original.level_number == 1, "The input resource is independent from the draft")
+	var cards = tools.find_children("*", "PanelContainer", true, false).filter(func(c): return c.get_script() == RoundCard)
+	check(cards.is_empty(), "The editor does not duplicate the in-battle round card")
+	await capture("editor-duration")
+	check(original.turn_limit == 4 and original.level_number == 3, "Changing duration preserves the source level")
 	check(editor.load_level_file(path), "Reopen the edited level")
 	await settle()
-	check(editor.editor_panel.level_number_spin.value == 3 and editor.editor_panel.turn_limit_spin.value == 7, "Both values are restored")
+	check(editor.level.level_number == 3 and editor.editor_panel.turn_limit_spin.value == 7, "Reopening preserves stage three and loads the seven-turn duration")
 	await click(editor.playtest_button.get_global_rect().get_center())
 	ui = editor.playtest_scene.get_node("AttackInteraction")
 	await layout(editor.return_to_editor_button)

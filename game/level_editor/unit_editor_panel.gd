@@ -1,11 +1,15 @@
 extends PanelContainer
 ## 关卡编辑页分别维护出战单位、战场地形和关卡设置，草稿通过关卡编辑入口保存。
 const Types = preload("res://art/ui/ui_type.gd")
-const RoundCard = preload("res://battle/presentation/battle_round_card.gd")
 const Roster = preload("res://battle/units/battle_unit_roster.gd")
 const Board = preload("res://battle/board/board_state.gd")
 const LevelData = preload("res://levels/level_data.gd")
 const Mission = preload("res://levels/island_mission.gd")
+const TreasureChest := preload("res://battle/units/treasure_chest.gd")
+const ChestRewardsEditor := preload("res://level_editor/chest_rewards_editor.gd")
+const PANEL_WIDTH := 224.0
+const PANEL_INSET := 8.0
+const MAX_PANEL_HEIGHT := 568.0
 var interaction: Control
 var inspected: Node2D
 var selected_cell := Vector2i(-1,-1)
@@ -21,7 +25,6 @@ var wave_picker: OptionButton
 var wave_summary: Label
 var empty_wave_button: Button
 var party_section: VBoxContainer
-var level_number_spin: SpinBox
 var turn_limit_spin: SpinBox
 var party_buttons: Dictionary = {}
 var party_checks: Dictionary = {}
@@ -29,6 +32,9 @@ var inspected_party := ""
 var delete_button: Button
 var unit_buttons: Dictionary = {}
 var unit_icons: Dictionary = {}
+var chest_button: Button
+var chest_form := ChestRewardsEditor.new()
+var chest_cell := Vector2i(-1, -1)
 var brush_unit := "elf"
 var weapon_picker: OptionButton
 var unit_type_picker: OptionButton
@@ -70,44 +76,43 @@ func _ready() -> void:
 	ui_font.fallbacks = [ThemeDB.fallback_font]
 	theme = Theme.new()
 	theme.default_font = ui_font
-	theme.default_font_size = Types.BODY
+	theme.default_font_size = Types.CAPTION
 	anchor_left = 1.0
 	anchor_right = 1.0
-	anchor_bottom = 1.0
-	offset_left = -334
-	offset_right = -14
-	offset_top = 14
-	offset_bottom = -14
+	grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	offset_right = -PANEL_INSET
+	offset_top = PANEL_INSET
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.08,0.09,0.13,0.86)
 	style.border_color = Color(0.38,0.44,0.58,0.72)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(6)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
+	style.content_margin_left = 6
+	style.content_margin_right = 6
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
 	add_theme_stylebox_override("panel",style)
-	add_theme_font_size_override("font_size", Types.BODY)
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation",8)
+	root.add_theme_constant_override("separation",4)
 	add_child(root)
 	var header := HBoxContainer.new()
 	root.add_child(header)
 	var title := Label.new()
 	title.text = "关卡编辑"
+	title.add_theme_font_size_override("font_size", 14)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	title_label = title
 	toggle_btn = _button(header,"收起",_toggle_collapse)
+	toggle_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	body_vbox = VBoxContainer.new()
 	body_vbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_vbox.add_theme_constant_override("separation",8)
+	body_vbox.add_theme_constant_override("separation",4)
 	root.add_child(body_vbox)
-	turn_limit_spin = _level_number_field(body_vbox, "总回合数", interaction.host.level.turn_limit)
+	turn_limit_spin = _turn_limit_field(body_vbox, interaction.host.level.turn_limit)
 	turn_limit_spin.tooltip_text = "每回合可编排一波。第一波是开场，后续波次在前一回合末出土。"
 	wave_picker = _option_row(body_vbox, "出怪波次", [])
-	wave_picker.custom_minimum_size.x = 176
+	wave_picker.custom_minimum_size.x = 136
 	wave_picker.item_selected.connect(func(index: int): interaction.host.select_wave(wave_picker.get_item_id(index)))
 	wave_summary = _label(body_vbox, "")
 	empty_wave_button = _button(body_vbox, "设为空波", func():
@@ -132,6 +137,7 @@ func _ready() -> void:
 		party_buttons[template] = _palette_button(column,entry.name,_unit_icon(template),func(): inspect_party(template))
 		var check := CheckBox.new()
 		check.text = "出战"
+		check.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		check.focus_mode = Control.FOCUS_NONE
 		check.set_pressed_no_signal(entry.enabled)
 		check.toggled.connect(func(value: bool):
@@ -140,14 +146,14 @@ func _ready() -> void:
 		)
 		column.add_child(check)
 		party_checks[template] = check
-	_label(units,"敌人 · 点图标后在地图放置")
+	_button(party_section, "试玩战备", interaction.host.open_playtest_equipment).name = "PlaytestEquipmentButton"
+	_label(units,"敌人与宝箱 · 点图标后在地图放置")
 	var unit_tools := HBoxContainer.new()
 	units.add_child(unit_tools)
-	for pair in [["select","选择 / 调属性"],["delete","删除"]]:
-		var id: String = pair[0]
-		var button := _button(unit_tools,pair[1],func(): set_tool(id))
-		button.toggle_mode = true
-		tool_buttons[id] = button
+	tool_buttons.select = _button(unit_tools, "选择 / 调属性", set_tool.bind("select"))
+	tool_buttons.delete = _button(unit_tools, "删除", _delete_or_arm_brush)
+	tool_buttons.select.toggle_mode = true
+	tool_buttons.delete.toggle_mode = true
 	var unit_palette := GridContainer.new()
 	unit_palette.columns = 3
 	units.add_child(unit_palette)
@@ -158,9 +164,15 @@ func _ready() -> void:
 		var button := _palette_button(unit_palette,Roster.defaults(template).name,texture,func(): select_unit_brush(template))
 		button.tooltip_text = Roster.LABELS[Roster.IDS.find(template)]
 		unit_buttons[template] = button
+	brush_icons.chest = preload("res://battle/art/treasure/closed.png")
+	chest_button = _palette_button(unit_palette, "宝箱", brush_icons.chest, func(): set_tool("chest"))
+	tool_buttons.chest = chest_button
 	kind_label = _label(units,"点角色图标放置；选中场上角色后调属性。")
+	units.add_child(chest_form)
+	chest_form.quantity_changed.connect(_edit_chest_quantity)
+	chest_form.delete_requested.connect(func(): _remove_chest(chest_cell))
 	unit_form = VBoxContainer.new()
-	unit_form.add_theme_constant_override("separation",6)
+	unit_form.add_theme_constant_override("separation",4)
 	units.add_child(unit_form)
 	name_edit = LineEdit.new()
 	name_edit.max_length = 24
@@ -175,9 +187,9 @@ func _ready() -> void:
 	spin_moves_left = _spin(unit_form,"剩余移动次数",0,99,"moves_left")
 	unit_type_picker = _option_row(unit_form,"单位类型",["陆地","空中"])
 	unit_type_picker.item_selected.connect(func(index: int): _edit("unit_type",["陆地","空中"][index]))
-	weapon_picker = _option_row(unit_form,"武器／攻击样稿",interaction.WeaponTargeting.NAMES)
+	weapon_picker = _option_row(unit_form,"基础武器",interaction.WeaponTargeting.NAMES)
 	weapon_picker.item_selected.connect(func(index: int): _edit("weapon",interaction.WeaponTargeting.IDS[index]))
-	spin_attack = _spin(unit_form,"攻击力（试算）",0,99,"attack_power")
+	spin_attack = _spin(unit_form,"攻击力",0,99,"attack_power")
 	spin_cooldown = _spin(unit_form,"技能冷却（回合）",0,99,"skill_cooldown")
 	_label(unit_form,"额外状态（地形状态由所在格附加）")
 	var statuses := GridContainer.new()
@@ -259,20 +271,6 @@ func _ready() -> void:
 	message = _label(body_vbox,"选择笔刷后点击棋盘；右键 / Esc 结束笔刷。")
 	clear_button = _button(body_vbox,"一键清空场景",clear_scene)
 	clear_button.tooltip_text = "清空地图上的敌人及全部地形，保留出战名单；不会自动覆盖关卡文件。"
-	var mission := _tab("关卡设计")
-	level_number_spin = _level_number_field(mission, "第几关", interaction.host.level.level_number)
-	level_number_spin.tooltip_text = "设置当前关卡的编号。切换到另一关请点「打开关卡」。"
-	var preview_title := _label(mission, "战斗预览")
-	preview_title.add_theme_color_override("font_color", RoundCard.Palette.TEXT_SECONDARY)
-	var preview := RoundCard.new()
-	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	mission.add_child(preview)
-	var refresh_preview := func(_value: float):
-		preview.show_progress(int(level_number_spin.value), 1, int(turn_limit_spin.value), 0, false, false)
-	level_number_spin.value_changed.connect(refresh_preview)
-	turn_limit_spin.value_changed.connect(refresh_preview)
-	refresh_preview.call(0)
 	turn_limit_spin.value_changed.connect(_refresh_wave_choices)
 	_refresh_wave_choices(turn_limit_spin.value)
 	_label(body_vbox,"F1 显示 / 隐藏编辑面板")
@@ -307,6 +305,7 @@ func _refresh_wave_choices(rounds: float) -> void:
 func _refresh_wave_summary() -> void:
 	var wave: int = interaction.host.active_wave
 	party_section.visible = wave == 1
+	chest_button.visible = wave == 1
 	var labels := PackedStringArray()
 	for unit: Node2D in interaction.roster.records:
 		var data: Dictionary = interaction.roster.records[unit]
@@ -325,6 +324,7 @@ func _mount_brush_preview() -> void:
 	brush_preview = preload("res://level_editor/brush_preview.gd").new()
 	brush_preview.editor = self
 	interaction.add_child(brush_preview)
+	interaction.move_child(brush_preview, get_index())
 
 func _label(parent: Control, text: String) -> Label:
 	var label := Label.new()
@@ -350,8 +350,8 @@ func _palette_button(parent: Control, title: String, texture: Texture2D, callbac
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	button.expand_icon = true
-	button.add_theme_constant_override("icon_max_width",48)
-	button.custom_minimum_size = Vector2(92,76)
+	button.add_theme_constant_override("icon_max_width",30)
+	button.custom_minimum_size = Vector2(60,48)
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	return button
 
@@ -383,6 +383,7 @@ func _party_data(template: String) -> Dictionary:
 
 func inspect_party(template: String) -> void:
 	if not party_buttons.has(template): return
+	chest_cell = Vector2i(-1, -1)
 	inspected = null
 	inspected_party = template
 	tool = "select"
@@ -394,6 +395,7 @@ func select_terrain_brush(surface: String) -> void:
 	set_tool("paint")
 
 func brush_caption() -> String:
+	if tool == "chest": return "宝箱"
 	if tool == "place": return Roster.defaults(brush_unit).name
 	return TERRAIN_NAMES[Board.SURFACES.find(brush_surface)] if tool == "paint" else {"erase":"普通地面","rock":"石头","erase_rock":"替换为普通地面","collector":"水晶采集器"}.get(tool,"")
 
@@ -402,6 +404,8 @@ func brush_texture() -> Texture2D:
 	return brush_icons.get(brush_surface if tool == "paint" else {"erase":"plain","erase_rock":"rock"}.get(tool,tool))
 
 func _wave_placement_error(cell: Vector2i) -> String:
+	if interaction.host.active_wave == 1 and interaction.host.view.get_child(0).state.chests.has(cell):
+		return "该格已有宝箱。"
 	if interaction.host.active_wave == 1: return ""
 	if interaction.roster.records.size() >= 6: return "本波已有六只增援。"
 	return interaction.host.level.wave_site_error(interaction.host.active_wave, interaction.host.view.get_child(0).state, cell)
@@ -409,9 +413,13 @@ func _wave_placement_error(cell: Vector2i) -> String:
 func can_apply_brush(cell: Vector2i) -> bool:
 	if not Board.inside(cell): return false
 	var roster = interaction.roster
+	var board: Board = interaction.host.view.get_child(0).state
+	if tool == "chest":
+		return interaction.host.active_wave == 1 and roster.unit_at(cell) == null and board.can_set_chest(cell)
 	if tool == "place":
 		return roster.placement_error(brush_unit,cell).is_empty() and _wave_placement_error(cell).is_empty()
 	var occupied: bool = roster.unit_at(cell) != null
+	if board.chests.has(cell) and (tool in ["rock", "collector"] or (tool == "paint" and brush_surface in ["pit", "stone"])): return false
 	if tool == "rock" or (tool == "paint" and brush_surface == "stone"): return not occupied
 	if tool == "collector": return not occupied
 	return true
@@ -425,6 +433,7 @@ func clear_scene() -> void:
 		interaction.host.level.reinforcement_waves[wave] = []
 	for unit in interaction.roster.records.keys(): interaction.roster.remove(unit)
 	var world = interaction.host.view.get_child(0)
+	for cell: Vector2i in world.state.chests.keys(): world.state.remove_chest(cell)
 	world.state.cells.clear()
 	world.state.cell_changed.emit(Vector2i.ZERO)
 	world.state.emit_changed()
@@ -444,7 +453,7 @@ func _tab(title: String) -> VBoxContainer:
 	scrolls.append(scroll)
 	var content := VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.add_theme_constant_override("separation",8)
+	content.add_theme_constant_override("separation",4)
 	scroll.add_child(content)
 	return content
 
@@ -456,7 +465,7 @@ func _row(parent: Control, title: String, field: Control) -> void:
 	label.add_theme_font_size_override("font_size", Types.CAPTION)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(label)
-	field.custom_minimum_size.x = 116
+	field.custom_minimum_size.x = 90
 	row.add_child(field)
 
 func _option_row(parent: Control, title: String, values: Array) -> OptionButton:
@@ -467,7 +476,7 @@ func _option_row(parent: Control, title: String, values: Array) -> OptionButton:
 	_row(parent,title,option)
 	return option
 
-func _level_number_field(parent: Control, title: String, value: int) -> SpinBox:
+func _turn_limit_field(parent: Control, value: int) -> SpinBox:
 	var field := SpinBox.new()
 	field.min_value = 1
 	field.max_value = 99
@@ -475,7 +484,7 @@ func _level_number_field(parent: Control, title: String, value: int) -> SpinBox:
 	field.update_on_text_changed = true
 	field.rounded = true
 	field.value = value
-	_row(parent, title, field)
+	_row(parent, "总回合数", field)
 	return field
 
 func _spin(parent: Control, title: String, low: int, high: int, key: String) -> SpinBox:
@@ -488,21 +497,26 @@ func _spin(parent: Control, title: String, low: int, high: int, key: String) -> 
 	return spin
 
 func _fit_height() -> void:
-	for scroll in scrolls: scroll.custom_minimum_size = Vector2(296,100)
-	anchor_bottom = 0.0 if collapsed else 1.0
-	offset_bottom = 14 if collapsed else -14
-	if collapsed: reset_size()
+	for scroll in scrolls: scroll.custom_minimum_size = Vector2(0,48)
+	var panel_width := PANEL_WIDTH
+	if collapsed:
+		var header := title_label.get_parent_control()
+		panel_width = maxf(144.0, header.get_combined_minimum_size().x + get_theme_stylebox("panel").get_minimum_size().x)
+	offset_left = -PANEL_INSET - panel_width
+	offset_right = -PANEL_INSET
+	var room := get_parent_control().size.y - 2.0 * PANEL_INSET
+	offset_bottom = offset_top + (0.0 if collapsed else minf(MAX_PANEL_HEIGHT, room))
 
 func _toggle_collapse() -> void:
 	collapsed = not collapsed
 	body_vbox.visible = not collapsed
 	toggle_btn.text = "展开" if collapsed else "收起"
-	_fit_height()
 	_refresh_header()
+	_fit_height()
 
 func _refresh_header() -> void:
 	if title_label == null: return
-	title_label.text = "编辑 · " + {"select":"选择单位","place":"放置敌人","delete":"删除敌人","select_terrain":"选择地块","paint":"绘制地形","erase":"擦除地表","rock":"放置石头","erase_rock":"替换为普通地面","collector":"放置水晶采集器"}.get(tool,tool) if collapsed else "关卡编辑"
+	title_label.text = "编辑 · " + {"select":"选择单位","place":"放置敌人","chest":"放置宝箱","delete":"删除物件","select_terrain":"选择地块","paint":"绘制地形","erase":"擦除地表","rock":"放置石头","erase_rock":"替换为普通地面","collector":"放置水晶采集器"}.get(tool,tool) if collapsed else "关卡编辑"
 
 func set_editing(value: bool, keep_focus := false) -> void:
 	# false 只结束画笔；编辑器永远不恢复战斗点击。
@@ -510,6 +524,7 @@ func set_editing(value: bool, keep_focus := false) -> void:
 	interaction.input_suspended = true
 	if not value:
 		tool = "select"
+		chest_cell = Vector2i(-1, -1)
 		var focus := get_viewport().gui_get_focus_owner()
 		if not keep_focus and focus != null and is_ancestor_of(focus): focus.release_focus()
 	if value:
@@ -523,10 +538,11 @@ func set_editing(value: bool, keep_focus := false) -> void:
 	if not value and is_instance_valid(brush_preview) and brush_preview.is_node_ready(): brush_preview.clear()
 	_refresh_header()
 	if message:
-		message.text = "编辑中：%s；右键 / Esc 结束笔刷。" % {"select":"点选属性","place":"放置敌人","delete":"删除敌人","select_terrain":"选择地块","paint":"绘制地形","erase":"擦除地表","rock":"放置石头","erase_rock":"替换为普通地面","collector":"放置水晶采集器"}.get(tool,tool)
+		message.text = "编辑中：%s；右键 / Esc 结束笔刷。" % {"select":"点选属性","place":"放置敌人","chest":"放置宝箱","delete":"删除物件","select_terrain":"选择地块","paint":"绘制地形","erase":"擦除地表","rock":"放置石头","erase_rock":"替换为普通地面","collector":"放置水晶采集器"}.get(tool,tool)
 	sync_from_interaction()
 
 func set_tool(value: String) -> void:
+	chest_cell = Vector2i(-1, -1)
 	tool = value
 	inspected_party = ""
 	if value != "select": inspected = null
@@ -539,6 +555,7 @@ func inspect(unit: Node2D) -> void:
 	tool = "select"
 	inspected_party = ""
 	inspected = unit
+	chest_cell = Vector2i(-1, -1)
 	if is_instance_valid(brush_preview) and brush_preview.is_node_ready(): brush_preview.clear()
 	if editing: set_editing(true)
 	sync_from_interaction()
@@ -551,8 +568,17 @@ func sync_from_interaction() -> void:
 	var party: bool = tool == "select" and not inspected_party.is_empty()
 	var has_unit: bool = party or (tool == "select" and interaction.roster.records.has(inspected))
 	unit_form.visible = has_unit
+	var chests: Dictionary = interaction.host.view.get_child(0).state.chests
+	chest_form.visible = tool in ["select", "chest"] and chests.has(chest_cell)
+	if chest_form.visible:
+		kind_label.text = "%s 宝箱" % Mission.coordinate(chest_cell)
+		chest_form.show_rewards(chests[chest_cell])
+		syncing = false
+		return
 	if not has_unit:
-		if editing and tool == "place":
+		if tool == "chest":
+			kind_label.text = "每关最多一只宝箱。点空格放置，点宝箱修改奖励。"
+		elif editing and tool == "place":
 			kind_label.text = "正在放置：%s · 放好后选中再调属性。" % Roster.defaults(brush_unit).name
 		elif interaction.host.active_wave > 1:
 			kind_label.text = "点击棋盘上的敌人可以修改本波的生命和移动力。"
@@ -561,7 +587,11 @@ func sync_from_interaction() -> void:
 		syncing = false
 		return
 	var data: Dictionary = _party_data(inspected_party).duplicate(true) if party else interaction.roster.records[inspected]
-	if party: data.kind = "player"
+	if party:
+		data.kind = "player"
+		var kit = interaction.host.playtest_kit
+		var gear: Dictionary = kit.loadout(kit.character_id_for(inspected_party))
+		data.unit_type = "空中" if gear.crest != null and kit.CrestArt.is_sky(gear.crest) else "陆地"
 	var collector: bool = data.kind == "collector"
 	delete_button.visible = not party
 	if party:
@@ -591,6 +621,38 @@ func sync_from_interaction() -> void:
 	if facing_label.visible: facing_label.text = "朝向：" + inspected.get_facing_label()
 	syncing = false
 
+func _inspect_chest(cell: Vector2i) -> void:
+	inspected = null
+	inspected_party = ""
+	selected_cell = cell
+	chest_cell = cell
+	sync_from_interaction()
+	scrolls[0].ensure_control_visible.call_deferred(chest_form)
+	message.text = "已选中宝箱，可以添加或移除奖励。"
+
+func _delete_or_arm_brush() -> void:
+	if chest_form.is_visible_in_tree():
+		_remove_chest(chest_cell)
+	else:
+		set_tool("delete")
+
+func _remove_chest(cell: Vector2i) -> void:
+	var board: Board = interaction.host.view.get_child(0).state
+	if not board.chests.has(cell): return
+	board.remove_chest(cell)
+	selected_cell = Vector2i(-1, -1)
+	set_tool("delete" if tool == "delete" else "select")
+	message.text = "宝箱已删除。"
+
+func _edit_chest_quantity(id: String, amount: int) -> void:
+	var board: Board = interaction.host.view.get_child(0).state
+	if syncing or not chest_form.visible or not board.chests.has(chest_cell): return
+	var contents := board.chests[chest_cell].duplicate()
+	if amount > 0: contents[id] = amount
+	else: contents.erase(id)
+	board.set_chest(chest_cell, contents)
+	chest_form.show_rewards(contents)
+
 func _edit(key: String, value: Variant) -> void:
 	if not syncing and tool == "select" and not inspected_party.is_empty():
 		var data := _party_data(inspected_party)
@@ -599,7 +661,14 @@ func _edit(key: String, value: Variant) -> void:
 			value = str(value).strip_edges().left(24)
 			if value.is_empty(): return
 		data[key] = value
-		if key == "weapon": data.attack_power = 2 if value == "weapon_sword" else 1
+		if key == "weapon":
+			data.attack_power = 2 if value == "weapon_sword" else 1
+			interaction.host.playtest_kit.use_draft_weapon(inspected_party)
+		elif key == "unit_type":
+			var kit = interaction.host.playtest_kit
+			var id: String = kit.character_id_for(inspected_party)
+			if value == "空中": kit.choose_crest(id, "crest_sky")
+			elif kit.CrestArt.is_sky(str(kit.loadout(id).crest)): kit.choose_crest(id, "crest_common")
 		data.health = mini(data.health,data.max_health)
 		sync_from_interaction()
 		return
@@ -625,19 +694,59 @@ func _paint_selected(erase: bool) -> void:
 	var ok: bool = interaction.roster.paint(selected_cell,"plain" if erase else brush_surface,not erase and terrain_burning.button_pressed,not erase and terrain_dust.button_pressed)
 	message.text = ("已替换 (%d, %d) → %s；继续点格子绘制。" % [selected_cell.x,selected_cell.y,"普通地面" if erase else brush_caption()]) if ok else interaction.roster.last_error
 
+func brush_cell_at(point: Vector2) -> Vector2i:
+	if tool == "chest":
+		var hit: Vector2i = interaction.host.view.get_child(0).chest_at(point)
+		if Board.inside(hit): return hit
+	return Board.from_world(point)
+
+func _pick_object(cell: Vector2i, point: Vector2) -> Node2D:
+	var world = interaction.host.view.get_child(0)
+	var unit: Node2D = interaction.roster.pick(point)
+	var chest: Node2D = world.chest_views.get(world.chest_at(point))
+	# 实体跨格时按绘制前后命中可见部分，箱盖可以伸出棋盘。
+	if chest != null:
+		if unit == null or chest.position.y > unit.position.y: return chest
+		if chest.position.y == unit.position.y and chest.get_index() > unit.get_index(): return chest
+	var occupant: Node2D = interaction.roster.unit_at(cell)
+	if tool == "delete" and chest == null and occupant != null: return occupant
+	if unit != null: return unit
+	return occupant if occupant != null else world.chest_views.get(cell)
+
 func board_click(cell: Vector2i, point: Vector2) -> void:
-	if tool == "select":
-		# 高角色的头部可能投影到棋盘边界外；选择看见的角色，不先拒绝其背后地面。
-		var unit: Node2D = interaction.roster.pick(point)
-		if unit == null and Board.inside(cell): unit = interaction.roster.unit_at(cell)
-		selected_cell = Board.from_world(unit.position) if unit != null else cell
-		inspect(unit)
+	var world = interaction.host.view.get_child(0)
+	if tool in ["select", "delete"]:
+		var target := _pick_object(cell, point)
+		selected_cell = Board.from_world(target.position) if target != null else cell
+		if target is TreasureChest:
+			if tool == "delete": _remove_chest(selected_cell)
+			else: _inspect_chest(selected_cell)
+		elif tool == "select":
+			inspect(target)
+		elif interaction.roster.remove(target):
+			inspected = null
+			sync_from_interaction()
+			message.text = "单位已删除。"
+		else: message.text = "该位置没有单位或宝箱。"
 		return
 	if not Board.inside(cell):
 		message.text = "请选择棋盘内的格子。"
 		return
 	selected_cell = cell
 	match tool:
+		"chest":
+			if world.state.chests.has(cell):
+				_inspect_chest(cell)
+				return
+			if not world.state.chests.is_empty():
+				message.text = "每关最多放置一只宝箱。"
+				return
+			if not can_apply_brush(cell):
+				message.text = "请在开场的可进入空格放置宝箱。"
+				return
+			var amount: int = preload("res://economy/prototype.tres").map_chest_coins
+			world.state.set_chest(cell, {Mission.Rewards.COIN: amount} if amount > 0 else {})
+			_inspect_chest(cell)
 		"place":
 			var error := _wave_placement_error(cell)
 			if not error.is_empty():
@@ -651,21 +760,19 @@ func board_click(cell: Vector2i, point: Vector2) -> void:
 				else: interaction.host.level.auto_fill_opening = false
 				sync_from_interaction()
 				message.text = "已放置 %s；可继续点击空格放置。" % interaction.roster.records[unit].name
-		"delete":
-			var unit: Node2D = interaction.roster.unit_at(cell)
-			if unit == null: unit = interaction.roster.pick(point)
-			if interaction.roster.remove(unit):
-				if inspected == unit: inspected = null
-				sync_from_interaction()
-				message.text = "单位已删除。"
-			else: message.text = "该位置没有单位。"
 		"select_terrain": _inspect_terrain()
 		"rock", "erase_rock", "collector":
+			if tool != "erase_rock" and world.state.chests.has(cell):
+				message.text = "该格已有宝箱，请先移除。"
+				return
 			var kind := "" if tool == "erase_rock" else tool
 			var ok: bool = interaction.roster.set_terrain_object(cell,kind)
 			message.text = ("已%s (%d, %d)。" % ["替换为普通地面" if kind.is_empty() else "替换为"+brush_caption(),cell.x,cell.y]) if ok else interaction.roster.last_error
 			_inspect_terrain()
 		"paint", "erase":
+			if tool == "paint" and brush_surface in ["pit", "stone"] and world.state.chests.has(cell):
+				message.text = "该格已有宝箱，请先移除。"
+				return
 			_paint_selected(tool == "erase")
 			_inspect_terrain()
 	terrain_cell_label.text = "所选格：(%d, %d)" % [cell.x,cell.y]
@@ -701,9 +808,13 @@ func handle_input(event: InputEvent) -> bool:
 		if not visible: set_editing(false)
 		get_viewport().set_input_as_handled()
 		return true
+	var focus := get_viewport().gui_get_focus_owner()
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if focus is LineEdit and chest_form.is_ancestor_of(focus) and not focus.get_global_rect().has_point(event.position):
+			(focus.get_parent() as SpinBox).apply()
+			focus.release_focus()
 	if event is InputEventMouse and is_visible_in_tree() and get_global_rect().has_point(event.position): return true
 	if not is_visible_in_tree(): return true
-	var focus := get_viewport().gui_get_focus_owner()
 	if event is InputEventMouseButton and event.pressed and focus != null and is_ancestor_of(focus): focus.release_focus()
 	if focus != null and is_ancestor_of(focus) and event is InputEventKey: return true
 	if not editing: return false
@@ -716,6 +827,6 @@ func handle_input(event: InputEvent) -> bool:
 			if interaction._over_board(local):
 				# 消除缩放逆变换在整数像素边缘的浮点误差，让可见像素能被点中。
 				var point: Vector2 = interaction._world_point(local).snappedf(1.0 / 1024.0)
-				board_click(Board.from_world(point),point)
+				board_click(brush_cell_at(point),point)
 	if event is InputEventMouseButton or event is InputEventKey: get_viewport().set_input_as_handled()
 	return true

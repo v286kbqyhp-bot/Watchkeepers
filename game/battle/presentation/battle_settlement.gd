@@ -9,20 +9,21 @@ const RoundCard = preload("res://battle/presentation/battle_round_card.gd")
 const Book = RoundCard.Book
 const Palette = RoundCard.Palette
 const CurrencyAmount = preload("res://art/currency/currency_amount.gd")
+const LandingImpact = preload("res://art/ui/landing_impact.gd")
 const FloatText = preload("res://art/ui/float_text_effect.gd")
 const Rewards = preload("res://levels/mission_rewards.gd")
+const RewardItem := preload("res://art/ui/reward_item.gd")
 const Economy = preload("res://economy/balance.gd")
 const Collector = preload("res://battle/units/crystal_collector.gd")
 const COIN_PILE := preload("res://battle/art/settlement/interest-coins.png")
 const TAX_CROWN := preload("res://battle/art/settlement/tax-crown.png")
-const BLUEPRINT := preload("res://forge/art/sprites/Scroll_1.png")
+const BLUEPRINT := RewardItem.BLUEPRINT
 const CREST := preload("res://art/crests/crest_common_color.png")
 const FONT = RoundCard.PIXEL_FONT
 const PAPER_INK := Palette.CANVAS
 const GREEN_INK := Color("#315c50")
 const BROWN_INK := Color("#594c38")
 const DROP_TIME := 0.23
-const IMPACT_TIME := 0.25
 const LINE_TIME := 0.31
 
 class LedgerRow extends HBoxContainer:
@@ -140,7 +141,7 @@ func present(receipt: Dictionary, stage: String, completed: int, limit: int, rea
 		return
 	_sequence = create_tween().set_ignore_time_scale(true)
 	_sequence.tween_method(_set_fall, 0.0, 1.0, DROP_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_sequence.tween_method(_shake, 0.0, 1.0, IMPACT_TIME)
+	_sequence.tween_method(_shake, 0.0, 1.0, LandingImpact.DURATION)
 	for row in _rows:
 		var duration := LINE_TIME + 0.12 * maxi(0, row.items.size() - 1)
 		_sequence.tween_method(row.reveal, 0.0, 1.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -186,37 +187,39 @@ func _add_amount(caption: String, note: String, art: Texture2D, value: int, tota
 	row.add_child(row.counter)
 
 func _add_rewards(receipt: Dictionary, goal_count: int) -> void:
-	var row := _new_row("关卡奖励", "", %Rewards)
+	var chest: Dictionary = receipt.get("chest", {})
+	var regular: Dictionary = receipt.get("mission_rewards", receipt.rewards)
+	if not regular.is_empty() or chest.is_empty():
+		_add_reward_row(regular, false, receipt.goals, goal_count)
+	if not chest.is_empty():
+		_add_reward_row(chest, true)
+
+func _add_reward_row(rewards: Dictionary, from_chest: bool, goals := PackedStringArray(), goal_count := 0) -> void:
+	var row := _new_row("宝箱奖励" if from_chest else "关卡奖励", "", %Rewards)
 	var flow := HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	flow.add_theme_constant_override("h_separation", 14)
 	flow.add_theme_constant_override("v_separation", 2)
 	flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(flow)
-	if receipt.rewards.is_empty(): flow.add_child(_paper_label("无", BROWN_INK))
-	for id: String in receipt.rewards:
+	if rewards.is_empty(): flow.add_child(_paper_label("无", BROWN_INK))
+	for id: String in rewards:
 		var item := HBoxContainer.new()
 		item.name = id.replace(":", "_")
 		item.add_theme_constant_override("separation", 3)
 		item.mouse_filter = Control.MOUSE_FILTER_PASS
-		var quantity: int = receipt.rewards[id]
-		item.accessibility_name = "%s ×%d" % [Rewards.title(id), quantity]
+		var quantity: int = rewards[id]
+		var count_text := RewardItem.quantity_text(id, quantity) if from_chest else "×%d" % quantity
+		item.accessibility_name = "%s %s" % [Rewards.title(id), count_text]
 		item.tooltip_text = item.accessibility_name
 		if id == Rewards.COIN and goal_count > 0:
-			item.tooltip_text += "\n附加目标 %d/%d" % [receipt.goals.size(), goal_count]
-			if not receipt.goals.is_empty(): item.tooltip_text += "\n" + "、".join(receipt.goals)
+			item.tooltip_text += "\n附加目标 %d/%d" % [goals.size(), goal_count]
+			if not goals.is_empty(): item.tooltip_text += "\n" + "、".join(goals)
 		flow.add_child(item)
 		row.items.append(item)
-		var icon: TextureRect
-		match id:
-			Rewards.COIN: icon = _icon(CurrencyAmount.COIN, 32)
-			Rewards.CRYSTAL: icon = _icon(CurrencyAmount.CRYSTAL, 32)
-			Rewards.CREST: icon = _icon(CREST, 32)
-			_:
-				icon = _icon(BLUEPRINT, 32) if not Rewards.blueprint_weapon(id).is_empty() else Book.rune_icon(id, 32)
-		item.add_child(icon)
+		item.add_child(RewardItem.icon(id, 32))
 		var count := RichTextLabel.new()
-		_wave_text(count, "×%d" % quantity)
+		_wave_text(count, count_text)
 		item.add_child(count)
 
 func _wave_text(label: RichTextLabel, caption: String) -> void:
@@ -247,10 +250,7 @@ func _set_fall(progress: float) -> void:
 	if landed: banner_landed.emit()
 
 func _shake(progress: float) -> void:
-	# 与营地按钮的阻尼振荡同频。撞击首帧向下推整幅画面，振幅随接触时间衰减。
-	var seconds := progress * IMPACT_TIME
-	var shift := Vector2(sin(seconds * 58.0) * 4.0, cos(seconds * 58.0) * 9.0)
-	_impact_px = (shift * (1.0 - progress) * sheet.scale).round()
+	_impact_px = LandingImpact.offset(progress, sheet.scale)
 	screen_shake.emit(_impact_px)
 	_place()
 

@@ -170,14 +170,6 @@ func _run() -> void:
 	check_amount(camp.coin_amount, &"coin", camp.upgrade_coins)
 	await hover(camp.dust_amount, camp.dust_amount.icon, "camp-crystal")
 	await hover(camp.coin_amount, camp.coin_amount.digits, "camp-coin")
-	camp.open_modal("catalog")
-	await frames()
-	var catalogue := camp.modal_host.find_children("*", "TabContainer", true, false)[0] as TabContainer
-	check(catalogue.get_tab_control(0).get_child(0) is Label, "catalogue names without a description stay still")
-	catalogue.current_tab = 1
-	await frames()
-	var entries := catalogue.get_current_tab_control()
-	check(entries.get_child(0) is DescriptionTitle and entries.get_child(1) is Label, "catalogue animates the title of a described entry")
 	camp.open_shop()
 	await frames(6)
 	var shop: Control = camp.active_subscene
@@ -205,6 +197,8 @@ func _run() -> void:
 	await create_timer(0.42).timeout
 	check(forge.item_hint.visible and forge.hint_title.get_parsed_text() == socket.item_title and forge.hint_body.text == socket.preview_text, "forge socket opens its title and description")
 	check(forge.hint_title.get_global_rect().end.y <= forge.hint_body.global_position.y, "forge hint reserves space above the description")
+	# 紧凑布局的测试宽度按逻辑像素计算。
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root.size = Vector2i(800, 600)
 	await frames(8)
 	await hover(forge.coin_amount, forge.coin_amount.icon, "forge-compact-coin")

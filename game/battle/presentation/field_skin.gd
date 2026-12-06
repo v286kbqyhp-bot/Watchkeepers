@@ -7,6 +7,7 @@ const CLOTH = preload("res://battle/art/ui/field/field-cloth.png")
 const PAPER = preload("res://battle/art/ui/field/field-paper.png")
 const HEADING = preload("res://battle/art/ui/field/field-heading.fnt")
 const FONT = preload("res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf")
+const CRYSTAL_ICON_SIZE := 26
 const INK := Color("#0b110e")
 const GLASS := Color("#16211ce2")
 const DEEP := Color("#0f1714ee")
@@ -20,6 +21,11 @@ const PRINT := Color("#f4eedc")
 const FADED := Color("#aeb8ae")
 const GREEN_INK := Color("#c8f0a4")
 const SEAL := Color("#9e3b33")
+const EXCLAMATION_SIZE := Vector2(3, 12)
+
+static func draw_exclamation(canvas: CanvasItem, origin: Vector2, color: Color) -> void:
+	canvas.draw_rect(Rect2(origin, Vector2(3, 7)), color)
+	canvas.draw_rect(Rect2(origin + Vector2(0, 9), Vector2(3, 3)), color)
 
 static func round_icon_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()

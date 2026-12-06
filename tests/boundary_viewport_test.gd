@@ -37,7 +37,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	for dimensions in [Vector2i(1280,720), Vector2i(1440,900), Vector2i(1680,720),
 		Vector2i(1366,768), Vector2i(960,540), Vector2i(1920,1080),
-		Vector2i(2739,1541), Vector2i(1152,648), Vector2i(400,240), Vector2i(1280,720)]:
+		Vector2i(2739,1541), Vector2i(1152,648), Vector2i(1194,671), Vector2i(1195,672),
+		Vector2i(400,240), Vector2i(1280,720)]:
 		capture.size = dimensions
 		await process_frame
 		await process_frame
@@ -45,6 +46,11 @@ func _run() -> void:
 		if factor.x != floorf(factor.x) or factor.x != factor.y:
 			failures += 1
 		if dimensions == Vector2i(1280,720) and factor.x != 2.0:
+			failures += 1
+		var board_size: Vector2 = preview.Board.BOUNDS.size * preview.view.canvas_transform.get_scale() * factor
+		var relative_size := minf(dimensions.x / 1280.0, dimensions.y / 720.0)
+		if relative_size >= 0.5 and not board_size.is_equal_approx(Vector2(768,576) * relative_size):
+			push_error("Board coverage changed across pixel scales at %s: %s" % [dimensions, board_size])
 			failures += 1
 		var clipped := 0
 		for point in points:
@@ -56,6 +62,6 @@ func _run() -> void:
 		var screenshot := capture.get_texture().get_image()
 		if screenshot.save_png(folder + "/scene-%dx%d.png" % [dimensions.x, dimensions.y]) != OK:
 			failures += 1
-		print("viewport=", dimensions, " scale=", factor, " clipped_vertices=", clipped)
+		print("viewport=", dimensions, " scale=", factor, " board=", board_size, " clipped_vertices=", clipped)
 	print("Boundary viewport failures=", failures)
 	quit(1 if failures else 0)

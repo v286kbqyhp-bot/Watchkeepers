@@ -45,6 +45,7 @@ func run() -> void:
 	ui.enemy_statuses.assign(["wet"])
 	ui.update_status_icons()
 	ui.selected = true
+	left.set_expanded(true)
 	for i in ui.StatusRow.ORDER.size():
 		var key: String = ui.StatusRow.ORDER[i]
 		var target := inspect(icon_point(ui.actor_status_row,i))
@@ -56,12 +57,15 @@ func run() -> void:
 	inspect(icon_point(ui.enemy_status_row,0))
 	check(ui.selected and left.heading.text == ui.roster.records[ui.actor].name and not left.description.visible and not right.visible, "Hovering a different unit's status keeps the selected member")
 	ui.selected = false
+	ui._close_unit_dossier()
 	inspect(icon_point(ui.enemy_status_row,0))
-	check(left.visible and not left.column.visible, "An unselected status does not populate the blank sheet")
+	check(left.portrait.is_visible_in_tree() and not left.identity.is_visible_in_tree(), "Hovering another unit's status keeps the compact portrait")
 	ui.observed_enemy = ui.enemy
+	left.set_expanded(true)
 	inspect(icon_point(ui.enemy_status_row,0))
 	check(left.column.visible and left.heading.text == ui.roster.records[ui.enemy].name and left.description.text.contains(rule.STATUSES.wet.body), "The selected enemy's own status can be inspected")
 	ui.observed_enemy = null
+	ui._close_unit_dossier()
 	var old := icon_point(ui.actor_status_row,3)
 	ui.actor_statuses.clear()
 	ui.update_status_icons()

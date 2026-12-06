@@ -1,104 +1,56 @@
 extends Control
 ## 正式商店界面场景（仅依赖 game/ 内已确认资源与经济配表）。
-## 整合烛光柜台景深分层、Balatro 弹簧 UI、像素化 3D 晶石符文与普通纹章展示；
-## 后续营地库存、更多已确认纹章与下排装备位可直接通过信号与货品池接入。
+## 两排柜台陈列符文和纹章，出售与赎回共用上滑的物品栏。
 
 signal item_purchased(slot: int, item: Dictionary, cost_g: int)
-signal shop_refreshed(cost_g: int)
-signal redemption_requested
+signal return_to_camp_requested
 signal sell_mode_changed(is_selling: bool)
 
 const Types = preload("res://art/ui/ui_type.gd")
+const Field = preload("res://battle/presentation/field_skin.gd")
+const BookPopup := preload("res://art/ui/book_popup.gd")
+const DisplaySettings = preload("res://battle/presentation/field_display_settings.gd")
+const ShopBackpack = preload("res://shop/shop_backpack.gd")
 const BG_SCENE := preload("res://shop/background_review.tscn")
+const CrestArt := preload("res://art/crests/crest_art.gd")
 const CREST_HOVER := preload("res://art/crests/crest_hover_view.gd")
-const CREST_COMMON_TEX := preload("res://art/crests/crest_common_color.png")
 const CREST_COMMON_MAT := preload("res://art/crests/crest_common_glint.tres")
 const RUNE_ALPHA_GLOW := preload("res://shop/rune_alpha_glow.gdshader")
 const ECONOMY := preload("res://economy/prototype.tres")
+const RewardItem := preload("res://art/ui/reward_item.gd")
+const ItemTooltip := preload("res://art/ui/item_tooltip.gd")
 
 const DESIGN_SIZE := Vector2(1280.0, 720.0)
-# 上排 4 只红绒盒中心 X（对应 1280x720 设计坐标，来自 background_review 盒体布局）
+# 盒体中心来自 background_review 的两排四列。
 const SLOT_CENTERS_X := [176.0, 418.0, 662.0, 904.0]
 const GOODS_CENTER_Y := 486.0
+const COUNTER_ROW_GAP := 134.0
+const SLOT_COUNT := 8
 const ACTION_BAR_Y := 548.0
-const ACTION_BAR_W := 184.0
-const ACTION_BAR_H := 32.0
+const ACTION_SIZE := Vector2(104, 32)
+const RUNE_IDS := ["rune_sharp", "rune_flame", "rune_value", "rune_tough", "rune_xi"]
+
+class GoodsHover extends Control:
+	var rear_offer: Control
+
+	func _has_point(point: Vector2) -> bool:
+		if is_instance_valid(rear_offer) and rear_offer.is_visible_in_tree():
+			if rear_offer.get_global_rect().has_point(get_global_transform() * point): return false
+		return Rect2(Vector2.ZERO, size).has_point(point)
+enum Mode { BUY, SELL, REDEEM }
 
 ## 当前营地阶段（1 起算，用于按 prototype.tres 计算阶段售价）。
 @export var shop_stage: int = 1
 ## 初始水晶粉尘余额（g，试算默认值，接入营地存档时由外部写入）。
 @export var initial_balance_g: int = 24
-## 刷新商店所需粉尘（g，试算值）。
-@export var refresh_cost_g: int = 2
 ## 3D 符文像素视口边长（像素，越小像素颗粒感越强）。
 @export var rune_pixel_resolution: int = 52
 ## 3D 符文正交镜头视野尺寸（米，越小符文视觉体量越大）。
 @export var rune_camera_size: float = 2.72
-## 是否对背景货架与空盒施加前景突出分级（压暗背景与下排空盒、加深上排酒红丝绒）。
+## 是否对背景货架与前景红绒盒施加亮度分级。
 @export var enable_visual_hierarchy: bool = true
 ## 由营地库存宿主启用；独立商店无赎回库存时不显示空操作。
 @export var show_redemption_entry: bool = false
-
-const RUNE_POOL := [
-	{
-		"id": "rune_sharp",
-		"name": "锋锐符文",
-		"rarity": "符文",
-		"rarity_color": Color("#4ba3d9"),
-		"price_key": "rune",
-		"scene": "res://runes/types/rune_sharp.tscn",
-		"desc": "攻击满生命值的目标时，直接伤害 +1。",
-	},
-	{
-		"id": "rune_flame",
-		"name": "烈焰符文",
-		"rarity": "符文",
-		"rarity_color": Color("#d95338"),
-		"price_key": "rune",
-		"scene": "res://runes/types/rune_flame.tscn",
-		"desc": "赋予火焰特性，可引燃草地并免疫火焰伤害。",
-	},
-	{
-		"id": "rune_value",
-		"name": "价值符文",
-		"rarity": "符文",
-		"rarity_color": Color("#d99c30"),
-		"price_key": "rune",
-		"scene": "res://runes/types/rune_value.tscn",
-		"desc": "出售时额外获得 1 g 水晶粉尘。",
-	},
-	{
-		"id": "rune_tough",
-		"name": "逆转符文",
-		"rarity": "符文",
-		"rarity_color": Color("#9d58d9"),
-		"price_key": "rune",
-		"scene": "res://runes/types/rune_tough.tscn",
-		"desc": "强化武器特殊推拉与位移反制效果。",
-	},
-	{
-		"id": "rune_xi",
-		"name": "牵引符文",
-		"rarity": "符文",
-		"rarity_color": Color("#38a86b"),
-		"price_key": "rune",
-		"scene": "res://runes/types/rune_xi.tscn",
-		"desc": "攻击命中时将目标朝自身方向拉近 1 格。",
-	},
-]
-
-const CREST_POOL := [
-	{
-		"id": "crest_common",
-		"name": "普通纹章",
-		"rarity": "普通纹章",
-		"rarity_color": Color("#95a3ad"),
-		"price_key": "common_crest",
-		"desc": "角色出征必需。击杀地精积累经验并抽取升级效果。",
-		"kind": "common",
-	},
-]
-
 
 const WaveFloatEffect := preload("res://art/ui/float_text_effect.gd")
 const CurrencyAmount := preload("res://art/currency/currency_amount.gd")
@@ -107,19 +59,20 @@ const DescriptionTitle := preload("res://art/ui/description_title.gd")
 
 var bg_review: Node2D
 var ui_stage: Control
-var ui_font: SystemFont
 var balance_g := 24
 var displayed_balance := 24.0
 var balance_amount: CurrencyAmount
-var balance_card: Panel
+var balance_card: PanelContainer
 var balance_pop := 0.0
 var balance_flash := Color.TRANSPARENT
-var sell_mode := false
-var rune_cursor := 3
+var _mode := Mode.BUY
+var sell_mode: bool:
+	get: return _mode == Mode.SELL
+var redeem_mode: bool:
+	get: return _mode == Mode.REDEEM
 
 var offers: Array[Dictionary] = []
 var sold_slots := {}
-var locked_slots := {}
 var slot_roots: Array[Control] = []
 var slot_goods_hosts: Array[Control] = []
 var slot_rune_nodes: Array[Node3D] = []
@@ -129,26 +82,31 @@ var slot_rune_hovered: Array[bool] = []
 var slot_rune_lift: Array[float] = []
 var slot_price_btns: Array[ShopJuiceButton] = []
 var slot_prices: Array[CurrencyAmount] = []
-var slot_lock_btns: Array[ShopJuiceButton] = []
-var slot_lock_labels: Array[Label] = []
-var slot_bar_nodes: Array[Control] = []
 
 var mode_btn: ShopJuiceButton
 var mode_big_rtl: RichTextLabel
 var mode_small_lbl: Label
-var refresh_btn: ShopJuiceButton
-var settings_btn: ShopJuiceButton
-var tooltip_card: Panel
-var tooltip_name: DescriptionTitle
-var tooltip_tag_panel: Panel
-var tooltip_tag_lbl: Label
-var tooltip_desc: Label
-var tooltip_price: CurrencyAmount
-var tooltip_visible_target := false
-var tooltip_scale := 0.85
+var redeem_btn := ShopJuiceButton.new()
+var _redeem_label: Label
+var settings_btn: Button
+var preferences_path := DisplaySettings.DisplayOptions.DEFAULT_PATH
+var settings := DisplaySettings.new("ShopSettings")
+var tooltip_price := CurrencyAmount.new(&"dust", 16, 16, Color("#7ef0ff"))
+var tooltip_card := ItemTooltip.new(tooltip_price)
+var tooltip_name: DescriptionTitle:
+	get: return tooltip_card.heading
+var tooltip_desc: Label:
+	get: return tooltip_card.body
+var tooltip_visible_target: bool:
+	get: return tooltip_card.showing
+	set(value): tooltip_card.showing = value
 var active_hover_slot := -1
-var sale_banner: Panel
-var sale_banner_y := -120.0
+var backpack := ShopBackpack.new()
+var _selected_item: Dictionary = {}
+var _sale_items := Callable()
+var _submit_sale := Callable()
+var _redemption_items := Callable()
+var _submit_redemption := Callable()
 var fx_layer: Control
 var floating_texts: Array[Dictionary] = []
 
@@ -157,16 +115,12 @@ func _ready() -> void:
 	balance_g = initial_balance_g
 	displayed_balance = float(balance_g)
 
-	ui_font = SystemFont.new()
-	ui_font.font_names = PackedStringArray(["PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "sans-serif"])
-	ui_font.font_weight = 700
-	ui_font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
-
 	ui_stage = Control.new()
 	ui_stage.name = "UIStage"
 	ui_stage.size = DESIGN_SIZE
 	ui_stage.clip_contents = true
 	ui_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(ui_stage)
 
 	bg_review = BG_SCENE.instantiate()
@@ -187,7 +141,13 @@ func _ready() -> void:
 	_build_right_controls()
 	_build_slots()
 	_build_tooltip()
-	_build_sale_banner()
+	backpack.size = DESIGN_SIZE
+	ui_stage.add_child(backpack)
+	backpack.item_selected.connect(_select_trade_item)
+	backpack.sale_button.pressed.connect(_ask_trade_confirmation)
+	backpack.trade_confirmed.connect(_confirm_trade)
+	backpack.impact.connect(_shake_counter)
+	settings.mount(self)
 
 	resized.connect(_fit_ui)
 	_fit_ui()
@@ -262,13 +222,7 @@ func _apply_shop_visual_hierarchy() -> void:
 			var cur_exp := float(mat.get_shader_parameter("exposure"))
 			if cur_exp <= 0.01:
 				cur_exp = 1.0
-			var cur_tint: Vector3 = mat.get_shader_parameter("albedo_tint")
-			if cur_tint == Vector3.ZERO:
-				cur_tint = Vector3.ONE
-			if key.begins_with("Box_1_"):
-				mat.set_shader_parameter("exposure", cur_exp * 0.56)
-				mat.set_shader_parameter("albedo_tint", cur_tint * Vector3(0.84, 0.76, 0.84))
-			elif key.begins_with("Box_0_"):
+			if key.begins_with("Box_"):
 				if lower.contains("lid_pad") or lower.contains("floor_pad"):
 					mat.set_shader_parameter("exposure", cur_exp * 0.68)
 					mat.set_shader_parameter("albedo_tint", Vector3(0.76, 0.50, 0.58))
@@ -279,14 +233,21 @@ func _apply_shop_visual_hierarchy() -> void:
 
 
 func _init_offers() -> void:
-	offers = [
-		RUNE_POOL[0].duplicate(true),
-		RUNE_POOL[1].duplicate(true),
-		RUNE_POOL[2].duplicate(true),
-		CREST_POOL[0].duplicate(true),
-	]
-	sold_slots.clear()
-	locked_slots.clear()
+	offers.resize(SLOT_COUNT)
+	for row in 2:
+		for col in 2:
+			var index := row * 2 + col
+			var rune_id: String = RUNE_IDS[(index + shop_stage - 1) % RUNE_IDS.size()]
+			offers[row * 4 + col] = RewardItem.details(rune_id)
+			offers[row * 4 + col + 2] = RewardItem.details(CrestArt.SHOP_STOCK[index])
+
+
+
+func bind_inventory(sale_items: Callable, sell: Callable, redemption_items: Callable, redeem: Callable) -> void:
+	_sale_items = sale_items
+	_submit_sale = sell
+	_redemption_items = redemption_items
+	_submit_redemption = redeem
 
 
 func set_balance_g(new_balance: int) -> void:
@@ -295,6 +256,9 @@ func set_balance_g(new_balance: int) -> void:
 	if balance_amount != null:
 		balance_amount.set_amount(balance_g)
 	_sync_all_buttons()
+	if _mode != Mode.BUY:
+		_clear_trade_selection()
+		_refresh_backpack()
 
 
 func _price_of(item: Dictionary) -> int:
@@ -307,7 +271,7 @@ func _make_label(text: String, font_size: int, color: Color, align := HORIZONTAL
 	l.horizontal_alignment = align
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.add_theme_font_override(&"font", ui_font)
+	l.add_theme_font_override(&"font", Field.FONT)
 	l.add_theme_font_size_override(&"font_size", font_size)
 	l.add_theme_color_override(&"font_color", color)
 	if shadow:
@@ -319,66 +283,62 @@ func _make_label(text: String, font_size: int, color: Color, align := HORIZONTAL
 
 
 func _build_top_bar() -> void:
-	balance_card = Panel.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.11, 0.08, 0.09, 0.94)
-	style.border_color = Color("#9f7b46")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(4)
-	style.corner_detail = 1
-	style.anti_aliasing = false
-	style.shadow_color = Color(0.02, 0.01, 0.03, 0.55)
-	style.shadow_size = 3
-	style.shadow_offset = Vector2(0, 3)
-	balance_card.add_theme_stylebox_override(&"panel", style)
-	ui_stage.add_child(balance_card)
+	var back := Button.new()
+	back.name = "ReturnToCampButton"
+	BookPopup.style_back(back, "返回营地")
+	back.add_theme_font_size_override(&"font_size", Types.HEADING)
+	back.position = Vector2(20, 14)
+	back.size = BookPopup.BACK_SIZE
+	back.pressed.connect(_leave_shop)
+	ui_stage.add_child(back)
+	back.visible = show_redemption_entry
 
-	balance_amount = CurrencyAmount.new(&"dust", 32, 24, Color("#8ceeff"), 3)
+	settings_btn = BookPopup.settings_entry("ShopSettingsButton", _open_settings)
+	settings_btn.position = Vector2(1280 - 20 - settings_btn.custom_minimum_size.x, 14)
+	settings_btn.size = settings_btn.custom_minimum_size
+	ui_stage.add_child(settings_btn)
+
+	balance_card = PanelContainer.new()
+	balance_card.name = "CrystalWallet"
+	balance_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	balance_card.add_theme_stylebox_override("panel", Field.paper(12, 5))
+	ui_stage.add_child(balance_card)
+	balance_amount = CurrencyAmount.new(&"dust", Field.CRYSTAL_ICON_SIZE, Types.EMPHASIS, Field.WHITE, 2)
 	balance_amount.set_amount(balance_g)
 	balance_card.add_child(balance_amount)
-	balance_amount.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	balance_amount.minimum_size_changed.connect(_fit_balance_card)
 	_fit_balance_card()
 
-	settings_btn = ShopJuiceButton.new()
-	settings_btn.position = Vector2(1194.0, 14.0)
-	settings_btn.size = Vector2(52.0, 44.0)
-	settings_btn.corner_px = 4
-	settings_btn.set_colors(Color("#362620"), Color("#1e1411"), Color("#e8d9c0"), Color("#85633c"))
-	var gear_lbl := _make_label("⚙", Types.HEADING, Color("#e8d9c0"))
-	gear_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	settings_btn.get_content_root().add_child(gear_lbl)
-	settings_btn.pressed.connect(func() -> void:
-		_spawn_float_text("按 R 重置货架 · Space 暂停烛光", Vector2(980, 74), Color("#f6dea8"))
-	)
-	ui_stage.add_child(settings_btn)
-
 
 func _fit_balance_card() -> void:
-	var width := maxf(112, balance_amount.get_combined_minimum_size().x + 24)
-	balance_card.size = Vector2(width, 44)
-	balance_card.position = Vector2(1180 - width, 14)
+	var width := maxf(82, balance_amount.get_combined_minimum_size().x + 24)
+	balance_card.size = Vector2(width, settings_btn.size.y)
+	balance_card.position = Vector2(settings_btn.position.x - width - 12, settings_btn.position.y)
 
 
 func _build_right_controls() -> void:
+	var shop_font := SystemFont.new()
+	shop_font.font_names = PackedStringArray(["PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "sans-serif"])
+	shop_font.font_weight = 700
+	shop_font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+
 	mode_btn = ShopJuiceButton.new()
-	mode_btn.position = Vector2(1106.0, 420.0)
-	mode_btn.size = Vector2(148.0, 102.0)
+	mode_btn.name = "ShopMode"
+	mode_btn.keyboard_focus = true
+	mode_btn.position = Vector2(1106, 528 if show_redemption_entry else 584)
+	mode_btn.size = Vector2(148, 102)
 	mode_btn.depth_px = 5.0
-	mode_btn.corner_px = 4
 	mode_btn.hover_tilt_deg = 1.8
-	mode_btn.set_colors(Color("#8c2f2d"), Color("#4f1716"), Color("#fff4e3"), Color("#c98863"))
 	mode_btn.pressed.connect(_toggle_sell_mode)
 	ui_stage.add_child(mode_btn)
 
 	mode_big_rtl = RichTextLabel.new()
 	mode_big_rtl.bbcode_enabled = true
 	mode_big_rtl.scroll_active = false
-	mode_big_rtl.fit_content = false
 	mode_big_rtl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mode_big_rtl.position = Vector2(10, 14)
 	mode_big_rtl.size = Vector2(128, 48)
-	mode_big_rtl.add_theme_font_override(&"normal_font", ui_font)
+	mode_big_rtl.add_theme_font_override(&"normal_font", shop_font)
 	mode_big_rtl.add_theme_font_size_override(&"normal_font_size", Types.HEADING)
 	mode_big_rtl.add_theme_color_override(&"default_color", Color("#fff4e2"))
 	mode_big_rtl.add_theme_color_override(&"font_shadow_color", Color(0.12, 0.03, 0.04, 0.72))
@@ -386,132 +346,88 @@ func _build_right_controls() -> void:
 	mode_big_rtl.install_effect(WaveFloatEffect.new())
 	mode_btn.get_content_root().add_child(mode_big_rtl)
 
-	mode_small_lbl = _make_label("切至出售", Types.BODY, Color(0.98, 0.89, 0.78, 0.72))
+	mode_small_lbl = _make_label("", Types.BODY, Color(0.98, 0.89, 0.78, 0.72))
+	mode_small_lbl.add_theme_font_override(&"font", shop_font)
 	mode_small_lbl.position = Vector2(12, 66)
 	mode_small_lbl.size = Vector2(124, 22)
 	mode_btn.get_content_root().add_child(mode_small_lbl)
-	_sync_mode_button()
 
-	refresh_btn = ShopJuiceButton.new()
-	refresh_btn.position = Vector2(1106.0, 540.0)
-	refresh_btn.size = Vector2(148.0, 80.0)
-	refresh_btn.depth_px = 5.0
-	refresh_btn.corner_px = 4
-	refresh_btn.hover_tilt_deg = 1.6
-	refresh_btn.set_colors(Color("#245773"), Color("#133142"), Color("#f2f9ff"), Color("#68a7c4"))
-	refresh_btn.pressed.connect(refresh_shop)
-	ui_stage.add_child(refresh_btn)
-
-	var rf_top := _make_label("↻ 刷新", Types.HEADING, Color("#f7fbff"))
-	rf_top.position = Vector2(0, 9)
-	rf_top.size = Vector2(148, 32)
-	refresh_btn.get_content_root().add_child(rf_top)
-
-	var refresh_price := CurrencyAmount.new(&"dust", 16, 17, Color("#bdeeff"))
-	refresh_price.name = "RefreshPrice"
-	refresh_price.position = Vector2(0, 40)
-	refresh_price.size = Vector2(148, 28)
-	refresh_price.set_amount(refresh_cost_g)
-	refresh_btn.fixed_bounds = true
-	refresh_btn.add_child(refresh_price)
-
-	var redeem_btn := ShopJuiceButton.new()
 	redeem_btn.name = "RedemptionButton"
+	redeem_btn.keyboard_focus = true
 	redeem_btn.visible = show_redemption_entry
-	redeem_btn.position = Vector2(1106, 636)
+	redeem_btn.position = Vector2(1106, 644)
 	redeem_btn.size = Vector2(148, 48)
 	redeem_btn.set_colors(Color("#362620"), Color("#1e1411"), Color("#e8d9c0"), Color("#85633c"))
-	var redeem_label := _make_label("赎回", Types.HEADING, Color("#e8d9c0"))
-	redeem_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	redeem_btn.get_content_root().add_child(redeem_label)
-	redeem_btn.pressed.connect(func(): redemption_requested.emit())
+	redeem_btn.pressed.connect(_toggle_redemption_mode)
 	ui_stage.add_child(redeem_btn)
+	_redeem_label = _make_label("", Types.HEADING, Color("#e8d9c0"))
+	_redeem_label.add_theme_font_override(&"font", shop_font)
+	redeem_btn.get_content_root().add_child(_redeem_label)
+	_redeem_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_sync_mode_button()
+
+
+func _slot_center(slot: int) -> Vector2:
+	return Vector2(SLOT_CENTERS_X[slot % 4], GOODS_CENTER_Y + (slot >> 2) * COUNTER_ROW_GAP)
 
 
 func _build_slots() -> void:
-	slot_roots.resize(4)
-	slot_goods_hosts.resize(4)
-	slot_rune_nodes.resize(4)
-	slot_rune_viewports.resize(4)
-	slot_rune_shadows.resize(4)
-	slot_rune_hovered.resize(4)
-	slot_rune_lift.resize(4)
-	slot_price_btns.resize(4)
-	slot_prices.resize(4)
-	slot_lock_btns.resize(4)
-	slot_lock_labels.resize(4)
-	slot_bar_nodes.resize(4)
+	slot_roots.resize(SLOT_COUNT)
+	slot_goods_hosts.resize(SLOT_COUNT)
+	slot_rune_nodes.resize(SLOT_COUNT)
+	slot_rune_viewports.resize(SLOT_COUNT)
+	slot_rune_shadows.resize(SLOT_COUNT)
+	slot_rune_hovered.resize(SLOT_COUNT)
+	slot_rune_lift.resize(SLOT_COUNT)
+	slot_price_btns.resize(SLOT_COUNT)
+	slot_prices.resize(SLOT_COUNT)
 
-	for i in 4:
+	for i in SLOT_COUNT:
+		var center := _slot_center(i)
 		var root_node := Control.new()
 		root_node.name = "ShopSlot_%d" % i
 		root_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui_stage.add_child(root_node)
 		slot_roots[i] = root_node
 
-		var host := Control.new()
+		var host := GoodsHover.new()
 		host.name = "GoodsHost"
-		host.position = Vector2(SLOT_CENTERS_X[i] - 58.0, GOODS_CENTER_Y - 58.0)
-		host.size = Vector2(116.0, 116.0)
+		host.position = center - Vector2(58, 58)
+		host.size = Vector2(116, 116)
 		host.pivot_offset = host.size * 0.5
 		host.mouse_filter = Control.MOUSE_FILTER_PASS
+		if i >= SLOT_CENTERS_X.size():
+			host.rear_offer = slot_price_btns[i - SLOT_CENTERS_X.size()]
 		host.mouse_entered.connect(_on_slot_hover.bind(i, true))
 		host.mouse_exited.connect(_on_slot_hover.bind(i, false))
 		root_node.add_child(host)
 		slot_goods_hosts[i] = host
-		slot_rune_hovered[i] = false
-		slot_rune_lift[i] = 0.0
-
-		var bar := HBoxContainer.new()
-		bar.position = Vector2(SLOT_CENTERS_X[i] - ACTION_BAR_W * 0.5, ACTION_BAR_Y)
-		bar.size = Vector2(ACTION_BAR_W, ACTION_BAR_H)
-		bar.add_theme_constant_override(&"separation", 6)
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		root_node.add_child(bar)
-		slot_bar_nodes[i] = bar
 
 		var price_btn := ShopJuiceButton.new()
-		price_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		price_btn.custom_minimum_size = Vector2(88.0, ACTION_BAR_H)
+		price_btn.name = "BuyOffer"
+		price_btn.position = center + Vector2(-ACTION_SIZE.x * 0.5, ACTION_BAR_Y - GOODS_CENTER_Y)
+		price_btn.size = ACTION_SIZE
 		price_btn.depth_px = 3.0
 		price_btn.corner_px = 3
-		price_btn.set_colors(Color("#36251d"), Color("#1d130f"), Color("#f5e5c7"), Color("#9e7949"))
 		price_btn.pressed.connect(buy_slot.bind(i))
 		price_btn.fixed_bounds = true
-		bar.add_child(price_btn)
+		root_node.add_child(price_btn)
 		slot_price_btns[i] = price_btn
 
-		var price := CurrencyAmount.new(&"dust", 16, 17, Color("#f5e6c8"))
-		price_btn.add_child(price)
+		var price := CurrencyAmount.new(&"dust", 16, 17, Field.WHITE)
+		price_btn.get_content_root().add_child(price)
 		price.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		price.offset_bottom = -price_btn.depth_px
 		slot_prices[i] = price
-		var sold := _make_label("已购", Types.BODY, Color("#9a8e87"))
+		var sold := _make_label("已购", Types.BODY, Field.MUTED)
 		sold.name = "Sold"
 		price_btn.get_content_root().add_child(sold)
 		sold.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-		var lock_btn := ShopJuiceButton.new()
-		lock_btn.toggle_mode = true
-		lock_btn.button_pressed = locked_slots.has(i)
-		lock_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lock_btn.custom_minimum_size = Vector2(88.0, ACTION_BAR_H)
-		lock_btn.depth_px = 3.0
-		lock_btn.corner_px = 3
-		lock_btn.toggled.connect(set_slot_locked.bind(i))
-		bar.add_child(lock_btn)
-		slot_lock_btns[i] = lock_btn
-
-		var l_lbl := _make_label("锁定", Types.BODY, Color("#b8a690"))
-		l_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		lock_btn.get_content_root().add_child(l_lbl)
-		slot_lock_labels[i] = l_lbl
-
-		_populate_slot_visual(i, false)
+		_populate_slot_visual(i)
 		_sync_slot_buttons(i)
 
 
-func _populate_slot_visual(slot: int, animate_pop: bool) -> void:
+func _populate_slot_visual(slot: int) -> void:
 	var host := slot_goods_hosts[slot]
 	for child in host.get_children():
 		child.queue_free()
@@ -519,10 +435,9 @@ func _populate_slot_visual(slot: int, animate_pop: bool) -> void:
 	slot_rune_viewports[slot] = null
 	slot_rune_shadows[slot] = null
 
-	if sold_slots.has(slot):
-		return
-
 	var item := offers[slot]
+	if sold_slots.has(slot) or item.is_empty():
+		return
 	if item.has("scene"):
 		var sh := Polygon2D.new()
 		var pts := PackedVector2Array()
@@ -596,197 +511,100 @@ func _populate_slot_visual(slot: int, animate_pop: bool) -> void:
 		crest.position = Vector2(16, 14)
 		crest.size = Vector2(84, 84)
 		crest.idle_phase = slot * 1.4
-		crest.crest_texture = CREST_COMMON_TEX
+		crest.crest_texture = CrestArt.texture_for(item.id)
 		crest.crest_material = CREST_COMMON_MAT.duplicate()
+		if crest.crest_texture != CrestArt.COMMON:
+			crest.crest_material.set_shader_parameter("highlight_strength", 0.0)
 		crest.mouse_entered.connect(_on_slot_hover.bind(slot, true))
 		crest.mouse_exited.connect(_on_slot_hover.bind(slot, false))
 		host.add_child(crest)
 
-	if animate_pop:
-		host.scale = Vector2.ONE * 0.25
-		host.modulate.a = 0.0
-		var tw := create_tween().set_parallel(true)
-		tw.tween_property(host, "scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tw.tween_property(host, "modulate:a", 1.0, 0.18)
 
 
 func _sync_slot_buttons(slot: int) -> void:
 	var item := offers[slot]
+	var button := slot_price_btns[slot]
+	button.visible = not item.is_empty()
+	if item.is_empty(): return
 	var price := _price_of(item)
 	var is_sold := sold_slots.has(slot)
-	var is_locked := locked_slots.has(slot)
-	var pbtn := slot_price_btns[slot]
 	var quote := slot_prices[slot]
-	var lbtn := slot_lock_btns[slot]
-	var llbl := slot_lock_labels[slot]
-
 	quote.visible = not is_sold
 	quote.set_amount(price)
-	pbtn.get_content_root().get_node("Sold").visible = is_sold
-	pbtn.set_disabled_state(is_sold or sell_mode)
-	if sell_mode:
-		quote.set_ink(Color("#9a8e87"))
-	elif not is_sold:
-		var affordable := balance_g >= price
-		pbtn.set_colors(
-			Color("#36251d") if affordable else Color("#3c2320"),
-			Color("#1d130f") if affordable else Color("#221210"),
-			Color("#f5e6c8") if affordable else Color("#e88c7e"),
-			Color("#9e7949") if affordable else Color("#7d453d")
-		)
-		quote.set_ink(Color("#f5e6c8") if affordable else Color("#f0988a"))
-
-	lbtn.button_pressed = is_locked
-	lbtn.set_disabled_state(is_sold or sell_mode)
-	if is_sold or sell_mode:
-		llbl.text = "锁定"
-		llbl.add_theme_color_override(&"font_color", Color("#7d716a"))
-	elif is_locked:
-		lbtn.set_colors(Color("#8c6222"), Color("#4f340e"), Color("#fff2d4"), Color("#e0b861"))
-		llbl.text = "已锁"
-		llbl.add_theme_color_override(&"font_color", Color("#fff2d4"))
-		llbl.add_theme_color_override(&"font_shadow_color", Color(0.14, 0.08, 0.02, 0.65))
-	else:
-		lbtn.set_colors(Color("#291d19"), Color("#17100e"), Color("#b8a690"), Color("#5c4438"))
-		llbl.text = "锁定"
-		llbl.add_theme_color_override(&"font_color", Color("#b8a690"))
-		llbl.add_theme_color_override(&"font_shadow_color", Color(0.04, 0.02, 0.03, 0.65))
+	button.accessibility_name = "购买%s" % item.name
+	button.get_content_root().get_node("Sold").visible = is_sold
+	button.set_disabled_state(is_sold)
+	var affordable := balance_g >= price
+	button.set_colors(
+		Color("#36251d") if affordable else Color("#3c2320"),
+		Color("#1d130f") if affordable else Color("#221210"),
+		Color("#f5e6c8") if affordable else Color("#e88c7e"),
+		Color("#9e7949") if affordable else Color("#7d453d")
+	)
+	quote.set_ink(Color("#f5e6c8") if affordable else Color("#f0988a"))
 
 
 func _sync_all_buttons() -> void:
-	for i in 4:
+	for i in SLOT_COUNT:
 		_sync_slot_buttons(i)
-	var has_refreshable := false
-	for i in 3:
-		if not locked_slots.has(i):
-			has_refreshable = true
-			break
-	refresh_btn.set_disabled_state(sell_mode or not has_refreshable or balance_g < refresh_cost_g)
 
 
 func _sync_mode_button() -> void:
-	if sell_mode:
-		mode_btn.set_colors(Color("#236b50"), Color("#133d2e"), Color("#f0fff7"), Color("#68c29c"))
-		mode_big_rtl.text = "[center][juice_wave]出售[/juice_wave][/center]"
-		mode_small_lbl.text = "切回购买"
-	else:
+	var mode := "购买" if _mode == Mode.BUY else "出售"
+	mode_big_rtl.text = "[center][juice_wave]%s[/juice_wave][/center]" % mode
+	mode_big_rtl.position.y = 29 if redeem_mode else 14
+	mode_small_lbl.visible = not redeem_mode
+	mode_small_lbl.text = "切回购买" if sell_mode else "切至出售"
+	mode_btn.accessibility_name = mode if redeem_mode else mode_small_lbl.text
+	_redeem_label.text = BookPopup.BACK_SIGN if redeem_mode else "赎回"
+	_redeem_label.add_theme_font_size_override("font_size", BookPopup.BACK_FONT_SIZE if redeem_mode else Types.HEADING)
+	redeem_btn.accessibility_name = "返回购买" if redeem_mode else "赎回"
+	redeem_btn.tooltip_text = "返回购买" if redeem_mode else ""
+	if _mode == Mode.BUY:
 		mode_btn.set_colors(Color("#8c2f2d"), Color("#4f1716"), Color("#fff4e3"), Color("#c98863"))
-		mode_big_rtl.text = "[center][juice_wave]购买[/juice_wave][/center]"
-		mode_small_lbl.text = "切至出售"
+	else:
+		mode_btn.set_colors(Color("#236b50"), Color("#133d2e"), Color("#f0fff7"), Color("#68c29c"))
 
 
 func _build_tooltip() -> void:
-	tooltip_card = Panel.new()
-	tooltip_card.position = Vector2(24.0, 266.0)
-	tooltip_card.size = Vector2(360.0, 126.0)
-	tooltip_card.pivot_offset = Vector2(180.0, 126.0)
-	tooltip_card.z_index = 25
-	tooltip_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tooltip_card.modulate.a = 0.0
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.09, 0.06, 0.08, 0.95)
-	st.border_color = Color("#b38a4c")
-	st.set_border_width_all(2)
-	st.set_corner_radius_all(4)
-	st.corner_detail = 1
-	st.anti_aliasing = false
-	st.shadow_color = Color(0.02, 0.01, 0.03, 0.68)
-	st.shadow_size = 6
-	st.shadow_offset = Vector2(0, 4)
-	tooltip_card.add_theme_stylebox_override(&"panel", st)
-	ui_stage.add_child(tooltip_card)
-
-	tooltip_name = DescriptionTitle.new("", 22, Color("#fff3db"), ui_font)
-	tooltip_name.add_theme_color_override("font_shadow_color", Color(0.06, 0.03, 0.04, 0.65))
-	tooltip_name.add_theme_constant_override("shadow_offset_x", 0)
-	tooltip_name.add_theme_constant_override("shadow_offset_y", 2)
-	tooltip_name.position = Vector2(18, 12)
-	tooltip_name.size = Vector2(210, 30)
-	tooltip_card.add_child(tooltip_name)
-
-	tooltip_tag_panel = Panel.new()
-	tooltip_tag_panel.position = Vector2(246, 14)
-	tooltip_tag_panel.size = Vector2(96, 26)
-	tooltip_tag_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tooltip_card.add_child(tooltip_tag_panel)
-
-	tooltip_tag_lbl = _make_label("", Types.CAPTION, Color("#ffffff"))
-	tooltip_tag_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	tooltip_tag_panel.add_child(tooltip_tag_lbl)
-
-	tooltip_desc = _make_label("", Types.BODY, Color("#dcd0c0"), HORIZONTAL_ALIGNMENT_LEFT)
-	tooltip_desc.position = Vector2(18, 48)
-	tooltip_desc.size = Vector2(324, 48)
-	tooltip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tooltip_desc.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	tooltip_card.add_child(tooltip_desc)
-
-	tooltip_price = CurrencyAmount.new(&"dust", 16, 16, Color("#7ef0ff"))
 	tooltip_price.alignment = BoxContainer.ALIGNMENT_END
-	tooltip_price.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tooltip_price.position = Vector2(210, 96)
-	tooltip_price.size = Vector2(132, 22)
-	tooltip_card.add_child(tooltip_price)
-
-
-func _build_sale_banner() -> void:
-	sale_banner = Panel.new()
-	sale_banner.position = Vector2(360.0, -90.0)
-	sale_banner.size = Vector2(560.0, 52.0)
-	sale_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.09, 0.22, 0.17, 0.95)
-	st.border_color = Color("#58c498")
-	st.set_border_width_all(2)
-	st.set_corner_radius_all(4)
-	st.corner_detail = 1
-	st.anti_aliasing = false
-	sale_banner.add_theme_stylebox_override(&"panel", st)
-	var lbl := _make_label("出售模式 · 点右侧绿色按钮切回购买（待接入营地仓库）", Types.BODY, Color("#e9fff5"))
-	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	sale_banner.add_child(lbl)
-	ui_stage.add_child(sale_banner)
+	tooltip_card.position = Vector2(24, 266)
+	ui_stage.add_child(tooltip_card)
 
 
 func _on_slot_hover(slot: int, entered: bool) -> void:
 	slot_rune_hovered[slot] = entered
+	if _mode != Mode.BUY: return
 	if entered:
-		if sold_slots.has(slot) or sell_mode:
-			return
+		if sold_slots.has(slot) or offers[slot].is_empty(): return
 		active_hover_slot = slot
-		var item := offers[slot]
-		tooltip_name.set_title(String(item.name), true)
-		tooltip_tag_lbl.text = String(item.rarity)
-		var tag_style := StyleBoxFlat.new()
-		tag_style.bg_color = item.rarity_color
-		tag_style.set_corner_radius_all(3)
-		tag_style.corner_detail = 1
-		tag_style.anti_aliasing = false
-		tooltip_tag_panel.add_theme_stylebox_override(&"panel", tag_style)
-		tooltip_desc.text = String(item.desc)
-		tooltip_price.set_amount(_price_of(item))
-		tooltip_card.position = Vector2(clampf(SLOT_CENTERS_X[slot] - 180.0, 22.0, 898.0), 266.0)
-		tooltip_visible_target = true
-		tooltip_scale = 0.86
-	else:
-		if active_hover_slot == slot:
-			active_hover_slot = -1
-			tooltip_visible_target = false
+		var center := _slot_center(slot)
+		_show_tooltip(offers[slot], _price_of(offers[slot]), center - Vector2(0, 220))
+	elif active_hover_slot == slot:
+		active_hover_slot = -1
+		tooltip_visible_target = false
+
+
+func _show_tooltip(item: Dictionary, price: int, anchor: Vector2) -> void:
+	tooltip_price.set_amount(price)
+	tooltip_card.display_item(item)
+	tooltip_card.position = Vector2(clampf(anchor.x - 180, 22, 898), anchor.y)
 
 
 func buy_slot(slot: int) -> bool:
-	if slot < 0 or slot >= offers.size() or sold_slots.has(slot) or sell_mode:
+	if slot < 0 or slot >= offers.size() or sold_slots.has(slot) or _mode != Mode.BUY or settings.visible:
 		return false
 	var item := offers[slot]
+	if item.is_empty(): return false
 	var cost := _price_of(item)
+	var center := _slot_center(slot)
 	if balance_g < cost:
 		slot_price_btns[slot].trigger_shake()
-		_spawn_float_text("粉尘不足 (差 %d g)" % (cost - balance_g), Vector2(SLOT_CENTERS_X[slot] - 72, ACTION_BAR_Y - 22), Color("#ff8a7a"))
+		_spawn_float_text("粉尘不足 (差 %d g)" % (cost - balance_g), center + Vector2(-72, 40), Color("#ff8a7a"))
 		return false
 
-	_change_balance(-cost, Vector2(SLOT_CENTERS_X[slot] - 28, ACTION_BAR_Y - 18))
+	_change_balance(-cost, center + Vector2(-28, 44))
 	sold_slots[slot] = true
-	locked_slots.erase(slot)
 	if active_hover_slot == slot:
 		active_hover_slot = -1
 		tooltip_visible_target = false
@@ -797,78 +615,100 @@ func buy_slot(slot: int) -> bool:
 	tw.tween_property(host, "scale", Vector2.ONE * 1.18, 0.14)
 	tw.tween_property(host, "modulate:a", 0.0, 0.24)
 	tw.chain().tween_callback(func() -> void:
-		host.position.y = GOODS_CENTER_Y - 58.0
+		host.position.y = center.y - 58.0
 		host.scale = Vector2.ONE
 		host.modulate.a = 1.0
-		_populate_slot_visual(slot, false)
+		_populate_slot_visual(slot)
 	)
 	_sync_all_buttons()
 	item_purchased.emit(slot, item.duplicate(true), cost)
 	return true
 
 
-func set_slot_locked(is_locked: bool, slot: int) -> void:
-	if is_locked:
-		locked_slots[slot] = true
-		_spawn_float_text("已锁定", Vector2(SLOT_CENTERS_X[slot] + 12, ACTION_BAR_Y - 18), Color("#f5d178"))
-	else:
-		locked_slots.erase(slot)
-	var host := slot_goods_hosts[slot]
-	var tw := create_tween()
-	tw.tween_property(host, "scale", Vector2.ONE * 1.08, 0.08).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(host, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_sync_all_buttons()
-
-
-func refresh_shop() -> bool:
-	if sell_mode or balance_g < refresh_cost_g:
-		refresh_btn.trigger_shake()
-		return false
-	var changed_any := false
-	for slot in 3:
-		if locked_slots.has(slot):
-			slot_lock_btns[slot].trigger_shake()
-			continue
-		changed_any = true
-		var next_rune := _pick_next_rune(slot)
-		offers[slot] = next_rune
-		sold_slots.erase(slot)
-		var delay := slot * 0.08
-		get_tree().create_timer(delay).timeout.connect(func() -> void:
-			if is_inside_tree():
-				_populate_slot_visual(slot, true)
-				_sync_slot_buttons(slot)
-		)
-	if not changed_any:
-		refresh_btn.trigger_shake()
-		return false
-	_change_balance(-refresh_cost_g, Vector2(1152, 508))
-	_sync_all_buttons()
-	shop_refreshed.emit(refresh_cost_g)
-	return true
-
-
-func _pick_next_rune(target_slot: int) -> Dictionary:
-	for _attempt in RUNE_POOL.size():
-		var candidate: Dictionary = RUNE_POOL[rune_cursor % RUNE_POOL.size()].duplicate(true)
-		rune_cursor += 1
-		var duplicate_found := false
-		for other in 3:
-			if other != target_slot and offers[other].id == candidate.id:
-				duplicate_found = true
-				break
-		if not duplicate_found:
-			return candidate
-	return RUNE_POOL[rune_cursor % RUNE_POOL.size()].duplicate(true)
-
-
 func _toggle_sell_mode() -> void:
-	sell_mode = not sell_mode
-	tooltip_visible_target = false
+	_switch_mode(Mode.BUY if sell_mode else Mode.SELL)
+
+
+func _toggle_redemption_mode() -> void:
+	_switch_mode(Mode.BUY if redeem_mode else Mode.REDEEM)
+
+
+func _switch_mode(next_mode: Mode) -> void:
+	var was_selling := sell_mode
+	_mode = next_mode
+	_clear_trade_selection()
 	active_hover_slot = -1
+	tooltip_card.modulate.a = 0
+	slot_rune_hovered.fill(false)
+	var buying := _mode == Mode.BUY
+	for slot in SLOT_COUNT:
+		slot_roots[slot].visible = buying
+		var viewport := slot_rune_viewports[slot]
+		if viewport != null:
+			viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if buying else SubViewport.UPDATE_DISABLED
 	_sync_mode_button()
-	_sync_all_buttons()
-	sell_mode_changed.emit(sell_mode)
+	if not buying:
+		_refresh_backpack()
+	backpack.set_open(not buying)
+	if sell_mode != was_selling: sell_mode_changed.emit(sell_mode)
+
+
+func _shake_counter(offset: Vector2) -> void:
+	bg_review.content.position = (offset / bg_review.preview.scale).round()
+
+
+func _refresh_backpack() -> void:
+	var entries: Array[Dictionary] = []
+	var source := _redemption_items if redeem_mode else _sale_items
+	if source.is_valid():
+		entries = source.call()
+	backpack.show_items(entries, redeem_mode)
+
+
+func _clear_trade_selection() -> void:
+	_selected_item = {}
+	tooltip_visible_target = false
+	if backpack.confirmation.visible: backpack.close_confirmation()
+	backpack.show_action(false)
+
+
+func _select_trade_item(item: Dictionary, cell: Button) -> void:
+	if _mode == Mode.BUY or backpack.confirmation.visible: return
+	_selected_item = item
+	var center := ui_stage.get_global_transform().affine_inverse() * cell.get_global_rect().get_center()
+	_show_tooltip(item, item.value_g, Vector2(center.x, 238))
+	backpack.show_action(true)
+	cell.focus_next = cell.get_path_to(backpack.sale_button)
+
+
+func _ask_trade_confirmation() -> void:
+	if _mode != Mode.BUY and not _selected_item.is_empty():
+		var shortfall := maxi(0, _selected_item.value_g - balance_g) if redeem_mode else 0
+		backpack.ask_confirmation(_selected_item, redeem_mode, shortfall)
+
+
+func _confirm_trade() -> void:
+	if _mode == Mode.BUY or not backpack.confirmation.visible or backpack.confirm_button.disabled or _selected_item.is_empty(): return
+	var origin := ui_stage.get_global_transform().affine_inverse() * backpack.sale_button.get_global_rect().get_center()
+	var delta := 0
+	var success := false
+	if redeem_mode and _submit_redemption.is_valid():
+		success = bool(_submit_redemption.call(_selected_item))
+		delta = -int(_selected_item.value_g)
+	elif sell_mode and _submit_sale.is_valid():
+		delta = int(_submit_sale.call(_selected_item))
+		success = delta >= 0
+	_clear_trade_selection()
+	_refresh_backpack()
+	if not success:
+		_spawn_float_text("物品已变更", origin, Field.BLUSH)
+	elif delta != 0:
+		_change_balance(delta, origin)
+		_sync_all_buttons()
+	if backpack.grid.get_child_count() > 0:
+		backpack.grid.get_child(0).grab_focus()
+	else:
+		mode_btn.grab_focus()
 
 
 func _change_balance(delta_g: int, spawn_pos: Vector2) -> void:
@@ -907,23 +747,26 @@ func _spawn_float_text(text: String, pos: Vector2, color: Color) -> void:
 	})
 
 
-func reset_shop() -> void:
-	balance_g = initial_balance_g
-	displayed_balance = float(balance_g)
-	sell_mode = false
-	tooltip_visible_target = false
-	active_hover_slot = -1
-	_init_offers()
-	_sync_mode_button()
-	for i in 4:
-		_populate_slot_visual(i, true)
-	_sync_all_buttons()
+func _open_settings() -> void:
+	tooltip_card.modulate.a = 0
+	settings.open(preferences_path)
+
+
+func _leave_shop() -> void:
+	return_to_camp_requested.emit()
+	if get_tree().current_scene == self:
+		preload("res://art/ui/screen_fade.gd").change_scene(self, "res://title/title_screen.tscn")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
-		reset_shop()
-		_spawn_float_text("已重置货架", Vector2(560, 100), Color("#f6dea8"))
+	if not is_visible_in_tree() or not event.is_action_pressed(&"ui_cancel"): return
+	get_viewport().set_input_as_handled()
+	if backpack.confirmation.is_visible_in_tree():
+		backpack.close_confirmation()
+	elif _mode != Mode.BUY:
+		_switch_mode(Mode.BUY)
+	else:
+		_leave_shop()
 
 
 func _process(delta: float) -> void:
@@ -942,19 +785,18 @@ func _process(delta: float) -> void:
 		var pulse := 1.0 + sin(balance_pop * PI) * 0.16
 		if not DisplayServer.accessibility_should_reduce_animation():
 			balance_amount.set_digit_scale(pulse)
-		balance_amount.set_ink(Color("#8ceeff").lerp(balance_flash, balance_pop))
+		balance_amount.set_ink(Field.WHITE.lerp(balance_flash, balance_pop))
 
 
-	for i in 3:
+	for i in SLOT_COUNT:
 		var rune := slot_rune_nodes[i]
-		if rune == null:
+		if rune == null or _mode != Mode.BUY or sold_slots.has(i):
 			continue
-		var target := 1.0 if (slot_rune_hovered[i] and not sell_mode and not sold_slots.has(i)) else 0.0
+		var target := 1.0 if slot_rune_hovered[i] else 0.0
 		slot_rune_lift[i] = lerpf(slot_rune_lift[i], target, 1.0 - exp(-18.0 * dt))
 		var host := slot_goods_hosts[i]
-		host.position.y = (GOODS_CENTER_Y - 58.0) - slot_rune_lift[i] * 8.0
-		if not sold_slots.has(i):
-			host.scale = Vector2.ONE * (1.0 + slot_rune_lift[i] * 0.10)
+		host.position.y = _slot_center(i).y - 58.0 - slot_rune_lift[i] * 8.0
+		host.scale = Vector2.ONE * (1.0 + slot_rune_lift[i] * 0.10)
 		var sh := slot_rune_shadows[i]
 		if sh != null:
 			sh.scale = Vector2.ONE * lerpf(1.0, 0.78, slot_rune_lift[i])
@@ -964,16 +806,6 @@ func _process(delta: float) -> void:
 		rune.edge_energy = lerpf(0.42, 0.72, slot_rune_lift[i])
 		if slot_rune_lift[i] > 0.05:
 			rune.stone.rotation.y += dt * 1.45 * slot_rune_lift[i]
-
-	var target_a := 1.0 if tooltip_visible_target else 0.0
-	tooltip_card.modulate.a = lerpf(tooltip_card.modulate.a, target_a, 1.0 - exp(-22.0 * dt))
-	var target_s := 1.0 if tooltip_visible_target else 0.90
-	tooltip_scale = lerpf(tooltip_scale, target_s, 1.0 - exp(-20.0 * dt))
-	tooltip_card.scale = Vector2.ONE * tooltip_scale
-
-	var target_banner_y := 14.0 if sell_mode else -90.0
-	sale_banner_y = lerpf(sale_banner_y, target_banner_y, 1.0 - exp(-14.0 * dt))
-	sale_banner.position.y = sale_banner_y
 
 	for idx in range(floating_texts.size() - 1, -1, -1):
 		var fx := floating_texts[idx]

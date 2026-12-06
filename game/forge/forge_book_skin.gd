@@ -2,6 +2,7 @@ extends RefCounted
 ## 控件从 Pixelorama 原稿以原尺寸导出。四角与直边保留原生像素。
 const CurrencyAmount := preload("res://art/currency/currency_amount.gd")
 const INK_ART := preload("res://forge/art/folio/forge-illustrations.png")
+const MOVEMENT_BOOT := preload("res://battle/art/ui/field/movement-boot.png")
 const GLYPHS := [&"weapon_sword", &"weapon_bow", &"weapon_staff", &"weapon_hammer", &"life", &"attack", &"move", &"coin", &"dust", &"rim", &"rune"]
 const WORKBOOK := preload("res://forge/art/folio/forge-workbook.png")
 const PAPER_BACK := preload("res://forge/art/folio/forge-rune-papers-back.png")
@@ -74,6 +75,8 @@ static func rune_icon(id: String, extent: int) -> TextureRect:
 	return result
 
 static func glyph(id: StringName) -> AtlasTexture:
+	if id == &"move":
+		return _piece(MOVEMENT_BOOT, Rect2i(0, 0, 16, 16))
 	if id in [&"dust", &"coin"]:
 		return _piece(CurrencyAmount.texture_for(id), Rect2i(0, 0, 16, 16))
 	var art_id: StringName = &"weapon_sword" if id == &"attack" else id
@@ -108,6 +111,24 @@ static func paper_frame(area: Rect2i, texture := WORKBOOK) -> NinePatchRect:
 	frame.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	frame.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
 	return frame
+
+
+static func workbook_style(padding_x: float, padding_y: float, front_sheet := false) -> StyleBoxTexture:
+	var paper := StyleBoxTexture.new()
+	paper.texture = PAPER_FRONT if front_sheet else WORKBOOK
+	paper.region_rect = Rect2i(0, 0, 224, 190) if front_sheet else RECIPE
+	paper.set_texture_margin(SIDE_LEFT, 28)
+	paper.set_texture_margin(SIDE_RIGHT, 31)
+	paper.set_texture_margin(SIDE_TOP, 25)
+	paper.set_texture_margin(SIDE_BOTTOM, 30)
+	paper.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	paper.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	paper.content_margin_left = padding_x
+	paper.content_margin_right = padding_x
+	paper.content_margin_top = padding_y
+	paper.content_margin_bottom = padding_y
+	return paper
+
 
 static func detail(family: StringName, crop: Rect2i, state: StringName = &"normal") -> AtlasTexture:
 	return _piece(CONTROLS, Rect2i(region(family, state).position + crop.position, crop.size))

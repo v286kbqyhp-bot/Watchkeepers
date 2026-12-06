@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://title/credits.gd" id="1_credits"]
+
+[node name="Credits" type="PanelContainer"]
+visible = false
+custom_minimum_size = Vector2(524, 0)
+mouse_filter = 0
+script = ExtResource("1_credits")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Rows"]
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Rows/Header"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "制作者名单"
+
+[node name="Close" type="Button" parent="Rows/Header"]
+
+[node name="Details" type="RichTextLabel" parent="Rows"]
+custom_minimum_size = Vector2(0, 345)
+accessibility_name = "素材与制作署名"
+focus_mode = 2
+theme_override_constants/line_separation = 5
+bbcode_enabled = true
+selection_enabled = true

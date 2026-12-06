@@ -201,6 +201,13 @@ func test_victory() -> void:
 		var before := pixels().get_region(crop)
 		await frames(11)
 		check(DisplayServer.accessibility_should_reduce_animation() or before.get_data() != pixels().get_region(crop).get_data(), "静止结算页的金额持续逐字浮动")
+	await click(ui.turn_hud.settings_button.get_global_rect().get_center())
+	check(ui.turn_hud.settings_overlay.visible and sheet.visible, "结算页可打开设置")
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	stage.push_input(escape, true)
+	check(not ui.turn_hud.settings_overlay.visible and sheet.visible, "Esc 从设置回到同一账页")
 	await click(back.get_global_rect().get_center())
 	check(camp.active_subscene == null and camp.dust_balance_g == 24 + receipt.harvest + receipt.interest - receipt.tax
 		and camp.forge_state.rune_inventory.size() == inventory + receipt.runes.size(), "真实按住、松开后按该账单一次入账")
@@ -231,7 +238,7 @@ func test_defeat() -> void:
 	check(kept_battle_music and sheet._fall == 1.0 and music.playing and
 		music.stream.resource_path.ends_with("/music_box_game_over_i.mp3"), "失败标题触底当帧切入失败短曲")
 	var cue := music.get_stream_playback()
-	await click(Vector2(20,20))
+	await click(Vector2(120,20))
 	check(music.get_stream_playback() == cue, "跳过余下的入账动画不会重播失败短曲")
 	check(not sheet.running and camp.active_subscene != null, "提前展开账单的点击不会同时回营")
 	check(sheet.get_node("%Total").get_child(0).counter.value == -8 and camp._battle_receipt.runes.size() == 1, "采集器全毁仍计两克、税后为负八克、发一枚符文")

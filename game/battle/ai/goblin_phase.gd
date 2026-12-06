@@ -205,7 +205,7 @@ func plan() -> void:
 	if mission != null:
 		if not quake_warning.is_empty():
 			interaction.hint.text = "地震将至 · 金色格将在敌方出手前塌陷"
-		elif round_index == 1:
+		elif round_index == 1 and not mission.opening_tip.is_empty():
 			interaction.hint.text = mission.opening_tip
 	busy = false
 	phase = "telegraph"
@@ -280,7 +280,13 @@ func resolve_attacks() -> void:
 	intentions.clear()
 	refresh_intents()
 	if not check_defeat() and reinforcements != null and not is_final_round():
-		await reinforcements.emerge()
+		var emerged_waves: PackedInt32Array = await reinforcements.emerge()
+		if not is_finished() and interaction.deployment != null:
+			if await interaction.deployment.begin_support(emerged_waves):
+				completed_rounds = round_index
+				busy = false
+				changed.emit()
+				return
 	busy = false
 	if not is_finished():
 		completed_rounds = round_index

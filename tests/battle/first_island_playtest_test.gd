@@ -3,7 +3,7 @@ extends SceneTree
 ## 三人关按德鲁伊、精灵、白袍女行动。部署、移动、瞄准确认、结束回合和回营均走游戏入口。
 const Camp = preload("res://camp/camp_scene.tscn")
 const Board = preload("res://battle/board/board_state.gd")
-const DEPLOY := [["D4"], ["D3","C4","D6"], ["D3","B4","D5"], ["D3","B4","D5"], ["D6","D3","B4"]]
+const DEPLOY := [["D4"], ["D3"], ["D3","B4","D5"], ["D3","B4","D5"], ["D6","D3","B4"]]
 const TURNS := [
 	[
 		["E4/B4"],
@@ -11,9 +11,9 @@ const TURNS := [
 		["E5/C5"],
 	],
 	[
-		["E5/F5", "D4/-", "D3/G3"],
-		["E5/F5", "E2/E3", "D4/-"],
-		["D3/E3", "D2/-", "D4/-"],
+		["D3/G3"],
+		["D6/E6", "C4/-", "D3/D1"],
+		["D6/E6", "C4/-", "D3/D1"],
 	],
 	[
 		["E4/E5", "C2/F2", "C5/E5"],
@@ -151,7 +151,7 @@ func run() -> void:
 		var inputs: Array = FULL_DEFENSE if second_route else TURNS[index]
 		var destination: Resource = camp._destination()
 		if not check(destination.level_number == n and destination.validation_errors().is_empty(), "可加载第 %d 关" % n): break
-		check(camp.stage_label.text == title, "营地只显示当前关数")
+		check(camp.deploy_btn.tooltip_text.begins_with(title), "营地开始键提示当前关数")
 		var wallet: int = camp.dust_balance_g
 		var coins: int = camp.upgrade_coins
 		var runes: int = camp.forge_state.rune_inventory.size()
@@ -189,6 +189,14 @@ func run() -> void:
 				if round_index == 0: await capture("01-block")
 			await click(ui.end_turn_button.get_global_rect().get_center())
 			await idle()
+			if n == 2 and round_index == 0:
+				check(ui.deployment.support_deployment, "第二波已出土，等待玩家部署援军")
+				for pos in ["C4", "D6"]:
+					await click(ui.get_global_transform() * ui._screen_point(Board.to_world(cell(pos))))
+				check(ui.deployment.ready_to_finish(), "两名援军已选好落点")
+				await click(ui.end_turn_button.get_global_rect().get_center())
+				await idle()
+				squad = [ui.deployment.units[1], ui.deployment.units[0], squad[0]]
 			if n == 1 and round_index < 2:
 				check(phase._goblins() == [opening_goblin] and ui.roster.records[opening_goblin].health == 2-round_index, "堵洞实际扣一血，第二只地精没有出土")
 			var board: Resource = ui.host.view.get_child(0).state
@@ -208,8 +216,10 @@ func run() -> void:
 		check(camp.forge_state.rune_inventory.size() == runes + 2, "抽取的符文进入正式锻造库存")
 		print("首岛 ",n," 守住 ",result.surviving,"/",result.deployed," · ",result.goals," · 硬币 ",result.coins)
 		if n == 1:
-			check(camp._selected_depart_ids().size() == 3, "首战回营，两位同伴带可用装备入队")
+			check(camp.recruited_party() == ["ranger_1"], "首战回营只有艾琳")
 			await capture("02-camp")
+		if n == 2:
+			check(camp.recruited_party().size() == 3, "第二关结束后，两位同伴带可用装备入营")
 	check(camp.attempt_depart() == ERR_UNAVAILABLE and camp.deploy_btn.disabled, "五关结算后停止出征")
 	print("First island playtest failures=",failures)
 	quit(1 if failures else 0)

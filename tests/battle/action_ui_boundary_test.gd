@@ -19,7 +19,12 @@ func verify() -> void:
 	check(arc.visible and arc.slots.size() == ui.action_balls.size(), "Only visible commands occupy slots on the arc")
 	var inner: Vector2 = arc.slots[-2]
 	check(inner.y > arc.slots[0].y and inner.y > arc.slots[-1].y, "The middle of the menu sits below both ends")
-	check(safe.encloses(arc.transform * arc.bounds), "The tapered end also fits inside the viewport")
+	check(safe.encloses(arc.transform * arc.bounds), "The whole connecting arc fits inside the viewport")
+	check(arc.points[0].is_equal_approx(arc.slots[0]) and arc.points[-1].is_equal_approx(arc.slots[-1]), "The line terminates in the two outer button centers")
+	for i in ui.action_balls.size():
+		var left: Vector2 = arc.transform * arc.slots[i]
+		var right: Vector2 = arc.transform * arc.slots[-1 - i]
+		check(absf(left.x + right.x - 2.0 * arc.position.x) < 0.01 and absf(left.y - right.y) < 0.01, "Opposite commands mirror each other about the foot axis")
 	for i in range(ui.action_balls.size()):
 		var ball: Button = ui.action_balls[i]
 		var rect := Rect2(ball.position,ball.size*ball.scale)
@@ -27,30 +32,25 @@ func verify() -> void:
 		check(safe.encloses(rect),"Action button fully inside viewport: %s %s" % [capture.size,rect])
 		check(rect.end.y <= ui.panel.get_global_rect().position.y-7,"Action buttons avoid bottom hint")
 		if ui.action_visibility == 1.0:
-			var min_diameter := maxf(40.0, 50.0 * minf(capture.size.x / 1280.0, capture.size.y / 720.0))
-			check(rect.size.x >= min_diameter - 0.1, "Open command discs reach the intended size at %s" % capture.size)
+			var expected_diameter := maxf(34.0, 40.0 * minf(capture.size.x / 1280.0, capture.size.y / 720.0))
+			check(rect.size.is_equal_approx(Vector2.ONE * expected_diameter), "The command disc keeps its reference diameter at %s" % capture.size)
 			check(ui._ball_at(rect.get_center()) == i,"Translated button retains circle hit target")
-			check(ui._ball_at(rect.get_center() + Vector2.RIGHT * (rect.size.x * 0.5 - 2)) == i, "The larger visible disc is clickable up to its rim")
+			check(ui._ball_at(rect.get_center() + Vector2.RIGHT * (rect.size.x * 0.5 - 2)) == i, "The visible disc is clickable up to its rim")
 
 func verify_body_wrap() -> void:
 	var arc = ui.action_arc
 	var foot: Vector2 = ui._screen_point(ui.actor.visual_root.global_position)
 	var diameter: float = ui.attack_button.get_global_rect().size.x
-	# 原图以双脚中点 (122,774) 为锚，圆钮直径约 58 像素。第四钮占用左侧弯道。
-	var offsets := [Vector2(-69,43), Vector2(6,70), Vector2(85,38)]
-	for i in offsets.size():
-		var index: int = ui.action_balls.size() - offsets.size() + i
-		var center: Vector2 = ui.action_balls[index].get_global_rect().get_center()
-		var expected: Vector2 = offsets[i] * diameter / 58.0
-		var cell_step: Vector2 = ui._screen_point(ui.Board.to_world(Vector2.RIGHT)) - ui._screen_point(ui.Board.to_world(Vector2.ZERO))
-		if i != 1: expected.x = signf(expected.x) * maxf(absf(expected.x), absf(cell_step.x) + diameter * .5)
-		check(center.distance_to(foot + expected) < diameter * 0.19, "Command %d wraps the rendered body at %s" % [index, capture.size])
-	var tip: Vector2 = arc.transform * arc.points[0]
-	var head: Vector2 = ui._screen_point(ui.actor.get_ui_head_position())
-	check(tip.x < foot.x - diameter and tip.y < foot.y and tip.y > head.y, "The tapered tip rises on the left side of the body")
-	if ui.action_balls.size() == 4:
-		var side: Vector2 = ui.action_balls[0].get_global_rect().get_center()
-		check(side.x < foot.x - diameter and side.y < foot.y and side.y > tip.y, "The fourth slot follows the body's left side")
+	check(arc.position.distance_to(foot) < 1.0, "The menu follows the foot in the rendered frame at %s" % capture.size)
+	var left: Vector2 = ui.action_balls[0].get_global_rect().get_center()
+	var right: Vector2 = ui.action_balls[-1].get_global_rect().get_center()
+	check(left.y > foot.y and absf(left.y - right.y) < 0.01 and absf((left.x + right.x) * 0.5 - foot.x) < 1.0, "The two outer discs sit equally far from the foot and at the same height")
+	for i in range(1, ui.action_balls.size()):
+		var prev: Vector2 = ui.action_balls[i - 1].get_global_rect().get_center()
+		var current: Vector2 = ui.action_balls[i].get_global_rect().get_center()
+		check(current.x > prev.x and prev.distance_to(current) > diameter, "Both three and four commands have separate circular hit areas")
+	if ui.action_balls.size() == 3:
+		check(absf(ui.heal_button.get_global_rect().get_center().x - foot.x) < 1.0, "Healing is directly below the feet")
 
 func verify_adjacent_board_input() -> void:
 	for offset in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
@@ -103,6 +103,9 @@ func shot(name: String) -> void:
 	check(capture.get_texture().get_image().save_png(folder.path_join(name+".png")) == OK,"Save GPU screenshot")
 
 func verify_info_bounds() -> void:
+	ui.unit_tooltip.set_expanded(true)
+	ui.update_info_panel(Vector2.ZERO)
+	ui._place_dossiers()
 	ui._layout_action_balls()
 	for button: Button in ui.action_balls:
 		if button == ui.cancel_button: continue
@@ -110,10 +113,9 @@ func verify_info_bounds() -> void:
 		ui.update_info_panel(point)
 		await process_frame
 		ui.update_info_panel(point)
+		ui._place_dossiers()
 		await RenderingServer.frame_post_draw
-		if button == ui.attack_button and ui.combat.attack_block_reason(ui.actor) == &"":
-			check(not ui.info_panel.visible, "A ready weapon has no stock demonstration")
-			continue
+		var plays_attack: bool = button == ui.attack_button and ui.combat.attack_block_reason(ui.actor) == &""
 		var rect: Rect2 = ui.info_panel.get_global_rect()
 		check(ui.info_panel.visible and Rect2(Vector2.ZERO, Vector2(capture.size)).encloses(rect), "Whole action description fits in the viewport")
 		check(not rect.intersects(ui.panel.get_global_rect()), "Action description clears the bottom bar")
@@ -121,10 +123,10 @@ func verify_info_bounds() -> void:
 			"The fixed %s profile %s clears top bar %s at %s, cell %s" % [ui.info_panel.heading.caption, ui.unit_tooltip.get_global_rect(), ui.turn_hud.settings_button.get_global_rect(), capture.size, ui.source_cell])
 		for action in ui.action_balls:
 			check(not rect.intersects(action.get_global_rect()), "Action remains clickable at %s, cell %s, button %s" % [capture.size, ui.source_cell, action.text])
-		check(rect.encloses(ui.info_panel.description.get_global_rect()) and (not ui.info_panel.preview_slot.visible or rect.encloses(ui.info_panel.preview_slot.get_global_rect())),
+		check((not ui.info_panel.description.visible or rect.encloses(ui.info_panel.description.get_global_rect())) and (not ui.info_panel.preview_slot.visible or rect.encloses(ui.info_panel.preview_slot.get_global_rect())),
 			"The wrapped description and preview fit inside the panel")
-		check(not ui.info_panel.preview_slot.visible, "Text actions reserve no preview space")
-	ui.info_panel.hide()
+		check(ui.info_panel.preview_slot.visible == plays_attack, "Only a ready attack displays the recording")
+	ui._close_unit_dossier()
 
 func run() -> void:
 	if OS.has_environment("ACTION_BOUNDARY_CAPTURE_DIR"): folder = OS.get_environment("ACTION_BOUNDARY_CAPTURE_DIR")
@@ -207,5 +209,8 @@ func run() -> void:
 				for x in range(8):
 					ui.move_actor_to_cell(Vector2i(x, y))
 					await verify_info_bounds()
+	scene.free()
+	capture.free()
+	await process_frame
 	print("Action UI boundary failures=",failures)
 	quit(1 if failures else 0)

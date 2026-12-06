@@ -17,7 +17,7 @@ const Rewards = preload("res://levels/mission_rewards.gd")
 ## 税额的阶段倍率（试算）。1 表示税额固定；1.2 表示每进一个阶段税额增长 20%。
 @export var tax_growth: float = 1.0
 
-@export_group("利息与储备提醒、赎回")
+@export_group("利息与储备提醒")
 ## 计息门槛（g）：本金每存满多少克算一份利息。必须大于 0；门槛越高，同样的本金赚得越少。
 @export var interest_step_g: int = 5
 ## 每份利息（g）：本金每满一个计息门槛，就发这么多克。当前规则是每满 5 g 得 1 g。
@@ -26,8 +26,6 @@ const Rewards = preload("res://levels/mission_rewards.gd")
 @export var interest_cap_g: int = 5
 ## 消费提醒线（百分数）：填 80 表示 80%。若下次税额是 10 g，消费后剩 7 g 会提醒，剩 8 g 直接成交。每次回营最多提醒一次。
 @export var warning_percent: int = 80
-## 纹章赎回倍率：用该纹章的商店售价乘此数。1.1 表示加价 10%，最后向上取整克。
-@export var redemption_multiplier: float = 1.1
 
 @export_group("营地价格")
 ## 第一阶段的品类基价（g，试算）。coin＝强化硬币，rune＝符文，common_crest＝普通纹章，legendary_crest＝传奇纹章，weapon_craft＝制作武器的费用。
@@ -53,7 +51,7 @@ const Rewards = preload("res://levels/mission_rewards.gd")
 
 
 ## 为一次战果生成账单。独立试玩没有离营钱包，仍可预览关卡自己的奖励。
-func battle_receipt(forecast: Dictionary, outcome: StringName, mission: Resource, goals: PackedStringArray, rng: RandomNumberGenerator, opening_balance := -1, known_weapons: Array = []) -> Dictionary:
+func battle_receipt(forecast: Dictionary, outcome: StringName, mission: Resource, goals: PackedStringArray, rng: RandomNumberGenerator, opening_balance := -1, known_weapons: Array = [], chest: Dictionary = {}) -> Dictionary:
 	var receipt := forecast.duplicate()
 	var rewards := {}
 	var goal_coins := goals.size() * objective_coins
@@ -67,8 +65,14 @@ func battle_receipt(forecast: Dictionary, outcome: StringName, mission: Resource
 		if Rewards.Forge.RUNES.has(id): runes.append(id)
 		if not Rewards.blueprint_weapon(id).is_empty():
 			while pool.has(id): pool.remove_at(pool.find(id))
+	var mission_rewards := rewards.duplicate()
+	for id: String in chest:
+		rewards[id] = int(rewards.get(id, 0)) + int(chest[id])
+		if Rewards.Forge.RUNES.has(id):
+			for i in int(chest[id]): runes.append(id)
 	receipt.merge({"outcome": outcome, "goals": goals, "coins": int(rewards.get(Rewards.COIN, 0)), "rewards": rewards,
-		"runes": runes, "opening_balance": opening_balance, "interest": interest_g(maxi(0, opening_balance))})
+		"runes": runes, "mission_rewards": mission_rewards, "chest": chest.duplicate(true),
+		"opening_balance": opening_balance, "interest": interest_g(maxi(0, opening_balance))})
 	return receipt
 
 static func net_crystals(receipt: Dictionary) -> int:
@@ -112,8 +116,3 @@ func price_g(key: String, stage: int, item_multiplier: float = 1.0) -> int:
 ## 根据物品估值计算卖出所得粉尘。
 func resale_g(valuation_g: int) -> int:
 	return floori(valuation_g * resale_ratio)
-
-
-## 根据纹章商店售价计算赎回费用，向上取整时扣除微小的浮点误差。
-func redeem_g(shop_price_g: int) -> int:
-	return ceili(shop_price_g * redemption_multiplier - 0.000001)

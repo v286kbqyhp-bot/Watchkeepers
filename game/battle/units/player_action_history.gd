@@ -4,10 +4,12 @@ const Board = preload("res://battle/board/board_state.gd")
 var steps: Array[Dictionary] = []
 var restoring := false
 
-func record_move(ui: Control, unit: Node2D) -> void:
+func record_move(ui: Control, unit: Node2D, destination: Vector2i) -> void:
 	var data: Dictionary = ui.roster.records[unit]
-	steps.append({"kind": "移动", "id": data.id, "cell": Board.from_world(unit.position),
-		"facing": unit.facing_dir, "moves_left": ui.moves_left})
+	var step := {"kind": "移动", "id": data.id, "cell": Board.from_world(unit.position),
+		"facing": unit.facing_dir, "moves_left": ui.moves_left}
+	if ui.host.view.get_child(0).state.chests.has(destination): step["chest"] = destination
+	steps.append(step)
 
 func record_combat(ui: Control, kind: String) -> void:
 	# 一击可以同时改变多人、整排地形，以及已经公布的敌方意图。
@@ -24,6 +26,7 @@ func record_combat(ui: Control, kind: String) -> void:
 	var board: Resource = ui.host.view.get_child(0).state
 	var enemy_id: int = ui.roster.records[ui.enemy].id if ui.roster.records.has(ui.enemy) else -1
 	steps.append({"kind": kind, "units": units, "intents": intents, "cells": board.cells.duplicate(true),
+		"goblin_kills": ui.combat.goblin_kills.duplicate(), "blocked_goblin_kills": ui.combat.blocked_goblin_kills,
 		"enemy_id": enemy_id, "next_id": ui.roster.next_id, "fallen": ui.combat.fallen_party.duplicate(), "last_aim": ui.last_attack_cell})
 
 func block_reason(ui: Control) -> String:
@@ -49,6 +52,9 @@ func undo(ui: Control) -> String:
 		var data: Dictionary = ui.roster.records[unit]
 		unit.position = Board.to_world(step.cell)
 		unit.snap_to_cell()
+		if step.has("chest") and not ui.collected_chest.is_empty():
+			if ui.host.view.get_child(0).state.set_chest(step.chest, ui.collected_chest):
+				ui.collected_chest = {}
 		unit.set_facing_dir(step.facing)
 		data.moves_left = step.moves_left
 		data.history.pop_back()
@@ -68,6 +74,7 @@ func undo(ui: Control) -> String:
 	return step.kind
 
 func _restore_combat(ui: Control, step: Dictionary) -> void:
+	ui.clear_kill_notices()
 	var roster = ui.roster
 	var by_id := {}
 	var original_order := {}
@@ -97,6 +104,8 @@ func _restore_combat(ui: Control, step: Dictionary) -> void:
 	if ui.actor != null: roster.push_legacy(ui.actor)
 	if ui.enemy != null: roster.push_legacy(ui.enemy)
 	ui.combat.fallen_party.assign(step.fallen)
+	ui.combat.goblin_kills = step.goblin_kills
+	ui.combat.blocked_goblin_kills = step.blocked_goblin_kills
 	ui.combat.last_result.clear()
 	ui.last_attack_cell = step.last_aim
 	ui.goblin_phase.intentions.clear()

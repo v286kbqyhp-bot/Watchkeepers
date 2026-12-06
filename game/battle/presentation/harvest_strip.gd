@@ -58,7 +58,7 @@ func _amount_row(lines: VBoxContainer, caption: String, amount: Label) -> void:
 	row.add_child(amount)
 
 func set_compact(value: bool) -> void:
-	_crystal.custom_minimum_size = Vector2.ONE * (20 if value else 26)
+	_crystal.custom_minimum_size = Vector2.ONE * (20 if value else Field.CRYSTAL_ICON_SIZE)
 	gauge.set_compact(value)
 
 func update_amounts(tax: int, gross: int, capacity: int) -> void:

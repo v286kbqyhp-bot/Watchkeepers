@@ -18,6 +18,8 @@ const RUNE_DRAWER := preload("res://forge/forge_rune_drawer.gd")
 const FORGE_BG := preload("res://forge/forge_background.gd")
 const NAV_BUTTON := preload("res://forge/forge_press_button.gd")
 const BOOK := preload("res://forge/forge_book_skin.gd")
+const BookPopup := preload("res://art/ui/book_popup.gd")
+const InterfaceSettings := preload("res://battle/presentation/field_display_settings.gd")
 const CurrencyAmount := preload("res://art/currency/currency_amount.gd")
 const DescriptionTitle := preload("res://art/ui/description_title.gd")
 const FONT := preload("res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf")
@@ -30,6 +32,7 @@ const AQUA := Color("#315c50")
 const RED := CAMP_PALETTE.WARN_FACE
 
 var state := ForgeState.create_default()
+var return_label := "返回营地"
 var current_view := "upgrade"
 var selected_weapon_id := "weapon_sword"
 var selected_option_key := ""
@@ -80,6 +83,9 @@ var side := VBoxContainer.new()
 var page_actions := VBoxContainer.new()
 var top_back_btn: ShopJuiceButton
 var top_back_lbl: Label
+var settings_button: Button
+var settings_overlay := InterfaceSettings.new("ForgeSettings")
+var preferences_path := InterfaceSettings.DisplayOptions.DEFAULT_PATH
 var title_label: Label
 var context_label: Label
 var weapon_tabs := Control.new()
@@ -96,7 +102,7 @@ var toast := Panel.new()
 var toast_lbl: Label
 var toast_timer := 0.0
 
-var modal_backdrop := ColorRect.new()
+var modal_backdrop := BookPopup.new()
 var modal_card := PanelContainer.new()
 var modal_body := VBoxContainer.new()
 var _compact := false
@@ -119,6 +125,8 @@ func _ready() -> void:
 	ui_stage.add_child(main)
 	_build_layout()
 	_build_modal()
+	settings_overlay.mount(self)
+	settings_overlay.closed.connect(_restore_settings_focus)
 	resized.connect(_fit_ui)
 	_fit_ui()
 	refresh_ui()
@@ -207,6 +215,7 @@ func _build_layout() -> void:
 	note_switch.add_theme_constant_override("separation", 4)
 	upgrade_tab = _tab_button("UpgradeModeTab", "升级", switch_mode.bind("upgrade"))
 	craft_tab = _tab_button("CraftModeTab", "制作", switch_mode.bind("craft"))
+	craft_tab.hide()
 	for button in [upgrade_tab, craft_tab]:
 		button.add_theme_font_size_override("font_size", Types.BODY)
 		note_switch.add_child(button)
@@ -223,6 +232,8 @@ func _build_layout() -> void:
 	top_back_btn = _action_button("TopBackButton", "返回营地", _on_top_back_pressed, "back")
 	top_back_lbl = top_back_btn.get_content_root().get_node("BackContent/Caption")
 	header.add_child(top_back_btn)
+	settings_button = BookPopup.settings_entry("ForgeSettingsButton", _open_settings)
+	header.add_child(settings_button)
 	title_label = _label("锻造炉", Types.HEADING, CAMP_PALETTE.TEXT_PRIMARY)
 	context_label = _label("", Types.CAPTION, CAMP_PALETTE.TEXT_SECONDARY)
 	for label in [title_label, context_label]:
@@ -274,10 +285,9 @@ func _build_layout() -> void:
 	get_window().mouse_exited.connect(_clear_hint)
 
 func _fit_wallet() -> void:
-	var margin := 14 if _compact else 30
 	var width := ceilf(wallet_card.get_combined_minimum_size().x) + 20
 	wallet_plaque.size = Vector2(width, 46 if _compact else 50)
-	wallet_plaque.position = Vector2(ui_stage.size.x - margin - width, roundf((header.size.y - wallet_plaque.size.y) * 0.5))
+	wallet_plaque.position = Vector2(settings_button.position.x - 10 - width, roundf((header.size.y - wallet_plaque.size.y) * 0.5))
 	wallet_card.position = wallet_plaque.position + Vector2(10, 3)
 	wallet_card.size = wallet_plaque.size - Vector2(20, 6)
 
@@ -294,8 +304,9 @@ func _fit_ui() -> void:
 	var margin := 14.0 if compact else 30.0
 	var head_h := 60.0 if compact else 74.0
 	header.size = Vector2(extent.x, head_h)
-	top_back_btn.size = Vector2(114 if compact else 132, 38 if compact else 42)
-	top_back_btn.position = Vector2(margin, roundf((head_h - top_back_btn.size.y) * 0.5))
+	_fit_top_back()
+	settings_button.size = settings_button.custom_minimum_size
+	settings_button.position = Vector2(extent.x - margin - settings_button.size.x, roundf((head_h - settings_button.size.y) * 0.5))
 	title_plaque.size = Vector2(178 if compact else 224, 48 if compact else 56)
 	title_plaque.position = Vector2(roundf((extent.x-title_plaque.size.x)*0.5), roundf((head_h-title_plaque.size.y)*0.5))
 	title_label.add_theme_font_size_override("font_size", Types.HEADING)
@@ -363,6 +374,28 @@ func _fit_ui() -> void:
 func _update_context_label() -> void:
 	var format := "阶段 %d · 税额 %d g" if ui_stage.size.x < 1050 else "第 %d 阶段  ·  下次税额 %d g"
 	context_label.text = format % [state.stage, state.next_tax_g()]
+
+
+func _fit_top_back() -> void:
+	var returning_to_upgrades := current_view == "rune"
+	var destination := "返回升级" if returning_to_upgrades else return_label
+	top_back_lbl.text = BookPopup.BACK_SIGN if returning_to_upgrades else destination
+	top_back_lbl.add_theme_font_size_override("font_size", BookPopup.BACK_FONT_SIZE if returning_to_upgrades else Types.BODY)
+	top_back_btn.get_content_root().get_node("BackContent/BackArrow").visible = not returning_to_upgrades
+	top_back_btn.accessibility_name = destination
+	top_back_btn.tooltip_text = destination if returning_to_upgrades else ""
+	var camp_back_size := Vector2(114, 40) if _compact else Vector2(132, 42)
+	top_back_btn.size = BookPopup.BACK_SIZE if returning_to_upgrades else camp_back_size
+	top_back_btn.position = Vector2(14 if _compact else 30, roundf((header.size.y - top_back_btn.size.y) * 0.5))
+
+
+func _open_settings() -> void:
+	_clear_hint()
+	settings_overlay.open(preferences_path)
+
+
+func _restore_settings_focus() -> void:
+	settings_button.grab_focus()
 
 
 func _process(delta: float) -> void:
@@ -458,8 +491,8 @@ func _input(event: InputEvent) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
-		handle_escape_step()
 		get_viewport().set_input_as_handled()
+		handle_escape_step()
 
 func handle_escape_step() -> bool:
 	if active_modal != "":
@@ -468,9 +501,10 @@ func handle_escape_step() -> bool:
 		close_rune_detail()
 	elif current_view == "rune":
 		close_rune_assembly()
+	elif current_view == "record":
+		_open_owned_upgrade(selected_weapon_id)
 	else:
-		return_to_camp_requested.emit()
-		back_requested.emit()
+		_leave_forge()
 	return true
 
 ## 入炉时取营地镜头的当前时刻，锻造炉使用自身的火光投影。
@@ -488,7 +522,7 @@ func bind_state(new_state: ForgeState) -> void:
 		_impact_item = ""
 		selected_inventory_uid = ""
 		rune_detail_open = false
-		current_view = "craft" if new_state.owned_weapons.is_empty() and not new_state.unlocked_blueprints.is_empty() else "upgrade"
+		current_view = "upgrade"
 		_clear_toast()
 	state = new_state
 	_ensure_valid_selections()
@@ -513,8 +547,14 @@ func _on_top_back_pressed() -> void:
 	if current_view == "rune":
 		close_rune_assembly()
 	else:
-		return_to_camp_requested.emit()
-		back_requested.emit()
+		_leave_forge()
+
+
+func _leave_forge() -> void:
+	return_to_camp_requested.emit()
+	back_requested.emit()
+	if get_tree().current_scene == self:
+		preload("res://art/ui/screen_fade.gd").change_scene(self, "res://title/title_screen.tscn")
 
 func switch_mode(mode: String) -> void:
 	if active_modal != "" or mode not in ["upgrade", "craft"]:
@@ -609,34 +649,34 @@ func close_rune_detail() -> void:
 
 
 func trigger_selected_upgrade() -> bool:
-	if active_modal != "" or selected_weapon_id == "" or selected_option_key == "":
+	return _change_upgrade(selected_weapon_id, selected_option_key, false)
+
+
+func _change_upgrade(weapon_id: String, option_key: String, reverting: bool) -> bool:
+	if active_modal != "" or current_view != "upgrade" or weapon_id != selected_weapon_id:
 		return false
-	var opts := state.list_upgrade_options(selected_weapon_id)
-	var target: Dictionary = {}
-	for opt in opts:
-		if String(opt.key) == selected_option_key:
-			target = opt
-			break
-	if target.is_empty() or bool(target.upgraded):
+	var target := state.get_upgrade_option(weapon_id, option_key)
+	if target.is_empty():
 		return false
 
-	var cost := int(target.coin_cost)
-	if state.coins < cost:
-		var ubtn := side.find_child("ConfirmUpgradeButton", true, false) as ShopJuiceButton
-		if ubtn != null:
-			ubtn.trigger_shake()
+	var err := state.revert_upgrade(weapon_id, option_key) if reverting else state.upgrade_option(weapon_id, option_key)
+	if err == ERR_CANT_ACQUIRE_RESOURCE:
 		_show_toast("强化硬币不足，可先购买硬币。")
-		return false
-
-	var err := state.upgrade_option(selected_weapon_id, selected_option_key)
 	if err != OK:
 		return false
 
-	_start_hammer_feedback("WeaponTab_" + selected_weapon_id)
-	_show_toast("已强化 · %s" % String(target.title))
+	if reverting:
+		_display_coins = float(state.coins)
+		coin_amount.set_amount(state.coins)
+		coin_amount.pulse_digits()
+		_show_toast("已撤回强化")
+	else:
+		_start_hammer_feedback("WeaponTab_" + weapon_id)
+		_show_toast("已强化 · %s" % String(target.title))
 
 	state_changed.emit()
-	option_upgraded.emit(selected_weapon_id, String(target.key), cost)
+	if not reverting:
+		option_upgraded.emit(weapon_id, option_key, int(target.coin_cost))
 	refresh_ui()
 	return true
 
@@ -903,8 +943,8 @@ func refresh_ui(_animate_switch := false) -> void:
 	var is_rune := current_view == "rune"
 	title_label.text = "符文镶嵌" if is_rune else "锻造炉"
 	_update_context_label()
-	top_back_lbl.text = "返回升级" if is_rune else "返回营地"
-	top_back_btn.accessibility_name = top_back_lbl.text
+	_fit_top_back()
+	_fit_toast()
 	_build_weapon_index()
 	_build_rune_notes()
 	drawer.set_open(is_rune)
@@ -933,32 +973,13 @@ func refresh_ui(_animate_switch := false) -> void:
 
 func _build_upgrade() -> void:
 	if selected_weapon_id.is_empty():
-		_heading("武器强化", "尚未持有武器。解锁图纸后可制作。")
+		_heading("武器强化", "尚未持有武器。")
 		return
 
 	_weapon_heading()
-	_section("强化能力", "每项限 1 次")
-	var options := state.list_upgrade_options(selected_weapon_id)
-	var selected: Dictionary = {}
-	for opt in options:
-		if opt.key == selected_option_key:
-			selected = opt
+	_section("强化能力")
+	for opt in state.list_upgrade_options(selected_weapon_id):
 		_upgrade_row(opt)
-
-	var can_pay: bool = not selected.is_empty() and not bool(selected.upgraded) and state.coins >= int(selected.coin_cost)
-	var caption := "强化所选能力"
-	var price := -1
-	if state.are_all_options_upgraded(selected_weapon_id):
-		caption = "已全部强化"
-	elif selected.get("upgraded", false):
-		caption = "所选能力已强化"
-	elif not selected.is_empty():
-		price = int(selected.coin_cost)
-		if not can_pay:
-			caption = "硬币不足"
-	var primary := _action_button("ConfirmUpgradeButton", caption, trigger_selected_upgrade, "primary", price, &"coin")
-	_set_action_disabled(primary, not can_pay)
-	page_actions.add_child(primary)
 	page_actions.add_child(_action_button("OpenBuyCoinButton", "购买强化硬币", open_buy_coin_modal, "secondary", int(state.coin_price_g()), &"dust"))
 
 func _weapon_heading() -> void:
@@ -975,20 +996,21 @@ func _weapon_heading() -> void:
 		var record: Button
 		if forward:
 			record = _tab_button("OwnedWeaponsSummaryTab", "武器效果", _show_owned_record)
+			record.icon = BOOK.navigation_arrow(true)
+			record.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			record.add_theme_constant_override("h_separation", 6)
+			record.add_theme_font_size_override("font_size", Types.BODY)
+			record.custom_minimum_size = Vector2(100 if _compact else 110, 28 if _compact else 32)
 		else:
-			record = _tab_button("OwnedWeaponUpgrade", "返回升级", _open_owned_upgrade.bind(selected_weapon_id))
-		record.icon = BOOK.navigation_arrow(forward)
-		record.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT if forward else HORIZONTAL_ALIGNMENT_LEFT
+			record = _tab_button("OwnedWeaponUpgrade", BookPopup.BACK_SIGN, _open_owned_upgrade.bind(selected_weapon_id))
+			BookPopup.style_back(record, "返回升级")
 		record.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		record.add_theme_constant_override("h_separation", 6)
-		record.add_theme_font_size_override("font_size", Types.BODY)
-		record.custom_minimum_size = Vector2(100 if _compact else 110, 28 if _compact else 32)
 		line.add_child(record)
 	else:
 		_heading(title)
 	var profile := state.compute_weapon_combat_profile(selected_weapon_id)
 	_stats([
-		["生命值", profile.hero_max_health], ["攻击", profile.attack_power], ["移动", profile.hero_movement_power]
+		["生命值", profile.hero_max_health], ["攻击", CATALOG.attack_text(profile.attack_power, profile)], ["移动", profile.hero_movement_power]
 	])
 
 func _upgrade_row(opt: Dictionary) -> void:
@@ -1040,12 +1062,7 @@ func _upgrade_row(opt: Dictionary) -> void:
 			glyph = &"move"
 		row.add_child(BOOK.icon(glyph, 20 if _compact else 24))
 	row.add_child(title)
-	if opt.upgraded:
-		row.add_child(_label("已强化", Types.BODY, MUTED))
-	else:
-		var quote := CurrencyAmount.new(&"coin", 16, 15, AMBER)
-		quote.set_amount(int(opt.coin_cost))
-		row.add_child(quote)
+	row.add_child(_upgrade_action(opt))
 	side.add_child(wrap)
 	if not has_description:
 		button.custom_minimum_size.y = 36 if _compact else 44
@@ -1067,6 +1084,32 @@ func _upgrade_row(opt: Dictionary) -> void:
 	col.add_child(sub)
 	button.custom_minimum_size.y = 45 if _compact else 59
 
+
+func _upgrade_action(option: Dictionary) -> ShopJuiceButton:
+	var key := String(option.key)
+	var upgraded := bool(option.upgraded)
+	var cost := int(option.coin_cost)
+	var button := _action_button("UpgradeAction_" + key.replace(":", "_"), "撤回" if upgraded else "", _change_upgrade.bind(selected_weapon_id, key, upgraded))
+	button.custom_minimum_size = Vector2(54, 32 if _compact else 36)
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var content := button.get_content_root()
+	var caption := content.get_node("Caption") as Label
+	caption.add_theme_font_size_override("font_size", Types.BODY)
+	if upgraded:
+		button.tooltip_text = "撤回强化，返还投入的硬币"
+	else:
+		var quote := CurrencyAmount.new(&"coin", 16, 15, INK)
+		quote.name = "Price"
+		quote.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		quote.set_amount(cost)
+		content.add_child(quote)
+		quote.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_set_action_disabled(button, state.coins < cost)
+		button.tooltip_text = "强化硬币不足" if button.disabled else "消耗 %d 枚强化硬币" % cost
+	button.accessibility_name = "%s，%s" % [option.title, button.tooltip_text]
+	return button
+
+
 func _build_craft() -> void:
 	var def := CATALOG.get_weapon(selected_blueprint_id)
 	if def.is_empty():
@@ -1076,7 +1119,7 @@ func _build_craft() -> void:
 	var count := int(def.rune_slots)
 	heading_content.add_child(DescriptionTitle.new(("%s  ·  已制作" if crafted else "%s图纸") % def.name, 24 if _compact else 32, INK, FONT))
 	var profile := state.compute_weapon_combat_profile(selected_blueprint_id)
-	_stats([["生命值", profile.hero_max_health], ["攻击", profile.attack_power], ["符文槽", count]])
+	_stats([["生命值", profile.hero_max_health], ["攻击", CATALOG.attack_text(profile.attack_power, profile)], ["符文槽", count]])
 	_section("武器效果", "", def.craft_desc)
 	_section("制作费用")
 	var cost := state.craft_price_g(selected_blueprint_id)
@@ -1127,8 +1170,8 @@ func _build_runes() -> void:
 	head.add_child(rune_stamp)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	var collapse := _tab_button("CloseRuneDetailBtn", "收起", close_rune_detail)
-	_style_tab(collapse, false)
+	var collapse := _tab_button("CloseRuneDetailBtn", "×", close_rune_detail)
+	BookPopup.style_close(collapse)
 	head.add_child(collapse)
 	heading_content.add_child(_label("%s  ·  符文槽 %d" % [CATALOG.get_weapon_name(selected_weapon_id), selected_rune_slot + 1], Types.BODY, MUTED))
 	var upgraded := bool(entry.get("upgraded", false))
@@ -1347,16 +1390,10 @@ func _layout_diagram() -> void:
 func _build_modal() -> void:
 	modal_backdrop.name = "Confirmation"
 	modal_backdrop.z_index = 40
-	modal_backdrop.color = Color(0.07, 0.08, 0.05, 0.67)
-	modal_backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
 	ui_stage.add_child(modal_backdrop)
-	modal_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	modal_backdrop.color = Color(0.07, 0.08, 0.05, 0.67)
 	modal_backdrop.hide()
-	modal_backdrop.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			close_modal()
-			get_viewport().set_input_as_handled()
-	)
+	modal_backdrop.dismiss_requested.connect(close_modal)
 	modal_card.mouse_filter = Control.MOUSE_FILTER_STOP
 	modal_card.add_theme_stylebox_override("panel", BOOK.style(&"receipt", &"normal", 26, 22))
 	var center := CenterContainer.new()
@@ -1424,7 +1461,16 @@ func _sync_modal(previous_focus: String) -> void:
 			accept = "继续支付"
 			confirm_id = "ModalContinuePayButton"
 			confirm = confirm_low_reserve_proceed
-	modal_body.add_child(DescriptionTitle.new(title, 28, RED if active_modal == "clear_rune" else INK, FONT))
+	var header := HBoxContainer.new()
+	modal_body.add_child(header)
+	var heading := DescriptionTitle.new(title, 28, RED if active_modal == "clear_rune" else INK, FONT)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(heading)
+	var close := Button.new()
+	close.name = "ModalCloseButton"
+	BookPopup.style_close(close)
+	close.pressed.connect(close_modal)
+	header.add_child(close)
 	_rule(modal_body)
 	if active_modal == "buy_coin":
 		_value_line("获得", 1, INK, modal_body, &"coin")
@@ -1443,12 +1489,9 @@ func _sync_modal(previous_focus: String) -> void:
 	for button in [cancel_btn, confirm_btn]:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		modal_buttons.add_child(button)
-	cancel_btn.focus_next = cancel_btn.get_path_to(confirm_btn) if enabled else NodePath(".")
-	cancel_btn.focus_previous = cancel_btn.focus_next
-	confirm_btn.focus_next = confirm_btn.get_path_to(cancel_btn)
-	confirm_btn.focus_previous = confirm_btn.focus_next
+	BookPopup.focus_loop([close, cancel_btn, confirm_btn] if enabled else [close, cancel_btn])
 	modal_card.custom_minimum_size.x = minf(450, ui_stage.size.x - 32)
-	cancel_btn.grab_focus()
+	if not settings_overlay.visible: cancel_btn.grab_focus()
 
 func _focus_named(id: String) -> void:
 	if id == "":

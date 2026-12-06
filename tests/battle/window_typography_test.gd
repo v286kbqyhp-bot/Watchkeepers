@@ -37,7 +37,7 @@ func screen_click(point: Vector2) -> void:
 
 func verify_ui(ui: Control, extent: Vector2i) -> void:
 	var hud = ui.turn_hud
-	var factor := 1.25 * minf(extent.x / 1280.0, extent.y / 720.0)
+	var factor := minf(extent.x / 1280.0, extent.y / 720.0)
 	var controls := {hud.round_label:Types.HEADING, hud.order_label:Types.BODY,
 		ui.undo_move_button:Types.BODY, ui.end_turn_button:Types.BODY,
 		ui.unit_tooltip.heading:Types.EMPHASIS, ui.unit_tooltip.health:Types.BODY,
@@ -50,12 +50,14 @@ func verify_ui(ui: Control, extent: Vector2i) -> void:
 		check(bounds.encloses(screen_rect(control)), "%s fits the visible window at %s" % [control.name, extent])
 	check(not screen_rect(ui.undo_move_button).intersects(screen_rect(ui.end_turn_button)), "Battle actions do not overlap")
 	check(not screen_rect(hud.round_panel).intersects(screen_rect(hud.order_panel)), "Turn and order remain separate")
+	check(screen_rect(ui.attack_button).size.distance_to(Vector2(40, 40) * factor) < 0.2, "The action disc follows the window stretch exactly once at %s" % extent)
+	check(screen_rect(ui.end_turn_button).size.distance_to(Vector2(136, 42) * factor) < 0.2, "The phase button follows the same reference dimensions at %s" % extent)
 	await screen_click(screen_rect(hud.settings_button).get_center())
 	check(hud.settings_overlay.visible, "Physical window click reaches settings at %s" % extent)
 	if extent == Vector2i(1920,1080):
-		await screen_click(screen_rect(hud.display_options.mode).get_center())
-		check(hud.display_options.mode.get_popup().visible, "Scaled display controls open the actual options list")
-		hud.display_options.mode.get_popup().hide()
+		await screen_click(screen_rect(hud.display_options.screen_size).get_center())
+		check(hud.display_options.screen_size.get_popup().visible, "Scaled display controls open the actual options list")
+		hud.display_options.screen_size.get_popup().hide()
 	hud.close_settings()
 	await frames(4)
 	await screen_click(screen_rect(ui.attack_button).get_center())

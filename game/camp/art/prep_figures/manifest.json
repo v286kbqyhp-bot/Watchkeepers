@@ -1,0 +1,56 @@
+[
+  {
+    "id": "eirvanna",
+    "source": "art-work/3d/characters/eirvanna/eirvanna-actions-volume-fixed-review.blend",
+    "source_sha256": "3bd1cc51f54b225379562cb223f7f272fc098e4c39cd8619eccd3d3ba3a3a09a",
+    "scene": "01 White robe - Ground breathing",
+    "frame": 0,
+    "size": [
+      160,
+      160
+    ],
+    "camera": {
+      "yaw_deg": -16.0,
+      "pitch_deg": 2.0,
+      "ortho_scale": 2.4,
+      "target_z": 0.94
+    },
+    "output_sha256": "16c52324bdd34da7f42f1d954864c93ecc1a34f2c83332d44534cc7ae7a9d46f"
+  },
+  {
+    "id": "elf",
+    "source": "art-work/3d/characters/elf-silver-armor/elf-idle-review.blend",
+    "source_sha256": "f100526f6f62851008f6ffe2d3557408bf6abfdded35ae3ad30495574fb81e49",
+    "scene": "Elf - Idle review",
+    "frame": 0,
+    "size": [
+      160,
+      160
+    ],
+    "camera": {
+      "yaw_deg": 6.0,
+      "pitch_deg": 2.0,
+      "ortho_scale": 2.3,
+      "target_z": 0.86
+    },
+    "output_sha256": "8155c92235455b74e4861a59cb7122f78f997127a1e7b78970f74f141068e475"
+  },
+  {
+    "id": "druid",
+    "source": "art-work/3d/characters/sylveraeth/druid-ground-idle-heel-planted-review.blend",
+    "source_sha256": "66cfda42035b9270eca3cceddc86b24ea45a8924749764ef5e771f8d7e3bae31",
+    "scene": "Druid - Ground standing idle",
+    "frame": 0,
+    "size": [
+      160,
+      160
+    ],
+    "camera": {
+      "yaw_deg": 18.0,
+      "pitch_deg": 2.0,
+      "ortho_scale": 2.38,
+      "target_z": 0.9
+    },
+    "output_sha256": "1d3533609c0e2ca0d6dcdecbcdd96724ec629c0a9d4329a756cf221b64eed62c"
+  }
+]

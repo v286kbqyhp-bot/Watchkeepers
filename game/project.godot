@@ -10,8 +10,12 @@ config_version=5
 
 [application]
 
-run/main_scene="res://title/title_screen.tscn"
+run/main_scene="res://camp/camp_scene.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+AudioPreferences="*res://art/audio/audio_preferences.gd"
 
 [display]
 

@@ -24,8 +24,6 @@ interest_gain_g = 1
 interest_cap_g = 5
 ; 消费提醒线（百分数）：填 80 表示 80%。若下次税额是 10 g，消费后剩 7 g 会提醒，剩 8 g 直接成交。每次回营最多提醒一次。
 warning_percent = 80
-; 纹章赎回倍率：用该纹章的商店售价乘此数。1.1 表示加价 10%，最后向上取整克。
-redemption_multiplier = 1.1
 ; 第一阶段的品类基价（g，试算）。coin＝强化硬币，rune＝符文，common_crest＝普通纹章，legendary_crest＝传奇纹章，weapon_craft＝制作武器的费用。
 base_prices_g = Dictionary[String, int]({
 ; 强化硬币售价（g / 枚）

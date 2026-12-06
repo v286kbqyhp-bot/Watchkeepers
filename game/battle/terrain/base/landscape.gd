@@ -10,6 +10,7 @@ var boundary_active := false
 var boundary_elapsed := 0.0
 var boundary_progress := 0.0
 var boundary_materials: Array[ShaderMaterial] = []
+var river_material: ShaderMaterial
 func _ready() -> void:
 	var ground := Polygon2D.new()
 	ground.name = "ContinuousGround"
@@ -29,6 +30,27 @@ func _ready() -> void:
 	grass_layer.name = "ExteriorGrass"
 	grass_layer.z_index = -2
 	add_child(grass_layer) # 按作者要求暂为空，等待长条草造型确认。
+
+func add_backdrop(texture: Texture2D, river_field: Texture2D = null) -> void:
+	var backdrop := Sprite2D.new()
+	backdrop.name = "LevelBackdrop"
+	backdrop.texture = texture
+	backdrop.position = Board.CENTER
+	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	backdrop.z_index = -9 # 紧贴原地表，低于断层、部署、预告和单位。
+	add_child(backdrop)
+	if river_field != null:
+		var river := Sprite2D.new()
+		river.name = "ExteriorRiver"
+		river.texture = river_field
+		river.show_behind_parent = true
+		river_material = ShaderMaterial.new()
+		river_material.shader = preload("res://battle/terrain/water/exterior_river.gdshader")
+		river_material.set_shader_parameter("water_field", river_field)
+		river_material.set_shader_parameter("dirt_tex", preload("res://battle/art/terrain/ground/dirt.png"))
+		river_material.set_shader_parameter("grass_tex", preload("res://battle/art/terrain/ground/grass.png"))
+		river.material = river_material
+		backdrop.add_child(river)
 
 func _build_exterior_flowers() -> void:
 	var layer := Node2D.new()

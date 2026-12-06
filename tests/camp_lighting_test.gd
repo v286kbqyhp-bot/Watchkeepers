@@ -64,6 +64,8 @@ func run() -> void:
 		printerr("需要 GPU 渲染")
 		quit(1)
 		return
+	# 本测试用世界坐标直接取帧缓冲像素，避免窗口拉伸再次缩放坐标。
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root.size = Vector2i(1280, 720)
 	camp = CAMP.instantiate()
 	root.add_child(camp)
@@ -101,7 +103,9 @@ func run() -> void:
 	check(mean_change(lit, no_lens, Rect2i(125, 115, 450, 83), true).length() > 6.0, "镜头处理营地")
 	check(identical(lit, no_lens, Rect2i(1000, 320, 50, 100)), "人物在镜头层前")
 	check(identical(lit, no_lens, Rect2i(812, 552, 48, 35)), "土坡在镜头层前")
-	check(identical(lit, no_lens, Rect2i(camp.nav_buttons[0].get_global_rect()).grow(-10)), "装备按钮与文字在镜头层前")
+	var tab: Rect2 = camp.nav_buttons[0].get_global_rect()
+	var label_area := Rect2i(tab.get_center() - Vector2(40, 15), Vector2(80, 30))
+	check(identical(lit, no_lens, label_area), "锻造标签及文字在镜头层前")
 	check(lit.get_pixel(1020, 350).is_equal_approx(Color.BLACK), "前景黑袍保持实黑")
 
 	fire.enabled = false
