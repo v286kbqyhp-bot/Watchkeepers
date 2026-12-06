@@ -1,0 +1,216 @@
+{
+  "fps": 60,
+  "width": 1280,
+  "height": 720,
+  "frames": 2226,
+  "duration_seconds": 37.1,
+  "clips": [
+    {
+      "scene": "threat",
+      "start_frame": 0,
+      "duration_frames": 434,
+      "source_in": 35,
+      "source_out": 469,
+      "events": {
+        "start": 35,
+        "crack": 35,
+        "emerge": 83,
+        "enemy_attack": 219,
+        "impact": 285,
+        "combat_finished": 423,
+        "end": 468
+      }
+    },
+    {
+      "scene": "defense",
+      "start_frame": 434,
+      "duration_frames": 519,
+      "source_in": 35,
+      "source_out": 554,
+      "events": {
+        "start": 35,
+        "player_attack": 131,
+        "impact": 346,
+        "combat_finished": 502,
+        "end": 553
+      }
+    },
+    {
+      "scene": "sword",
+      "start_frame": 953,
+      "duration_frames": 418,
+      "source_in": 35,
+      "source_out": 453,
+      "events": {
+        "start": 35,
+        "player_attack": 86,
+        "impact": 254,
+        "combat_finished": 410,
+        "end": 452
+      }
+    },
+    {
+      "scene": "shop",
+      "start_frame": 1371,
+      "duration_frames": 271,
+      "source_in": 35,
+      "source_out": 306,
+      "events": {
+        "start": 35,
+        "purchase": 137,
+        "end": 305
+      }
+    },
+    {
+      "scene": "forge",
+      "start_frame": 1642,
+      "duration_frames": 340,
+      "source_in": 35,
+      "source_out": 375,
+      "events": {
+        "start": 35,
+        "upgrade": 119,
+        "hammer_1": 139,
+        "hammer_2": 157,
+        "hammer_3": 175,
+        "end": 374
+      }
+    },
+    {
+      "scene": "outro",
+      "start_frame": 1982,
+      "duration_frames": 244,
+      "source_in": 35,
+      "source_out": 279,
+      "events": {
+        "start": 35,
+        "center_impact": 50,
+        "left_impact": 83,
+        "right_impact": 115,
+        "title_rise": 133,
+        "title_impact": 148,
+        "end": 278
+      }
+    }
+  ],
+  "sound_cues": [
+    {
+      "file": "bcut-magic-portal",
+      "at": 0.8,
+      "length": 1.85,
+      "gain_db": -6,
+      "label": "goblin emergence",
+      "source_in": 0.0,
+      "transient_at": 0.8
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 4.091667,
+      "length": 0.46,
+      "gain_db": -5,
+      "label": "collector strike",
+      "source_in": 0.13,
+      "transient_at": 4.166667
+    },
+    {
+      "file": "bcut-magic-fire",
+      "at": 11.816667,
+      "length": 1.55,
+      "gain_db": -9,
+      "label": "staff projectile and impact",
+      "source_in": 0.0,
+      "transient_at": 11.816667
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 12.391667,
+      "length": 0.46,
+      "gain_db": -8,
+      "label": "staff contact",
+      "source_in": 0.13,
+      "transient_at": 12.416667
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 19.458333,
+      "length": 0.46,
+      "gain_db": -5,
+      "label": "sword contact",
+      "source_in": 0.13,
+      "transient_at": 19.533333
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 24.608333,
+      "length": 0.26,
+      "gain_db": -12,
+      "label": "purchase button",
+      "source_in": 0.13,
+      "transient_at": 24.633333
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 29.025,
+      "length": 0.28,
+      "gain_db": -8,
+      "label": "forge hammer 1",
+      "source_in": 0.13,
+      "transient_at": 29.1
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 29.325,
+      "length": 0.28,
+      "gain_db": -8,
+      "label": "forge hammer 2",
+      "source_in": 0.13,
+      "transient_at": 29.4
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 29.625,
+      "length": 0.28,
+      "gain_db": -8,
+      "label": "forge hammer 3",
+      "source_in": 0.13,
+      "transient_at": 29.7
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 33.258333,
+      "length": 0.34,
+      "gain_db": -3,
+      "label": "cover center",
+      "source_in": 0.13,
+      "transient_at": 33.283333
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 33.808333,
+      "length": 0.34,
+      "gain_db": -3,
+      "label": "cover left",
+      "source_in": 0.13,
+      "transient_at": 33.833333
+    },
+    {
+      "file": "bcut-impact-a",
+      "at": 34.341667,
+      "length": 0.34,
+      "gain_db": -3,
+      "label": "cover right",
+      "source_in": 0.13,
+      "transient_at": 34.366667
+    },
+    {
+      "file": "bcut-impact-b",
+      "at": 34.841667,
+      "length": 0.46,
+      "gain_db": -2,
+      "label": "title bounce",
+      "source_in": 0.13,
+      "transient_at": 34.916667
+    }
+  ],
+  "sha256": "06ecad206b41fb3eeff799cd24b479a35f767e9fc383c5dc036f370d8898177b"
+}

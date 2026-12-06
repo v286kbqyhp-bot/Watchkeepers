@@ -1,0 +1,23 @@
+{
+  "final": "output/watchkeepers-promo-v02-beats.mp4",
+  "sha256": "06ecad206b41fb3eeff799cd24b479a35f767e9fc383c5dc036f370d8898177b",
+  "duration_seconds": 37.1,
+  "frames": 2226,
+  "format": "H.264 1280x720 60fps + AAC 48kHz stereo",
+  "decode_completed": true,
+  "black_intervals": [],
+  "audio_mean_dbfs": -22.2,
+  "audio_peak_dbfs": -1.1,
+  "gameplay_checks_passed": 15,
+  "beat_grid_max_error_ms": 6.97,
+  "visual_review": [
+    "current GPU gameplay frames",
+    "goblin emergence sequence",
+    "collector damage and destruction",
+    "staff projectile and adjacent push sequence",
+    "sword contact sequence",
+    "shop purchase before and after",
+    "forge coin payment, strikes and undo label",
+    "final encoded center-left-right-title impact frames"
+  ]
+}

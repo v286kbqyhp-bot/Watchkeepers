@@ -1,0 +1,8 @@
+{
+  "source": "/Users/a488/Documents/ChatGPT/16days",
+  "compared_files": 2033,
+  "changed_since_snapshot": [
+    "game/battle/presentation/battle_guide.gd",
+    "game/battle/presentation/attack_interaction.gd"
+  ]
+}

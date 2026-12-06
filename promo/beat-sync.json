@@ -1,0 +1,35 @@
+{
+  "bpm": 110,
+  "phase_seconds": 0.01,
+  "checks": [
+    {
+      "beat": 61,
+      "event": "center",
+      "expected_seconds": 33.28272727272727,
+      "impact_seconds": 33.28333333333333,
+      "error_ms": 0.606
+    },
+    {
+      "beat": 62,
+      "event": "left",
+      "expected_seconds": 33.82818181818182,
+      "impact_seconds": 33.833333333333336,
+      "error_ms": 5.152
+    },
+    {
+      "beat": 63,
+      "event": "right",
+      "expected_seconds": 34.373636363636365,
+      "impact_seconds": 34.36666666666667,
+      "error_ms": -6.97
+    },
+    {
+      "beat": 64,
+      "event": "title",
+      "expected_seconds": 34.919090909090905,
+      "impact_seconds": 34.916666666666664,
+      "error_ms": -2.424
+    }
+  ],
+  "audio_attacks_aligned": true
+}

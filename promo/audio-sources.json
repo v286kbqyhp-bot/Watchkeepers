@@ -1,0 +1,26 @@
+[
+  {
+    "file": "bcut-impact-a.m4a",
+    "sha256": "cd4039f20731a7e7b476f603ceab96cfe15c5bde70b00a88c91149a0b4991de5",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "query": "撞击"
+  },
+  {
+    "file": "bcut-impact-b.m4a",
+    "sha256": "fd4e34f3f69e6ed60ca40cf8ba2572a4bf10dd83c04706222bfd21b6be367267",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "query": "撞击"
+  },
+  {
+    "file": "bcut-magic-fire.m4a",
+    "sha256": "5e3cfbf3d7b03a2558e2c7bcf9e298e22709eaa0fe89a631ea4aba963e2fff6a",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "query": "魔法"
+  },
+  {
+    "file": "bcut-magic-portal.m4a",
+    "sha256": "35536b3380261ba179a607ab993753bdaa66d475c0f2992d2cded87993f40e26",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "query": "魔法"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "threat": {
+    "checks": [
+      "PROMO_CHECK goblin emerged through existing reinforcement animation true",
+      "PROMO_CHECK enemy attack starts true",
+      "PROMO_CHECK combat completed true",
+      "PROMO_CHECK collector destroyed by resolved attack true"
+    ],
+    "script_errors": false,
+    "passed": true
+  },
+  "defense": {
+    "checks": [
+      "PROMO_CHECK white robed guardian selected true",
+      "PROMO_CHECK staff attack started through board click true",
+      "PROMO_CHECK combat completed true",
+      "PROMO_CHECK collector protected true",
+      "PROMO_CHECK existing staff pushes adjacent goblin true"
+    ],
+    "script_errors": false,
+    "passed": true
+  },
+  "sword": {
+    "checks": [
+      "PROMO_CHECK sword attack starts true",
+      "PROMO_CHECK combat completed true"
+    ],
+    "script_errors": false,
+    "passed": true
+  },
+  "shop": {
+    "checks": [
+      "PROMO_CHECK real shop purchase and payment true"
+    ],
+    "script_errors": false,
+    "passed": true
+  },
+  "forge": {
+    "checks": [
+      "PROMO_CHECK current direct coin upgrade UI true",
+      "PROMO_CHECK real forge pays one coin true",
+      "PROMO_CHECK three forge hammer contacts completed true"
+    ],
+    "script_errors": false,
+    "passed": true
+  },
+  "outro": {
+    "checks": [],
+    "script_errors": false,
+    "passed": true
+  }
+}

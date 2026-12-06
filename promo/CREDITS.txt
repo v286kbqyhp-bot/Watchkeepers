@@ -1,0 +1,13 @@
+WATCHKEEPERS · 守望者 宣传片
+
+音乐：Tiny Swords Duel
+作者：Alexandr Zhelanov
+许可：CC BY 4.0 International
+来源：https://opengameart.org/content/tiny-swords-duel
+作者主页：https://www.youtube.com/c/AlexandrZhelanovsMusic
+许可全文：https://creativecommons.org/licenses/by/4.0/
+本片截取游戏现用音轨、调整响度并做淡入淡出。
+
+补充音效：必剪 3.11.24 内置音效库（搜索「撞击」「魔法」）。
+本地下载来源与 SHA-256 记录在 audio-sources.json。
+游戏画面、UI、角色、动作与封面：当前项目既有资产。

@@ -10,6 +10,8 @@ config_version=5
 
 [application]
 
+config/use_custom_user_dir=true
+config/custom_user_dir_name="WatchkeepersPromo20261206"
 run/main_scene="res://camp/camp_scene.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
