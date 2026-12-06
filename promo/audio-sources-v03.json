@@ -1,0 +1,42 @@
+[
+  {
+    "file": "bcut-metal-large.m4a",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "search": "金属",
+    "displayed_title": "金属撞击金…",
+    "used_in_v03": true,
+    "sha256": "4aaf4b78cb6f8eb3d13d3c76e37eccefab1940ddae88fb21945b1bf277d7cae9"
+  },
+  {
+    "file": "bcut-metal-small.m4a",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "search": "金属",
+    "displayed_title": "金属撞击小…",
+    "used_in_v03": false,
+    "sha256": "62f1787c3627efd2e04dc16f9e2bf0645db29e0fad7b8ffed42f214f8ff66880"
+  },
+  {
+    "file": "bcut-heavy-a.mp3",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "search": "重击",
+    "displayed_title": "恐怖氛围重…",
+    "used_in_v03": false,
+    "sha256": "2e9c60682b804fa018a392fa59958c74ed312fdca937b61dd37a1e72e0633192"
+  },
+  {
+    "file": "bcut-heavy-b.mp3",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "search": "重击",
+    "displayed_title": "恐怖氛围重…",
+    "used_in_v03": true,
+    "sha256": "87503ee74d9de34ae67a154fd5053c7d37468182e8d835ccf964e3f3d4135296"
+  },
+  {
+    "file": "bcut-arrow.m4a",
+    "source": "必剪 3.11.24 → 音频 → 音效",
+    "search": "射箭",
+    "displayed_title": "射箭飞行的…",
+    "used_in_v03": true,
+    "sha256": "0d31f0ebc4a7ce7de000b2145a3554d84751e1ac8496c7ee06d3c563d62b5d91"
+  }
+]

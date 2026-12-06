@@ -10,6 +10,17 @@ var scenario := "threat"
 var marks: Array[Dictionary] = []
 var failed := false
 var out_dir: String
+var camera_active := false
+var camera_focus := Vector2.ZERO
+var camera_zoom := 1.0
+var camera_from := Vector2.ZERO
+var camera_to := Vector2.ZERO
+var camera_zoom_from := 1.0
+var camera_zoom_to := 1.0
+var camera_start := 0
+var camera_duration := 1
+var camera_impact_focus := Vector2.ZERO
+var camera_impact_zoom := 1.0
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -28,6 +39,9 @@ func _run() -> void:
 		"threat": await _threat()
 		"defense": await _defense()
 		"sword": await _sword()
+		"elf_bow": await _archer("elf")
+		"druid_bow": await _archer("druid")
+		"druid_staff": await _druid_staff()
 		"shop": await _shop()
 		"forge": await _forge()
 		"outro": await _outro()
@@ -48,6 +62,25 @@ func _check(ok: bool,label: String) -> void:
 
 func _wait(seconds: float) -> void:
 	for i in range(roundi(seconds*60.0)): await process_frame
+
+func _process(_delta: float) -> bool:
+	if camera_active and is_instance_valid(scene):
+		var t = clampf(float(Engine.get_process_frames()-camera_start)/float(camera_duration),0.0,1.0)
+		t = t*t*(3.0-2.0*t)
+		camera_focus = camera_from.lerp(camera_to,t)
+		camera_zoom = lerpf(camera_zoom_from,camera_zoom_to,t)
+		var z = scene._resting_view.x.length()*camera_zoom
+		scene.view.canvas_transform = Transform2D(0.0,Vector2.ONE*z,0.0,(Vector2(scene.view.size)*0.5-camera_focus*z).round())
+	return false
+
+func _camera_move(focus: Vector2,zoom: float,seconds: float) -> void:
+	camera_from = camera_focus
+	camera_to = focus
+	camera_zoom_from = camera_zoom
+	camera_zoom_to = zoom
+	camera_start = Engine.get_process_frames()
+	camera_duration = maxi(1,roundi(seconds*60.0))
+	camera_active = true
 
 func _snap(label: String) -> void:
 	await RenderingServer.frame_post_draw
@@ -85,7 +118,7 @@ func _entry(template: String,cell: Vector2i,weapon: String = "",hp: int = -1) ->
 		e.max_health = hp
 	return e
 
-func _battle(entries: Array[Dictionary],extra_collector := false) -> void:
+func _battle(entries: Array[Dictionary],extra_collector := false,cinematic := false) -> void:
 	var level = FirstLevel.duplicate(true)
 	level.format_version = 1
 	level.player_party.clear()
@@ -103,6 +136,9 @@ func _battle(entries: Array[Dictionary],extra_collector := false) -> void:
 	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await _wait(0.6)
 	ui = scene.get_node("AttackInteraction")
+	if cinematic:
+		ui.hide()
+		camera_focus = Board.CENTER - Vector2(0,15)
 	ui.goblin_phase.round_index = 1
 	ui.goblin_phase.initial_collectors = scene.view.get_child(0).state.flag_cells("collector")
 	ui.goblin_phase.changed.emit()
@@ -126,6 +162,7 @@ func _combat_done() -> void:
 		if not impact_marked and ui.combat.pending.get("resolved",false):
 			_mark("impact")
 			impact_marked = true
+			if camera_active: _camera_move(camera_impact_focus,camera_impact_zoom,0.65)
 			await _snap("impact")
 	_check(not ui.combat.busy,"combat completed")
 	_mark("combat_finished")
@@ -212,6 +249,51 @@ func _shop() -> void:
 	_motion(Vector2(12,360))
 	await _wait(2.0)
 	await _snap("02-purchased")
+	await _wait(0.7)
+
+func _archer(character: String) -> void:
+	var origin = Vector2i(2,2) if character == "elf" else Vector2i(2,5)
+	var target = Vector2i(6,2) if character == "elf" else Vector2i(2,1)
+	var ally = "druid" if character == "elf" else "elf"
+	await _battle([_entry(character,origin,"bow"),_entry("eirvanna",Vector2i(1,4),"staff"),_entry(ally,Vector2i(1,5),"staff"),_entry("goblin_raider",target,"",1)],false,true)
+	var archer = ui.roster.unit_at(origin)
+	var victim = ui.roster.unit_at(target)
+	ui.roster.activate(archer)
+	archer.set_facing_dir(target-origin)
+	var middle = (Board.to_world(origin)+Board.to_world(target))*0.5 - Vector2(0,24)
+	camera_zoom = 1.10
+	camera_focus = middle - Vector2(24,0) if character == "elf" else middle + Vector2(28,15)
+	camera_impact_focus = middle.lerp(Board.to_world(target)-Vector2(0,24),0.24)
+	camera_impact_zoom = 2.05
+	_camera_move(middle,1.88,2.5)
+	_mark("camera_push")
+	await _wait(0.6)
+	_mark("player_attack")
+	_check(ui.combat.start(archer,target),character+" bow attack starts through real combat")
+	await _combat_done()
+	_check(not is_instance_valid(victim) or not ui.roster.records.has(victim),character+" arrow defeats the original target")
+	_check(ui.roster.records[archer].last_attack_round == 1,character+" bow consumes the actual turn action")
+	await _snap("02-closeup")
+	await _wait(0.6)
+
+func _druid_staff() -> void:
+	await _battle([_entry("druid",Vector2i(2,2),"staff"),_entry("elf",Vector2i(1,4),"bow"),_entry("eirvanna",Vector2i(1,5),"staff"),_entry("goblin_raider",Vector2i(4,2),"",1),_entry("goblin_raider",Vector2i(4,3)),_entry("goblin_raider",Vector2i(5,2))],false,true)
+	var caster = ui.roster.unit_at(Vector2i(2,2))
+	ui.roster.activate(caster)
+	caster.set_facing_dir(Vector2i.RIGHT)
+	camera_zoom = 1.35
+	camera_focus = Board.to_world(Vector2(3.4,2.7))-Vector2(0,24)
+	camera_impact_focus = Board.to_world(Vector2(4.0,3.0))-Vector2(0,22)
+	camera_impact_zoom = 2.05
+	_camera_move(Board.to_world(Vector2(3.5,2.7))-Vector2(0,26),1.85,3.0)
+	_mark("camera_push")
+	await _wait(0.5)
+	_mark("player_attack")
+	_check(ui.combat.start(caster,Vector2i(4,2)),"druid original staff cast starts")
+	await _combat_done()
+	_check(scene.view.get_child(0).state.terrain_health(Vector2i(4,4)) == 1,"druid pushes goblin into existing rock and cracks it")
+	_check(scene.view.get_child(0).state.terrain_health(Vector2i(3,4)) == 1,"party collector remains intact")
+	await _snap("02-rock-collision")
 	await _wait(0.7)
 
 func _forge() -> void:

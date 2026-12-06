@@ -1,0 +1,604 @@
+{
+  "fps": 60,
+  "width": 1280,
+  "height": 720,
+  "frames": 3012,
+  "duration_seconds": 50.2,
+  "clips": [
+    {
+      "scene": "threat",
+      "start_frame": 0,
+      "duration_frames": 434,
+      "source_in": 35,
+      "source_out": 469,
+      "events": {
+        "start": 35,
+        "crack": 35,
+        "emerge": 83,
+        "enemy_attack": 219,
+        "impact": 285,
+        "combat_finished": 423,
+        "end": 468
+      }
+    },
+    {
+      "scene": "defense",
+      "start_frame": 434,
+      "duration_frames": 519,
+      "source_in": 35,
+      "source_out": 554,
+      "events": {
+        "start": 35,
+        "player_attack": 131,
+        "impact": 346,
+        "combat_finished": 502,
+        "end": 553
+      }
+    },
+    {
+      "scene": "elf_bow",
+      "start_frame": 953,
+      "duration_frames": 333,
+      "source_in": 35,
+      "source_out": 368,
+      "events": {
+        "start": 35,
+        "camera_push": 35,
+        "player_attack": 71,
+        "impact": 287,
+        "combat_finished": 443,
+        "end": 479
+      }
+    },
+    {
+      "scene": "sword",
+      "start_frame": 1286,
+      "duration_frames": 270,
+      "source_in": 74,
+      "source_out": 344,
+      "events": {
+        "start": 35,
+        "player_attack": 86,
+        "impact": 254,
+        "combat_finished": 410,
+        "end": 452
+      }
+    },
+    {
+      "scene": "druid_bow",
+      "start_frame": 1556,
+      "duration_frames": 309,
+      "source_in": 35,
+      "source_out": 344,
+      "events": {
+        "start": 35,
+        "camera_push": 35,
+        "player_attack": 71,
+        "impact": 263,
+        "combat_finished": 419,
+        "end": 455
+      }
+    },
+    {
+      "scene": "druid_staff",
+      "start_frame": 1865,
+      "duration_frames": 325,
+      "source_in": 35,
+      "source_out": 360,
+      "events": {
+        "start": 35,
+        "camera_push": 35,
+        "player_attack": 65,
+        "impact": 279,
+        "combat_finished": 435,
+        "end": 477
+      }
+    },
+    {
+      "scene": "shop",
+      "start_frame": 2190,
+      "duration_frames": 271,
+      "source_in": 35,
+      "source_out": 306,
+      "events": {
+        "start": 35,
+        "purchase": 137,
+        "end": 305
+      }
+    },
+    {
+      "scene": "forge",
+      "start_frame": 2461,
+      "duration_frames": 307,
+      "source_in": 35,
+      "source_out": 342,
+      "events": {
+        "start": 35,
+        "upgrade": 119,
+        "hammer_1": 139,
+        "hammer_2": 157,
+        "hammer_3": 175,
+        "end": 374
+      }
+    },
+    {
+      "scene": "outro",
+      "start_frame": 2768,
+      "duration_frames": 244,
+      "source_in": 35,
+      "source_out": 279,
+      "events": {
+        "start": 35,
+        "center_impact": 50,
+        "left_impact": 83,
+        "right_impact": 115,
+        "title_rise": 133,
+        "title_impact": 148,
+        "end": 278
+      }
+    }
+  ],
+  "bpm": 110,
+  "ending_beats": [
+    {
+      "event": "center",
+      "beat": 85,
+      "seconds": 46.38333333333333,
+      "error_ms": 9.697
+    },
+    {
+      "event": "left",
+      "beat": 86,
+      "seconds": 46.93333333333333,
+      "error_ms": 14.242
+    },
+    {
+      "event": "right",
+      "beat": 87,
+      "seconds": 47.46666666666667,
+      "error_ms": 2.121
+    },
+    {
+      "event": "title",
+      "beat": 88,
+      "seconds": 48.016666666666666,
+      "error_ms": 6.667
+    }
+  ],
+  "outputs": [
+    {
+      "variant": "new-sound",
+      "file": "output/v03/watchkeepers-promo-v03-new-sound.mp4",
+      "sha256": "43f00570a79c658f2cccc0045606bc4631742cd8e7de7f334df65cecdc3378b1",
+      "cues": [
+        {
+          "file": "bcut-magic-portal",
+          "at": 0.8,
+          "duration": 1.85,
+          "gain_db": -6,
+          "source_in": 0.0,
+          "transient_at": 0.8,
+          "label": "emergence",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 4.091667,
+          "duration": 0.46,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 4.166667,
+          "label": "collector hit",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-magic-fire",
+          "at": 11.816667,
+          "duration": 1.55,
+          "gain_db": -9,
+          "source_in": 0.0,
+          "transient_at": 11.816667,
+          "label": "white mage spell",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 12.391667,
+          "duration": 0.46,
+          "gain_db": -8,
+          "source_in": 0.13,
+          "transient_at": 12.416667,
+          "label": "spell contact",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 24.358333,
+          "duration": 0.46,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 24.433333,
+          "label": "sword contact",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-arrow",
+          "at": 20.003333,
+          "duration": 0.23,
+          "gain_db": 4,
+          "source_in": 0.7,
+          "transient_at": 20.083333,
+          "label": "elf_bow bow release",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 20.083333,
+          "duration": 0.28,
+          "gain_db": -12,
+          "source_in": 0.13,
+          "transient_at": 20.108333,
+          "label": "elf_bow hit",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-arrow",
+          "at": 29.653333,
+          "duration": 0.23,
+          "gain_db": 4,
+          "source_in": 0.7,
+          "transient_at": 29.733333,
+          "label": "druid_bow bow release",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 29.733333,
+          "duration": 0.28,
+          "gain_db": -12,
+          "source_in": 0.13,
+          "transient_at": 29.758333,
+          "label": "druid_bow hit",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-magic-fire",
+          "at": 34.55,
+          "duration": 1.55,
+          "gain_db": -10,
+          "source_in": 0.0,
+          "transient_at": 34.55,
+          "label": "druid spell",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 35.075,
+          "duration": 0.42,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 35.15,
+          "label": "goblin rock collision",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 38.258333,
+          "duration": 0.26,
+          "gain_db": -12,
+          "source_in": 0.13,
+          "transient_at": 38.283333,
+          "label": "purchase",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-metal-large",
+          "at": 42.735,
+          "duration": 0.9,
+          "gain_db": -4,
+          "source_in": 0.13,
+          "transient_at": 42.75,
+          "label": "ringing anvil 1",
+          "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2"
+        },
+        {
+          "file": "bcut-metal-large",
+          "at": 43.035,
+          "duration": 0.9,
+          "gain_db": -4,
+          "source_in": 0.13,
+          "transient_at": 43.05,
+          "label": "ringing anvil 2",
+          "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2"
+        },
+        {
+          "file": "bcut-metal-large",
+          "at": 43.335,
+          "duration": 0.9,
+          "gain_db": -4,
+          "source_in": 0.13,
+          "transient_at": 43.35,
+          "label": "ringing anvil 3",
+          "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 46.358333,
+          "duration": 0.34,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 46.383333,
+          "label": "cover center",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-heavy-b",
+          "at": 46.348333,
+          "duration": 0.4,
+          "gain_db": -8,
+          "source_in": 4.23,
+          "transient_at": 46.383333,
+          "label": "cover low impact center",
+          "filters": "highpass=f=35,lowpass=f=280"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 46.908333,
+          "duration": 0.34,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 46.933333,
+          "label": "cover left",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-heavy-b",
+          "at": 46.898333,
+          "duration": 0.4,
+          "gain_db": -8,
+          "source_in": 4.23,
+          "transient_at": 46.933333,
+          "label": "cover low impact left",
+          "filters": "highpass=f=35,lowpass=f=280"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 47.441667,
+          "duration": 0.34,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 47.466667,
+          "label": "cover right",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-heavy-b",
+          "at": 47.431667,
+          "duration": 0.4,
+          "gain_db": -8,
+          "source_in": 4.23,
+          "transient_at": 47.466667,
+          "label": "cover low impact right",
+          "filters": "highpass=f=35,lowpass=f=280"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 47.941667,
+          "duration": 0.46,
+          "gain_db": -4,
+          "source_in": 0.13,
+          "transient_at": 48.016667,
+          "label": "title transient",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-heavy-b",
+          "at": 47.981667,
+          "duration": 1.15,
+          "gain_db": -7,
+          "source_in": 4.23,
+          "transient_at": 48.016667,
+          "label": "title low impact tail",
+          "filters": "highpass=f=35,lowpass=f=420"
+        }
+      ]
+    },
+    {
+      "variant": "classic-sound",
+      "file": "output/v03/watchkeepers-promo-v03-classic-sound.mp4",
+      "sha256": "7f372421d308a597cd0d3f94466ae3042513271a6b323ab0249cf483bbd073a0",
+      "cues": [
+        {
+          "file": "bcut-magic-portal",
+          "at": 0.8,
+          "duration": 1.85,
+          "gain_db": -6,
+          "source_in": 0.0,
+          "transient_at": 0.8,
+          "label": "emergence",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 4.091667,
+          "duration": 0.46,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 4.166667,
+          "label": "collector hit",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-magic-fire",
+          "at": 11.816667,
+          "duration": 1.55,
+          "gain_db": -9,
+          "source_in": 0.0,
+          "transient_at": 11.816667,
+          "label": "white mage spell",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 12.391667,
+          "duration": 0.46,
+          "gain_db": -8,
+          "source_in": 0.13,
+          "transient_at": 12.416667,
+          "label": "spell contact",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 24.358333,
+          "duration": 0.46,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 24.433333,
+          "label": "sword contact",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-arrow",
+          "at": 20.003333,
+          "duration": 0.23,
+          "gain_db": 4,
+          "source_in": 0.7,
+          "transient_at": 20.083333,
+          "label": "elf_bow bow release",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 20.083333,
+          "duration": 0.28,
+          "gain_db": -12,
+          "source_in": 0.13,
+          "transient_at": 20.108333,
+          "label": "elf_bow hit",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-arrow",
+          "at": 29.653333,
+          "duration": 0.23,
+          "gain_db": 4,
+          "source_in": 0.7,
+          "transient_at": 29.733333,
+          "label": "druid_bow bow release",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 29.733333,
+          "duration": 0.28,
+          "gain_db": -12,
+          "source_in": 0.13,
+          "transient_at": 29.758333,
+          "label": "druid_bow hit",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-magic-fire",
+          "at": 34.55,
+          "duration": 1.55,
+          "gain_db": -10,
+          "source_in": 0.0,
+          "transient_at": 34.55,
+          "label": "druid spell",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 35.075,
+          "duration": 0.42,
+          "gain_db": -5,
+          "source_in": 0.13,
+          "transient_at": 35.15,
+          "label": "goblin rock collision",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 38.258333,
+          "duration": 0.26,
+          "gain_db": -12,
+          "source_in": 0.13,
+          "transient_at": 38.283333,
+          "label": "purchase",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 42.675,
+          "duration": 0.28,
+          "gain_db": -8,
+          "source_in": 0.13,
+          "transient_at": 42.75,
+          "label": "original hammer 1",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 42.975,
+          "duration": 0.28,
+          "gain_db": -8,
+          "source_in": 0.13,
+          "transient_at": 43.05,
+          "label": "original hammer 2",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 43.275,
+          "duration": 0.28,
+          "gain_db": -8,
+          "source_in": 0.13,
+          "transient_at": 43.35,
+          "label": "original hammer 3",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 46.358333,
+          "duration": 0.34,
+          "gain_db": -3,
+          "source_in": 0.13,
+          "transient_at": 46.383333,
+          "label": "cover center",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 46.908333,
+          "duration": 0.34,
+          "gain_db": -3,
+          "source_in": 0.13,
+          "transient_at": 46.933333,
+          "label": "cover left",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-a",
+          "at": 47.441667,
+          "duration": 0.34,
+          "gain_db": -3,
+          "source_in": 0.13,
+          "transient_at": 47.466667,
+          "label": "cover right",
+          "filters": "anull"
+        },
+        {
+          "file": "bcut-impact-b",
+          "at": 47.941667,
+          "duration": 0.46,
+          "gain_db": -2,
+          "source_in": 0.13,
+          "transient_at": 48.016667,
+          "label": "title transient",
+          "filters": "anull"
+        }
+      ]
+    }
+  ]
+}

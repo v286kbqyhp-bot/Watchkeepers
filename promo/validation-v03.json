@@ -1,0 +1,106 @@
+{
+  "duration_seconds": 50.2,
+  "frames": 3012,
+  "new_gameplay_checks": {
+    "elf_bow": [
+      "PROMO_CHECK elf bow attack starts through real combat true",
+      "PROMO_CHECK combat completed true",
+      "PROMO_CHECK elf arrow defeats the original target true",
+      "PROMO_CHECK elf bow consumes the actual turn action true"
+    ],
+    "druid_bow": [
+      "PROMO_CHECK druid bow attack starts through real combat true",
+      "PROMO_CHECK combat completed true",
+      "PROMO_CHECK druid arrow defeats the original target true",
+      "PROMO_CHECK druid bow consumes the actual turn action true"
+    ],
+    "druid_staff": [
+      "PROMO_CHECK druid original staff cast starts true",
+      "PROMO_CHECK combat completed true",
+      "PROMO_CHECK druid pushes goblin into existing rock and cracks it true",
+      "PROMO_CHECK party collector remains intact true"
+    ]
+  },
+  "new_check_count": 12,
+  "old_v02_unchanged": true,
+  "same_picture_in_both_mixes": true,
+  "ending_beats": [
+    {
+      "event": "center",
+      "beat": 85,
+      "seconds": 46.38333333333333,
+      "error_ms": 9.697
+    },
+    {
+      "event": "left",
+      "beat": 86,
+      "seconds": 46.93333333333333,
+      "error_ms": 14.242
+    },
+    {
+      "event": "right",
+      "beat": 87,
+      "seconds": 47.46666666666667,
+      "error_ms": 2.121
+    },
+    {
+      "event": "title",
+      "beat": 88,
+      "seconds": 48.016666666666666,
+      "error_ms": 6.667
+    }
+  ],
+  "outputs": [
+    {
+      "variant": "new-sound",
+      "decoded": true,
+      "mean_dbfs": -20.4,
+      "peak_dbfs": -1.2,
+      "bytes": 21811792,
+      "sha256": "43f00570a79c658f2cccc0045606bc4631742cd8e7de7f334df65cecdc3378b1"
+    },
+    {
+      "variant": "classic-sound",
+      "decoded": true,
+      "mean_dbfs": -21.7,
+      "peak_dbfs": -1.2,
+      "bytes": 21812603,
+      "sha256": "7f372421d308a597cd0d3f94466ae3042513271a6b323ab0249cf483bbd073a0"
+    }
+  ],
+  "low_frequency_on_beat_checks": [
+    {
+      "event": "center",
+      "low_band_rms": {
+        "new-sound": 0.3447195319007055,
+        "classic-sound": 0.21884525885347492
+      },
+      "difference_rms": 0.29592732673527966
+    },
+    {
+      "event": "left",
+      "low_band_rms": {
+        "new-sound": 0.3402269463424215,
+        "classic-sound": 0.2148924498991298
+      },
+      "difference_rms": 0.3002208626855991
+    },
+    {
+      "event": "right",
+      "low_band_rms": {
+        "new-sound": 0.334339078640916,
+        "classic-sound": 0.20258910870188038
+      },
+      "difference_rms": 0.29719629900714284
+    },
+    {
+      "event": "title",
+      "low_band_rms": {
+        "new-sound": 0.3602119308589207,
+        "classic-sound": 0.18408975593055
+      },
+      "difference_rms": 0.35242594741932964
+    }
+  ],
+  "all_effects_resampled_before_sample_delays": true
+}
