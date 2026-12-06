@@ -13,9 +13,17 @@
 
 ![正式入口实机封面](.dora/banner.png)
 
+## 下载与运行（Windows）
+
+[下载 Windows x64 发行包（ZIP，约 82 MB）](https://github.com/v286kbqyhp-bot/Watchkeepers/raw/refs/heads/main/releases/windows/Watchkeepers-Windows-x64-28ce2b3.zip)
+
+解压整个文件夹，双击 `Watchkeepers.exe` 即可游玩，无需安装 Godot 或 Dora SSR。请将 `Watchkeepers.exe` 和 `Watchkeepers.pck` 保持在同一文件夹中，不要直接在压缩包内运行。
+
+此发行包对应源码提交 `28ce2b3fa07f38511e2b0f79c1b5b5d06426945e`，使用 Godot 4.7.2 Standard 导出。已验证 Windows 上发行版主菜单启动与正常退出；出征和经济规则测试均为 0 失败。包内附运行说明、许可及素材署名。[文件与校验信息](releases/windows/README.md)
+
 ## 操作说明
 
-**Windows 10/11 启动：** 安装 [Dora SSR 1.10.2 官方 Windows x64 OpenGL 版](https://github.com/IppClub/Dora-SSR/releases/tag/v1.10.2)及 Godot 4.7.2 Standard；用 Git 与 Git LFS 完整检出仓库并运行 `git lfs pull`。首次打开 `game/project.godot` 等待导入完成，再在 Dora Web IDE 打开仓库根目录，运行 `init.lua`。也可直接在 Godot 按 F5 运行正式入口。
+**从源码启动（Windows 10/11）：** 安装 [Dora SSR 1.10.2 官方 Windows x64 OpenGL 版](https://github.com/IppClub/Dora-SSR/releases/tag/v1.10.2)及 Godot 4.7.2 Standard；用 Git 与 Git LFS 完整检出仓库并运行 `git lfs pull`。首次打开 `game/project.godot` 等待导入完成，再在 Dora Web IDE 打开仓库根目录，运行 `init.lua`。也可直接在 Godot 按 F5 运行正式入口。
 
 **正常退出：** 封面点击「退出」；游戏内打开齿轮，点「退出游戏」并确认。战果在正式结算回营时入账，中途离开保留最近营地存档。
 
