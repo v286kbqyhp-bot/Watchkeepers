@@ -10,12 +10,12 @@ func settle() -> void:
 	await process_frame
 	await process_frame
 	await process_frame
-func click_at(point: Vector2) -> void:
+func click_at(point: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	Input.warp_mouse(point)
 	await settle()
 	for pressed in [true,false]:
 		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_index = button
 		event.position = point
 		event.global_position = point
 		event.pressed = pressed
@@ -94,22 +94,19 @@ func run() -> void:
 	var deadline := Time.get_ticks_msec() + 12000
 	while ui.combat.busy and Time.get_ticks_msec() < deadline: await process_frame
 	check(not ui.combat.busy and ui.enemy_health == hp - 1, "Bow release deals damage and the completed animation returns control")
-	check(not ui.selected and not ui.attack_button.is_visible_in_tree(), "The commands stay closed after shooting")
+	check(ui.selected and ui.actor.selected and not ui.attack_button.is_visible_in_tree(), "The archer stays selected with commands closed after shooting")
 	await click_at(ui._screen_point(ui.actor.position + Vector2(0,-9)))
 	Input.warp_mouse(ui._screen_point(ui.enemy.position+Vector2(0,-9)))
 	await settle()
-	check(ui.action_notice.visible and not ui.selected and not ui.targeting and not ui.attack_overlay.visible,"Clicking the archer gives feedback without reopening the spent attack")
+	check(ui.action_notice.visible and ui.selected and ui.unit_tooltip.acted_label.is_visible_in_tree() and not ui.targeting and not ui.attack_overlay.visible,"Clicking the archer shows the spent portrait and feedback without reopening the attack")
 	await click_at(ui.end_turn_button.get_global_rect().get_center())
 	while ui.goblin_phase.busy or ui.goblin_phase.advancing: await process_frame
 	await click_at(ui._screen_point(ui.actor.position+Vector2(0,-9)))
 	await create_timer(.3).timeout
 	await click_at(ui.attack_button.get_global_rect().get_center())
 	check(ui.targeting and ui.attack_overlay.visible,"The next turn allows aiming again")
-	var escape := InputEventKey.new()
-	escape.keycode = KEY_ESCAPE
-	escape.pressed = true
-	Input.parse_input_event(escape)
+	await click_at(ui._screen_point(ui.actor.position), MOUSE_BUTTON_RIGHT)
 	await settle()
-	check(not ui.targeting,"Escape cancels targeting")
+	check(not ui.targeting,"Right click cancels targeting")
 	print("Attack interaction failures=",failures)
 	quit(failures)

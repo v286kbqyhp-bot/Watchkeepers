@@ -70,8 +70,30 @@ func check_rebound(unit: Node2D, direction: Vector2i) -> void:
 	unit._process(0.075)
 	check(unit.position == start and unit.visual_root.global_position.is_equal_approx(start) and unit.facing_dir == facing, "Body returns to the occupied tile with the original facing")
 
+func check_sharp_damage() -> void:
+	var forge := preload("res://forge/forge_state.gd").create_default()
+	forge.weapon_upgrades["weapon_sword"] = {"sword_damage": true}
+	for upgraded in [false, true]:
+		forge.get_slots("weapon_sword")[0].upgraded = upgraded
+		var stats := forge.compute_weapon_combat_profile("weapon_sword")
+		check(ForgeCatalog.attack_text(stats.attack_power, stats) == "3（+1）", "Equipment separates sword power and either sharp rune")
+		for full in [true, false]:
+			await setup()
+			var target: Node2D = ui.enemy
+			var before := 5 if full else 4
+			ui.roster.edit(target, "health", before)
+			var label := ForgeCatalog.attack_text(stats.attack_power, stats, ForgeCatalog.full_health_unit(ui.roster.records[target]))
+			var bonus_applies: bool = full or upgraded
+			var result: Dictionary = ui.combat.resolve("weapon_sword", Vector2i(2,2), Vector2i(3,2), stats.attack_power, {}, stats)
+			check(label == ("3（+1）" if bonus_applies else "3") and result.damage[target] == (4 if bonus_applies else 3),
+				"The inspected target and actual direct hit agree for full=%s and upgraded=%s" % [full, upgraded])
+	forge.get_slots("weapon_sword")[1] = {"rune_id":"rune_sharp", "upgraded":false}
+	var stacked := forge.compute_weapon_combat_profile("weapon_sword")
+	check(ForgeCatalog.attack_text(stacked.attack_power, stacked) == "3（+2）" and ForgeCatalog.attack_text(stacked.attack_power, stacked, false) == "3（+1）", "Normal and upgraded sharp only count once each")
+
 func run() -> void:
 	root.size = Vector2i(1280,720)
+	await check_sharp_damage()
 	await check_enemy_strike_facing()
 	# 一次直接命中只消耗一层岩石耐久，武器强化或敌方攻击力不会跨过裂纹态。
 	var rock_cell := Vector2i(2,3)

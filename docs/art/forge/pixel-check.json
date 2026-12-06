@@ -7,7 +7,7 @@
     "states": 54
   },
   "outside_cells": 0,
-  "png_sha256": "30aca8d0ad77c5042b35f8d011456dd337d46533d5b5dd2b5af0df2ee2d910c9",
+  "png_sha256": "24318e73d8fb93958c7871b08e2567b90811143392245f4f92ad0445304cdd76",
   "sprites": [
     {
       "axis": "vertical",
@@ -88,11 +88,11 @@
       "wood_color_errors": 0
     },
     {
-      "axis": "vertical",
+      "axis": "diagonal",
       "components": 1,
       "extra_edge": 0,
       "id": "glyph_weapon_staff",
-      "ink_pixels": 68,
+      "ink_pixels": 63,
       "mirror_rgba_unpaired": -1,
       "mirror_unpaired": 0,
       "missing_edge": 0,

@@ -3,6 +3,7 @@ const Unit = preload("res://battle/presentation/animated_battle_unit.gd")
 const Ghost = preload("res://battle/presentation/unit_preview_ghost.gd")
 var failures := 0
 var folder := "res://../docs/art/battle/goblin-archer-idle-20261204"
+var capture_dir := OS.get_environment("GOBLIN_ARCHER_CAPTURE_DIR")
 func _initialize() -> void: run.call_deferred()
 func check(ok: bool, label: String) -> void:
 	if not ok:
@@ -12,7 +13,52 @@ func capture(view: SubViewport) -> Image:
 	await process_frame
 	RenderingServer.force_draw(false)
 	return view.get_texture().get_image()
+
+func silhouette_distance(first: Image, second: Image) -> int:
+	var changed := 0
+	for y in first.get_height():
+		for x in first.get_width():
+			if (first.get_pixel(x,y).a > 0.8) != (second.get_pixel(x,y).a > 0.8):
+				changed += 1
+	return changed
+
+func check_shot(view: SubViewport, unit: Unit, facing: Vector2i) -> void:
+	unit.elapsed = 0
+	unit._process(0)
+	var idle := await capture(view)
+	idle.resize(80, 80, Image.INTERPOLATE_NEAREST)
+	var events := {"impact":0, "finish":0}
+	unit.play_attack("weapon_bow", facing, Vector2i.ZERO,
+		func(): events.impact += 1,
+		func(): events.finish += 1)
+	var previous_frame := -1
+	var distances: Array[int] = []
+	for tick in range(1, 306):
+		unit._process(1.0 / 60.0)
+		if tick == 215: check(events.impact == 0, "No hit before the bowstring releases")
+		if tick == 216: check(events.impact == 1, "The original release sample still hits")
+		if not unit.clip_playing or unit.sprite.frame == previous_frame: continue
+		previous_frame = unit.sprite.frame
+		var source_frame: int = unit.clips.bow.frames[previous_frame]
+		if source_frame < 129 and (capture_dir.is_empty() or source_frame < 99): continue
+		var pose := await capture(view)
+		if not capture_dir.is_empty():
+			pose.save_png(capture_dir.path_join("bow_%s_%s_%03d.png" % [facing.x, facing.y, source_frame]))
+		if source_frame >= 129:
+			pose.resize(80, 80, Image.INTERPOLATE_NEAREST)
+			distances.append(silhouette_distance(pose, idle))
+	check(events.impact == 1 and events.finish == 1 and unit.clip_name == "idle",
+		"One shot hits and finishes once, then stays in carry idle")
+	check(distances.size() == 6, "All recovery samples play at the original speed")
+	if distances.size() == 6:
+		for i in range(1, distances.size()):
+			check(distances[i] <= distances[i-1] + 4, "Recovered bow continues toward carry idle")
+		check(distances[-1] <= 20, "Last pose matches the carry silhouette without a snap")
+
 func run() -> void:
+	if not capture_dir.is_empty():
+		folder = capture_dir
+		DirAccess.make_dir_recursive_absolute(folder)
 	root.size = Vector2i(640,480)
 	var view := SubViewport.new()
 	view.size = Vector2i(320,320)
@@ -41,13 +87,10 @@ func run() -> void:
 		unit.elapsed = 0
 		unit._process(18.0/10.8+.001)
 		check(unit.sprite.frame == 0,"Idle loops back without holding its last frame")
+		await check_shot(view, unit, facing)
 	unit.walk_along_cells([Vector2i.ZERO,Vector2i.RIGHT])
 	unit._process(2)
 	check(unit.anim_state == "idle" and unit._active_clip_name() == "idle","Walking returns to authored idle")
-	unit.play_attack("weapon_bow",Vector2i(2,0),Vector2i.RIGHT,func(): pass,func(): pass)
-	check(unit.clip_name == "bow","Attack still uses existing bow animation")
-	unit._process(10)
-	check(unit.anim_state == "idle" and unit.clip_name == "idle","Shooting returns to authored idle")
 	unit.play_reaction(false)
 	unit._process(10)
 	check(unit.anim_state == "idle" and unit.clip_name == "idle","Hit reaction returns to authored idle")

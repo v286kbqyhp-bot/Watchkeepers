@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-06T16:28:10.814846+08:00",
+  "files_sha256": {
+    "game/art/audio/background_music.gd": "2f40c6b6b350cdd06ccea014f99a8c339bee30ddf5d621b4021a6f976460063b",
+    "game/project.godot": "f72a96c2415bed28d69d06570565cb9ae0057e9d899e96bfd47fba3b2bd67321",
+    "game/title/title_screen.gd": "82b8c21a992756525112f3598f55f3dfe1dec827064608efa9760e91e1a32d28",
+    "game/title/title_screen.tscn": "0459b4d7012e3b39a0b1ff0812e30fe4778e4619a3b3244741507e15d9da91b0",
+    "game/battle/battle_scene.tscn": "67ca9234815b48bbb0d0231b0b2f2c1c6ce548854fb553426b1e8e9ad4079668",
+    "game/battle/presentation/pixel_world_view.gd": "48a9c015a3de031fa67bab097333a9dfec712b3eb61aa8f9948f17da5e3a74a2",
+    "game/art/audio/title/stories_of_long_ago.ogg": "78bfd5f52f2ae80728a5a573b21a9f8cb4ae45e950e4ca2abcea661e9842b592",
+    "game/art/audio/battle/tiny_swords_duel.ogg": "d64abf5eb121dabedf4ed47ee1d5641f3a980f0bfa25cc89a6103e08c2af6188"
+  },
+  "temporary_check": {
+    "path": "tests/tmp_background_music_check.gd",
+    "sha256": "cb0505c490612a0f08cf20eaa69a2f27c913ffa8b479bb6babf6552a977c7769",
+    "removed": true
+  }
+}

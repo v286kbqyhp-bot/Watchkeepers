@@ -217,7 +217,8 @@ func run() -> void:
 	root.add_child(capture)
 	capture.notify_mouse_entered()
 	var editor := Editor.instantiate()
-	editor.level = SecondLevel
+	editor.level = SecondLevel.duplicate(true)
+	editor.level.level_id = "command_colors" # 三人同时部署，独立验收指令盘。
 	capture.add_child(editor)
 	await frames(6)
 	await deploy(editor)

@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-06",
+  "temporary_removed": [
+    "tests/tmp_chest_auto_check.gd"
+  ],
+  "sha256": {
+    "game/art/audio/background_music.gd": "2f40c6b6b350cdd06ccea014f99a8c339bee30ddf5d621b4021a6f976460063b",
+    "game/battle/ai/goblin_phase.gd": "ac47d4d46b650d75090a69e6b3f538ca3c0a945b7a39b558349a3c1b83a964b3",
+    "game/battle/battle_scene.tscn": "67ca9234815b48bbb0d0231b0b2f2c1c6ce548854fb553426b1e8e9ad4079668",
+    "game/battle/presentation/attack_interaction.gd": "535f7e835ac1043282118a38c8db45463b027376b5806d01f9f9608cd476908e",
+    "game/battle/presentation/battle_guide.gd": "b59780b41ca4d016b115a62df1f9e839e11d7a3a79c4787a903d6c04aa30e91c",
+    "game/battle/presentation/chest_glow.gdshader": "ba825fb3e14a4601fc1bf027da9cdf57411b06482467415f2486089bf1ea8fa7",
+    "game/battle/presentation/chest_reveal.gd": "4f839dbfab2a9bbd177d4bacc627eb3d831fc4b9ec1f400b38662753323e9cf8",
+    "game/battle/presentation/tutorial_catalog.gd": "3243b7f69844f9432c180dff0ad4956821dcf235266285b46076d8e70c393ecc",
+    "game/battle/units/battle_unit_roster.gd": "ac2eef1a8c3f9b65fdbbd5091526d0216f02fe43a5563bca701760e6e2a6c380",
+    "game/battle/units/player_action_history.gd": "546e8521f3d275be44ca730133f15f11fb643608f897ea80662b69b1398d7e3a",
+    "game/battle/units/treasure_chest.gd": "c0ef29893997ebab7e148c2793ad99c804462497768b3442a8cccdb745e16f10",
+    "game/battle/units/treasure_chest.gdshader": "8f62c478e61fa8b54c9e50fd0b2b491445de1c713238e3b6ee0593ec8de9acb4",
+    "game/camp/tutorial_director.gd": "c8188ddb6a0d4b524cf88059aff1c6537b1f9717317f25fdbdaad737e4cb8e47",
+    "game/level_editor/chest_rewards_editor.gd": "0ddbc3948d8040e6fe44ae0371e88b51fe524f5d29eed26fc34d7e11fac6a91c",
+    "game/levels/first_island/01.tres": "1d93597052c05be44ac3f51a526ba6e1fd37a2bd7eff5de94084b1ac61ec9756",
+    "tests/battle/chest_guide_test.gd": "6ab377e3254ef7b3a8012478812c48345b10fa637799da070aa62123318981cf",
+    "tests/battle/treasure_chest_test.gd": "de6414ffe9525ce277d47741b0faaaf1a7f86105187aaf8c664cc0ef6ae1a242",
+    "tests/tmp_chest_auto_check.gd": "53654fb487dc47952c53ac490111fa668e741a982e74812585b6bb3f8b539ad1"
+  }
+}

@@ -15,37 +15,66 @@ const PLAYER_IDS := ["eirvanna", "elf", "druid"]
 @export_range(1, 99, 1, "or_greater") var level_number: int = 1
 ## 守住本关所需的完整回合数。最后一轮攻击结算完毕后判定战果。
 @export_range(1, 99, 1, "or_greater") var turn_limit: int = 4
+## 每次结算的税额（克）。-1 沿用经济配表，0 免税。
+@export_range(-1, 999, 1, "or_greater") var tax_override_g: int = -1
 @export var cells: Dictionary = {}
+## 以棋盘中心对齐的外围布景，随关卡及其试玩副本载入。
+@export var backdrop: Texture2D
+## 盘外河的岸距与流向数据，由本关布景指定。
+@export var exterior_river: Texture2D
 @export var units: Array[Dictionary] = []
+## 每关最多一只。键为宝箱坐标，值为物品 ID → 数量（水晶按克）。空表表示本关没有宝箱。
+@export var treasure_chests: Dictionary[Vector2i, Dictionary] = {}
 ## 旧地图的空开场会自动补敌。手摆关卡也可以明确选择空的第一波。
 @export var auto_fill_opening := true
 ## 第一波由 units 给出。第 N 波在第 N−1 回合末出土，空数组表示本波无怪。
 ## 没有编排过的旧关卡保留自动增援。
 @export var reinforcement_waves: Dictionary[int, Array] = {}
-## v2：玩家只保存出战资格与属性，不保存棋盘坐标；units 仅放敌人与兼容采集器。
+## v2 的试玩名单与属性。正式出征的玩家来自营地存档。
 @export var player_party: Array[Dictionary] = []
-@export var mission: IslandMission
+## 随本关保存的试玩战备。只有关卡编辑器将其传给战斗。
+@export_storage var playtest_inventory: Dictionary = {}
+@export var mission: IslandMission:
+	get:
+		# 已打开的编辑草稿和早期另存的第三关也要迁移，只替换旧任务。
+		if level_id == "island_03" and mission != null and ("protect_cell" in mission.bonus_goals or "party_damage_under_three" in mission.bonus_goals):
+			mission = mission.duplicate(true)
+			mission.bonus_goals = PackedStringArray(["protect_four", "limit_party_damage"])
+			mission.defended_cell = Vector2i(-1, -1)
+			mission.opening_tip = mission.opening_tip.trim_prefix("护住最右侧的 F4 采集器。")
+		if level_id == "island_04" and mission != null and mission.bonus_goals == PackedStringArray(["no_falls"]):
+			mission = mission.duplicate(true)
+			mission.bonus_goals = PackedStringArray(["block_three_goblins", "party_damage_at_most_four"])
+		if level_id == "island_04" and mission != null and mission.opening_tip == "金色叹号标记本回合将塌的地块。先移开队友，也可以把地精推到标记上。":
+			mission = mission.duplicate(true)
+			mission.opening_tip = ""
+			mission.quake_rounds.clear()
+		return mission
+
+func tax_g(economy: Resource = preload("res://economy/prototype.tres")) -> int:
+	return tax_override_g if tax_override_g >= 0 else economy.tax_g(level_number)
 
 ## 关卡牌、战果与营地共用序号。超过两位沿用编辑器支持的数字编号。
 static func numbered_title(number: int, suffix := "关") -> String:
+	return "第%s%s" % [number_text(number), suffix]
+
+static func number_text(number: int) -> String:
 	const DIGITS := "零一二三四五六七八九"
 	if number < 1 or number >= 100:
-		return "第%d%s" % [number, suffix]
+		return str(number)
 	if number < 10:
-		return "第%s%s" % [DIGITS[number], suffix]
+		return DIGITS[number]
 	var tens := floori(number / 10.0)
 	var ones := number % 10
 	var label := "十" if tens == 1 else DIGITS[tens] + "十"
 	if ones > 0:
 		label += DIGITS[ones]
-	return "第%s%s" % [label, suffix]
+	return label
 
 ## 早期编辑器把角色的外观俗称保存进 name；同模板的自定义姓名继续沿用。
 static func _restore_party_name(entry: Dictionary) -> void:
 	if entry.get("template") in PLAYER_IDS and entry.has("name"):
-		entry.name = str(entry.name).trim_prefix("守望者·")
-	if entry.get("template") == "eirvanna" and entry.get("name") == "白袍女":
-		entry.name = Catalog.EIRVANNA_NAME
+		entry.name = Catalog.player_display_name(entry.template, str(entry.name))
 
 func party_configuration() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -73,6 +102,12 @@ func enabled_party() -> Array[Dictionary]:
 		if entry.enabled: result.append(entry)
 	return result
 
+## 用关卡 ID 绑定剧情，作者改地形、波内敌人或另存试玩副本后仍走同一入口。
+func party_reinforcements(wave: int) -> PackedStringArray:
+	if level_id == "island_02" and wave == 2 and wave <= turn_limit:
+		return PackedStringArray(["elf", "druid"])
+	return PackedStringArray()
+
 func create_board() -> Resource:
 	var board := Board.new()
 	# 经同一写入接口规范化旧叠层数据，不修改关卡源资源。
@@ -84,31 +119,54 @@ func create_board() -> Resource:
 		var cell: Vector2i = entry.cell
 		if not board.get_cell(cell).get("collector",false):
 			board.set_cell(cell,{"collector":true,"collector_state":entry.get("collector_state","working"),"terrain_health":int(entry.get("health",1))})
+	if treasure_chests.size() == 1:
+		var cell: Vector2i = treasure_chests.keys()[0]
+		board.set_chest(cell, treasure_chests[cell])
 	return board
 
-func initial_units() -> Array[Dictionary]:
+func _opening_entries(include_preview_party: bool) -> Array[Dictionary]:
+	if include_preview_party: return units
+	# 旧地图把试玩角色和开场敌人一起保存在 units。
+	return units.filter(func(entry: Dictionary): return entry.get("template") not in PLAYER_IDS)
+
+func initial_units(include_preview_party := true) -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
-	for entry in units:
+	for entry in _opening_entries(include_preview_party):
 		if entry.get("template") == "collector" or (format_version == 2 and entry.get("template") in PLAYER_IDS): continue
 		var copy := entry.duplicate(true)
 		_restore_party_name(copy)
 		entries.append(copy)
 	return entries
 
-func validation_errors() -> PackedStringArray:
+func validation_errors(include_preview_party := true) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if format_version not in [1,2]: errors.append("不支持的关卡格式版本。")
 	if level_id.strip_edges().is_empty(): errors.append("关卡 ID 不能为空。")
 	if level_number < 1: errors.append("关卡编号至少为 1。")
 	if turn_limit < 1: errors.append("关卡回合数至少为 1。")
+	if tax_override_g < -1: errors.append("本关税收必须是非负整数，或使用默认税额。")
 	var board := Board.new()
 	for cell in cells:
 		if not cell is Vector2i or not cells[cell] is Dictionary:
 			errors.append("地形必须是格子坐标到属性字典的映射。")
 			continue
 		if not board.set_cell(cell,cells[cell]): errors.append("地形格 %s 的坐标或属性无效。" % str(cell))
-	errors.append_array(_entry_errors(units, board, false))
-	if format_version == 2:
+	var opening := _opening_entries(include_preview_party)
+	errors.append_array(_entry_errors(opening, board, false))
+	if treasure_chests.size() > 1: errors.append("每关最多放置一只宝箱。")
+	var items := IslandMission.Rewards.chest_items()
+	for cell: Vector2i in treasure_chests:
+		var label := "宝箱 %s " % IslandMission.coordinate(cell)
+		if not board.terrain_allows_entry(cell, false):
+			errors.append(label + "需要可进入的格子。")
+		if opening.any(func(unit): return unit.get("cell") == cell):
+			errors.append(label + "与开场单位重叠。")
+		var contents: Dictionary = treasure_chests[cell]
+		if contents.is_empty(): errors.append(label + "至少需要一项奖励。")
+		for id in contents:
+			if not id in items or not contents[id] is int or contents[id] <= 0:
+				errors.append(label + "需要有效物品和正整数数量。")
+	if include_preview_party and format_version == 2:
 		errors.append_array(_entry_errors(player_party, board, true))
 	for wave: int in reinforcement_waves:
 		var batch: Array = reinforcement_waves[wave]

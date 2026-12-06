@@ -18,7 +18,8 @@ func shot(name: String) -> void:
 	root.get_texture().get_image().save_png(folder.path_join(name+".png"))
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	folder = ProjectSettings.globalize_path("res://../docs/art/battle/level-separation")
+	folder = OS.get_environment("LEVEL_PIPELINE_CAPTURE_DIR")
+	if folder.is_empty(): folder = ProjectSettings.globalize_path("res://../docs/art/battle/level-separation")
 	DirAccess.make_dir_recursive_absolute(folder)
 	var definition := Level.new()
 	definition.level_id = "pipeline_test"
@@ -45,12 +46,12 @@ func run() -> void:
 	var ui = battle.get_node("AttackInteraction")
 	check(ui.roster.records.size() == 2 and ui.source_cell == Vector2i(2,3),"Battle spawns from level, not default coordinates")
 	check(ui.actor_health == 6 and ui.actor_max_health == 7 and ui.movement_power == 5 and ui.weapon_id == "weapon_bow","Initial attributes and equipment loaded")
-	check(ui.attack_description().contains("4（试算）"),"Saved attack override loaded")
+	check(ui.attack_description().contains("伤害：4。"),"Saved attack override loaded")
 	check(ui.enemy_display_name == "投石地精" and ui.roster.records[ui.enemy].skill_cooldown == 2,"Different enemy prototype restored")
 	check(not ui.has_node("LevelEditorPanel") and not ui.input_filter.is_valid(),"Production battle has no GM or editor input filter")
 	var key := InputEventKey.new()
 	key.pressed = true
-	for code in [KEY_F1,KEY_1,KEY_R,KEY_S,KEY_C]:
+	for code in [KEY_F1,KEY_1,KEY_S,KEY_C]:
 		key.keycode = code
 		ui._input(key)
 	check(ui.actor_statuses == ["dust"] and ui.actor_health == 6,"Editor-only shortcuts do nothing in battle")

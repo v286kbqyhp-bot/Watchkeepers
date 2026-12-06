@@ -40,17 +40,18 @@ func capture(name: String, point: Vector2) -> void:
 	var image: Image = root.get_texture().get_image()
 	var hint: Dictionary = ui.attack_power_hint(point)
 	check(hint.position == hint.position.round() and hint.size.y == 7*hint.pixel_size,"Pixel glyphs align to integer pixels without font smoothing")
-	var rect := Rect2i(hint.position,hint.size).grow(1).intersection(Rect2i(Vector2i.ZERO,image.get_size()))
+	var rect := Rect2i(root.get_final_transform() * Rect2(hint.position, hint.size)).grow(1).intersection(Rect2i(Vector2i.ZERO,image.get_size()))
 	var red_pixels := 0
 	for y in range(rect.position.y,rect.end.y):
 		for x in range(rect.position.x,rect.end.x):
 			var color := image.get_pixel(x,y)
 			if color.r > .7 and color.g < .3 and color.b < .3: red_pixels += 1
-	check(red_pixels > 5,"Actual red digits rendered above the arrow")
+	check(red_pixels > 5,"Actual red digits rendered above the arrow: " + name)
 	image.save_png(folder+"/"+name+".png")
 func run() -> void:
 	root.size = Vector2i(1280,720)
-	folder = ProjectSettings.globalize_path("res://../docs/art/battle/attack-power-hint")
+	folder = OS.get_environment("ATTACK_POWER_CAPTURE_DIR")
+	if folder.is_empty(): folder = ProjectSettings.globalize_path("res://../docs/art/battle/attack-power-hint")
 	DirAccess.make_dir_recursive_absolute(folder)
 	scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)
@@ -64,6 +65,20 @@ func run() -> void:
 	var point := aim(Vector2i(4,4))
 	check(ui.attack_power_hint(point).text == "1","Unit target uses attacker's power even on wet terrain")
 	await capture("unit-target",point)
+	ui.roster.edit(ui.actor, "attack_power", 3)
+	var shooter: Dictionary = ui.roster.records[ui.actor]
+	shooter.forge_modifiers = {"sharp_full_hp_bonus":1}
+	var victim: Node2D = ui.roster.unit_at(Vector2i(4,4))
+	var full_hp: int = ui.roster.records[victim].max_health
+	ui.roster.edit(victim, "health", full_hp)
+	check(ui.attack_power_hint(point).text == "3（+1）", "Full-health target earns the rune's bonus after the base value")
+	await capture("full-health-bonus", point)
+	ui.roster.edit(victim, "health", full_hp - 1)
+	check(ui.attack_power_hint(point).text == "3", "Wounded target displays only the base value")
+	check(ui.attack_power_hint(aim(Vector2i(2,4))).text == "3", "Empty target cell does not qualify for a conditional bonus")
+	ui.roster.edit(victim, "health", full_hp)
+	shooter.forge_modifiers = {}
+	point = aim(Vector2i(4,4))
 	for cell: Vector2i in [Vector2i(0,4), Vector2i(1,3), Vector2i(1,5), Vector2i(4,4)]:
 		var cursor := aim(cell)
 		var path: PackedVector2Array = ui._attack_curve_points(cursor)

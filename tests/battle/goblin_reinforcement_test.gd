@@ -32,6 +32,7 @@ func click_at(point: Vector2) -> void:
 	motion.position = point
 	motion.global_position = point
 	root.push_input(motion, true)
+	await process_frame
 	for down in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.button_index = MOUSE_BUTTON_LEFT
@@ -42,6 +43,7 @@ func click_at(point: Vector2) -> void:
 		await settle()
 
 func click_round_button() -> void:
+	await settle()
 	await click_at(ui.end_turn_button.get_global_rect().get_center())
 	while phase.busy or phase.advancing or ui.combat.busy or editor._battle_is_animating(ui):
 		await process_frame
@@ -62,11 +64,15 @@ func make_editor(manual_count: int, airborne_player := false) -> void:
 	editor.level = level
 	root.add_child(editor)
 	await settle()
+	if airborne_player:
+		var sky: String = editor.playtest_kit.add_crest("crest_sky")
+		check(editor.playtest_kit.equip("ranger_2", "crest", sky) == OK, "Airborne test equips the sky crest in its preview inventory")
 	draft = editor.capture_level()
 
 func start_preview() -> void:
 	editor.playtest()
 	await settle()
+	while root.is_input_disabled(): await process_frame
 	battle = editor.playtest_scene
 	ui = battle.get_node("AttackInteraction")
 	phase = ui.goblin_phase

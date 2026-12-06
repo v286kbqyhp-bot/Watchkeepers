@@ -6,6 +6,7 @@ extends Resource
 ## 每格只有一种地形。rock / collector 沿用旧字段编码，surface=plain 仅为其渲染底面。
 ## 替换地形会清除旧类型与专属状态；未指定格默认为普通地面。
 signal cell_changed(cell: Vector2i)
+signal chest_changed(cell: Vector2i)
 signal deployment_changed
 ## 编辑器的常规地形笔刷。断层由关卡的地震时序产生。
 const SURFACES := ["plain", "water", "sand", "grass", "stone", "pit"]
@@ -17,6 +18,7 @@ const SLOPE := HALF_TILE.y / HALF_TILE.x
 const CENTER := ORIGIN + Vector2.DOWN * HALF_TILE.y * (SIDE - 1)
 const BOUNDS := Rect2(CENTER - HALF_TILE * SIDE, HALF_TILE * (2 * SIDE))
 @export var cells: Dictionary = {}
+@export var chests: Dictionary[Vector2i, Dictionary] = {}
 @export var deploying := true:
 	set(value):
 		if deploying != value:
@@ -47,6 +49,19 @@ static func diamond(center: Vector2, size_in_tiles: float = 1.0) -> PackedVector
 
 func get_cell(cell: Vector2i) -> Dictionary:
 	return cells.get(cell, {}).duplicate(true)
+
+func can_set_chest(cell: Vector2i) -> bool:
+	return (chests.is_empty() or chests.has(cell)) and terrain_allows_entry(cell, false)
+
+func set_chest(cell: Vector2i, rewards: Dictionary) -> bool:
+	if not can_set_chest(cell): return false
+	chests[cell] = rewards.duplicate(true)
+	chest_changed.emit(cell)
+	return true
+
+func remove_chest(cell: Vector2i) -> void:
+	if chests.erase(cell):
+		chest_changed.emit(cell)
 
 func restore_cells(saved: Dictionary) -> void:
 	var changed_cells: Array[Vector2i] = []
@@ -138,6 +153,8 @@ func set_cell(cell: Vector2i, patch: Dictionary) -> bool:
 	if next == get_cell(cell):
 		return true
 	cells[cell] = next
+	if next.get("surface") == "chasm":
+		remove_chest(cell)
 	cell_changed.emit(cell)
 	emit_changed()
 	return true

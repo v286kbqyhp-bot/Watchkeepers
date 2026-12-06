@@ -1,7 +1,8 @@
 extends SceneTree
-## 用首关副本隔离敌方随机性。真实回合、奖励、GUI 返回与营地余额沿正式路径验证。
+## 用关卡副本隔离敌方随机性。真实回合、奖励、GUI 返回与营地余额沿正式路径验证。
 const Camp = preload("res://camp/camp_scene.tscn")
 const LevelOne = preload("res://levels/first_island/01.tres")
+const LevelTwo = preload("res://levels/first_island/02.tres")
 const Book = preload("res://forge/forge_book_skin.gd")
 const Settlement = preload("res://battle/presentation/battle_settlement.gd")
 const Economy = preload("res://economy/prototype.tres")
@@ -86,18 +87,14 @@ func check_opaque(sheet: Settlement) -> void:
 	sheet.outcome_label.modulate.a = 1
 	probe.free()
 
-func new_camp(wallet: int, mixed_rewards := false) -> Control:
+func new_camp(wallet: int, level: Resource = LevelOne) -> Control:
 	var camp = Camp.instantiate()
-	camp.expedition_level = LevelOne.duplicate(true)
+	camp.expedition_level = level.duplicate(true)
 	camp.expedition_level.auto_fill_opening = false
 	camp.expedition_level.units.clear()
 	camp.expedition_level.reinforcement_waves.clear()
+	camp.expedition_level.mission.waves = PackedInt32Array()
 	camp.dust_balance_g = wallet
-	camp.campaign.rng.seed = 1305
-	if mixed_rewards:
-		camp.expedition_level.mission.reward_pool = PackedStringArray(["blueprint:weapon_hammer", "crystal", "rune_sharp", "crest_common"])
-		camp.unlocked_blueprints.clear()
-		camp.campaign.rng.seed = 8
 	stage.add_child(camp)
 	check(camp.attempt_depart() == OK, "从营地出征")
 	return camp
@@ -131,8 +128,8 @@ func test_victory() -> void:
 	check(player.is_playing() and not sheet.visible and not back.is_visible_in_tree(), "撤离期间战果和返回键都不可见")
 	var original: Transform2D = battle.view.canvas_transform
 	var receipt: Dictionary = camp._battle_receipt.duplicate(true)
-	var reward_state: int = camp.campaign.rng.state
 	var inventory: int = camp.forge_state.rune_inventory.size()
+	var coins: int = camp.upgrade_coins
 	var was_falling := false
 	var shook_world := false
 	var row_by_row := false
@@ -173,7 +170,7 @@ func test_victory() -> void:
 	check(battle.view.canvas_transform == original and sheet._impact_px == Vector2.ZERO, "震动结束回到原位")
 	check(sheet.get_node("%LeftSword").texture.region == Book.weapon_plate("weapon_sword").region and sheet.get_node("%RightSword").texture == sheet.get_node("%LeftSword").texture, "两把剑共用锻造长剑")
 	check(back.is_visible_in_tree() and sheet.is_ancestor_of(back) and back.text == "返回营地", "账页下方出现正式返回入口")
-	check(camp.dust_balance_g == 24 and camp.forge_state.rune_inventory.size() == inventory and camp.campaign.rng.state == reward_state, "动画不重复抽奖或改变钱包")
+	check(camp.dust_balance_g == 24 and camp.forge_state.rune_inventory.size() == inventory and camp.upgrade_coins == coins, "结算动画期间背包与钱包维持离营数值")
 	var total = sheet.get_node("%Total").get_child(0)
 	check(total.counter.value == receipt.harvest + receipt.interest - receipt.tax, "合计为实际税后净收益")
 	var rows := sheet.get_node("%Entries").get_children()
@@ -182,7 +179,9 @@ func test_victory() -> void:
 		"三行依次展示实际采集器、钱堆与选定的金冠")
 	var awards = sheet.get_node("%Rewards").get_child(0)
 	check(sheet.outcome_label.get_parent() == sheet.get_node("%TitlePlate") and sheet.outcome_label.text == "战斗胜利", "战斗胜利在双剑之间")
-	check(awards.items.size() == receipt.rewards.size() and awards.items[0].name == Rewards.COIN, "强化硬币与实际符文在同一奖励栏")
+	check(receipt.rewards == {"coin": 1} and awards.heading.get_parsed_text() == "任务奖励"
+		and awards.items.size() == 1 and awards.items[0].name == Rewards.COIN
+		and awards.items[0].get_child(1).get_parsed_text() == "×1", "首关全保且未拾箱时，账页只列一枚任务硬币")
 	await check_opaque(sheet)
 	for extent in [Vector2i(640,360), Vector2i(800,600), Vector2i(2739,1541), Vector2i(1280,720)]:
 		stage.size = extent
@@ -201,9 +200,16 @@ func test_victory() -> void:
 		var before := pixels().get_region(crop)
 		await frames(11)
 		check(DisplayServer.accessibility_should_reduce_animation() or before.get_data() != pixels().get_region(crop).get_data(), "静止结算页的金额持续逐字浮动")
+	await click(ui.turn_hud.settings_button.get_global_rect().get_center())
+	check(ui.turn_hud.settings_overlay.visible and sheet.visible, "结算页可打开设置")
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	stage.push_input(escape, true)
+	check(not ui.turn_hud.settings_overlay.visible and sheet.visible, "Esc 从设置回到同一账页")
 	await click(back.get_global_rect().get_center())
 	check(camp.active_subscene == null and camp.dust_balance_g == 24 + receipt.harvest + receipt.interest - receipt.tax
-		and camp.forge_state.rune_inventory.size() == inventory + receipt.runes.size(), "真实按住、松开后按该账单一次入账")
+		and camp.upgrade_coins == coins + 1 and camp.forge_state.rune_inventory.size() == inventory, "返回营地后只入账一枚任务硬币")
 	camp.free()
 	await frames(2)
 
@@ -231,59 +237,49 @@ func test_defeat() -> void:
 	check(kept_battle_music and sheet._fall == 1.0 and music.playing and
 		music.stream.resource_path.ends_with("/music_box_game_over_i.mp3"), "失败标题触底当帧切入失败短曲")
 	var cue := music.get_stream_playback()
-	await click(Vector2(20,20))
+	await click(Vector2(120,20))
 	check(music.get_stream_playback() == cue, "跳过余下的入账动画不会重播失败短曲")
 	check(not sheet.running and camp.active_subscene != null, "提前展开账单的点击不会同时回营")
-	check(sheet.get_node("%Total").get_child(0).counter.value == -8 and camp._battle_receipt.runes.size() == 1, "采集器全毁仍计两克、税后为负八克、发一枚符文")
+	var tax: int = ui.host.level.tax_g()
+	check(camp._battle_receipt.harvest == 0 and sheet.get_node("%Total").get_child(0).counter.value == -tax
+		and camp._battle_receipt.rewards.is_empty(), "首关全毁时只扣本关税额，未拾箱且未完成任务时物品栏为空")
 	check_interest_light(sheet.get_node("%Entries").get_child(1).source_icon)
 	capture("defeat")
 	await click(sheet._return_button.get_global_rect().get_center())
-	check(camp.active_subscene == null and camp.unpaid_tax_g == 8 and camp.dust_balance_g == 0, "缺税数与实际回营相同")
+	check(camp.active_subscene == null and camp.unpaid_tax_g == tax and camp.dust_balance_g == 0, "缺税数与实际回营相同")
 	check(not is_instance_valid(music), "实际回营移除战斗和结算播放器")
 	camp.free()
 
-func test_mixed_rewards() -> void:
-	var economy := Economy
-	var original_draws := economy.victory_draws
-	economy.victory_draws = 4
-	var camp = new_camp(14, true)
+func test_second_level_task() -> void:
+	var camp = new_camp(14, LevelTwo)
 	var ui = camp.active_subscene.get_node("AttackInteraction")
 	var sheet: Settlement = ui.turn_hud.result_panel
 	var coins: int = camp.upgrade_coins
-	var inventory: int = camp.forge_state.rune_inventory.size()
-	var crests: int = camp.owned_crests.size()
+	var runes: Array = camp.forge_state.rune_inventory.duplicate(true)
+	var crests: Array = camp.owned_crests.duplicate()
 	await frames(3)
-	ui.deployment.place(Vector2i(3, 2))
+	var cells: Array = ui.host.view.get_child(0).deployment.valid_cells
+	check(ui.deployment.place(cells[0]), "在第二关合法部署")
 	await ui.deployment.finish()
+	var tasks: GridContainer = ui.turn_hud.mission_panel.rows
+	check(tasks.get_child_count() == 2 and tasks.get_child(0).text == "不要有角色死亡"
+		and tasks.get_child(1).accessibility_name == "强化硬币 ×1", "第二关战场任务栏显示存活条件和一枚强化硬币")
 	for turn in camp.active_subscene.level.turn_limit: await ui.goblin_phase.end_turn()
 	await ui.host.transfer_fx.wait_until_settled()
-	economy.victory_draws = original_draws
 	var receipt: Dictionary = camp._battle_receipt.duplicate(true)
 	sheet.finish_tally()
 	var music: AudioStreamPlayer = camp.active_subscene.get_node("BattleMusic")
 	check(sheet._fall == 1.0 and music.playing and music.stream.resource_path.ends_with("/won.wav"), "直接展开账单时也在标题落定后播放胜利短曲")
 	await frames(3)
-	var items: Array = sheet.get_node("%Rewards").get_child(0).items
-	check(items.size() == 5 and receipt.rewards.size() == 5, "配表关卡能在同一栏显示五种不同的真实奖励")
-	var textures := {"coin": Settlement.CurrencyAmount.COIN, "blueprint_weapon_hammer": Settlement.BLUEPRINT,
-		"crystal": Settlement.CurrencyAmount.CRYSTAL, "rune_sharp": Book.RUNE_STONES.rune_sharp, "crest_common": Settlement.CREST}
-	for item in items:
-		check(item.get_child(0).texture == textures.get(String(item.name)) and item.get_child(1).get_parsed_text() == "×1", "奖励按物品显示对应图标与数量")
-	check(camp.forge_state.unlocked_blueprints.is_empty() and camp.owned_crests.size() == crests, "结算预览期间背包不变")
-	capture("mixed-rewards")
+	var rows := sheet.get_node("%Rewards").get_children()
+	check(receipt.rewards == {"coin": 1} and receipt.mission_rewards == receipt.rewards and receipt.chest.is_empty(),
+		"第二关无人死亡且未拾箱时，整张账单只有任务硬币")
+	check(rows.size() == 1 and rows[0].heading.get_parsed_text() == "任务奖励" and rows[0].items.size() == 1
+		and rows[0].items[0].accessibility_name == "强化硬币 ×1", "第二关结算行与开战时的承诺相同")
+	capture("second-level-task")
 	await click(sheet._return_button.get_global_rect().get_center())
-	check(camp.active_subscene == null and camp.upgrade_coins == coins + 1 and camp.dust_balance_g == 14 + receipt.harvest + receipt.interest - receipt.tax + 1,
-		"到账的硬币和水晶各一份，水晶算入净收益")
-	check(camp.forge_state.rune_inventory.size() == inventory + 1 and camp.owned_crests.size() == crests + 1
-		and camp.forge_state.uncrafted_blueprints().has("weapon_hammer") and camp.unlocked_blueprints.has("weapon_hammer"),
-		"回营后符文、可装备纹章和可制作的图纸与奖励栏对应")
-	check(camp.expedition.equip("ranger_2", "crest", camp.owned_crests.back()) == OK, "新纹章可以装备")
-	var mission = camp.expedition_level.mission
-	mission.reward_pool = PackedStringArray(["blueprint:weapon_hammer", "blueprint:weapon_hammer"])
-	var rng := RandomNumberGenerator.new()
-	var duplicate := Economy.battle_receipt({}, &"victory", mission, [], rng)
-	check(duplicate.rewards == {"blueprint:weapon_hammer": 1}, "相同图纸在一次出征中只发一次")
-	check(mission.available_rewards(camp.unlocked_blueprints).is_empty(), "已经解锁的图纸不会重复出现在结算栏")
+	check(camp.active_subscene == null and camp.upgrade_coins == coins + 1 and camp.dust_balance_g == 14 + Economy.net_crystals(receipt)
+		and camp.forge_state.rune_inventory == runes and camp.owned_crests == crests, "回营只领到显示的任务硬币")
 	camp.free()
 
 func run() -> void:
@@ -293,6 +289,6 @@ func run() -> void:
 	root.add_child(stage)
 	await test_victory()
 	await test_defeat()
-	await test_mixed_rewards()
+	await test_second_level_task()
 	print("Battle settlement failures=", failures)
 	quit(1 if failures else 0)

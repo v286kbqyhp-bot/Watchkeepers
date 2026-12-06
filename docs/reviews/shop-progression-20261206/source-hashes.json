@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-06T17:54:54.214198+08:00",
+  "source_sha256": {
+    "game/shop/shop_stock.gd": "f748d8d563ada7e76c012532f17c023c55283c2cae9ad4618bb74386c59bba9b",
+    "game/shop/shop_scene.gd": "2250308953b53c317577e6a1f05703d04c1aeb5f66c838a210f1997f12d74411",
+    "game/camp/camp_scene.gd": "51320579897c9c1569dd759af14eb1cd03752ee8a75183a19a14cf19ec94b24f",
+    "game/camp/tutorial_surface_guide.gd": "1deedd81d8e2c706342e99f6f3648b6d273b14a1150310eddd05dbe0b388dfc8",
+    "game/title/camp_checkpoint.gd": "1beea88b368b9e465f978ed9da004b498bd7c8fcb5a6828d32655a5cd8d21ed9",
+    "game/title/title_screen.gd": "551e171adb9334204d30e5e0c53e7a11a81f888bf6bc3e41e755f943951ac04e",
+    "tests/shop_stock_test.gd": "bb647ea5220bd3416c7bdc6ee9bb3f0c68ba03c6aead85686f0ee3102f36a2c9",
+    "tests/shop_scene_test.gd": "48094107ecafd47505ebdf18e36f436928212a3c40d0c285ec5400757db4fd6e"
+  },
+  "temporary_check": {
+    "path": "tests/tmp_shop_progression_check.gd",
+    "sha256": "0f232b4802e4d9be206c1f9a02f4d627690e0ad3df0a66a1ea725ee8e4412093",
+    "removed": true
+  }
+}

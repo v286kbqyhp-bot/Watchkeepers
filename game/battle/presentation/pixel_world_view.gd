@@ -4,13 +4,16 @@ signal battle_ui_created(interaction: Control)
 const Board = preload("res://battle/board/board_state.gd")
 const BOARD_CENTER := Board.CENTER
 const EDGE_PADDING := 2.0
+## 1280×720 的标准战场以两倍像素显示。
+const NATIVE_VIEWPORT := Vector2(640, 360)
 const BattleWorld = preload("res://battle/battle_world.gd")
 const AttackInteraction = preload("res://battle/presentation/attack_interaction.gd")
 const TransferFx = preload("res://battle/presentation/battle_transfer.gd")
+const LandingImpact = preload("res://art/ui/landing_impact.gd")
 @export var show_attack_interaction := true
 @export var show_boundary_on_start := true
-## 战场镜头缩放；0.9 表示比原视野缩小 10%，显示层仍保持整数像素倍率。
-@export_range(0.5,1.0,0.01) var battle_zoom := 0.9
+## 1.0 对应标准战场占比，窗口过小时仍完整显示边界。
+@export_range(0.5,1.0,0.01) var battle_zoom := 1.0
 @export var level: Resource = preload("res://levels/default_level.tres")
 ## 可选的专用撤离片段。普通战斗使用共用的光束时间线。
 @export var evacuation_player: AnimationPlayer
@@ -26,7 +29,12 @@ var editor_only := false
 var transfer_fx: TransferFx
 var _resting_view := Transform2D.IDENTITY
 var _result_shake := Vector2.ZERO
+var _quake_progress := 1.0
+var _quake_tween: Tween
 var _opening_party: Array
+var preview_setup: Dictionary = {}
+var _use_preview_party: bool:
+	get: return not AttackInteraction.UnitRoster.defines_party(_opening_party)
 var _start_with_deployment := false
 var _start_with_reinforcements := false
 var _restart_queued := false
@@ -35,10 +43,11 @@ var _restart_queued := false
 func _ready() -> void:
 	_build_battle()
 	if _battle_music and not editor_only and show_attack_interaction and load_errors.is_empty():
+		get_node("/root/BackgroundMusic").enter_battle(_battle_music)
 		_battle_music.play()
 
 func _build_battle() -> void:
-	load_errors = level.validation_errors() if level != null and level.get_script() == preload("res://levels/level_data.gd") else PackedStringArray(["未指定有效的关卡资源。"])
+	load_errors = level.validation_errors(_use_preview_party) if level != null and level.get_script() == preload("res://levels/level_data.gd") else PackedStringArray(["未指定有效的关卡资源。"])
 	if not load_errors.is_empty():
 		var label := Label.new()
 		label.name = "LevelLoadError"
@@ -60,6 +69,8 @@ func _build_battle() -> void:
 	world.state = board.duplicate(true)
 	world.show_boundary_during_deployment = show_boundary_on_start
 	view.add_child(world)
+	if level.backdrop != null:
+		world.ground.add_backdrop(level.backdrop, level.exterior_river)
 	display = TextureRect.new()
 	display.name = "PixelDisplay"
 	display.texture = view.get_texture()
@@ -83,8 +94,12 @@ func _build_battle() -> void:
 		interaction.host = self
 		interaction.editor_only = editor_only
 		add_child(interaction)
+		interaction.goblin_phase.ground_collapsed.connect(_play_quake_shake)
 		battle_ui_created.emit(interaction)
-		if not editor_only and level.format_version == 2: start_deployment.call_deferred()
+		if _start_with_deployment or not _opening_party.is_empty():
+			start_deployment(_start_with_reinforcements)
+		elif not editor_only and level.format_version == 2:
+			start_deployment.call_deferred()
 
 func _measure_frame() -> Vector2:
 	if view.get_child_count() == 0:
@@ -108,10 +123,12 @@ func _fit() -> void:
 	if not is_instance_valid(view) or not is_instance_valid(display):
 		return
 	var available := size.max(Vector2.ONE)
-	var factor := maxf(1.0,floorf(minf(available.x/frame_size.x,available.y/frame_size.y)))
+	var fit_scale := minf(available.x / frame_size.x, available.y / frame_size.y)
+	var factor := maxf(1.0, floorf(fit_scale))
 	view.size = Vector2i(ceil(available/factor)).max(Vector2i(2,2))
-	var fit_zoom := minf(float(view.size.x) / frame_size.x,float(view.size.y) / frame_size.y)
-	var zoom := minf(battle_zoom,fit_zoom)
+	# 棋盘跟随窗口连续缩放。显示纹理切换整数倍率时，用镜头补足两档之间的差额。
+	var reference_scale := maxf(1.0, minf(available.x / NATIVE_VIEWPORT.x, available.y / NATIVE_VIEWPORT.y))
+	var zoom := minf(reference_scale * battle_zoom, fit_scale) / factor
 	_resting_view = Transform2D(0.0,Vector2.ONE*zoom,0.0,(Vector2(view.size)*0.5-BOARD_CENTER*zoom).floor())
 	display.size = Vector2(view.size)*factor
 	display.position = ((size-display.size)*0.5).floor()
@@ -119,8 +136,23 @@ func _fit() -> void:
 
 func set_result_shake(offset_px: Vector2) -> void:
 	_result_shake = offset_px
+	_update_view_offset()
+
+func _play_quake_shake() -> void:
+	if DisplayServer.accessibility_should_reduce_animation(): return
+	if _quake_tween: _quake_tween.kill()
+	_set_quake_progress(0.0)
+	_quake_tween = create_tween()
+	_quake_tween.tween_method(_set_quake_progress, 0.0, 1.0, LandingImpact.DURATION)
+
+func _set_quake_progress(progress: float) -> void:
+	_quake_progress = progress
+	_update_view_offset()
+
+func _update_view_offset() -> void:
 	var display_factor := display.size.x / float(view.size.x)
-	view.canvas_transform = _resting_view.translated((offset_px / display_factor).round())
+	var quake_offset := LandingImpact.offset(_quake_progress, _resting_view.get_scale())
+	view.canvas_transform = _resting_view.translated((_result_shake / display_factor).round() + quake_offset)
 
 func intact_collectors() -> Array[Node2D]:
 	var world: BattleWorld = view.get_child(0)
@@ -131,14 +163,23 @@ func intact_collectors() -> Array[Node2D]:
 			collectors.append(collector)
 	return collectors
 
-func play_arrival(party: Array[Node2D]) -> void:
-	var arrivals := intact_collectors()
+func play_arrival(party: Array[Node2D], include_collectors := true) -> void:
+	var arrivals: Array[Node2D] = []
+	if include_collectors:
+		arrivals = intact_collectors()
+		var world: BattleWorld = view.get_child(0)
+		arrivals.append_array(world.chest_views.values())
 	arrivals.append_array(party)
 	transfer_fx.clear_placement_previews()
 	transfer_fx.play_group(arrivals)
 	await transfer_fx.wait_until_settled()
 
 func play_evacuation() -> void:
+	var evacuees := intact_collectors()
+	var world: BattleWorld = view.get_child(0)
+	# 趁采集器还盖着格心收起矿晶，机器开始缩小时只露出地面。
+	for collector in evacuees:
+		world.collector_deposits[Board.from_world(collector.position)].hide()
 	if is_instance_valid(evacuation_player) and evacuation_player.has_animation(evacuation_clip):
 		if not evacuation_player.is_playing() or evacuation_player.current_animation != evacuation_clip:
 			evacuation_player.play(evacuation_clip)
@@ -146,7 +187,6 @@ func play_evacuation() -> void:
 		while finished != evacuation_clip:
 			finished = await evacuation_player.animation_finished
 		return
-	var evacuees := intact_collectors()
 	var ui := get_node("AttackInteraction")
 	for unit: Node2D in ui.roster.records:
 		var data: Dictionary = ui.roster.records[unit]
@@ -167,11 +207,17 @@ func _process(_delta: float) -> void:
 	var point := view.canvas_transform.affine_inverse() * ((get_local_mouse_position()-display.position)/factor)
 	view.get_child(0).hover_at(point)
 
+func load_opening_roster(roster: RefCounted) -> void:
+	var party: Array[Dictionary] = []
+	if _use_preview_party and not editor_only: party = level.enabled_party()
+	roster.load_entries(level.initial_units(_use_preview_party), party, preview_setup.get("party", {}) if _use_preview_party else {})
+	if not _opening_party.is_empty(): roster.apply_party_loadout(_opening_party)
+
 func apply_party_loadout(party_profiles: Array) -> void:
+	_opening_party = party_profiles.duplicate(true)
 	var ui := get_node_or_null("AttackInteraction")
-	if ui != null and ui.roster != null and ui.roster.has_method("apply_party_loadout"):
-		_opening_party = party_profiles.duplicate(true)
-		ui.roster.apply_party_loadout(party_profiles)
+	if ui != null and ui.roster != null:
+		ui.roster.apply_party_loadout(_opening_party)
 		start_deployment()
 
 func start_deployment(with_reinforcements: bool = false) -> void:
@@ -200,9 +246,8 @@ func _rebuild_attempt() -> void:
 	for node in [ui, display, view]:
 		remove_child(node)
 		node.queue_free()
+	if _quake_tween: _quake_tween.kill()
+	_quake_progress = 1.0
 	_result_shake = Vector2.ZERO
 	_build_battle()
-	var fresh := get_node("AttackInteraction")
-	if not _opening_party.is_empty(): fresh.roster.apply_party_loadout(_opening_party)
-	if _start_with_deployment: start_deployment(_start_with_reinforcements)
 	_restart_queued = false

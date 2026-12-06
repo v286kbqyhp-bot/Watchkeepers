@@ -1,0 +1,7 @@
+{
+  "game/art/ui/book_popup.gd": "8eebba376aeef98d16d5b41db9f027051bc8735857fe08dcc91fd1adb81c12f4",
+  "game/battle/presentation/field_badge.gd": "d574e3617a4ac5c70a866812ad88106d3a07fc2439f60ab7b954287a9c539a9d",
+  "game/battle/presentation/round_icon.gdshader": "30e114d3f286b9ee42d13843ed3eee9f4e84a0ae7dee4f239c06ede95ced7aaa",
+  "game/battle/art/ui/field/field-badges.png": "270a7c0375beb0a61454d7d763364cd63965beb47f7b6594492a6e4e0715c7d1",
+  "tests/settings_icon_test.gd": "0b340c146f0f797c44f56c11dd1d7b733dc5b7a75cc6cba9b3f938ff9be3f384"
+}

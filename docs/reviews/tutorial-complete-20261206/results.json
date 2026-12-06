@@ -1,0 +1,26 @@
+{
+  "failures": 0,
+  "ids": [
+    "harvest",
+    "round",
+    "portrait",
+    "restart",
+    "emergence",
+    "enemy_goblin_raider",
+    "rock",
+    "undo",
+    "chest",
+    "enemy_goblin_archer",
+    "enemy_dragon",
+    "grass",
+    "wet",
+    "sand",
+    "pit",
+    "quake",
+    "air",
+    "dying",
+    "prep",
+    "forge",
+    "shop"
+  ]
+}

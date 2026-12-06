@@ -81,6 +81,7 @@ var spell_t := 0.0
 var spell_start_world := Vector2.ZERO
 var spell_target_world := Vector2.ZERO
 signal spell_impact
+signal walk_finished(cell: Vector2i)
 
 
 func _ready() -> void:
@@ -311,6 +312,7 @@ func walk_along_cells(cells: Array[Vector2i]) -> void:
 
 
 func snap_to_cell() -> void:
+	var at_destination := not walk_path.is_empty() and position.is_equal_approx(walk_path[-1])
 	walk_path.clear()
 	visual_world_pos = position
 	if visual_root:
@@ -319,6 +321,7 @@ func snap_to_cell() -> void:
 		anim_state = "idle"
 		anim_frame = 0
 		_refresh_textures()
+		if at_destination: walk_finished.emit(Board.from_world(position))
 
 
 func play_cast_toward(target_cell: Vector2i, from_cell: Vector2i) -> void:
@@ -368,6 +371,7 @@ func _process(delta: float) -> void:
 			anim_state = "idle"
 			anim_frame = 0
 			_refresh_textures()
+			walk_finished.emit(Board.from_world(position))
 		else:
 			visual_world_pos = a.lerp(b, walk_seg_t)
 			visual_root.position = visual_world_pos - position

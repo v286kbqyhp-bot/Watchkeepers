@@ -1,0 +1,47 @@
+collection,instance,source_mesh,x_px,y_px,base_z_m,top_z_m,support_samples
+01 West woodland,CommonTree_1,CommonTree_1,-239.0,-23.0,-0.173,5.0,211
+03 East outcrop,CommonTree_1.001,CommonTree_1,273.0,-89.0,-0.187,5.4,211
+05 Near canopy,CommonTree_1.002,CommonTree_1,325.0,79.0,-0.19,5.5,211
+06 Near left opening,CommonTree_1.003,CommonTree_1,-181.0,195.0,-0.202,5.85,211
+01 West woodland,CommonTree_2,CommonTree_2,-307.0,58.0,-0.213,6.5,193
+02 Upper meadow,CommonTree_2.001,CommonTree_2,-79.0,-149.0,-0.144,4.4,193
+06 Near left opening,CommonTree_2.002,CommonTree_2,-273.0,219.0,-0.23,7.0,193
+01 West woodland,CommonTree_3,CommonTree_3,-280.0,-58.0,-0.145,5.5,227
+03 East outcrop,CommonTree_3.001,CommonTree_3,210.0,-113.0,-0.135,5.1,227
+05 Near canopy,CommonTree_3.002,CommonTree_3,206.0,196.0,-0.19,7.2,227
+01 West woodland,CommonTree_4,CommonTree_4,-347.0,-24.0,-0.18,6.8,225
+02 Upper meadow,CommonTree_4.001,CommonTree_4,-142.0,-114.0,-0.127,4.8,225
+05 Near canopy,CommonTree_4.002,CommonTree_4,275.0,160.0,-0.176,6.65,225
+02 Upper meadow,CommonTree_5,CommonTree_5,-207.0,-117.0,-0.19,5.3,251
+01 West woodland,Fern_1,Fern_1,-223.0,30.0,-0.064,0.63,20
+01 West woodland,Fern_1.001,Fern_1,-274.0,79.0,-0.068,0.67,20
+02 Upper meadow,Fern_1.002,Fern_1,-168.0,-88.0,-0.044,0.43,30
+03 East outcrop,Fern_1.003,Fern_1,185.0,-85.0,-0.055,0.54,26
+03 East outcrop,Fern_1.004,Fern_1,270.0,-30.0,-0.071,0.7,18
+04 Lower outcrop,Fern_1.005,Fern_1,98.0,149.0,-0.057,0.56,23
+05 Near canopy,Fern_1.006,Fern_1,226.0,83.0,-0.074,0.73,18
+05 Near canopy,Fern_1.007,Fern_1,193.0,91.0,-0.049,0.48,28
+06 Near left opening,Fern_1.008,Fern_1,-139.0,134.0,-0.069,0.68,18
+02 Upper meadow,Grass_Common_Tall,Grass_Common_Tall,-122.0,-97.0,-0.008,0.45,63
+05 Near canopy,Grass_Common_Tall.001,Grass_Common_Tall,242.0,108.0,-0.01,0.59,63
+01 West woodland,Grass_Wispy_Short,Grass_Wispy_Short,-218.0,5.0,-0.045,0.52,184
+03 East outcrop,Grass_Wispy_Short.001,Grass_Wispy_Short,239.0,-65.0,-0.032,0.37,209
+04 Lower outcrop,Grass_Wispy_Short.002,Grass_Wispy_Short,131.0,166.0,-0.037,0.42,199
+06 Near left opening,Grass_Wispy_Short.003,Grass_Wispy_Short,-112.0,137.0,-0.04,0.46,187
+03 East outcrop,MossRock,MossRock,191.0,-69.0,-0.005,0.96,177
+03 East outcrop,MossRock.001,MossRock,214.0,-67.0,-0.004,0.65,200
+04 Lower outcrop,MossRock.002,MossRock,70.0,155.0,-0.005,0.85,178
+04 Lower outcrop,MossRock.003,MossRock,93.0,171.0,-0.006,1.07,177
+01 West woodland,Pebble_Round_3,Pebble_Round_3,-188.0,51.0,-0.005,0.29,57
+02 Upper meadow,Pebble_Round_3.001,Pebble_Round_3,-105.0,-102.0,-0.005,0.25,57
+03 East outcrop,Pebble_Round_3.002,Pebble_Round_3,176.0,-64.0,-0.005,0.27,57
+04 Lower outcrop,Pebble_Round_3.003,Pebble_Round_3,56.0,150.0,-0.006,0.32,57
+06 Near left opening,Pebble_Round_3.004,Pebble_Round_3,-148.0,159.0,-0.006,0.31,57
+03 East outcrop,Pine_1,Pine_1,127.0,-156.0,-0.139,4.2,183
+05 Near canopy,Pine_1.001,Pine_1,271.0,72.0,-0.118,3.55,183
+01 West woodland,Pine_2,Pine_2,-241.0,48.0,-0.119,3.6,183
+03 East outcrop,Pine_2.001,Pine_2,304.0,-40.0,-0.155,4.7,183
+01 West woodland,Rock_Medium_1,Rock_Medium_1,-214.0,62.0,-0.1,0.73,102
+04 Lower outcrop,Rock_Medium_1.001,Rock_Medium_1,137.0,185.0,-0.087,0.64,104
+02 Upper meadow,Rock_Medium_2,Rock_Medium_2,-179.0,-104.0,-0.019,0.69,62
+05 Near canopy,Rock_Medium_2.001,Rock_Medium_2,274.0,85.0,-0.022,0.81,61

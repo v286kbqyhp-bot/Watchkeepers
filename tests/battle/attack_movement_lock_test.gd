@@ -18,7 +18,7 @@ func key(code: Key) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
 	event.pressed = true
-	ui._input(event)
+	root.push_input(event, true)
 func run() -> void:
 	root.size = Vector2i(1280,720)
 	var level := Level.new()
@@ -37,8 +37,9 @@ func run() -> void:
 	var second: Node2D = ui.roster.unit_at(Vector2i(4,4))
 	ui.begin_attack()
 	key(KEY_ESCAPE)
-	check(ui.moves_left == 1 and not ui.reachable.is_empty(),"Escape from aim preserves movement")
-	ui.begin_attack()
+	check(ui.turn_hud.settings_overlay.visible and ui.targeting, "Escape opens settings over aiming")
+	key(KEY_ESCAPE)
+	check(not ui.turn_hud.settings_overlay.visible and ui.targeting and ui.moves_left == 1, "Returning from settings preserves aim and movement")
 	click(Vector2i(2,3),MOUSE_BUTTON_RIGHT)
 	check(ui.moves_left == 1 and not ui._movement_locked_after_attack(),"Right-click cancel preserves movement")
 	ui.begin_attack()
@@ -84,11 +85,11 @@ func run() -> void:
 	check(ui.moves_left == 0 and ui.reachable.is_empty(),"Changing weapon or movement count cannot bypass attack lock")
 	ui.deselect_actor()
 	click(ui.source_cell)
-	check(not ui.selected and ui.action_notice.visible and ui.moves_left == 0 and ui.reachable.is_empty(),"Clicking the spent attacker shows a notice and cannot restore movement")
+	check(ui.selected and ui.actor == first and ui.action_notice.visible and ui.moves_left == 0 and ui.reachable.is_empty(),"Clicking the spent attacker selects it without restoring movement")
 	var terrain = ui.host.view.get_child(0).state
 	terrain.set_cell(ui.source_cell, {"surface":"pit"})
 	click(ui.source_cell)
-	check(not ui.selected and ui.action_notice.text == "本回合已行动", "A terrain restriction cannot reopen a spent player's commands")
+	check(ui.selected and ui.unit_tooltip.acted_label.is_visible_in_tree() and ui.action_notice.text == "本回合已行动" and not ui.targeting, "A spent player in a pit still has a readable dossier and a locked attack")
 	terrain.set_cell(ui.source_cell, {"surface":"plain"})
 	var saved: Array[Dictionary] = ui.roster.serialize_entries()
 	check(not saved[0].has("movement_locked_after_attack") and not saved[0].has("last_attack_round"),"Runtime action locks are not serialized into authored level")

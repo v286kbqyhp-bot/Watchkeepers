@@ -46,7 +46,7 @@ func run() -> void:
 	gm = ui.get_node("LevelEditorPanel")
 	roster = ui.roster
 	var board = scene.view.get_child(0).state
-	check(gm.tabs.get_tab_count() == 3 and gm.tabs.get_tab_title(0) == "单位" and gm.tabs.get_tab_title(1) == "地形" and gm.tabs.get_tab_title(2) == "关卡设计","Units, terrain and level design each have their own tab")
+	check(gm.tabs.get_tab_count() == 2 and gm.tabs.get_tab_title(0) == "单位" and gm.tabs.get_tab_title(1) == "地形" and gm.turn_limit_spin.is_visible_in_tree(), "Units and terrain share the persistent duration field")
 	check(not ui.panel.is_ancestor_of(ui.get_node("LevelEditorPanel").weapon_picker) and gm.is_ancestor_of(ui.get_node("LevelEditorPanel").weapon_picker),"Weapon picker moved inside GM")
 	check(roster.records.size() == 1,"Map loads enemies; player moves to configuration")
 	await shot("gm-units-initial")

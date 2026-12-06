@@ -43,15 +43,21 @@ static func equipment(data: Dictionary) -> Dictionary:
 			"arrow": return {"title":"长弓", "body":"沿锁定方向射击，命中首个单位或障碍。"}
 			"roar": return {"title":"咆哮", "body":"攻击上下左右相邻一格。"}
 			_: return {}
-	var weapon_id := str(data.weapon)
+	return weapon(str(data.weapon), data.get("forge_modifiers", {}))
+
+static func weapon(weapon_id: String, modifiers: Dictionary) -> Dictionary:
 	var index := Weapons.IDS.find(weapon_id)
 	if index < 0: return {}
-	var pull: bool = data.get("forge_modifiers", {}).get("pull_instead_of_push", false)
-	var push := "拉近" if pull else "推开"
+	var push := "拉近" if modifiers.get("pull_instead_of_push", false) else "推开"
 	var body := ""
 	match weapon_id:
 		"weapon_sword": body = "攻击相邻一格，将目标%s 1 格。" % push
 		"weapon_bow": body = "直线命中首个单位或障碍，将单位%s 1 格。" % push
-		"weapon_staff": body = "直线 2～4 格，越障命中并点燃草地，将落点四邻单位%s 1 格。" % push
+		"weapon_staff": body = "沿行或列从第 2 格打到棋盘边缘。可越障，点燃落点草地，将落点四邻单位%s 1 格。" % push
 		"weapon_hammer": body = "攻击面前三格，将命中单位%s 1 格。" % push
 	return {"title":Weapons.NAMES[index], "body":body}
+
+static func attack_recording(character: String, weapon_id: String, air: bool, pull: bool) -> String:
+	var path := "res://battle/art/attack_demos/%s-%s-%s%s.ogv" % [
+		character, "air" if air else "ground", weapon_id.trim_prefix("weapon_"), "-pull" if pull else ""]
+	return path if ResourceLoader.exists(path) else ""

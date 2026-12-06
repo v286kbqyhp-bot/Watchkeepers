@@ -29,6 +29,14 @@ FRAMING = {
     "dragon": ((0.00, -0.159, 1.46), (-1.05, -1, 0.45), 0.33),
 }
 
+# The second-wave conversation frames the same idle poses down to the waist.
+DIALOGUE_FRAMING = {
+    "elf": ((-0.01, -0.02, 1.04), (-0.28, -1, -0.10), 1.23),
+    "druid": ((-0.067, -0.166, 1.04), (0.32, -1, 0.02), 1.38),
+}
+# Pixel bounds at 480px. Each cut ends at the character's own belt.
+DIALOGUE_CROP = {"elf": (102, 6, 376, 268), "druid": (14, 0, 480, 300)}
+
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location(
     "battle_sprite", ROOT / "art-work/3d/characters/elf-silver-armor/bake_battle_sprite.py"
@@ -37,7 +45,7 @@ bake = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bake)
 
 
-def render_portrait(actor, source, frame, scratch_path, target_path):
+def render_portrait(actor, source, frame, scratch_path, target_path, framing, crop=None):
     blend_path = ROOT / source["file"]
     with blend_path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != source["sha256"]:
@@ -71,7 +79,7 @@ def render_portrait(actor, source, frame, scratch_path, target_path):
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = 16
 
-    focus, direction, width = FRAMING[actor]
+    focus, direction, width = framing
     direction = Vector(direction).normalized()
     camera.data.type = "ORTHO"
     camera.data.ortho_scale = width
@@ -84,6 +92,9 @@ def render_portrait(actor, source, frame, scratch_path, target_path):
     pixels[~mask] = 0
     if not mask.any() or mask.all():
         raise ValueError(f"Check portrait framing and transparency: {actor}")
+    if crop:
+        left, top, right, bottom = crop
+        pixels = pixels[top:bottom, left:right]
     bake.save_rgba_as_png(pixels, str(target_path))
     print(f"PORTRAIT {actor}: {scene.name}, frame {frame}, {target_path}", flush=True)
     return pixels
@@ -93,13 +104,15 @@ def save_sheet(portraits, path):
     # An enlarged, nearest-neighbour review sheet. The game uses the transparent PNGs.
     tile = bake.OUT_SIZE * 3
     gutter = 9
-    sheet = np.full((2 * tile + 3 * gutter, 3 * tile + 4 * gutter, 4), 0.32, dtype=np.float32)
+    columns = min(3, len(portraits))
+    rows = (len(portraits) + columns - 1) // columns
+    sheet = np.full((rows * tile + (rows + 1) * gutter, columns * tile + (columns + 1) * gutter, 4), 0.32, dtype=np.float32)
     sheet[:, :, 3] = 1
     for index, portrait in enumerate(portraits):
-        top = gutter + (index // 3) * (tile + gutter)
-        left = gutter + (index % 3) * (tile + gutter)
+        top = gutter + (index // columns) * (tile + gutter)
+        left = gutter + (index % columns) * (tile + gutter)
         scaled = np.repeat(np.repeat(portrait, 3, axis=0), 3, axis=1)
-        region = sheet[top:top + tile, left:left + tile]
+        region = sheet[top:top + scaled.shape[0], left:left + scaled.shape[1]]
         region[scaled[:, :, 3] > 0.5] = scaled[scaled[:, :, 3] > 0.5]
     path.parent.mkdir(parents=True, exist_ok=True)
     bake.save_rgba_as_png(sheet, str(path))
@@ -107,15 +120,20 @@ def save_sheet(portraits, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=UNITS / "portraits")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--sheet", type=Path)
+    parser.add_argument("--dialogue", action="store_true", help="Frame the two reinforcements for dialogue.")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    output_dir = args.output_dir.resolve()
+    framing = DIALOGUE_FRAMING if args.dialogue else FRAMING
+    if args.dialogue:
+        bake.OUT_SIZE = 480
+        bake.RENDER_SIZE = bake.OUT_SIZE * bake.SS
+    output_dir = (args.output_dir or UNITS / ("dialogue" if args.dialogue else "portraits")).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     sources = json.loads((UNITS / "combat/clips.json").read_text())["sources"]
     portraits = []
     with tempfile.TemporaryDirectory(prefix="watchkeepers-portrait-") as scratch:
-        for actor in FRAMING:
+        for actor, camera in framing.items():
             # The approved bow recovery has level shoulders and a clear view of both eyes.
             if actor == "goblin_archer":
                 source, frame = sources["goblin_archer/bow"], 135
@@ -124,7 +142,8 @@ def main():
                 source = sources[clip]
                 frame = source["frames"][0]
             portraits.append(render_portrait(
-                actor, source, frame, Path(scratch) / f"{actor}.png", output_dir / f"{actor}.png"
+                actor, source, frame, Path(scratch) / f"{actor}.png", output_dir / f"{actor}.png", camera,
+                DIALOGUE_CROP.get(actor) if args.dialogue else None
             ))
     if args.sheet:
         save_sheet(portraits, args.sheet.resolve())

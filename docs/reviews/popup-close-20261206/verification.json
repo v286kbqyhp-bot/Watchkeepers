@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "verification": "在现有 settings_icon_test.gd 的独立 GPU Viewport 流程中扩展本次弹窗检查，使用临时存档路径及设置文件",
+  "result": "Settings icon failures=0",
+  "coverage": [
+    "营地、战备、锻造、商店、战斗、编辑器、漫画的设置与制作者名单",
+    "1280×720 与 800×600 制作者名单关闭",
+    "新游戏覆盖确认右上角关闭",
+    "营地补税与兼容锻造弹窗关闭",
+    "锻造购买硬币、清除符文、低余额提醒关闭且不扣款、不销毁",
+    "符文详情只关闭详情",
+    "商店确认与取消操作保留"
+  ],
+  "render_review": [
+    "01-camp-credits.png",
+    "08-overwrite.png",
+    "07-battle-small-credits.png",
+    "forge-rune-details.png",
+    "forge-clear_rune.png",
+    "forge-buy_coin.png",
+    "forge-low_reserve.png",
+    "camp-settle_tax.png",
+    "camp-blacksmith.png"
+  ],
+  "files": {
+    "game/title/title_menu.gd": "b906b4391bc55dd6ccedfb50e1541c90722aa389adcf82f6af6289086906019b",
+    "game/battle/presentation/field_display_settings.gd": "be50a2781ce6da6826c0c4eff481b9040c3f53f8fb72bd3badddd22437873088",
+    "game/camp/camp_scene.gd": "e88a3b00f94d1f5bbbcf63437bfaea6ef02ee5790459db34911140c1e7b37ad7",
+    "game/forge/forge_scene.gd": "c92c23ec965a6de45931fcdef37edb00437fa07dfdf0d29323e36fee0877ac39",
+    "game/art/ui/book_popup.gd": "561ab023701175a1a4f0ab950be04d36d43f39c1a054b4be9dd609083b68ab33"
+  }
+}

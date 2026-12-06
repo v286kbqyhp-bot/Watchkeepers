@@ -1,0 +1,157 @@
+[
+  {
+    "title": "结局",
+    "size": [
+      2800,
+      1584
+    ],
+    "voices": {},
+    "panels": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "size": [
+          1388,
+          780
+        ],
+        "frame_color": "#202620",
+        "layers": [
+          {
+            "name": "01-crystal-pickup",
+            "texture": "res://title/art/ending/01-crystal-pickup.jpg",
+            "position": [
+              6,
+              6
+            ],
+            "role": "background",
+            "smooth": true
+          }
+        ],
+        "lines": [],
+        "captions": []
+      },
+      {
+        "origin": [
+          1412,
+          0
+        ],
+        "size": [
+          1388,
+          780
+        ],
+        "frame_color": "#202620",
+        "layers": [
+          {
+            "name": "02-earthquake",
+            "texture": "res://title/art/ending/02-earthquake.jpg",
+            "position": [
+              6,
+              6
+            ],
+            "role": "background",
+            "smooth": true
+          }
+        ],
+        "lines": [],
+        "captions": []
+      },
+      {
+        "origin": [
+          0,
+          804
+        ],
+        "size": [
+          1388,
+          780
+        ],
+        "frame_color": "#202620",
+        "layers": [
+          {
+            "name": "03-ruined-camp",
+            "texture": "res://title/art/ending/03-ruined-camp.jpg",
+            "position": [
+              6,
+              6
+            ],
+            "role": "background",
+            "smooth": true
+          }
+        ],
+        "lines": [],
+        "captions": []
+      },
+      {
+        "origin": [
+          1412,
+          804
+        ],
+        "size": [
+          1388,
+          780
+        ],
+        "frame_color": "#202620",
+        "layers": [
+          {
+            "name": "04-trio-journey",
+            "texture": "res://title/art/ending/04-trio-journey.jpg",
+            "position": [
+              6,
+              6
+            ],
+            "role": "background",
+            "smooth": true
+          }
+        ],
+        "lines": [],
+        "captions": []
+      }
+    ]
+  },
+  {
+    "title": "Thanks for playing",
+    "size": [
+      960,
+      540
+    ],
+    "voices": {},
+    "panels": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "size": [
+          960,
+          540
+        ],
+        "return_to_title": true,
+        "layers": [],
+        "lines": [],
+        "captions": [
+          {
+            "name": "Thanks for playing",
+            "text": "Thanks for playing",
+            "position": [
+              30,
+              205
+            ],
+            "font_size": 56,
+            "color": "#202620",
+            "line_spacing": 0,
+            "reading_bounds": [
+              20,
+              195,
+              920,
+              110
+            ],
+            "reading_font_max": 56,
+            "centered": true,
+            "wide_bold": true
+          }
+        ]
+      }
+    ]
+  }
+]

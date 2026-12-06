@@ -5,6 +5,8 @@
 | 文件 | 用途 |
 | --- | --- |
 | `crest_common_color.png` | 保留手绘明暗的最终彩图 |
+| `crest_sky_color.png` | 天空纹章，使用长袍圣天使稿底边修正后的透明导出 |
+| `crest_up_color.png` | UP纹章，使用作者认可的[橙红放射纹稿](../../../docs/art/crests/up-v3/README.md)的透明导出 |
 | `crest_common_normal.png` | 独立 OpenGL 法线：圆盘弧面、边缘倒角、石英切面 |
 | `crest_common_highlight_mask.png` | 扫光反射强弱；这是自定义 shader 的强度遮罩，不是 Godot 的高光锐度图 |
 | `template_disc_color.png` | 作者确认的圆盘底色、高光与阴影，供后续纹章复用 |
@@ -12,6 +14,8 @@
 | `template_disc_highlight_mask.png` | 公共圆盘的反光强弱 |
 | `crest_common_glint.tres` | 斜向双光带的程序化扫光材质 |
 | `crest_common_canvas_texture.tres` | 需要 Godot 原生 Light2D 时使用的彩图＋法线绑定 |
+
+战备用 `crest_art.gd` 按实例 ID 查图。天空纹章彩图与 [sky-v4 原导出](../../../docs/art/crests/sky-v4/crest_sky_color.png) 逐字节一致，沿用原像素和透明轮廓。拾荒队的天空纹章直接使用这张彩图，普通纹章继续使用自己的扫光材质。
 
 ## 程序化扫光
 

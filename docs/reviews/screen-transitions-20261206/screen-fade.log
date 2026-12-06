@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Screen fade route: 01-title-comic
+Screen fade route: 02-comic-title
+Screen fade route: 03-title-camp
+Screen fade route: 04-camp-prep
+Screen fade route: 05-prep-camp
+Screen fade route: 06-camp-shop
+Screen fade route: 07-shop-camp
+Screen fade route: 08-camp-forge
+Screen fade route: 09-forge-camp
+Screen fade route: 10-camp-battle
+Screen fade route: 11-battle-camp
+Screen fade route: 12-settings-title
+Screen fade route: 13-new-comic
+Screen fade route: 14-comic-battle
+Screen fade route: 15-editor-playtest
+Screen fade route: 16-playtest-editor
+Screen fade route: 17-standalone-title
+Screen fade failures=0 routes=17

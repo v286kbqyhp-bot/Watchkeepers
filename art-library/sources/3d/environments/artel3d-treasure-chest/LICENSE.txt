@@ -1,0 +1,10 @@
+Treasure Chest - Open Animation
+Creator: ARTEL_3D_STUDIO (@artel_3D_studio)
+Source: https://sketchfab.com/3d-models/treasure-chest-open-animation-9f3a4e2db338426dafc1ee985cfc15dd
+Creator profile: https://sketchfab.com/artel_3D_studio
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License URI: https://creativecommons.org/licenses/by/4.0/
+Verified: 2026-12-06
+
+Attribution: "Treasure Chest - Open Animation" by ARTEL_3D_STUDIO, licensed under CC BY 4.0. Links above supply the original model, creator and license.
+Changes: The GLB is an unmodified copy of the original model provided in the Sketchfab ZIP.

@@ -2,51 +2,398 @@
 
 [ext_resource type="Script" path="res://levels/level_data.gd" id="1"]
 [ext_resource type="Script" path="res://levels/island_mission.gd" id="2"]
+[ext_resource type="Texture2D" path="res://battle/art/scenery/first_island_02.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://battle/art/scenery/first_island_02_river.png" id="4_river"]
 
-[sub_resource type="Resource" id="Mission"]
+[sub_resource type="Resource" id="Resource_8ihb4"]
 script = ExtResource("2")
-opening_tip = "精灵与德鲁伊已会合。让长弓守住一条直线，另外两人分别照看河道两侧。"
 enemy_pool = Array[String](["goblin_raider"])
+waves = PackedInt32Array()
 bonus_goals = PackedStringArray("all_standing")
-reward_runes = PackedStringArray("rune_tough", "rune_sharp", "rune_value")
 
 [resource]
 script = ExtResource("1")
 format_version = 2
 level_id = "island_02"
+display_name = "第二关"
 level_number = 2
-turn_limit = 3
-mission = SubResource("Mission")
-auto_fill_opening = false
-reinforcement_waves = {
-2: [{"cell": Vector2i(7, 3), "template": "goblin_raider"}],
-3: [{"cell": Vector2i(6, 3), "template": "goblin_raider"}]
-}
+tax_override_g = 7
 cells = {
-Vector2i(5, 0): {"surface": "water"},
-Vector2i(6, 0): {"surface": "water"},
-Vector2i(2, 1): {"surface": "grass"},
-Vector2i(5, 1): {"surface": "water"},
-Vector2i(6, 1): {"surface": "water"},
-Vector2i(2, 2): {"collector": true},
-Vector2i(5, 2): {"surface": "water"},
-Vector2i(4, 3): {"obstacle": "rock"},
-Vector2i(3, 4): {"surface": "water"},
-Vector2i(4, 4): {"surface": "water"},
-Vector2i(6, 4): {"collector": true},
-Vector2i(2, 5): {"collector": true},
-Vector2i(4, 5): {"surface": "water"},
-Vector2i(2, 6): {"surface": "grass"},
-Vector2i(4, 6): {"surface": "water"},
-Vector2i(4, 7): {"surface": "water"},
-Vector2i(5, 7): {"surface": "water"}
+Vector2i(0, 0): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(0, 3): {
+&"burning": false,
+"collector": true,
+"collector_state": "working",
+"obstacle": "",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 1
+},
+Vector2i(0, 4): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(1, 0): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(1, 1): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(1, 3): {
+&"burning": false,
+"collector": true,
+"collector_state": "working",
+"obstacle": "",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 1
+},
+Vector2i(1, 4): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(1, 6): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(1, 7): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(2, 0): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(2, 1): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(2, 2): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(2, 6): {
+&"burning": false,
+"collector": true,
+"collector_state": "working",
+"obstacle": "",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 1
+},
+Vector2i(2, 7): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(3, 0): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(3, 1): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(3, 2): {
+&"burning": false,
+"collector": true,
+"collector_state": "working",
+"obstacle": "",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 1
+},
+Vector2i(3, 5): {
+&"burning": false,
+"collector": false,
+"obstacle": "",
+"pit_ground": "plain",
+&"sand_dust": false,
+"stone_coverage": 1.0,
+"surface": "plain"
+},
+Vector2i(4, 4): {
+&"burning": false,
+"collector": true,
+"collector_state": "working",
+"obstacle": "",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 1
+},
+Vector2i(4, 5): {
+&"burning": false,
+"collector": true,
+"collector_state": "working",
+"obstacle": "",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 1
+},
+Vector2i(5, 4): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(5, 5): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(6, 0): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(7, 0): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(7, 1): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
+},
+Vector2i(7, 7): {
+&"burning": false,
+"collector": false,
+"obstacle": "rock",
+&"sand_dust": false,
+"surface": "plain",
+"terrain_health": 2
 }
-units = Array[Dictionary]([
-{"cell": Vector2i(5, 2), "template": "goblin_raider"},
-{"cell": Vector2i(6, 5), "template": "goblin_raider"}
-])
-player_party = Array[Dictionary]([
-{"template": "eirvanna", "enabled": true, "weapon": "weapon_staff", "health": 2, "max_health": 2},
-{"template": "elf", "enabled": true, "unit_type": "空中", "weapon": "weapon_bow", "max_health": 2, "health": 2, "attack_power": 1},
-{"template": "druid", "enabled": true, "weapon": "weapon_sword", "attack_power": 2}
-])
+}
+backdrop = ExtResource("3_backdrop")
+exterior_river = ExtResource("4_river")
+units = Array[Dictionary]([{
+"attack_power": 1,
+"cell": Vector2i(7, 4),
+"collector_state": "working",
+"health": 1,
+"max_health": 1,
+"movement_power": 4,
+"moves_left": 1,
+"name": "基础地精",
+"skill_cooldown": 0,
+"statuses": Array[String]([]),
+"template": "goblin_raider",
+"unit_type": "陆地",
+"weapon": "weapon_sword"
+}, {
+"attack_power": 1,
+"cell": Vector2i(7, 2),
+"collector_state": "working",
+"health": 1,
+"max_health": 1,
+"movement_power": 4,
+"moves_left": 1,
+"name": "基础地精",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "goblin_raider",
+"unit_type": "陆地",
+"weapon": "weapon_sword"
+}])
+treasure_chests = Dictionary[Vector2i, Dictionary]({
+Vector2i(1, 1): {
+"rune_value": 1
+}
+})
+auto_fill_opening = false
+reinforcement_waves = Dictionary[int, Array]({
+2: Array[Dictionary]([{
+"attack_power": 1,
+"cell": Vector2i(6, 3),
+"collector_state": "working",
+"health": 2,
+"max_health": 2,
+"movement_power": 4,
+"moves_left": 1,
+"name": "飞行龙",
+"skill_cooldown": 0,
+"statuses": Array[String]([]),
+"template": "dragon",
+"unit_type": "空中",
+"weapon": ""
+}, {
+"attack_power": 1,
+"cell": Vector2i(7, 3),
+"collector_state": "working",
+"health": 3,
+"max_health": 3,
+"movement_power": 2,
+"moves_left": 1,
+"name": "射箭地精",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "goblin_archer",
+"unit_type": "陆地",
+"weapon": "weapon_bow"
+}]),
+3: Array[Dictionary]([{
+"attack_power": 1,
+"cell": Vector2i(5, 3),
+"collector_state": "working",
+"health": 3,
+"max_health": 3,
+"movement_power": 2,
+"moves_left": 1,
+"name": "射箭地精",
+"skill_cooldown": 0,
+"statuses": Array[String]([]),
+"template": "goblin_archer",
+"unit_type": "陆地",
+"weapon": "weapon_bow"
+}, {
+"attack_power": 1,
+"cell": Vector2i(7, 3),
+"collector_state": "working",
+"health": 2,
+"max_health": 2,
+"movement_power": 4,
+"moves_left": 1,
+"name": "飞行龙",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "dragon",
+"unit_type": "空中",
+"weapon": ""
+}, {
+"attack_power": 1,
+"cell": Vector2i(7, 6),
+"collector_state": "working",
+"health": 2,
+"max_health": 2,
+"movement_power": 4,
+"moves_left": 1,
+"name": "飞行龙",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "dragon",
+"unit_type": "空中",
+"weapon": ""
+}]),
+4: []
+})
+player_party = Array[Dictionary]([{
+"attack_power": 1,
+"collector_state": "working",
+"enabled": true,
+"health": 2,
+"max_health": 2,
+"movement_power": 3,
+"moves_left": 1,
+"name": "艾琳",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "eirvanna",
+"unit_type": "陆地",
+"weapon": "weapon_staff"
+}, {
+"attack_power": 2,
+"collector_state": "working",
+"enabled": true,
+"health": 3,
+"max_health": 3,
+"movement_power": 3,
+"moves_left": 1,
+"name": "凯尔",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "elf",
+"unit_type": "空中",
+"weapon": "weapon_sword"
+}, {
+"attack_power": 1,
+"collector_state": "working",
+"enabled": true,
+"health": 3,
+"max_health": 3,
+"movement_power": 3,
+"moves_left": 1,
+"name": "布兰",
+"skill_cooldown": 0,
+"statuses": [],
+"template": "druid",
+"unit_type": "陆地",
+"weapon": "weapon_bow"
+}])
+mission = SubResource("Resource_8ihb4")

@@ -1,11 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://title/display_options.tscn" id="display_options"]
+[ext_resource type="Script" path="res://art/ui/book_popup.gd" id="book_popup"]
 [ext_resource type="PackedScene" path="res://camp/camp_scene.tscn" id="1_camp"]
 [ext_resource type="Script" path="res://title/title_screen.gd" id="2_game"]
 [ext_resource type="Script" path="res://title/title_menu.gd" id="3_menu"]
 [ext_resource type="PackedScene" path="res://title/opening_poster.tscn" id="poster"]
-[ext_resource type="AudioStream" path="res://art/audio/title/stories_of_long_ago.ogg" id="cover_music"]
 [ext_resource type="FontFile" path="res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf" id="4_font"]
 
 [sub_resource type="FontVariation" id="Font_english"]
@@ -18,9 +17,6 @@ default_font_size = 18
 
 [node name="Watchkeepers" instance=ExtResource("1_camp")]
 script = ExtResource("2_game")
-
-[node name="CoverMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("cover_music")
 
 [node name="TitleMenu" type="Control" parent="."]
 z_index = 100
@@ -69,18 +65,48 @@ autowrap_mode = 3
 [node name="Commands" type="VBoxContainer" parent="TitleMenu/Frame/Corner"]
 mouse_filter = 2
 
-[node name="Settings" parent="TitleMenu/Frame/Corner" instance=ExtResource("display_options")]
-
-[node name="Overwrite" type="PanelContainer" parent="TitleMenu/Frame/Corner"]
+[node name="OverwriteBackdrop" type="ColorRect" parent="TitleMenu"]
 visible = false
+script = ExtResource("book_popup")
 
-[node name="Rows" type="VBoxContainer" parent="TitleMenu/Frame/Corner/Overwrite"]
+[node name="Center" type="CenterContainer" parent="TitleMenu/OverwriteBackdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Overwrite" type="PanelContainer" parent="TitleMenu/OverwriteBackdrop/Center"]
+custom_minimum_size = Vector2(390, 0)
+mouse_filter = 0
+
+[node name="Rows" type="VBoxContainer" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite"]
+mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Heading" type="Label" parent="TitleMenu/Frame/Corner/Overwrite/Rows"]
-theme_override_font_sizes/font_size = 24
+[node name="Header" type="HBoxContainer" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows"]
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows/Header"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
 text = "开启新游戏？"
 
-[node name="Message" type="Label" parent="TitleMenu/Frame/Corner/Overwrite/Rows"]
-text = "将替换当前的营地存档。"
+[node name="Close" type="Button" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows/Header"]
+
+[node name="Message" type="Label" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows"]
+text = "是否清除之前的存档，开启新的游戏？"
 autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows"]
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Replace" type="Button" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows/Actions"]
+custom_minimum_size = Vector2(0, 38)
+size_flags_horizontal = 3
+text = "确认"
+
+[node name="Back" type="Button" parent="TitleMenu/OverwriteBackdrop/Center/Overwrite/Rows/Actions"]
+custom_minimum_size = Vector2(0, 38)
+size_flags_horizontal = 3
+text = "取消"

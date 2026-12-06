@@ -4,6 +4,13 @@ const EditorPanel = preload("res://level_editor/unit_editor_panel.gd")
 const Level = preload("res://levels/level_data.gd")
 const Files = preload("res://level_editor/level_files.gd")
 const BattleScene = preload("res://battle/battle_scene.tscn")
+const InterfaceSettings := preload("res://battle/presentation/field_display_settings.gd")
+const BookPopup := preload("res://art/ui/book_popup.gd")
+const ScreenFade := preload("res://art/ui/screen_fade.gd")
+const PlaytestKit := preload("res://level_editor/playtest_loadout.gd")
+const Equipment := preload("res://level_editor/playtest_equipment.gd")
+var playtest_kit := PlaytestKit.new()
+var equipment_panel: Equipment
 var editor_panel: PanelContainer
 var interaction: Control
 var loaded_path := ""
@@ -14,6 +21,9 @@ var last_file_errors := PackedStringArray()
 var playtest_button: Button
 var playtest_scene: Control
 var return_to_editor_button: Button
+var settings_button: Button
+var settings_overlay: InterfaceSettings
+var preferences_path := InterfaceSettings.DisplayOptions.DEFAULT_PATH
 var _draft_nodes: Array[Dictionary] = []
 var _draft_view_update_mode: int
 var party_config: Array[Dictionary] = []
@@ -25,18 +35,23 @@ func _ready() -> void:
 		if not level.resource_path.is_empty(): loaded_path = level.resource_path
 		active_wave = 1
 		party_config = level.party_configuration()
+		playtest_kit.configure(party_config, level.playtest_inventory)
 		level = level.duplicate(true)
 		level.format_version = 2
 		level.player_party = party_config.duplicate(true)
 		level.units.assign(level.units.filter(func(entry): return entry.get("template") not in Level.PLAYER_IDS))
 		if not level.initial_units().is_empty(): level.auto_fill_opening = false
 	super._ready()
+	_build_settings()
 	if not load_errors.is_empty(): return
 	interaction = get_node("AttackInteraction")
 	editor_panel = EditorPanel.new()
 	editor_panel.interaction = interaction
 	interaction.add_child(editor_panel)
 	editor_panel.name = "LevelEditorPanel"
+	editor_panel.item_rect_changed.connect(_fit)
+	editor_panel.visibility_changed.connect(_fit)
+	_fit()
 	interaction.blocking_controls.append(editor_panel)
 	interaction.input_filter = _filter_editor_input
 	interaction.active_unit_changed.connect(editor_panel.inspect)
@@ -59,10 +74,28 @@ func _ready() -> void:
 	if get_parent() == get_tree().root:
 		get_window().title = "关卡编辑器 · " + level.display_name
 	editor_panel.message.text = "%s。选择波次，点敌人图标和出生格即可摆放。" % level.display_name
-	if level.mission != null:
-		editor_panel.level_number_spin.value_changed.connect(func(number: float):
-			editor_panel.message.text = Level.numbered_title(int(number))
-		)
+
+func _build_settings() -> void:
+	settings_overlay = InterfaceSettings.new("EditorSettings")
+	settings_button = BookPopup.settings_entry("EditorSettingsButton", func(): settings_overlay.open(preferences_path))
+	settings_button.position = Vector2(20, 12)
+	settings_button.size = settings_button.custom_minimum_size
+	settings_button.z_index = 62
+	add_child(settings_button)
+	settings_overlay.mount(self)
+
+func _fit() -> void:
+	super._fit()
+	if not is_instance_valid(editor_panel) or not editor_panel.is_visible_in_tree() or editor_panel.collapsed: return
+	# 展开的工具栏占用右侧空间。平移编辑视角，让画笔能点到棋盘的外列。
+	var factor := display.size.x / float(view.size.x)
+	var zoom := _resting_view.get_scale().x
+	var half_width := Board.BOUNDS.size.x * zoom * 0.5
+	var panel_left := (editor_panel.position.x - display.position.x) / factor
+	var center_x := (_resting_view * Board.CENTER).x
+	var right_limit := maxf(frame_size.x * zoom * 0.5, panel_left - half_width - EDGE_PADDING)
+	_resting_view.origin.x -= maxf(0.0, ceilf(center_x - right_limit))
+	set_result_shake(_result_shake)
 
 func _file_dialog(mode: FileDialog.FileMode) -> FileDialog:
 	var dialog := FileDialog.new()
@@ -74,9 +107,29 @@ func _file_dialog(mode: FileDialog.FileMode) -> FileDialog:
 	return dialog
 
 func _filter_editor_input(event: InputEvent) -> bool:
-	if open_dialog.visible or save_dialog.visible: return true
+	if is_instance_valid(equipment_panel): return true
+	if open_dialog.visible or save_dialog.visible or settings_overlay.visible: return true
+	if event is InputEventMouse and settings_button.get_global_rect().has_point(event.position): return true
 	editor_panel.handle_input(event)
 	return true
+
+func open_playtest_equipment() -> void:
+	if is_instance_valid(equipment_panel) or is_instance_valid(playtest_scene): return
+	var character := PlaytestKit.character_id_for(editor_panel.inspected_party)
+	editor_panel.set_editing(false)
+	playtest_kit.sync_draft_weapons()
+	equipment_panel = Equipment.new()
+	equipment_panel.expedition = playtest_kit
+	equipment_panel.preferred_character = character
+	equipment_panel.preferences_path = preferences_path
+	equipment_panel.closed.connect(_close_playtest_equipment)
+	add_child(equipment_panel)
+
+func _close_playtest_equipment() -> void:
+	remove_child(equipment_panel)
+	equipment_panel.queue_free()
+	equipment_panel = null
+	editor_panel.sync_from_interaction()
 
 func _store_wave() -> void:
 	if active_wave == 1:
@@ -102,22 +155,24 @@ func select_wave(wave: int, keep_focus := false) -> void:
 	editor_panel.sync_from_interaction()
 
 func capture_level() -> Resource:
-	# 名称输入框失焦时提交，保存/试玩必须先收下仍在编辑的最后一次输入。
+	# 保存或试玩时，先提交正在输入的值。用步进按钮修改的数值已经生效。
 	var focus := get_viewport().gui_get_focus_owner()
-	if focus != null and editor_panel.is_ancestor_of(focus): focus.release_focus()
+	if focus != null and editor_panel.is_ancestor_of(focus):
+		if focus is LineEdit and focus.get_parent() is SpinBox:
+			(focus.get_parent() as SpinBox).apply()
+		focus.release_focus()
 	_store_wave()
 	var snapshot: Resource = level.duplicate(true)
 	snapshot.format_version = 2
 	snapshot.level_id = level.level_id
-	editor_panel.level_number_spin.apply()
-	editor_panel.turn_limit_spin.apply()
-	snapshot.level_number = int(editor_panel.level_number_spin.value)
 	snapshot.turn_limit = int(editor_panel.turn_limit_spin.value)
 	snapshot.cells = view.get_child(0).state.cells.duplicate(true)
+	snapshot.treasure_chests = view.get_child(0).state.chests.duplicate(true)
 	for wave: int in snapshot.reinforcement_waves.keys():
 		if wave > snapshot.turn_limit and snapshot.reinforcement_waves[wave].is_empty():
 			snapshot.reinforcement_waves.erase(wave)
 	snapshot.player_party = party_config.duplicate(true)
+	snapshot.playtest_inventory = playtest_kit.saved_configuration()
 	return snapshot
 
 func save_level_file(path: String) -> bool:
@@ -156,12 +211,14 @@ func create_playtest() -> Control:
 		return null
 	var battle: Control = BattleScene.instantiate()
 	battle.level = snapshot
+	battle.preview_setup = playtest_kit.battle_setup()
 	return battle
 
 func playtest() -> void:
-	if is_instance_valid(playtest_scene) or _battle_is_animating(interaction): return
+	if is_instance_valid(playtest_scene) or is_instance_valid(equipment_panel) or _battle_is_animating(interaction): return
 	var battle := create_playtest()
 	if battle == null: return
+	ScreenFade.begin(self)
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus != null: focus.release_focus()
 	# 保留整个编辑草稿和选中/画笔状态，暂停其输入、动画和离屏渲染。
@@ -182,6 +239,7 @@ func playtest() -> void:
 	battle.start_deployment(true)
 
 func _bind_playtest_hud(play_ui: Control) -> void:
+	play_ui.turn_hud.preferences_path = preferences_path
 	return_to_editor_button = play_ui.add_return_button("ReturnToEditorButton", "返回编辑", func(): call_deferred("stop_playtest"))
 	play_ui.goblin_phase.changed.connect(_refresh_return_button)
 
@@ -204,6 +262,7 @@ func _process(delta: float) -> void:
 
 func stop_playtest() -> void:
 	if not is_instance_valid(playtest_scene) or _battle_is_animating(playtest_scene.get_node("AttackInteraction")): return
+	ScreenFade.begin(self)
 	playtest_scene.free()
 	playtest_scene = null
 	return_to_editor_button = null

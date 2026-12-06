@@ -29,7 +29,6 @@ var line_index := 0
 var character_index := 0
 var sound_count := 0
 var wait_time := 0.0
-var next_icon: Control
 var _entry: Tween
 var _font: FontFile
 
@@ -51,16 +50,12 @@ func _ready() -> void:
 		sound_count += 1
 		syllable_spoken.emit(current_speaker, kind, voice)
 	)
-	next_icon = preload("res://title/comic_continue.gd").new()
-	next_icon.position = Vector2(852, 478)
-	next_icon.size = Vector2(72, 52)
-	next_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(next_icon)
 	stop()
 
 
-func start() -> void:
+func start(data_path := DATA) -> void:
 	stop()
+	pages = JSON.parse_string(FileAccess.get_file_as_string(data_path))
 	show()
 	page_index = 0
 	panel_index = 0
@@ -108,6 +103,13 @@ func _show_panel() -> void:
 	panel_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel_root.clip_contents = true
 	page_root.add_child(panel_root)
+	if data.has("frame_color"):
+		var border := ColorRect.new()
+		border.name = "PanelFrame"
+		border.color = Color(data.frame_color)
+		border.size = panel_root.size
+		border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel_root.add_child(border)
 	actors = Node2D.new()
 	actors.name = "Characters"
 	panel_root.add_child(actors)
@@ -117,6 +119,7 @@ func _show_panel() -> void:
 		sprite.name = "Layer_%02d" % z
 		sprite.set_meta("authored_name", item.name)
 		sprite.texture = load(item.texture)
+		if item.get("smooth", false): sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		sprite.centered = false
 		sprite.position = Vector2(item.position[0], item.position[1])
 		sprite.z_index = z
@@ -136,7 +139,6 @@ func _show_panel() -> void:
 	line_index = 0
 	character_index = 0
 	wait_time = 0.0
-	next_icon.hide()
 	state = State.ENTERING
 	actors.position.y = 12.0 / fit
 	actors.modulate.a = 0.0
@@ -151,8 +153,18 @@ func _show_panel() -> void:
 func _reading_label(item: Dictionary) -> Label:
 	var label := Label.new()
 	label.text = item.text
+	if item.get("centered", false): label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.position = Vector2(item.position[0], item.position[1])
 	label.add_theme_font_override("font", _font)
+	if item.get("wide_bold", false):
+		var display_font := FontVariation.new()
+		display_font.base_font = _font
+		display_font.variation_embolden = 0.35
+		display_font.variation_transform = Transform2D(Vector2(1.22, 0), Vector2(0, 1), Vector2.ZERO)
+		display_font.spacing_glyph = 2
+		label.add_theme_font_override("font", display_font)
+		label.add_theme_color_override("font_outline_color", Color("#f8ecd3"))
+		label.add_theme_constant_override("outline_size", 2)
 	label.add_theme_font_size_override("font_size", item.font_size)
 	label.add_theme_color_override("font_color", Color(item.color))
 	label.add_theme_constant_override("line_spacing", item.line_spacing)
@@ -210,7 +222,6 @@ func _begin_dialogue() -> void:
 		wait_time = float(data.get("finish_after", 0.0))
 	else:
 		state = State.TYPING
-	next_icon.visible = state != State.ENDING
 
 
 func _process(delta: float) -> void:

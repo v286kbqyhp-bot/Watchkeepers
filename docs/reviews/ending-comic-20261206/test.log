@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+CHECK 1 true 项目正式入口使用主菜单战役宿主
+START 0 custom=false
+CHECK 2 true 转场正常结束
+CHECK 3 true 正式出征/自定义关卡可进入 code=0
+CHECK 4 true 转场正常结束
+CHECK 5 true 部署艾琳
+CHECK 6 true 撤离和结算按实际时间线完成
+CHECK 7 true 转场正常结束
+CHECK 8 true 非末关胜利保留正常结算
+CHECK 9 true 转场正常结束
+CHECK 10 true 非末关仍正常回营和推进
+START 4 custom=false
+CHECK 11 true 转场正常结束
+CHECK 12 true 正式出征/自定义关卡可进入 code=0
+CHECK 13 true 转场正常结束
+CHECK 14 true 部署艾琳
+CHECK 15 true 撤离和结算按实际时间线完成
+CHECK 16 true 转场正常结束
+CHECK 17 true 末关失败不播放结局
+CHECK 18 true 转场正常结束
+CHECK 19 true 末关失败保留重试入口
+START 4 custom=true
+CHECK 20 true 转场正常结束
+CHECK 21 true 正式出征/自定义关卡可进入 code=0
+CHECK 22 true 转场正常结束
+CHECK 23 true 部署艾琳
+CHECK 24 true 撤离和结算按实际时间线完成
+CHECK 25 true 转场正常结束
+CHECK 26 true 自定义/试玩第五关不触发正式战役结局
+CHECK 27 true 转场正常结束
+CHECK 28 true 自定义关卡不推进战役
+START 4 custom=false
+CHECK 29 true 转场正常结束
+CHECK 30 true 正式出征/自定义关卡可进入 code=0
+CHECK 31 true 转场正常结束
+CHECK 32 true 部署艾琳
+CHECK 33 true 撤离和结算按实际时间线完成
+CHECK 34 true 转场正常结束
+CHECK 35 true 正式第五关结算后自动进入结局
+CHECK 36 true 结局期间不露出营地
+CHECK 37 true 已保存第五关战果和完成进度
+CHECK 38 true 结局恢复共享主菜单音乐
+CHECK 39 true 结局使用提供的四图单页
+CHECK 40 true 逐格出现并保留 0
+CHECK 41 true 原画无附加对白及音节
+CHECK 42 true 边框位于原图下层，完整保留画面
+CHECK 43 true 使用原始分辨率图片
+CHECK 44 true 逐格出现并保留 1
+CHECK 45 true 原画无附加对白及音节
+CHECK 46 true 边框位于原图下层，完整保留画面
+CHECK 47 true 使用原始分辨率图片
+CHECK 48 true 逐格出现并保留 2
+CHECK 49 true 原画无附加对白及音节
+CHECK 50 true 边框位于原图下层，完整保留画面
+CHECK 51 true 使用原始分辨率图片
+CHECK 52 true 逐格出现并保留 3
+CHECK 53 true 原画无附加对白及音节
+CHECK 54 true 边框位于原图下层，完整保留画面
+CHECK 55 true 使用原始分辨率图片
+CHECK 56 true 结局设置不允许返回营地
+CHECK 57 true 结局齿轮打开原设置
+CHECK 58 true 四格在窗口内 (1920, 1080)
+CHECK 59 true 四格在窗口内 (1920, 1080)
+CHECK 60 true 四格在窗口内 (1920, 1080)
+CHECK 61 true 四格在窗口内 (1920, 1080)
+CHECK 62 true 四格在窗口内 (800, 600)
+CHECK 63 true 四格在窗口内 (800, 600)
+CHECK 64 true 四格在窗口内 (800, 600)
+CHECK 65 true 四格在窗口内 (800, 600)
+CHECK 66 true 四格在窗口内 (640, 360)
+CHECK 67 true 四格在窗口内 (640, 360)
+CHECK 68 true 四格在窗口内 (640, 360)
+CHECK 69 true 四格在窗口内 (640, 360)
+CHECK 70 true 转场正常结束
+CHECK 71 true 四格读完返回主菜单
+CHECK 72 true 结局不会误开第一关
+CHECK 73 true 转场正常结束
+CHECK 74 true 继续读取完成档不重复播放结局
+CHECK 75 true 转场正常结束
+CHECK 76 true 重新新游戏恢复开场两页漫画
+Ending sequence checks=76 failures=0

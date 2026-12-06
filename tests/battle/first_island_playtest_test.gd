@@ -3,23 +3,29 @@ extends SceneTree
 ## 三人关按德鲁伊、精灵、白袍女行动。部署、移动、瞄准确认、结束回合和回营均走游戏入口。
 const Camp = preload("res://camp/camp_scene.tscn")
 const Board = preload("res://battle/board/board_state.gd")
-const DEPLOY := [["D4"], ["D3","C4","D6"], ["D3","B4","D5"], ["D3","B4","D5"], ["D6","D3","B4"]]
+const Crests = preload("res://art/crests/crest_art.gd")
+const Economy = preload("res://economy/prototype.tres")
+const Tutorials = preload("res://battle/presentation/tutorial_catalog.gd")
+const DEPLOY := [["D4"], ["D3"], ["D3","B4","D5"], ["D3","B4","D5"], ["D6","D3","B4"]]
 const TURNS := [
 	[
-		["E4/B4"],
-		["E4/B4"],
-		["E5/C5"],
+		["C4/E4"],
+		["B4/E4"],
+		["A4/C4"],
 	],
 	[
-		["E5/F5", "D4/-", "D3/G3"],
-		["E5/F5", "E2/E3", "D4/-"],
-		["D3/E3", "D2/-", "D4/-"],
+		["E3/E6"],
+		["D6/C6", "B3/B4", "D3/B3"],
+		["D6/C6", "C2/D2", "C4/C6"],
+		["D7/E7", "B3/C3", "C4/F4"],
+		["D7/D6", "B3/B4", "D3/D5"],
 	],
 	[
-		["E4/E5", "C2/F2", "C5/E5"],
-		["D3/D4", "E1/E2", "F5/F3"],
-		["F3/-", "E4/E6", "D4/-"],
-		["D3/-", "F5/F7", "E4/E8"],
+		["D5/D4", "C2/F2", "D3/G3"],
+		["E3/F3", "D4/-", "C5/E5"],
+		["E6/F6", "D5/F5", "C5/G5"],
+		["G5/G4", "D4/D2", "E4/E1"],
+		["D5/-", "E2/D2", "C5/C2"],
 	],
 	[
 		["D5/E5", "B4/-", "D4/F4"],
@@ -151,10 +157,11 @@ func run() -> void:
 		var inputs: Array = FULL_DEFENSE if second_route else TURNS[index]
 		var destination: Resource = camp._destination()
 		if not check(destination.level_number == n and destination.validation_errors().is_empty(), "可加载第 %d 关" % n): break
-		check(camp.stage_label.text == title, "营地只显示当前关数")
+		check(camp.deploy_btn.tooltip_text.begins_with(title), "营地开始键提示当前关数")
 		var wallet: int = camp.dust_balance_g
 		var coins: int = camp.upgrade_coins
 		var runes: int = camp.forge_state.rune_inventory.size()
+		var prior_crests: Array = camp.owned_crests.duplicate()
 		await click(camp.deploy_btn.get_global_rect().get_center())
 		if not check(camp.active_subscene != null and camp.active_subscene.level == destination, "实际出征进入指定地图"): break
 		ui = camp.active_subscene.get_node("AttackInteraction")
@@ -167,8 +174,10 @@ func run() -> void:
 		await click(ui.end_turn_button.get_global_rect().get_center())
 		await idle()
 		check(ui.turn_hud.stage_label.text == title, "实战关卡牌使用同一序号")
+		if n == 3:
+			var topics := Tutorials.subjects(ui)
+			check(topics.has("grass") and topics.has("wet"), "第三关实战有草地和潮湿的引导对象")
 		await capture("0%d-opening" % n)
-		var opening_goblin: Node2D = ui.enemy
 		var squad: Array = ui.deployment.units.duplicate()
 		squad.reverse()
 		for round_index in inputs.size():
@@ -176,7 +185,12 @@ func run() -> void:
 			var expected: Array[Vector2i] = destination.mission.quake_cells(phase.round_index)
 			check(phase.quake_warning == expected, "预告与本轮关卡坐标相同")
 			for site in phase.reinforcements.pending:
-				check(phase.reinforcements.pending[site] in destination.mission.enemy_pool and site not in expected, "增援兵种与预警区正确")
+				var wave: int = phase.reinforcements._source_waves[site]
+				var kind: String = phase.reinforcements.pending[site]
+				var allowed: bool = kind in destination.mission.enemy_pool
+				if destination.reinforcement_waves.has(wave):
+					allowed = destination.reinforcement_waves[wave].any(func(entry): return entry.cell == site and entry.template == kind)
+				check(allowed and site not in expected, "洞口与关卡编排的兵种、位置及预警区一致")
 			if n == 4 and round_index in [1,2,3]:
 				await capture(["04-warning", "04-chasm", "04-wider-chasm"][round_index - 1])
 			if n == 5 and round_index == 4:
@@ -184,13 +198,20 @@ func run() -> void:
 			for j in squad.size():
 				await action(squad[j], inputs[round_index][j])
 				if failures > 0: quit(1); return
-			if n == 1 and round_index < 2:
-				check(phase.reinforcements.pending.has(cell("D4")) and ui.roster.unit_at(cell("D4")) == opening_goblin, "法杖把开场地精推进同一个增援洞口")
-				if round_index == 0: await capture("01-block")
+			if n == 1 and round_index == 0:
+				check(phase.reinforcements.pending.has(cell("G5")), "首关预告当前第二波的洞口")
 			await click(ui.end_turn_button.get_global_rect().get_center())
 			await idle()
-			if n == 1 and round_index < 2:
-				check(phase._goblins() == [opening_goblin] and ui.roster.records[opening_goblin].health == 2-round_index, "堵洞实际扣一血，第二只地精没有出土")
+			if n == 2 and round_index == 0:
+				check(ui.deployment.support_deployment, "第二波已出土，等待玩家部署援军")
+				for pos in ["C4", "D6"]:
+					await click(ui.get_global_transform() * ui._screen_point(Board.to_world(cell(pos))))
+				check(ui.deployment.ready_to_finish(), "两名援军已选好落点")
+				await click(ui.end_turn_button.get_global_rect().get_center())
+				await idle()
+				squad = [ui.deployment.units[1], ui.deployment.units[0], squad[0]]
+			if n == 1 and round_index == 0:
+				check(phase._goblins().size() == 2, "这条路线留空洞口，第二只地精如期出土")
 			var board: Resource = ui.host.view.get_child(0).state
 			for pos in expected:
 				check(board.get_cell(pos).surface == "chasm", "预警格确实塌陷")
@@ -199,17 +220,39 @@ func run() -> void:
 		if ui.turn_hud.result_panel.running: await ui.turn_hud.result_panel.tally_finished
 		await frames(3)
 		var result: Dictionary = camp._battle_receipt.duplicate(true)
-		check(result.coins == result.goals.size() and result.runes.size() == 2, "胜利附加目标与两次符文抽取")
-		if second_route: check(result.coins == 2 and result.surviving == 3, "同种子双目标路线全保并领取两枚硬币")
+		var expected: Dictionary = result.chest.duplicate()
+		var task_coins := 0
+		for goal in destination.mission.bonus_goals:
+			if destination.mission.goal_text(goal) not in result.goals: continue
+			var item: String = destination.mission.reward_item(goal)
+			var amount: int = Economy.objective_items(destination.mission.reward_for(goal))[item]
+			if item == Economy.Rewards.NEW_LEGENDARY:
+				var received: Array = result.mission_rewards.keys().filter(func(id): return Crests.DEFINITIONS.has(id) and Crests.DEFINITIONS[id].price_key == "legendary_crest")
+				var known: Array = camp.crest_names.keys() + result.chest.keys()
+				var possible := Economy.Rewards.new_legendary_crest(known, RandomNumberGenerator.new())
+				check(received.size() == (0 if possible.is_empty() else 1), "传奇纹章从未获得的类型中发放一枚")
+				if received.is_empty(): continue
+				item = received[0]
+				check(not known.any(func(id: String): return id == item or id.begins_with(item + "_")), "奖励不重复已获得的传奇纹章")
+			expected[item] = int(expected.get(item, 0)) + amount
+			if item == "coin": task_coins += amount
+		check(result.rewards == expected and result.coins == int(expected.get("coin", 0)), "整张账单只发已完成的任务和拾取的宝箱")
+		if second_route: check(task_coins == 2 and result.surviving == 3, "同种子双目标路线全保并领取两枚任务硬币")
 		if n == 5: await capture("05-both-goals" if second_route else "05-result")
 		await click(camp.subscene_host.find_child("ReturnToCampButton", true, false).get_global_rect().get_center())
 		check(camp.campaign.index == n and camp.upgrade_coins == coins + result.coins, "只推进一次，发放实际硬币")
-		check(camp.dust_balance_g == wallet + result.harvest + result.interest - result.tax, "按保住的采集器收入、缴税及计息")
-		check(camp.forge_state.rune_inventory.size() == runes + 2, "抽取的符文进入正式锻造库存")
+		check(camp.dust_balance_g == wallet + Economy.net_crystals(result), "按实际采集、宝箱水晶、利息和税额入账")
+		check(camp.forge_state.rune_inventory.size() == runes + result.runes.size(), "结算中的符文进入正式锻造库存")
 		print("首岛 ",n," 守住 ",result.surviving,"/",result.deployed," · ",result.goals," · 硬币 ",result.coins)
 		if n == 1:
-			check(camp._selected_depart_ids().size() == 3, "首战回营，两位同伴带可用装备入队")
+			check(camp.recruited_party() == ["ranger_1"], "首战回营只有艾琳")
 			await capture("02-camp")
+		if n == 2:
+			check(camp.recruited_party().size() == 3, "第二关结束后，两位同伴带可用装备入营")
+			var awarded: Array = camp.owned_crests.filter(func(id): return id not in prior_crests and id != "crest_common_druid")
+			for kind: String in Crests.DEFINITIONS:
+				var of_kind := awarded.filter(func(id): return Crests.texture_for(id) == Crests.texture_for(kind))
+				check(of_kind.size() == result.chest.get(kind, 0), "第二关只按拾取宝箱的实际数量发放%s" % Crests.DEFINITIONS[kind].name)
 	check(camp.attempt_depart() == ERR_UNAVAILABLE and camp.deploy_btn.disabled, "五关结算后停止出征")
 	print("First island playtest failures=",failures)
 	quit(1 if failures else 0)

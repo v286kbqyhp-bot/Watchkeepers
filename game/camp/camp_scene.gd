@@ -9,22 +9,36 @@ signal returned_from_forge(balance_g: int, coins: int)
 
 const Types = preload("res://art/ui/ui_type.gd")
 const JuiceButton = preload("res://camp/camp_nav_button.gd")
+const BattlePrepPanel = preload("res://camp/battle_prep_panel.gd")
+const MenuSkin := preload("res://camp/camp_menu_skin.gd")
+const BookPopup := preload("res://art/ui/book_popup.gd")
+const ScreenFade := preload("res://art/ui/screen_fade.gd")
+const InterfaceSettings := preload("res://battle/presentation/field_display_settings.gd")
 const DayCycle := preload("res://camp/camp_day_cycle.gd")
 const EXPEDITION_SCRIPT := preload("res://camp/expedition.gd")
 const FORGE_STATE_SCRIPT := preload("res://forge/forge_state.gd")
 const ECONOMY := preload("res://economy/prototype.tres")
-const CREST_COMMON_TEX := preload("res://art/crests/crest_common_color.png")
-const CREST_COMMON_MAT := preload("res://art/crests/crest_common_glint.tres")
-const CREST_EMPTY_TEX := preload("res://art/crests/template_disc_color.png")
+const CrestArt := preload("res://art/crests/crest_art.gd")
+const HoverDescriptions := preload("res://battle/presentation/hover_descriptions.gd")
+const TAX_CROWN := preload("res://battle/art/settlement/tax-crown.png")
 const SHOP_SCENE_PATH := "res://shop/shop_scene.tscn"
 const FORGE_SCENE_PATH := "res://forge/forge_scene.tscn"
 const BATTLE_SCENE_PATH := "res://battle/battle_scene.tscn"
 const LevelData = preload("res://levels/level_data.gd")
 const IslandCampaign = preload("res://camp/island_campaign.gd")
 const Rewards = preload("res://levels/mission_rewards.gd")
+const ShopStock := preload("res://shop/shop_stock.gd")
 
 const DESIGN_SIZE := Vector2(1280.0, 720.0)
 const BASE_WORLD_SIZE := Vector2(640.0, 360.0)
+const DEPART_SIZE := Vector2(168, 64)
+const DEPART_BOTTOM := 24.0
+const DEPART_INK := Color("#2a2114")
+const FACILITIES := [
+	["BlacksmithButton", "锻造", "blacksmith"],
+	["ShopButton", "商店", "shop"],
+	["EquipmentButton", "战备", "squad"],
+]
 
 const PALETTE := preload("res://camp/camp_palette.gd")
 const COL_CANVAS := PALETTE.CANVAS
@@ -40,12 +54,9 @@ const COL_HERO_FACE := PALETTE.HERO_FACE
 const COL_HERO_BASE := PALETTE.HERO_BASE
 const COL_HERO_BORDER := PALETTE.HERO_BORDER
 const COL_SHOP_FACE := Color("#2d698a")
-const COL_SHOP_BASE := Color("#193e52")
 const COL_SHOP_BORDER := Color("#82c3e0")
 const COL_WARN_FACE := PALETTE.WARN_FACE
 const COL_WARN_BORDER := PALETTE.WARN_BORDER
-const COL_READY_FACE := Color("#31593a")
-const COL_READY_BORDER := Color("#84c992")
 
 ## 当前营地阶段（1 起算，用于按 EconomyConfig 计算税额与商店报价）
 @export var camp_stage: int = 1
@@ -54,6 +65,8 @@ const COL_READY_BORDER := Color("#84c992")
 var campaign := IslandCampaign.new()
 var _departure_balance := 0
 var _battle_receipt := {}
+## 第二关战中加入的援军独立于营地已入队名单；正式结算后才入营。
+var _reinforcement_party: Array = []
 var unpaid_tax_g := 0
 ## 当前水晶粉尘余额（单位：g，试算初值）
 @export var dust_balance_g: int = 24
@@ -65,18 +78,17 @@ var unpaid_tax_g := 0
 
 const WaveFloatEffect := preload("res://art/ui/float_text_effect.gd")
 const CurrencyAmount := preload("res://art/currency/currency_amount.gd")
-const DescriptionTitle := preload("res://art/ui/description_title.gd")
 
 
 const UnitCatalog = preload("res://battle/units/unit_catalog.gd")
 const CHARACTER_META := {
 	"ranger_1": {"name": UnitCatalog.EIRVANNA_NAME, "short": UnitCatalog.EIRVANNA_NAME, "role": "法杖 · 远程", "template":"eirvanna"},
-	"ranger_2": {"name": "凯尔", "short": "凯尔", "role": "长弓 · 远程", "template":"elf"},
-	"ranger_3": {"name": "布兰", "short": "布兰", "role": "近战 · 先锋", "template":"druid"},
+	"ranger_2": {"name": UnitCatalog.ELF_NAME, "short": UnitCatalog.ELF_NAME, "role": "近战 · 先锋", "template":"elf"},
+	"ranger_3": {"name": UnitCatalog.DRUID_NAME, "short": UnitCatalog.DRUID_NAME, "role": "长弓 · 远程", "template":"druid"},
 }
 
 const WEAPON_NAMES := {
-	"weapon_staff": "根晶法杖",
+	"weapon_staff": "法杖",
 	"weapon_bow": "长弓",
 	"weapon_hammer": "战锤",
 	"weapon_sword": "长剑",
@@ -87,6 +99,8 @@ var crest_names: Dictionary = {
 	"crest_sky_1": "天空纹章",
 	"crest_common_2": "普通纹章 #2",
 }
+## 纹章实例 ID 对应的累计经验与已获得的升级词条，赎回保留同一份记录。
+var crest_progress: Dictionary = {}
 
 var expedition: RefCounted
 var forge_state: RefCounted
@@ -106,15 +120,11 @@ var redeemable_crests: Array[Dictionary] = [
 		"id": "crest_common_2",
 		"name": "普通纹章 #2（战损遗失）",
 		"price_key": "common_crest",
-		"desc": "上场战斗遗失的纹章，可按商店价 1.1 倍赎回并立刻装配。",
 	},
 ]
-var selected_for_depart: Dictionary = {
-	"ranger_1": true,
-	"ranger_2": false,
-	"ranger_3": false,
-}
-
+## 按实例保存已出售物品的原价和装备数据。
+var redeemable_sales: Dictionary = {}
+var shop_progress: Dictionary = {}
 var camp_world: Node2D
 var hero_sprites: Dictionary = {}
 var parallax_groups: Array[Dictionary] = []
@@ -123,33 +133,40 @@ var parallax_target := 0.0
 var camp_anim_time := 0.0
 @onready var day_cycle: DayCycle = $DayCycle
 
-var nav_buttons: Array[Control] = []
-var nav_backdrop: Panel
-var header: Control
+var nav_buttons: Array[JuiceButton] = []
+var facility_backplate: TextureRect
+var facility_illustration: TextureRect
+var _previous_illustration: TextureRect
+var _facility_hover := -1
+var _facility_tween: Tween
+var _illustration_tween: Tween
+var _featured_facility := 0
 var wallet: Control
 var last_nav_focus: Control
 var ui_stage: Control
+var preferences_path := InterfaceSettings.DisplayOptions.DEFAULT_PATH
+var camp_settings: InterfaceSettings
+var camp_settings_button: Button
 var font_bold: Font
 var font_regular: Font
 
-var stage_label: Label
 var dust_amount: CurrencyAmount
 var coin_amount: CurrencyAmount
-var tax_label: Label
+var tax_chip: HBoxContainer
+var tax_icon: TextureRect
+var tax_value: Label
 var toast_label: Label
-var toast_panel: PanelContainer
+var toast_panel: Panel
 var toast_timer := 0.0
+var _toast_by_start := false
 
-var bay_hosts: BoxContainer
-var bay_widgets: Dictionary = {}
-var scavenger_btn: Control
-var scavenger_lbl: Label
+var battle_prep: BattlePrepPanel
 var blacksmith_lbl: Label
 var deploy_btn: Control
 var deploy_big_rtl: RichTextLabel
 var deploy_sub_lbl: Label
 
-var modal_backdrop: ColorRect
+var modal_backdrop: BookPopup
 var modal_host: CenterContainer
 var current_modal_id := ""
 
@@ -157,6 +174,10 @@ var subscene_host: Control
 var active_subscene: Node
 var active_subscene_kind := ""
 var hovered_hero_id := ""
+signal tutorial_progress_changed
+var tutorial_enabled := false
+var tutorial_seen: Dictionary = {}
+var tutorial_director: Node
 
 
 func _ready() -> void:
@@ -171,6 +192,10 @@ func _ready() -> void:
 		resized.connect(_fit_viewport)
 	_fit_viewport()
 	_refresh_all()
+	tutorial_director = preload("res://camp/tutorial_director.gd").new()
+	tutorial_director.name = "TutorialDirector"
+	tutorial_director.camp = self
+	add_child(tutorial_director)
 
 
 func _init_fonts() -> void:
@@ -182,7 +207,6 @@ func _init_expedition_state() -> void:
 	expedition = EXPEDITION_SCRIPT.create(character_ids, owned_weapons, owned_crests)
 	expedition.equip("ranger_1", "weapon", "weapon_staff")
 	expedition.equip("ranger_1", "crest", "crest_common_1")
-	expedition.equip("ranger_2", "weapon", "weapon_bow")
 	expedition.equip("ranger_2", "crest", "crest_sky_1")
 	forge_state = FORGE_STATE_SCRIPT.create_default(ECONOMY)
 	forge_state.stage = camp_stage
@@ -190,6 +214,9 @@ func _init_expedition_state() -> void:
 	forge_state.coins = upgrade_coins
 	forge_state.setup_inventory(owned_weapons, unlocked_blueprints, ["rune_value", "rune_flame"])
 	forge_state._set_slot_direct("weapon_sword", 0, "rune_sharp", false, 0)
+	shop_progress = ShopStock.create(ShopStock.known_items(
+		{"owned_crests":owned_crests, "redeemable_crests":redeemable_crests, "redeemable_sales":redeemable_sales},
+		{"rune_inventory":forge_state.rune_inventory, "weapon_rune_slots":forge_state.weapon_rune_slots}), campaign.rng.state)
 
 
 func _rebuild_expedition_preserving_loadouts() -> void:
@@ -258,42 +285,87 @@ func _fit_viewport() -> void:
 	if is_instance_valid(ui_stage):
 		ui_stage.size = avail
 		ui_stage.position = Vector2.ZERO
+		camp_settings_button.position = Vector2(avail.x - camp_settings_button.size.x - 24, 20)
 		var extent := ui_stage.size
-		header.position = Vector2(28, 20)
-		_place_wallet()
-		nav_backdrop.position = Vector2(0, extent.y - 94)
-		nav_backdrop.size = Vector2(extent.x, 94)
-		var secondary_width := minf(164, (extent.x - 64 - 164 - 32 - 36) / 4.0)
-		for i in 4:
-			nav_buttons[i].position = Vector2(32 + i * (secondary_width + 12), extent.y - 76)
-			nav_buttons[i].size = Vector2(secondary_width, 56)
-		deploy_btn.position = Vector2(extent.x - 196, extent.y - 80)
-		deploy_btn.size = Vector2(164, 64)
-		toast_panel.position = Vector2(28, 88)
-		toast_panel.size = Vector2(extent.x - 56, 0)
+		var width_factor := minf(1.0, extent.x * 0.44 / MenuSkin.FRAME_SIZE.x)
+		var menu_top := clampf(roundf((extent.y - MenuSkin.FRAME_SIZE.y) * 0.46), 76, maxf(76, extent.y - MenuSkin.FRAME_SIZE.y - 12))
+		facility_backplate.position = Vector2(0, menu_top)
+		facility_backplate.size = Vector2(roundf(MenuSkin.FRAME_SIZE.x * width_factor), MenuSkin.FRAME_SIZE.y)
+		var illustration_size := Vector2(roundf(MenuSkin.VIEW_SIZE.x * width_factor), MenuSkin.VIEW_SIZE.y)
+		facility_illustration.size = illustration_size
+		_previous_illustration.size = illustration_size
+		for i in FACILITIES.size():
+			var tab_left := roundf(MenuSkin.TAB_ORIGIN.x * width_factor)
+			var tab_top := menu_top + MenuSkin.TAB_ORIGIN.y + i * MenuSkin.TAB_STEP
+			nav_buttons[i].position = Vector2(tab_left, tab_top)
+			nav_buttons[i].size = Vector2(roundf(MenuSkin.TAB_SIZE.x * width_factor), MenuSkin.TAB_SIZE.y)
+		deploy_btn.position = extent - DEPART_SIZE - Vector2(0, DEPART_BOTTOM)
+		deploy_btn.size = DEPART_SIZE
+		_layout_toast()
 	if is_instance_valid(modal_host) and modal_host.visible:
 		_layout_modal()
 
 
+func _hover_facility(index: int, entered: bool) -> void:
+	if not entered and index != _facility_hover:
+		return
+	_facility_hover = index if entered else -1
+	_refresh_facility_selection()
+	if _facility_tween:
+		_facility_tween.kill()
+	_facility_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	for i in FACILITIES.size():
+		var button := nav_buttons[i]
+		var art: Control = button.facility_art
+		var chosen := i == _facility_hover
+		var stretch := Vector2(1.19, 1.10) if chosen else Vector2.ONE
+		var offset := Vector2.ZERO
+		if chosen:
+			# 内端靠住实景的铜边，文字和外端一起向右展开。
+			offset = Vector2(2, -roundf(button.size.y * (stretch.y - 1.0) * 0.5))
+		elif _facility_hover >= 0:
+			offset.y = -9.0 if i < _facility_hover else 9.0
+		_facility_tween.tween_property(art, "position", offset, 0.16)
+		_facility_tween.tween_property(art, "scale", stretch, 0.16)
+		_facility_tween.tween_property(button.facility_caption, "scale", Vector2.ONE / stretch, 0.16)
+
+
+func _refresh_facility_selection() -> void:
+	var index := _facility_hover
+	if index < 0:
+		var focused := get_viewport().gui_get_focus_owner() as JuiceButton
+		index = maxi(0, focused.facility_index) if focused in nav_buttons else 0
+	for i in FACILITIES.size():
+		nav_buttons[i].select_facility(i == index)
+	if index == _featured_facility:
+		return
+	_featured_facility = index
+	if _illustration_tween:
+		_illustration_tween.kill()
+	if facility_illustration.modulate.a >= 0.5:
+		_previous_illustration.texture = facility_illustration.texture
+	facility_illustration.texture = MenuSkin.facility(index)
+	facility_illustration.modulate.a = 0.0
+	_illustration_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_illustration_tween.tween_property(facility_illustration, "modulate:a", 1.0, 0.14)
+
+
 func _layout_modal() -> void:
-	var panel := modal_host.get_node_or_null("Content") as PanelContainer
+	var panel := modal_host.get_node_or_null("Content") as Control
 	if panel == null: return
-	var wide := size.x >= 1040
-	panel.custom_minimum_size.x = minf(960 if current_modal_id == "squad" and wide else 640, size.x - 48)
+	modal_host.offset_left = 0.0
+	modal_host.offset_right = 0.0
+	if current_modal_id == "squad":
+		var book_size := Vector2(minf(900, size.x - 40), minf(400, size.y - 48))
+		panel.custom_minimum_size = book_size
+		battle_prep.fit(book_size)
+		return
+	panel.custom_minimum_size.x = minf(640, size.x - 48)
 	var scroll := panel.get_node_or_null("Rows/Body") as ScrollContainer
 	if scroll != null:
 		var preferred_height := 360.0
-		if current_modal_id == "squad": preferred_height = 160.0 if wide else 360.0
-		elif current_modal_id == "scavenger": preferred_height = 160.0
-		elif current_modal_id == "blacksmith": preferred_height = 280.0
+		if current_modal_id == "blacksmith": preferred_height = 280.0
 		scroll.custom_minimum_size.y = minf(preferred_height, size.y - 180)
-	if is_instance_valid(bay_hosts):
-		bay_hosts.vertical = not wide
-
-
-func _place_wallet() -> void:
-	wallet.reset_size()
-	wallet.position = Vector2(ui_stage.size.x - wallet.size.x - 28, 20)
 
 
 func _build_or_bind_ui_layer() -> void:
@@ -308,39 +380,47 @@ func _build_or_bind_ui_layer() -> void:
 	for old_c in ui_stage.get_children():
 		old_c.queue_free()
 
-	header = Control.new()
-	header.name = "CampHeader"
-	header.size = Vector2(360, 52)
-	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui_stage.add_child(header)
-	var title := _make_label("守望营地", Types.HEADING, COL_TEXT_PRIMARY, true)
-	title.position = Vector2(0, 0)
-	header.add_child(title)
-	stage_label = _make_label("", Types.EMPHASIS, COL_TEXT_SECONDARY)
-	stage_label.position = Vector2(124, 4)
-	header.add_child(stage_label)
-	tax_label = _make_label("", Types.CAPTION, COL_TEXT_SECONDARY)
-	tax_label.position = Vector2(0, 34)
-	header.add_child(tax_label)
-
 	wallet = PanelContainer.new()
 	wallet.name = "BalancePlaque"
-	wallet.custom_minimum_size.y = 52
+	wallet.position = Vector2(24, 20)
+	wallet.custom_minimum_size.y = 44
+	wallet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	wallet.add_theme_stylebox_override("panel", _make_surface_box(Color(0.08, 0.11, 0.08, 0.90), COL_BRASS_SUBTLE, 1, 0, 16, 8, false))
+	wallet.add_theme_stylebox_override("panel", MenuSkin.plaque(12, 5))
 	ui_stage.add_child(wallet)
 	var money_row := HBoxContainer.new()
 	money_row.add_theme_constant_override("separation", 10)
 	money_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wallet.add_child(money_row)
-	dust_amount = CurrencyAmount.new(&"dust", 32, 24, PALETTE.DUST_TEXT, 3)
-	coin_amount = CurrencyAmount.new(&"coin", 32, 24, PALETTE.COIN_TEXT, 2)
+	dust_amount = CurrencyAmount.new(&"dust", 28, 22, PALETTE.DUST_TEXT, 3)
+	coin_amount = CurrencyAmount.new(&"coin", 28, 22, PALETTE.COIN_TEXT, 2)
 	money_row.add_child(dust_amount)
 	money_row.add_child(_make_vsep())
 	money_row.add_child(coin_amount)
-	wallet.minimum_size_changed.connect(_place_wallet)
+	money_row.add_child(_make_vsep())
+	tax_chip = HBoxContainer.new()
+	tax_chip.name = "NextTax"
+	tax_chip.mouse_filter = Control.MOUSE_FILTER_PASS
+	tax_chip.add_theme_constant_override("separation", 6)
+	var tooltip_skin := Theme.new()
+	tooltip_skin.set_stylebox("panel", "TooltipPanel", _make_surface_box(COL_SURFACE_BAY, COL_BRASS_SUBTLE, 1, 0, 12, 8, false))
+	tooltip_skin.set_font("font", "TooltipLabel", font_regular)
+	tooltip_skin.set_font_size("font_size", "TooltipLabel", Types.BODY)
+	tooltip_skin.set_color("font_color", "TooltipLabel", COL_TEXT_PRIMARY)
+	tax_chip.theme = tooltip_skin
+	money_row.add_child(tax_chip)
+	tax_icon = TextureRect.new()
+	tax_icon.name = "TaxCrown"
+	tax_icon.texture = TAX_CROWN
+	tax_icon.custom_minimum_size = Vector2(28, 28)
+	tax_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tax_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tax_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tax_chip.add_child(tax_icon)
+	tax_value = _make_label("", Types.EMPHASIS, PALETTE.COIN_TEXT, true)
+	tax_chip.add_child(tax_value)
 
-	toast_panel = PanelContainer.new()
+	toast_panel = Panel.new()
 	toast_panel.visible = false
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_panel.add_theme_stylebox_override("panel", _make_surface_box(COL_SURFACE_COUNTER, COL_BRASS_SUBTLE, 1, 0, 16, 10, false))
@@ -349,22 +429,36 @@ func _build_or_bind_ui_layer() -> void:
 	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_panel.add_child(toast_label)
+	toast_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	toast_label.offset_left = 16
+	toast_label.offset_right = -16
+	toast_label.offset_top = 10
+	toast_label.offset_bottom = -10
 
-	nav_backdrop = Panel.new()
-	nav_backdrop.name = "CampNavigation"
-	nav_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	nav_backdrop.add_theme_stylebox_override("panel", _make_surface_box(Color(0.055, 0.075, 0.05, 0.90), Color.TRANSPARENT, 0, 0, 0, 0, false))
-	ui_stage.add_child(nav_backdrop)
+	facility_backplate = TextureRect.new()
+	facility_backplate.name = "FacilityFrame"
+	facility_backplate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	facility_backplate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	facility_backplate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	facility_backplate.texture = MenuSkin.frame()
+	ui_stage.add_child(facility_backplate)
+	_previous_illustration = _add_illustration("PreviousIllustration")
+	facility_illustration = _add_illustration("FacilityIllustration")
 	nav_buttons.clear()
-	for spec in [["EquipmentButton", "装备", "squad"], ["ShopButton", "商店", "shop"], ["BlacksmithButton", "锻造炉", "blacksmith"], ["CatalogButton", "图鉴", "catalog"]]:
+	for index in FACILITIES.size():
+		var spec: Array = FACILITIES[index]
 		var btn := JuiceButton.new()
 		btn.name = spec[0]
-		btn.depth_px = 3
-		btn.corner_px = 2
-		btn.set_colors(COL_WALNUT_FACE, COL_WALNUT_BASE, COL_TEXT_PRIMARY, COL_BRASS_SUBTLE)
+		btn.accessibility_name = spec[1]
+		btn.facility_index = index
+		btn.depth_px = 2
+		btn.text_color = COL_TEXT_PRIMARY
 		var caption := _make_label(spec[1], Types.HEADING, COL_TEXT_PRIMARY, true)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 		caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		caption.resized.connect(func(): caption.pivot_offset = caption.size * 0.5)
+		btn.facility_caption = caption
 		btn.get_content_root().add_child(caption)
 		var destination: String = spec[2]
 		btn.pressed.connect(func():
@@ -373,42 +467,50 @@ func _build_or_bind_ui_layer() -> void:
 			elif destination == "blacksmith": open_forge()
 			else: open_modal(destination)
 		)
+		btn.mouse_entered.connect(_hover_facility.bind(index, true))
+		btn.mouse_exited.connect(_hover_facility.bind(index, false))
+		btn.focus_entered.connect(_refresh_facility_selection, CONNECT_DEFERRED)
+		btn.focus_exited.connect(_refresh_facility_selection, CONNECT_DEFERRED)
 		ui_stage.add_child(btn)
 		nav_buttons.append(btn)
 
 	deploy_btn = JuiceButton.new()
 	deploy_btn.name = "DeployButton"
-	deploy_btn.depth_px = 4
-	deploy_btn.corner_px = 2
-	deploy_btn.set_colors(COL_HERO_FACE, COL_HERO_BASE, COL_TEXT_PRIMARY, COL_HERO_BORDER)
+	deploy_btn.accessibility_name = "开始"
+	deploy_btn.use_depart_skin = true
+	deploy_btn.depth_px = 2
 	deploy_btn.pressed.connect(attempt_depart)
 	ui_stage.add_child(deploy_btn)
 	deploy_big_rtl = RichTextLabel.new()
 	deploy_big_rtl.bbcode_enabled = true
 	deploy_big_rtl.scroll_active = false
 	deploy_big_rtl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	deploy_big_rtl.position = Vector2(0, 6)
-	deploy_big_rtl.size = Vector2(164, 32)
+	deploy_big_rtl.position = Vector2(12, 8)
+	deploy_big_rtl.size = Vector2(DEPART_SIZE.x - 12, 30)
 	deploy_big_rtl.add_theme_font_override("normal_font", font_bold)
 	deploy_big_rtl.add_theme_font_size_override("normal_font_size", Types.HEADING)
-	deploy_big_rtl.add_theme_color_override("default_color", COL_TEXT_PRIMARY)
+	deploy_big_rtl.add_theme_color_override("default_color", DEPART_INK)
 	deploy_big_rtl.install_effect(WaveFloatEffect.new(2.2))
 	deploy_btn.get_content_root().add_child(deploy_big_rtl)
-	deploy_sub_lbl = _make_label("", Types.CAPTION, COL_TEXT_PRIMARY)
-	deploy_sub_lbl.position = Vector2(0, 37)
-	deploy_sub_lbl.size = Vector2(164, 18)
+	deploy_sub_lbl = _make_label("", Types.CAPTION, DEPART_INK)
+	deploy_sub_lbl.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	deploy_sub_lbl.position = Vector2(12, 36)
+	deploy_sub_lbl.size = Vector2(DEPART_SIZE.x - 12, 18)
 	deploy_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	deploy_btn.get_content_root().add_child(deploy_sub_lbl)
+	deploy_btn.focus_entered.connect(_refresh_facility_selection, CONNECT_DEFERRED)
 	nav_buttons.append(deploy_btn)
+	_refresh_facility_selection()
 
-	modal_backdrop = get_node_or_null("ModalBackdrop") as ColorRect
+	modal_backdrop = get_node_or_null("ModalBackdrop") as BookPopup
 	if modal_backdrop == null:
-		modal_backdrop = ColorRect.new()
+		modal_backdrop = BookPopup.new()
 		modal_backdrop.name = "ModalBackdrop"
 		add_child(modal_backdrop)
 	modal_backdrop.z_index = 80
-	modal_backdrop.color = Color(0.05, 0.03, 0.04, 0.72)
-	modal_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	modal_backdrop.dismiss_requested.connect(func():
+		if current_modal_id != "squad": _close_modal()
+	)
 	modal_backdrop.visible = false
 
 	modal_host = get_node_or_null("ModalHost") as CenterContainer
@@ -417,6 +519,7 @@ func _build_or_bind_ui_layer() -> void:
 		modal_host.name = "ModalHost"
 		add_child(modal_host)
 	modal_host.z_index = 81
+	modal_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modal_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal_host.visible = false
 
@@ -428,6 +531,52 @@ func _build_or_bind_ui_layer() -> void:
 	subscene_host.z_index = 60
 	subscene_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	subscene_host.visible = false
+	camp_settings_button = BookPopup.settings_entry("CampSettingsButton", _open_camp_settings)
+	camp_settings_button.size = camp_settings_button.custom_minimum_size
+	camp_settings_button.z_index = 84
+	add_child(camp_settings_button)
+	camp_settings = InterfaceSettings.new("CampSettings")
+	camp_settings.navigation_provider = _settings_navigation
+	camp_settings.mount(self)
+	ui_stage.visibility_changed.connect(_sync_settings_entry)
+	modal_host.visibility_changed.connect(_sync_settings_entry)
+	_sync_settings_entry()
+
+
+func _sync_settings_entry() -> void:
+	camp_settings_button.visible = ui_stage.visible or modal_host.visible
+
+
+func _open_camp_settings() -> void:
+	camp_settings.open(preferences_path)
+
+
+func _settings_navigation() -> Dictionary:
+	return {"main_menu": _return_to_main_menu, "quit": _quit_game,
+		"camp": _return_to_camp if not current_modal_id.is_empty() or is_instance_valid(active_subscene) else Callable()}
+
+
+func _return_to_camp() -> void:
+	if is_instance_valid(active_subscene): close_subscene()
+	else: _close_modal()
+
+
+func _quit_game() -> void:
+	get_tree().quit()
+
+
+func _return_to_main_menu() -> void:
+	ScreenFade.change_scene(self, "res://title/title_screen.tscn")
+
+
+func _add_illustration(node_name: String) -> TextureRect:
+	var view := TextureRect.new()
+	view.name = node_name
+	view.texture = MenuSkin.facility(0)
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	facility_backplate.add_child(view)
+	return view
 
 
 func _make_vsep() -> ColorRect:
@@ -439,198 +588,16 @@ func _make_vsep() -> ColorRect:
 	return sep
 
 
-func _build_guardian_bays_once() -> void:
-	bay_widgets.clear()
-	for cid in character_ids:
-		var meta: Dictionary = CHARACTER_META[cid]
-		var col := VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_theme_constant_override("separation", 6)
-		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bay_hosts.add_child(col)
-
-		var upper := HBoxContainer.new()
-		upper.alignment = BoxContainer.ALIGNMENT_CENTER
-		upper.add_theme_constant_override("separation", 10)
-		upper.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(upper)
-
-		var medal_holder := Control.new()
-		medal_holder.custom_minimum_size = Vector2(52.0, 52.0)
-		medal_holder.mouse_filter = Control.MOUSE_FILTER_STOP
-		medal_holder.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		medal_holder.tooltip_text = "点击轮换空闲纹章"
-		medal_holder.gui_input.connect(func(ev: InputEvent):
-			if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
-				_cycle_slot(cid, "crest")
-				medal_holder.accept_event()
-		)
-		upper.add_child(medal_holder)
-
-		var sh := Polygon2D.new()
-		var sh_pts := PackedVector2Array()
-		for k in range(16):
-			var a := TAU * float(k) / 16.0
-			sh_pts.append(Vector2(26.0 + cos(a) * 19.0, 47.0 + sin(a) * 5.0))
-		sh.polygon = sh_pts
-		sh.color = Color(0.04, 0.08, 0.04, 0.48)
-		medal_holder.add_child(sh)
-
-		var crest_tr := TextureRect.new()
-		crest_tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		crest_tr.offset_bottom = -4
-		crest_tr.texture = CREST_EMPTY_TEX
-		crest_tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		crest_tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		crest_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		crest_tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		medal_holder.add_child(crest_tr)
-
-		var info_col := VBoxContainer.new()
-		info_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info_col.alignment = BoxContainer.ALIGNMENT_CENTER
-		info_col.add_theme_constant_override("separation", 3)
-		info_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		upper.add_child(info_col)
-
-		var name_row := HBoxContainer.new()
-		name_row.add_theme_constant_override("separation", 8)
-		name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		info_col.add_child(name_row)
-
-		var name_lbl := _make_label(String(meta.name), Types.BODY, COL_TEXT_PRIMARY, true)
-		name_row.add_child(name_lbl)
-
-		var sel_btn := JuiceButton.new()
-		sel_btn.custom_minimum_size = Vector2(68.0, 24.0)
-		sel_btn.size = Vector2(68.0, 24.0)
-		sel_btn.depth_px = 2.0
-		sel_btn.corner_px = 3
-		var sel_lbl := _make_label("就绪", Types.CAPTION, COL_TEXT_PRIMARY, false)
-		sel_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		sel_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		sel_btn.get_content_root().add_child(sel_lbl)
-		sel_btn.pressed.connect(func():
-			selected_for_depart[cid] = not bool(selected_for_depart.get(cid, true))
-			_refresh_all()
-		)
-		name_row.add_child(sel_btn)
-
-		info_col.add_child(_make_label(String(meta.role), Types.CAPTION, COL_TEXT_SECONDARY, false))
-
-		var bar := HBoxContainer.new()
-		bar.add_theme_constant_override("separation", 6)
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(bar)
-
-		var w_btn := JuiceButton.new()
-		w_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		w_btn.custom_minimum_size = Vector2(126.0, 32.0)
-		w_btn.size = Vector2(126.0, 32.0)
-		w_btn.depth_px = 3.0
-		w_btn.corner_px = 3
-		var w_lbl := _make_label("", Types.CAPTION, COL_TEXT_PRIMARY, false)
-		w_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		w_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		w_btn.get_content_root().add_child(w_lbl)
-		w_btn.pressed.connect(func(): _cycle_slot(cid, "weapon"))
-		bar.add_child(w_btn)
-
-		var c_btn := JuiceButton.new()
-		c_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		c_btn.custom_minimum_size = Vector2(126.0, 32.0)
-		c_btn.size = Vector2(126.0, 32.0)
-		c_btn.depth_px = 3.0
-		c_btn.corner_px = 3
-		var c_lbl := _make_label("", Types.CAPTION, COL_TEXT_PRIMARY, false)
-		c_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		c_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		c_btn.get_content_root().add_child(c_lbl)
-		c_btn.pressed.connect(func(): _cycle_slot(cid, "crest"))
-		bar.add_child(c_btn)
-
-		bay_widgets[cid] = {
-			"container": col,
-			"crest_tr": crest_tr,
-			"name_lbl": name_lbl,
-			"sel_btn": sel_btn,
-			"sel_lbl": sel_lbl,
-			"w_btn": w_btn,
-			"w_lbl": w_lbl,
-			"c_btn": c_btn,
-			"c_lbl": c_lbl,
-		}
-
-
-func _rebuild_guardian_bays() -> void:
-	for cid in character_ids:
-		if not bay_widgets.has(cid) or not is_instance_valid(bay_widgets[cid].crest_tr):
-			continue
-		var w: Dictionary = bay_widgets[cid]
-		w.container.visible = cid in recruited_character_ids
-		var gear: Dictionary = expedition.loadout(cid)
-		var cur_w: Variant = gear.get("weapon", null)
-		var cur_c: Variant = gear.get("crest", null)
-		var selected := bool(selected_for_depart.get(cid, true))
-		var ready := (cur_w != null) and (cur_c != null)
-		var c_missing := (cur_c == null and selected)
-
-		var crest_tr: TextureRect = w.crest_tr
-		crest_tr.texture = CREST_COMMON_TEX if cur_c != null else CREST_EMPTY_TEX
-		if cur_c != null:
-			crest_tr.material = CREST_COMMON_MAT
-			crest_tr.modulate = Color(0.84, 0.94, 1.08, 1.0) if String(cur_c) == "crest_sky_1" else Color.WHITE
-		else:
-			crest_tr.material = null
-			crest_tr.modulate = Color(0.76, 0.48, 0.42, 0.62) if selected else Color(0.45, 0.42, 0.38, 0.40)
-
-		var name_lbl: Label = w.name_lbl
-		name_lbl.add_theme_color_override("font_color", COL_TEXT_PRIMARY if selected else Color(0.76, 0.72, 0.64, 0.72))
-
-		var sel_btn: ShopJuiceButton = w.sel_btn
-		var sel_lbl: Label = w.sel_lbl
-		if selected:
-			sel_btn.set_colors(COL_READY_FACE if ready else COL_WARN_FACE, Color("#141b15"), COL_TEXT_PRIMARY, COL_READY_BORDER if ready else COL_WARN_BORDER)
-			sel_lbl.text = "就绪" if ready else "缺章"
-			sel_lbl.add_theme_color_override("font_color", COL_TEXT_PRIMARY)
-		else:
-			sel_btn.set_colors(Color("#2b231d"), Color("#17120e"), COL_TEXT_SECONDARY, Color("#6b5946"))
-			sel_lbl.text = "休整"
-			sel_lbl.add_theme_color_override("font_color", COL_TEXT_SECONDARY)
-
-		var w_btn: ShopJuiceButton = w.w_btn
-		var w_lbl: Label = w.w_lbl
-		if cur_w != null:
-			if forge_state != null:
-				var w_prof: Dictionary = forge_state.compute_weapon_combat_profile(String(cur_w))
-				var badges: Array = w_prof.get("rune_badges", [])
-				var b_str := (" [" + "/".join(PackedStringArray(badges)) + "]") if not badges.is_empty() else ""
-				w_lbl.text = "%s · 攻%d 命%d%s" % [
-					WEAPON_NAMES.get(cur_w, cur_w),
-					int(w_prof.get("attack_power", 1)),
-					int(w_prof.get("hero_max_health", 3)),
-					b_str,
-				]
-			else:
-				w_lbl.text = "%s Lv.%d" % [WEAPON_NAMES.get(cur_w, cur_w), int(weapon_levels.get(cur_w, 1))]
-		else:
-			w_lbl.text = "选配武器"
-		w_btn.set_colors(COL_WALNUT_FACE if cur_w != null else COL_WARN_FACE, COL_WALNUT_BASE, COL_TEXT_PRIMARY, COL_BRASS_BORDER if cur_w != null else COL_WARN_BORDER)
-
-		var c_btn: ShopJuiceButton = w.c_btn
-		var c_lbl: Label = w.c_lbl
-		c_lbl.text = String(crest_names.get(cur_c, cur_c)) if cur_c != null else "嵌入纹章"
-		c_lbl.add_theme_color_override("font_color", Color("#ffd6cc") if c_missing else COL_TEXT_PRIMARY)
-		c_btn.set_colors(COL_WARN_FACE if c_missing else COL_WALNUT_FACE, COL_WALNUT_BASE, COL_TEXT_PRIMARY, COL_WARN_BORDER if c_missing else COL_BRASS_BORDER)
-
-
 func _is_overlay_open() -> bool:
-	return (is_instance_valid(modal_host) and modal_host.visible) or (is_instance_valid(subscene_host) and subscene_host.visible)
+	return camp_settings.visible or (is_instance_valid(modal_host) and modal_host.visible) or (is_instance_valid(subscene_host) and subscene_host.visible)
 
 
 func _hero_at_screen(screen_pos: Vector2) -> String:
 	if not is_instance_valid(camp_world):
 		return ""
+	for button in nav_buttons:
+		if button._has_point(screen_pos - button.position):
+			return ""
 	for cid in hero_sprites.keys():
 		var h: Node2D = hero_sprites[cid]
 		if is_instance_valid(h) and h.is_visible_in_tree():
@@ -644,33 +611,32 @@ func _gui_input(event: InputEvent) -> void:
 	if camp_world == null or _is_overlay_open():
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if event.position.y < 565.0 * (ui_stage.scale.y if is_instance_valid(ui_stage) else 1.0):
-			var cid := _hero_at_screen(event.position)
-			if not cid.is_empty():
-				open_modal("squad")
-				accept_event()
+		var cid := _hero_at_screen(event.position)
+		if not cid.is_empty():
+			open_modal("squad", cid)
+			accept_event()
 
 
 func _refresh_all() -> void:
-	if stage_label == null:
+	if tax_value == null:
 		return
-	var destination: Resource = _destination()
-	stage_label.text = LevelData.numbered_title(destination.level_number) if destination else "首岛五关已结束"
-	stage_label.tooltip_text = destination.mission.briefing() if destination and destination.mission else ""
 	dust_amount.set_amount(dust_balance_g)
 	coin_amount.set_amount(upgrade_coins)
-	var tax_g: int = ECONOMY.tax_g(camp_stage)
-	var interest_g: int = ECONOMY.interest_g(dust_balance_g)
-	tax_label.text = "下次税额 %d g  ·  预计利息 +%d g" % [tax_g, interest_g]
-	if unpaid_tax_g > 0: tax_label.text = "本次税款尚缺 %d g" % unpaid_tax_g
+	var tax_name := "待补税款" if unpaid_tax_g > 0 else "下次税收"
+	var destination: LevelData = _destination()
+	var tax_due := unpaid_tax_g
+	if tax_due == 0 and destination != null:
+		tax_due = destination.tax_g()
+	tax_value.text = "%d g" % tax_due if unpaid_tax_g > 0 or destination != null else "—"
+	tax_chip.accessibility_name = "%s %s" % [tax_name, tax_value.text]
+	tax_chip.tooltip_text = "%s\n预计利息 +%d g" % [tax_chip.accessibility_name, ECONOMY.interest_g(dust_balance_g)]
 
 	if blacksmith_lbl != null:
 		blacksmith_lbl.text = "铁匠锻造 (%d 枚)" % upgrade_coins
-	if scavenger_lbl != null:
-		scavenger_lbl.text = "拾荒赎回 (无)" if redeemable_crests.is_empty() else ("拾荒赎回 (%d 枚)" % redeemable_crests.size())
 
 	_sync_hero_modulates()
-	_rebuild_guardian_bays()
+	if is_instance_valid(battle_prep):
+		battle_prep.refresh()
 	_refresh_deploy_button()
 
 
@@ -680,19 +646,16 @@ func _sync_hero_modulates() -> void:
 		if not is_instance_valid(h):
 			continue
 		h.visible = cid in recruited_character_ids
-		var sel := bool(selected_for_depart.get(cid, true))
 		if cid == hovered_hero_id:
 			h.modulate = Color(1.14, 1.12, 1.04, 1.0)
-		elif sel:
-			h.modulate = Color.WHITE
 		else:
-			h.modulate = Color(0.68, 0.74, 0.68, 0.72)
+			h.modulate = Color.WHITE
 
 
-func _selected_depart_ids() -> Array[String]:
+func recruited_party() -> Array[String]:
 	var ids: Array[String] = []
 	for cid in character_ids:
-		if cid in recruited_character_ids and bool(selected_for_depart.get(cid, false)):
+		if cid in recruited_character_ids:
 			ids.append(cid)
 	return ids
 
@@ -701,8 +664,9 @@ func recruit_character(template: String) -> bool:
 	for cid in character_ids:
 		if CHARACTER_META[cid].template != template: continue
 		if cid in recruited_character_ids: return false
+		if expedition.loadout(cid).weapon == null:
+			expedition.equip(cid, "weapon", _arrival_weapon(cid))
 		recruited_character_ids.append(cid)
-		selected_for_depart[cid] = true
 		_refresh_all()
 		return true
 	return false
@@ -713,31 +677,46 @@ func _refresh_deploy_button() -> void:
 		return
 	var destination: Resource = _destination()
 	deploy_btn.set_disabled_state(destination == null and unpaid_tax_g == 0)
+	deploy_btn.accessibility_name = "开始"
+	deploy_btn.tooltip_text = ""
 	if unpaid_tax_g > 0:
+		deploy_btn.accessibility_name = "补缴税款"
 		deploy_big_rtl.text = "[center]补缴税款[/center]"
 		deploy_sub_lbl.text = "尚缺 %d g" % unpaid_tax_g
 		return
 	if destination == null:
+		deploy_btn.accessibility_name = "出征结束"
 		deploy_big_rtl.text = "[center]出征结束[/center]"
 		deploy_sub_lbl.text = "首岛共 5 关"
 		return
-	deploy_btn.tooltip_text = stage_label.tooltip_text
-	var ids := _selected_depart_ids()
-	if ids.is_empty():
-		deploy_big_rtl.text = "[center]出 发[/center]"
-		deploy_sub_lbl.text = "请至少启用 1 人"
-		return
-	var unready := 0
-	for cid in ids:
-		var g: Dictionary = expedition.loadout(cid)
-		if g.get("weapon", null) == null or g.get("crest", null) == null:
-			unready += 1
-	if unready == 0:
-		deploy_big_rtl.text = "[center][juice_wave]出 发[/juice_wave][/center]"
-		deploy_sub_lbl.text = "%d 人整装待发" % ids.size()
+	var stage := LevelData.numbered_title(destination.level_number)
+	deploy_btn.tooltip_text = stage + ("\n" + destination.mission.briefing() if destination.mission else "")
+	var warning := _crest_warning(recruited_party())
+	if warning.is_empty():
+		deploy_big_rtl.text = "[center][juice_wave]开始[/juice_wave][/center]"
+		deploy_sub_lbl.text = stage
+		if _toast_by_start:
+			toast_timer = 0.0
+			toast_panel.hide()
+			_toast_by_start = false
 	else:
-		deploy_big_rtl.text = "[center]出 发[/center]"
-		deploy_sub_lbl.text = "%d 人未就绪" % unready
+		deploy_big_rtl.text = "[center]开始[/center]"
+		deploy_sub_lbl.text = "缺少纹章"
+		deploy_btn.tooltip_text = warning
+		if _toast_by_start and toast_panel.visible:
+			deploy_btn.tooltip_text = ""
+			toast_label.text = warning
+			_layout_toast()
+
+
+func _crest_warning(party: Array[String]) -> String:
+	var missing := PackedStringArray()
+	for cid in party:
+		if expedition.loadout(cid).get("crest") == null:
+			missing.append(CHARACTER_META[cid].name)
+	if missing.is_empty():
+		return ""
+	return "%s缺少纹章，请去商店购买后装备。" % "、".join(missing)
 
 
 func attempt_depart() -> Error:
@@ -747,60 +726,90 @@ func attempt_depart() -> Error:
 		open_modal("settle_tax")
 		return ERR_UNAVAILABLE
 	if destination == null: return ERR_UNAVAILABLE
-	var errors: PackedStringArray = destination.validation_errors()
+	var errors: PackedStringArray = destination.validation_errors(false)
 	if not errors.is_empty():
 		_show_toast("关卡无法出征：" + errors[0])
 		return ERR_INVALID_DATA
-	var ids := _selected_depart_ids()
-	var err: Error = expedition.depart(ids)
+	var party := recruited_party()
+	var warning := _crest_warning(party)
+	if not warning.is_empty():
+		_show_toast(warning, true)
+		return ERR_UNCONFIGURED
+	var err: Error = expedition.depart(party)
 	if err != OK:
-		if deploy_btn != null and deploy_btn.has_method("trigger_shake"):
-			deploy_btn.trigger_shake()
-		if ids.is_empty():
-			_show_toast("请至少选择 1 名出战队员。")
-		else:
-			_show_toast("出征未就绪：请在「装备」中补齐纹章或调整出战成员；遗失的纹章可到「商店」赎回。")
+		_show_toast("暂时无法开始。", true)
 		return err
 	var snap: Array = expedition.party_snapshot()
+	_reinforcement_party = _unmet_reinforcements(destination)
+	var profiles := build_party_combat_profiles(snap + _reinforcement_party)
 	_departure_balance = dust_balance_g
 	_battle_receipt.clear()
 	expedition_started.emit(snap)
-	_open_subscene(BATTLE_SCENE_PATH, "battle")
-	if is_instance_valid(active_subscene) and active_subscene.has_method("apply_party_loadout"):
-		active_subscene.call("apply_party_loadout", build_party_combat_profiles(snap))
+	_open_subscene(BATTLE_SCENE_PATH, "battle", profiles)
 	return OK
+
+
+func _unmet_reinforcements(destination: Resource) -> Array:
+	var members := []
+	var assigned := []
+	for template in destination.party_reinforcements(2):
+		var cid: String = "ranger_2" if template == "elf" else "ranger_3"
+		if cid in recruited_character_ids: continue
+		var gear: Dictionary = expedition.loadout(cid)
+		var weapon: Variant = _arrival_weapon(cid, assigned)
+		assigned.append(weapon)
+		members.append({"id": cid, "weapon": weapon,
+			"crest": gear.crest if gear.crest != null else "crest_common_druid"})
+	return members
+
+
+func _arrival_weapon(cid: String, assigned: Array = []) -> Variant:
+	var equipped: Variant = expedition.loadout(cid).weapon
+	if equipped != null: return equipped
+	var preferred: String = UnitCatalog.defaults(CHARACTER_META[cid].template).weapon
+	var available := owned_weapons.filter(func(weapon):
+		return weapon not in assigned and character_ids.all(func(id): return expedition.loadout(id).weapon != weapon))
+	if preferred in available: return preferred
+	return available.front() if not available.is_empty() else null
 
 
 func build_party_combat_profiles(snap: Array) -> Array[Dictionary]:
 	var profiles: Array[Dictionary] = []
 	for member in snap:
 		var cid := String(member.get("id", ""))
-		var wid := String(member.get("weapon", ""))
+		var weapon: Variant = member.get("weapon")
+		var wid := String(weapon) if weapon != null else ""
 		var crest_id := String(member.get("crest", ""))
 		var w_prof: Dictionary = forge_state.compute_weapon_combat_profile(wid) if forge_state != null else {}
+		var base_attack := 0 if wid.is_empty() else (2 if wid == "weapon_sword" else 1)
 		profiles.append({
 			"id": cid,
 			"template": CHARACTER_META[cid].template,
 			"name": CHARACTER_META[cid].name,
 			"weapon": wid,
 			"crest": crest_id,
-			"attack_power": int(w_prof.get("attack_power", 2 if wid == "weapon_sword" else 1)),
+			"starting_crest_experience": int(crest_progress.get(crest_id, {}).get("experience", 0)),
+			"attack_power": int(w_prof.get("attack_power", base_attack)),
 			"max_health": int(w_prof.get("hero_max_health", 3)),
 			"movement_power": int(w_prof.get("hero_movement_power", 3)),
-			"unit_type": "空中" if crest_id.begins_with("crest_sky") else "陆地",
+			"unit_type": "空中" if CrestArt.is_sky(crest_id) else "陆地",
 			"forge_modifiers": w_prof,
 		})
 	return profiles
 
 
 func open_shop() -> void:
+	ScreenFade.begin(self)
 	_close_modal()
 	_open_subscene(SHOP_SCENE_PATH, "shop")
 
 
-func open_forge() -> void:
+func open_forge(weapon_id := "") -> void:
+	ScreenFade.begin(self)
 	_close_modal()
 	_open_subscene(FORGE_SCENE_PATH, "forge")
+	if active_subscene_kind == "forge" and not weapon_id.is_empty():
+		active_subscene.select_weapon(weapon_id)
 
 
 func _sync_from_forge_state() -> void:
@@ -819,21 +828,30 @@ func _sync_from_forge_state() -> void:
 	_refresh_all()
 
 
-func _open_subscene(scene_path: String, kind: String) -> void:
+func _open_subscene(scene_path: String, kind: String, party_profiles: Array = []) -> void:
+	ScreenFade.begin(self)
 	close_subscene()
 	var packed: PackedScene = load(scene_path)
 	if packed == null:
 		_show_toast("加载场景失败：%s" % scene_path)
 		return
 	var inst := packed.instantiate()
+	if kind in ["shop", "forge"]:
+		inst.set("preferences_path", preferences_path)
+		var settings_menu: InterfaceSettings = inst.get("settings" if kind == "shop" else "settings_overlay")
+		settings_menu.navigation_provider = _settings_navigation
 	if kind == "battle":
 		inst.set("level", _destination())
+		inst.apply_party_loadout(party_profiles)
 	elif kind == "shop":
 		inst.set("shop_stage", camp_stage)
+		inst.set("stock_snapshot", shop_progress.duplicate(true))
 		inst.set("initial_balance_g", dust_balance_g)
 		inst.set("show_redemption_entry", true)
+		inst.bind_inventory(_inventory_sale_items, _sell_inventory_item, _inventory_redemption_items, _redeem_inventory_item)
 	elif kind == "forge" and forge_state != null:
 		forge_state.stage = camp_stage
+		forge_state.next_level = _destination()
 		forge_state.dust_g = dust_balance_g
 		forge_state.coins = upgrade_coins
 		for wid in owned_weapons:
@@ -850,11 +868,8 @@ func _open_subscene(scene_path: String, kind: String) -> void:
 	ui_stage.visible = false
 	get_node("CampWorld/04_ForegroundCliffBlur/MysteryShadowSlot").animation_paused = true
 	if kind == "shop":
-		if inst.has_signal("item_purchased"):
-			inst.connect("item_purchased", _on_shop_item_purchased)
-		if inst.has_signal("shop_refreshed"):
-			inst.connect("shop_refreshed", _on_shop_refreshed)
-		inst.connect("redemption_requested", func(): open_modal("scavenger"))
+		inst.connect("item_purchased", _on_shop_item_purchased)
+		inst.connect("return_to_camp_requested", close_subscene)
 	elif kind == "forge":
 		if inst.has_signal("state_changed"):
 			inst.connect("state_changed", _sync_from_forge_state)
@@ -867,37 +882,26 @@ func _open_subscene(scene_path: String, kind: String) -> void:
 		_bind_expedition_hud(inst.get_node("AttackInteraction"))
 		return
 
-	var back_btn := JuiceButton.new()
-	back_btn.name = "ReturnToCampButton"
-	back_btn.position = Vector2(22.0, 14.0)
-	back_btn.size = Vector2(138.0, 44.0)
-	back_btn.depth_px = 4.0
-	back_btn.corner_px = 4
-	back_btn.set_colors(COL_WALNUT_FACE, COL_WALNUT_BASE, COL_TEXT_PRIMARY, COL_BRASS_BORDER)
-	var b_lbl := _make_label("返回营地", Types.BODY, COL_TEXT_PRIMARY, true)
-	b_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	back_btn.get_content_root().add_child(b_lbl)
-	back_btn.pressed.connect(close_subscene)
-	inst.get_node("UIStage").add_child(back_btn)
-
-
 func _destination() -> Resource:
 	return expedition_level if expedition_level != null else campaign.destination()
 
 func _bind_expedition_hud(battle_ui: Control) -> void:
-	if battle_ui.host.level.mission != null:
-		battle_ui.expedition_receipt = _expedition_receipt.bind(battle_ui)
-	if "preferences_path" in self: battle_ui.turn_hud.preferences_path = get("preferences_path")
+	battle_ui.expedition_receipt = _expedition_receipt.bind(battle_ui)
+	battle_ui.before_result_guide = tutorial_director.before_battle_result.bind(battle_ui)
+	battle_ui.turn_hud.preferences_path = preferences_path
+	battle_ui.turn_hud.settings_overlay.navigation_provider = _settings_navigation
 	battle_ui.add_return_button("ReturnToCampButton", "返回营地", close_subscene, true)
 
 func _expedition_receipt(ui: Control) -> Dictionary:
 	if _battle_receipt.is_empty():
-		_battle_receipt = campaign.receipt(ui, _departure_balance, owned_weapons + unlocked_blueprints)
+		# 实例名册随存档保留，卖掉或战损的纹章也算曾经获得。
+		_battle_receipt = campaign.receipt(ui, _departure_balance, crest_names.keys() + owned_crests)
 		var names := PackedStringArray()
 		for cid in _lost_party(ui):
 			var crest: Variant = expedition.loadout(cid).get("crest")
-			if crest in owned_crests:
+			for member in _reinforcement_party:
+				if member.id == cid: crest = member.crest
+			if crest != null:
 				names.append("%s的%s" % [CHARACTER_META[cid].short, crest_names.get(crest, crest)])
 		_battle_receipt["lost_crests"] = names
 	return _battle_receipt
@@ -910,8 +914,17 @@ func _lost_party(ui: Control) -> Array[String]:
 	return lost
 
 func _return_expedition(battle: Control) -> void:
-	var lost := _lost_party(battle.get_node("AttackInteraction"))
+	var ui := battle.get_node("AttackInteraction")
+	var lost := _lost_party(ui)
+	var members: Array = expedition.party_snapshot() + _reinforcement_party
 	expedition.return_to_camp()
+	var met_companions := false
+	if not _battle_receipt.is_empty() and expedition_level == null and campaign.index == 1:
+		met_companions = not _reinforcement_party.is_empty()
+		_meet_companions()
+	if ui.goblin_phase.is_finished():
+		_record_crest_experience(ui.combat, members)
+	_reinforcement_party.clear()
 	var losses := PackedStringArray()
 	for cid in lost:
 		var crest: Variant = expedition.loadout(cid).get("crest")
@@ -919,12 +932,14 @@ func _return_expedition(battle: Control) -> void:
 		var crest_name := String(crest_names.get(crest, crest))
 		losses.append("%s的%s" % [CHARACTER_META[cid].short, crest_name])
 		owned_crests.erase(crest)
+		var price_key: String = CrestArt.definition_for(crest).price_key
 		redeemable_crests.append({"id":crest, "name":crest_name, "owner":cid,
-			"price_key":"legendary_crest" if String(crest).begins_with("crest_sky") else "common_crest"})
+			"price_key":price_key, "price_g":ECONOMY.price_g(price_key, camp_stage)})
 	if not losses.is_empty(): _rebuild_expedition_preserving_loadouts()
 	var message := "已返回营地。"
 	if not _battle_receipt.is_empty():
 		var r := _battle_receipt
+		ShopStock.finish_expedition(shop_progress, ShopStock.level_key(battle.level), r.rewards, r.outcome == &"victory")
 		var balance: int = dust_balance_g + ECONOMY.net_crystals(r)
 		unpaid_tax_g = maxi(0, -balance)
 		dust_balance_g = maxi(0, balance)
@@ -935,17 +950,19 @@ func _return_expedition(battle: Control) -> void:
 			if not weapon.is_empty():
 				forge_state.unlock_blueprint(weapon)
 				if not unlocked_blueprints.has(weapon): unlocked_blueprints.append(weapon)
-		for i in int(r.rewards.get(Rewards.CREST, 0)):
-			_add_common_crest(Rewards.title(Rewards.CREST))
-		if r.rewards.has(Rewards.CREST): _rebuild_expedition_preserving_loadouts()
+		var gained_crests := false
+		for id: String in CrestArt.DEFINITIONS:
+			for i in int(r.rewards.get(id, 0)):
+				_add_crest("crest_bought" if id == Rewards.CREST else id, Rewards.title(id))
+				gained_crests = true
+		if gained_crests: _rebuild_expedition_preserving_loadouts()
 		message = IslandCampaign.receipt_text(r)
 		if unpaid_tax_g > 0: message += "\n税款尚缺 %d g，可出售物品补缴。" % unpaid_tax_g
 		_battle_receipt = {}
-		if expedition_level == null:
+		if met_companions:
+			message += "\n精灵与德鲁伊已到营地。"
+		if expedition_level == null and r.outcome == &"victory":
 			campaign.index += 1
-			if campaign.index == 1:
-				_meet_companions()
-				message += "\n精灵与德鲁伊已到营地，第二关可与两人同行。"
 			if campaign.destination() != null: camp_stage = campaign.destination().level_number
 			else: message += "\n首岛五关已结束。"
 		forge_state.dust_g = dust_balance_g
@@ -953,6 +970,15 @@ func _return_expedition(battle: Control) -> void:
 		forge_state.stage = camp_stage
 	if not losses.is_empty(): message += "\n%s已交拾荒队，可在商店赎回。" % "、".join(losses)
 	_show_toast(message)
+
+func _record_crest_experience(combat: RefCounted, members: Array) -> void:
+	for member: Dictionary in members:
+		var gained: int = combat.crest_experience_earned(member.id, member.crest)
+		if gained == 0:
+			continue
+		var progress: Dictionary = crest_progress.get(member.crest, {})
+		progress["experience"] = int(progress.get("experience", 0)) + gained
+		crest_progress[member.crest] = progress
 
 func _meet_companions() -> void:
 	recruit_character("elf")
@@ -963,11 +989,9 @@ func _meet_companions() -> void:
 	owned_crests.append(crest)
 	_rebuild_expedition_preserving_loadouts()
 	if expedition.loadout("ranger_3").crest == null: expedition.equip("ranger_3", "crest", crest)
-	if expedition.loadout("ranger_3").weapon == null:
-		for weapon in owned_weapons:
-			if expedition.equip("ranger_3", "weapon", weapon) == OK: break
 
 func close_subscene() -> void:
+	if is_instance_valid(active_subscene): ScreenFade.begin(self)
 	var was_kind := active_subscene_kind
 	var previous := active_subscene
 	for c in subscene_host.get_children():
@@ -988,54 +1012,36 @@ func close_subscene() -> void:
 	_refresh_all()
 
 
-func _on_shop_item_purchased(_slot: int, item: Dictionary, cost_g: int) -> void:
+func _on_shop_item_purchased(slot: int, item: Dictionary, cost_g: int) -> void:
+	shop_progress.sold[slot] = true
 	dust_balance_g = maxi(0, dust_balance_g - cost_g)
 	var p_key := String(item.get("price_key", ""))
-	if p_key == "common_crest":
-		_add_common_crest(String(item.get("name", "普通纹章")))
+	if p_key in ["common_crest", "legendary_crest"]:
+		_add_crest("crest_bought" if p_key == "common_crest" else item.id, item.name)
 		_rebuild_expedition_preserving_loadouts()
 	elif p_key == "rune" and forge_state != null:
 		forge_state.add_inventory_rune(String(item.get("id", "")))
+	forge_state.dust_g = dust_balance_g
 	_refresh_all()
 
 
-func _add_common_crest(item_name: String) -> void:
+func _add_crest(id_prefix: String, item_name: String) -> void:
 	var serial := owned_crests.size() + 1
-	while crest_names.has("crest_bought_%d" % serial): serial += 1
-	var new_id := "crest_bought_%d" % serial
+	while crest_names.has("%s_%d" % [id_prefix, serial]): serial += 1
+	var new_id := "%s_%d" % [id_prefix, serial]
 	owned_crests.append(new_id)
-	crest_names[new_id] = "%s #%d" % [item_name, owned_crests.size()]
+	crest_names[new_id] = "%s #%d" % [item_name, serial]
 
 
-func _on_shop_refreshed(cost_g: int) -> void:
-	dust_balance_g = maxi(0, dust_balance_g - cost_g)
-	_refresh_all()
-
-
-func _cycle_slot(cid: String, slot: String) -> void:
-	if cid not in recruited_character_ids: return
-	var pool: Array[String] = owned_weapons if slot == "weapon" else owned_crests
-	var cur: Variant = expedition.loadout(cid).get(slot, null)
-	var candidates: Array = []
-	for item_id in pool:
-		var used_by_other := false
-		for other in character_ids:
-			if other != cid and expedition.loadout(other).get(slot, null) == item_id:
-				used_by_other = true
-				break
-		if not used_by_other:
-			candidates.append(item_id)
-	candidates.append(null)
-	var idx := candidates.find(cur)
-	var next_item: Variant = candidates[(idx + 1) % candidates.size()]
-	if expedition.equip(cid, slot, next_item) == OK:
-		_refresh_all()
-
-
-func open_modal(kind: String) -> void:
+func open_modal(kind: String, character_id := "") -> void:
+	var titles := {"squad": "战备", "blacksmith": "锻造炉", "settle_tax": "补缴出征税"}
+	if not titles.has(kind):
+		return
+	if kind in ["squad", "blacksmith"] and current_modal_id != kind: ScreenFade.begin(self)
 	# Godot Control 输入按树顺序，不按 z_index；弹层必须在子场景之后接收命中。
 	move_child(modal_backdrop, get_child_count() - 1)
 	move_child(modal_host, get_child_count() - 1)
+	move_child(camp_settings_button, get_child_count() - 1)
 	if is_instance_valid(active_subscene):
 		active_subscene.process_mode = Node.PROCESS_MODE_DISABLED
 		var back := active_subscene.get_node_or_null("UIStage/ReturnToCampButton") as Control
@@ -1043,14 +1049,26 @@ func open_modal(kind: String) -> void:
 			back.focus_mode = Control.FOCUS_NONE
 			back.set_process_input(false)
 	current_modal_id = kind
+	battle_prep = null
 	for c in modal_host.get_children():
 		modal_host.remove_child(c)
 		c.queue_free()
+
+	if kind == "squad":
+		battle_prep = BattlePrepPanel.new()
+		battle_prep.name = "Content"
+		modal_host.add_child(battle_prep)
+		battle_prep.setup(self, character_id)
+		battle_prep.close_requested.connect(_close_modal)
+		_show_modal_overlay(Color.BLACK)
+		battle_prep.focus_character()
+		return
 
 	var panel := PanelContainer.new()
 	panel.name = "Content"
 	panel.custom_minimum_size = Vector2(640, 0)
 	panel.add_theme_stylebox_override("panel", _make_surface_box(COL_SURFACE_COUNTER, COL_BRASS_BORDER, 2, 4, 24, 20, true))
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	modal_host.add_child(panel)
 
 	var outer := VBoxContainer.new()
@@ -1065,13 +1083,17 @@ func open_modal(kind: String) -> void:
 	vbox.add_theme_constant_override("separation", 16)
 	scroll.add_child(vbox)
 
-	var titles := {"squad": "装备 · 背包", "blacksmith": "锻造炉", "scavenger": "商店 · 赎回", "catalog": "图鉴", "settle_tax":"补缴出征税"}
 	var hdr := HBoxContainer.new()
 	outer.add_child(hdr)
 	outer.add_child(scroll)
-	var title_lbl := _make_label(String(titles.get(kind, "营地设施")), Types.HEADING, COL_TEXT_PRIMARY, true)
+	var title_lbl := _make_label(titles[kind], Types.HEADING, COL_TEXT_PRIMARY, true)
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(title_lbl)
+	var close_btn := Button.new()
+	close_btn.name = "CloseModal"
+	BookPopup.style_close(close_btn)
+	close_btn.pressed.connect(_close_modal)
+	hdr.add_child(close_btn)
 
 	if kind == "blacksmith":
 		var available := CurrencyAmount.new(&"coin", 16, 18, PALETTE.COIN_TEXT)
@@ -1111,180 +1133,184 @@ func open_modal(kind: String) -> void:
 
 	elif kind == "settle_tax":
 		_build_tax_sale(vbox)
-	elif kind == "scavenger":
-		if redeemable_crests.is_empty():
-			vbox.add_child(_make_label("当前没有战损遗失的纹章可供赎回。", Types.BODY, COL_TEXT_SECONDARY, false))
-		else:
-			vbox.add_child(_make_label("上场战斗遗失的纹章可按当前商店价 1.1 倍赎回：", Types.CAPTION, COL_TEXT_SECONDARY, false))
-			for i in range(redeemable_crests.size()):
-				var entry: Dictionary = redeemable_crests[i]
-				var base_price: int = ECONOMY.price_g(String(entry.price_key), camp_stage)
-				var redeem_price: int = ECONOMY.redeem_g(base_price)
-				var row_panel := PanelContainer.new()
-				row_panel.add_theme_stylebox_override("panel", _make_surface_box(COL_SURFACE_BAY, COL_BRASS_SUBTLE, 2, 4, 14, 10, false))
-				vbox.add_child(row_panel)
-				var row := HBoxContainer.new()
-				row.add_theme_constant_override("separation", 12)
-				row_panel.add_child(row)
 
-				var icon_tr := TextureRect.new()
-				icon_tr.texture = CREST_COMMON_TEX
-				icon_tr.material = CREST_COMMON_MAT
-				icon_tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-				icon_tr.custom_minimum_size = Vector2(36, 36)
-				icon_tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				icon_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-				row.add_child(icon_tr)
+	_show_modal_overlay(Color(0.05, 0.03, 0.04, 0.72))
+	close_btn.grab_focus()
 
-				var info_lbl := _make_label(entry.name, Types.BODY, COL_TEXT_PRIMARY, true)
-				info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				row.add_child(info_lbl)
-				var price := CurrencyAmount.new(&"dust", 16, 16, PALETTE.DUST_TEXT)
-				price.set_amount(redeem_price)
-				row.add_child(price)
 
-				var r_btn := Button.new()
-				r_btn.text = "赎回纹章"
-				r_btn.disabled = dust_balance_g < redeem_price
-				_style_modal_button(r_btn, COL_SHOP_FACE, COL_SHOP_BORDER)
-				r_btn.pressed.connect(func():
-					if redeem_crest(String(entry.id)):
-						open_modal("scavenger")
-				)
-				row.add_child(r_btn)
-
-	elif kind == "squad":
-		bay_hosts = BoxContainer.new()
-		bay_hosts.name = "GuardianBays"
-		bay_hosts.add_theme_constant_override("separation", 28)
-		vbox.add_child(bay_hosts)
-		_build_guardian_bays_once()
-		_rebuild_guardian_bays()
-	elif kind == "catalog":
-		_build_catalog(vbox)
-
-	var close_row := HBoxContainer.new()
-	close_row.alignment = BoxContainer.ALIGNMENT_END
-	outer.add_child(close_row)
-	var close_btn := Button.new()
-	close_btn.text = "返回商店" if active_subscene_kind == "shop" else "返回营地"
-	close_btn.custom_minimum_size = Vector2(132, 38)
-	_style_modal_button(close_btn, COL_WALNUT_FACE, COL_BRASS_BORDER)
-	close_btn.pressed.connect(_close_modal)
-	close_row.add_child(close_btn)
-
+func _show_modal_overlay(tint: Color) -> void:
+	modal_backdrop.color = tint
 	modal_backdrop.visible = true
 	modal_host.visible = true
 	ui_stage.visible = false
 	_layout_modal()
-	close_btn.grab_focus()
 
 
 func _build_tax_sale(list: VBoxContainer) -> void:
 	list.add_child(_make_label("本次税款尚缺 %d g。选择要出售的物品，超出税差的粉尘归入余额。" % unpaid_tax_g, Types.BODY, COL_TEXT_PRIMARY))
-	for item: Dictionary in forge_state.rune_inventory:
-		var definition: Dictionary = IslandCampaign.Forge.get_rune(item.rune_id)
-		var price: int = ECONOMY.resale_g(ECONOMY.price_g("rune", camp_stage)) + int(item.rune_id == "rune_value")
-		_add_tax_sale(list, "rune", item.uid, definition.name, price)
-	for id in owned_crests:
-		var category := "legendary_crest" if id.begins_with("crest_sky") else "common_crest"
-		_add_tax_sale(list, "crest", id, crest_names.get(id, id), ECONOMY.resale_g(ECONOMY.price_g(category, camp_stage)))
-	for id in owned_weapons:
-		_add_tax_sale(list, "weapon", id, WEAPON_NAMES[id], forge_state.weapon_resale_value_g(id))
+	for item in _inventory_sale_items():
+		_add_tax_sale(list, item)
 	if list.get_child_count() == 1:
 		list.add_child(_make_label("物品已售尽，本次出征结束。", Types.BODY, COL_TEXT_PRIMARY))
 
-func _add_tax_sale(list: VBoxContainer, slot: String, id: String, item_name: String, value: int) -> void:
+func _inventory_sale_items() -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	var rune_price: int = ECONOMY.price_g("rune", camp_stage)
+	var rune_resale: int = ECONOMY.resale_g(rune_price)
+	for rune: Dictionary in forge_state.rune_inventory:
+		var definition := IslandCampaign.Forge.get_rune(rune.rune_id)
+		items.append({"kind": "rune", "uid": rune.uid, "id": rune.rune_id,
+			"name": definition.name + "符文", "desc": definition.base_desc,
+			"rarity": "符文", "rarity_color": definition.accent_color,
+			"price_g": rune_price, "value_g": rune_resale + int(rune.rune_id == "rune_value")})
+	for id in owned_crests:
+		var item := _crest_trade_offer(id, crest_names.get(id, ""))
+		item["price_g"] = item.value_g
+		item.value_g = ECONOMY.resale_g(item.price_g)
+		items.append(item)
+	for id in owned_weapons:
+		var profile: Dictionary = forge_state.compute_weapon_combat_profile(id)
+		var description := HoverDescriptions.weapon(id, profile)
+		var runes := 0
+		for rune in forge_state.get_slots(id):
+			if rune != null: runes += 1
+		items.append({"kind": "weapon", "uid": id, "id": id, "name": WEAPON_NAMES[id],
+			"desc": description.body, "rarity": "武器", "rarity_color": COL_WALNUT_FACE,
+			"price_g": forge_state.craft_price_g(id), "value_g": forge_state.weapon_resale_value_g(id), "socketed_runes": runes})
+	var equipped := {}
+	for cid in character_ids:
+		var gear: Dictionary = expedition.loadout(cid)
+		for id in [gear.weapon, gear.crest]:
+			if id != null: equipped[id] = CHARACTER_META[cid].short
+	for item in items:
+		item.equipped_by = equipped.get(item.uid, "")
+		item.tax_g = mini(unpaid_tax_g, item.value_g)
+	return items
+
+
+func _sell_inventory_item(item: Dictionary) -> int:
+	# 确认时重算报价并按实例成交，防止重复点击或已变化的库存被售出。
+	if not expedition.party_snapshot().is_empty() or not _inventory_sale_items().has(item):
+		return -1
+	var id: String = item.uid
+	var offer := item.duplicate()
+	offer.value_g = offer.price_g
+	offer.erase("tax_g")
+	offer.erase("equipped_by")
+	var record := {"offer": offer}
+	match item.kind:
+		"rune":
+			forge_state.rune_inventory.remove_at(forge_state.find_inventory_index(id))
+		"crest":
+			owned_crests.erase(id)
+			_rebuild_expedition_preserving_loadouts()
+		"weapon":
+			record["slots"] = forge_state.weapon_rune_slots[id]
+			record["upgrades"] = forge_state.weapon_upgrades[id]
+			record["level"] = weapon_levels.get(id, 1)
+			owned_weapons.erase(id)
+			forge_state.owned_weapons.erase(id)
+			forge_state.weapon_upgrades.erase(id)
+			forge_state.weapon_rune_slots.erase(id)
+			weapon_levels.erase(id)
+			_rebuild_expedition_preserving_loadouts()
+	redeemable_sales[id] = record
+	unpaid_tax_g -= item.tax_g
+	var gain: int = item.value_g - item.tax_g
+	dust_balance_g += gain
+	forge_state.dust_g = dust_balance_g
+	_refresh_all()
+	return gain
+
+
+func _add_tax_sale(list: VBoxContainer, item: Dictionary) -> void:
 	var button := Button.new()
-	button.text = "出售%s　+%d g" % [item_name, value]
+	button.text = "出售%s　+%d g" % [item.name, item.value_g]
 	_style_modal_button(button, COL_SHOP_FACE, COL_SHOP_BORDER)
 	list.add_child(button)
 	button.pressed.connect(func():
-		if unpaid_tax_g <= 0: return
-		match slot:
-			"rune":
-				var index: int = forge_state.find_inventory_index(id)
-				if index < 0: return
-				forge_state.rune_inventory.remove_at(index)
-			"crest":
-				if id not in owned_crests: return
-				owned_crests.erase(id)
-			"weapon":
-				if id not in owned_weapons: return
-				owned_weapons.erase(id)
-				forge_state.owned_weapons.erase(id)
-		_rebuild_expedition_preserving_loadouts()
-		var paid := mini(unpaid_tax_g, value)
-		unpaid_tax_g -= paid
-		dust_balance_g += value - paid
-		forge_state.dust_g = dust_balance_g
-		_refresh_all()
+		if unpaid_tax_g <= 0 or _sell_inventory_item(item) < 0: return
 		_close_modal()
 		if unpaid_tax_g > 0: open_modal("settle_tax")
 		else: _show_toast("本次出征税已缴清。")
 	)
 
+func _crest_trade_offer(id: String, display_name: String, original_price := -1) -> Dictionary:
+	var definition := CrestArt.definition_for(id)
+	var legendary: bool = definition.price_key == "legendary_crest"
+	var price: int = original_price if original_price >= 0 else ECONOMY.price_g(definition.price_key, camp_stage)
+	return {"kind": "crest", "uid": id, "id": id,
+		"name": definition.name if display_name.is_empty() else display_name, "desc": definition.desc,
+		"rarity": "传奇纹章" if legendary else "普通纹章",
+		"rarity_color": Color("#9c6934") if legendary else Color("#56626a"), "value_g": price}
+
+
+func _inventory_redemption_items() -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	for entry in redeemable_crests:
+		if entry.id in owned_crests: continue
+		var price: int = entry.price_g if entry.has("price_g") else ECONOMY.price_g(entry.price_key, camp_stage)
+		var offer := _crest_trade_offer(entry.id, crest_names.get(entry.id, entry.name), price)
+		offer["lost"] = true
+		items.append(offer)
+	for record: Dictionary in redeemable_sales.values():
+		var offer: Dictionary = record.offer
+		if offer.kind == "weapon" and offer.uid in owned_weapons: continue
+		items.append(offer)
+	return items
+
+
+func _redeem_inventory_item(item: Dictionary) -> bool:
+	if not expedition.party_snapshot().is_empty() or not _inventory_redemption_items().has(item):
+		return false
+	if dust_balance_g < item.value_g: return false
+	var id: String = item.uid
+	match item.kind:
+		"rune":
+			forge_state.rune_inventory.append({"uid": id, "rune_id": item.id})
+		"weapon":
+			var record: Dictionary = redeemable_sales[id]
+			owned_weapons.append(id)
+			forge_state.owned_weapons.append(id)
+			forge_state.weapon_upgrades[id] = record.upgrades
+			forge_state.weapon_rune_slots[id] = record.slots
+			weapon_levels[id] = record.level
+			_rebuild_expedition_preserving_loadouts()
+		"crest":
+			owned_crests.append(id)
+			_rebuild_expedition_preserving_loadouts()
+			if item.get("lost", false):
+				var index := redeemable_crests.find_custom(func(entry): return entry.id == id)
+				var owner: String = redeemable_crests[index].get("owner", "")
+				redeemable_crests.remove_at(index)
+				var candidates: Array = [owner] if owner in character_ids else character_ids
+				for cid in candidates:
+					if expedition.loadout(cid).crest == null:
+						expedition.equip(cid, "crest", id)
+						break
+	redeemable_sales.erase(id)
+	dust_balance_g -= item.value_g
+	forge_state.dust_g = dust_balance_g
+	_refresh_all()
+	return true
+
+
 func redeem_crest(crest_id: String) -> bool:
-	for i in redeemable_crests.size():
-		var entry: Dictionary = redeemable_crests[i]
-		if String(entry.id) != crest_id: continue
-		var cost: int = ECONOMY.redeem_g(ECONOMY.price_g(String(entry.price_key), camp_stage))
-		if dust_balance_g < cost: return false
-		dust_balance_g -= cost
-		redeemable_crests.remove_at(i)
-		if not owned_crests.has(crest_id): owned_crests.append(crest_id)
-		_rebuild_expedition_preserving_loadouts()
-		var owner: String = entry.get("owner", "")
-		var candidates: Array = [owner] if owner in character_ids else character_ids
-		for cid in candidates:
-			if expedition.loadout(cid).get("crest", null) == null:
-				expedition.equip(cid, "crest", crest_id)
-				break
-		if is_instance_valid(active_subscene) and active_subscene_kind == "shop":
-			active_subscene.set_balance_g(dust_balance_g)
-		_refresh_all()
-		_show_toast("已赎回 %s。" % entry.name)
-		return true
+	for item in _inventory_redemption_items():
+		if item.kind == "crest" and item.uid == crest_id and _redeem_inventory_item(item):
+			if is_instance_valid(active_subscene) and active_subscene_kind == "shop":
+				active_subscene.set_balance_g(dust_balance_g)
+			return true
 	return false
 
 
-func _build_catalog(parent: VBoxContainer) -> void:
-	var tabs := TabContainer.new()
-	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tabs.custom_minimum_size = Vector2(0, 360)
-	tabs.add_theme_font_override("font", font_regular)
-	tabs.add_theme_font_size_override("font_size", Types.EMPHASIS)
-	parent.add_child(tabs)
-	var shop_data := preload("res://shop/shop_scene.gd")
-	var groups := {"武器": [], "纹章": shop_data.CREST_POOL, "符文": shop_data.RUNE_POOL}
-	for wid in WEAPON_NAMES:
-		groups["武器"].append({"name": WEAPON_NAMES[wid], "desc": ""})
-	for category in groups:
-		var list := VBoxContainer.new()
-		list.name = category
-		list.add_theme_constant_override("separation", 16)
-		tabs.add_child(list)
-		for entry in groups[category]:
-			if String(entry.get("desc", "")).is_empty():
-				list.add_child(_make_label(String(entry.name), Types.EMPHASIS, COL_TEXT_PRIMARY, true))
-				continue
-			var title := DescriptionTitle.new(String(entry.name), 18, COL_TEXT_PRIMARY, font_bold)
-			title.add_theme_color_override("font_shadow_color", Color(0.06, 0.05, 0.04, 0.72))
-			title.add_theme_constant_override("shadow_offset_x", 0)
-			title.add_theme_constant_override("shadow_offset_y", 2)
-			list.add_child(title)
-			var description := _make_label(entry.desc, Types.CAPTION, COL_TEXT_SECONDARY)
-			description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			list.add_child(description)
-
-
 func _close_modal() -> void:
+	if current_modal_id in ["squad", "blacksmith"]: ScreenFade.begin(self)
 	if is_instance_valid(active_subscene):
 		active_subscene.process_mode = Node.PROCESS_MODE_INHERIT
 		var back := active_subscene.get_node_or_null("UIStage/ReturnToCampButton") as Control
 		if back != null: back.focus_mode = Control.FOCUS_ALL
-	bay_widgets.clear()
-	bay_hosts = null
+	battle_prep = null
 	current_modal_id = ""
 	modal_backdrop.visible = false
 	modal_host.visible = false
@@ -1297,11 +1323,15 @@ func _close_modal() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-		if is_instance_valid(modal_host) and modal_host.visible:
+	if not event.is_action_pressed(&"ui_cancel"): return
+	if modal_host.is_visible_in_tree():
+		if not is_instance_valid(battle_prep) or not battle_prep.cancel_change():
 			_close_modal()
-		elif is_instance_valid(subscene_host) and subscene_host.visible:
-			close_subscene()
+	elif ui_stage.is_visible_in_tree():
+		_open_camp_settings()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -1309,6 +1339,9 @@ func _process(delta: float) -> void:
 		toast_timer -= delta
 		if toast_timer <= 0.0 and is_instance_valid(toast_panel):
 			toast_panel.visible = false
+			if _toast_by_start:
+				_toast_by_start = false
+				_refresh_deploy_button()
 
 	camp_anim_time += delta
 	if active_subscene == null:
@@ -1342,19 +1375,33 @@ func _process(delta: float) -> void:
 				n.position.x = roundf(float(pg.base_x) + parallax_cur * float(pg.factor))
 		day_cycle.sync_light_projection()
 
-	var hovered := ""
-	if mp.y < 565.0 * (ui_stage.scale.y if is_instance_valid(ui_stage) else 1.0):
-		hovered = _hero_at_screen(mp)
+	var hovered := _hero_at_screen(mp)
 	if hovered != hovered_hero_id:
 		hovered_hero_id = hovered
 		_sync_hero_modulates()
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if not hovered.is_empty() else Control.CURSOR_ARROW
 
 
-func _show_toast(msg: String) -> void:
+func _show_toast(msg: String, by_start := false) -> void:
+	_toast_by_start = by_start
+	if by_start:
+		deploy_btn.tooltip_text = ""
 	toast_label.text = msg
+	toast_label.add_theme_font_size_override("font_size", Types.BODY if by_start else Types.EMPHASIS)
+	_layout_toast()
 	toast_panel.visible = true
 	toast_timer = 3.2
+
+
+func _layout_toast() -> void:
+	var width := maxf(64, minf(370, ui_stage.size.x - 48) if _toast_by_start else ui_stage.size.x - 56)
+	var font_size := toast_label.get_theme_font_size("font_size")
+	var measured := font_regular.get_multiline_string_size(toast_label.text, HORIZONTAL_ALIGNMENT_CENTER, width - 32, font_size)
+	toast_panel.size = Vector2(width, ceilf(maxf(measured.y, font_regular.get_height(font_size))) + 20)
+	if _toast_by_start:
+		toast_panel.position = Vector2(ui_stage.size.x - toast_panel.size.x - 24, deploy_btn.position.y - toast_panel.size.y - 10)
+	else:
+		toast_panel.position = Vector2(28, 88)
 
 
 func _make_label(txt: String, font_size: int, col: Color, bold := false) -> Label:

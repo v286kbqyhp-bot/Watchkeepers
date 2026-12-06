@@ -7,6 +7,8 @@ const CATALOG := preload("res://forge/forge_catalog.gd")
 
 ## 当前营地阶段（1 起算，影响硬币售价、武器制作价与下次税额提醒线）。
 var stage: int = 1
+## 营地打开锻造时传入即将出征的关卡，用于显示税额和计算储备提醒。
+var next_level: Resource
 ## 当前粉尘余额（单位：g，整克结算）。
 var dust_g: int = 24
 ## 当前强化硬币数量（单位：枚）。
@@ -158,7 +160,7 @@ func rune_remove_cost_g() -> int:
 
 
 func next_tax_g() -> int:
-	return int(economy.tax_g(stage))
+	return next_level.tax_g(economy) if next_level != null else economy.tax_g(stage)
 
 
 ## 判断支付 cost_g 粉尘后是否需要弹出 NPC 低储备提醒（余额低于下次税额的 warning_percent% 且本次回营未提醒过）。
@@ -260,16 +262,18 @@ func total_upgraded_count(weapon_id: String) -> int:
 	return count
 
 
-## 执行一项武器能力或已装配符文的强化（消耗对应硬币，单项仅限强化一次）。
+func get_upgrade_option(weapon_id: String, option_key: String) -> Dictionary:
+	for option in list_upgrade_options(weapon_id):
+		if option.key == option_key:
+			return option
+	return {}
+
+
+## 每项强化最多生效一份。撤回后可以再次购买。
 func upgrade_option(weapon_id: String, option_key: String) -> Error:
 	if not owned_weapons.has(weapon_id):
 		return ERR_DOES_NOT_EXIST
-	var opts := list_upgrade_options(weapon_id)
-	var target: Dictionary = {}
-	for opt in opts:
-		if String(opt.key) == option_key:
-			target = opt
-			break
+	var target := get_upgrade_option(weapon_id, option_key)
 	if target.is_empty():
 		return ERR_INVALID_PARAMETER
 	if bool(target.upgraded):
@@ -285,7 +289,27 @@ func upgrade_option(weapon_id: String, option_key: String) -> Error:
 		var idx := int(target.slot_index)
 		var slot_entry: Dictionary = weapon_rune_slots[weapon_id][idx]
 		slot_entry.upgraded = true
-		slot_entry.invested_coins = int(slot_entry.get("invested_coins", 0)) + cost
+		slot_entry.invested_coins = cost
+	return OK
+
+
+func revert_upgrade(weapon_id: String, option_key: String) -> Error:
+	if not owned_weapons.has(weapon_id):
+		return ERR_DOES_NOT_EXIST
+	var target := get_upgrade_option(weapon_id, option_key)
+	if target.is_empty():
+		return ERR_INVALID_PARAMETER
+	if not target.upgraded:
+		return ERR_DOES_NOT_EXIST
+
+	if target.kind == "weapon":
+		weapon_upgrades[weapon_id].erase(target.upgrade_id)
+		coins += int(target.coin_cost)
+	else:
+		var slot_entry: Dictionary = weapon_rune_slots[weapon_id][int(target.slot_index)]
+		coins += maxi(0, int(slot_entry.get("invested_coins", 0)))
+		slot_entry.upgraded = false
+		slot_entry.invested_coins = 0
 	return OK
 
 
@@ -442,6 +466,7 @@ func compute_weapon_combat_profile(weapon_id: String, preview_upgrade_id := "") 
 		move_delta += 1
 
 	# 已装配符文与符文强化生效
+	var flat_attack_bonus := 0
 	var sharp_full_hp_bonus := 0
 	var pull_instead_of_push := false
 	var collision_immune := false
@@ -464,7 +489,7 @@ func compute_weapon_combat_profile(weapon_id: String, preview_upgrade_id := "") 
 		match rid:
 			"rune_sharp":
 				if is_up:
-					attack_power += 1
+					flat_attack_bonus += 1
 				else:
 					sharp_full_hp_bonus += 1
 			"rune_value":
@@ -486,7 +511,8 @@ func compute_weapon_combat_profile(weapon_id: String, preview_upgrade_id := "") 
 
 	return {
 		"weapon_id": weapon_id,
-		"attack_power": attack_power,
+		"attack_power": attack_power + flat_attack_bonus,
+		"flat_attack_bonus": flat_attack_bonus,
 		"hp_delta": hp_delta,
 		"hero_max_health": maxi(1, 3 + hp_delta),
 		"move_delta": move_delta,

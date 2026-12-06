@@ -1,30 +1,21 @@
-extends VBoxContainer
-## 只列出本轮既没移动、也没消耗攻击机会的队员，悬停题签单独出现。
+extends PanelContainer
+## 悬停结束回合的感叹号时，列出本轮既没移动、也没消耗攻击机会的队员。
 const Field = preload("res://battle/presentation/field_skin.gd")
 const Catalog = preload("res://battle/units/unit_catalog.gd")
-var _list := PanelContainer.new()
 var _names := VBoxContainer.new()
-var _caption := Label.new()
 var _key := PackedStringArray()
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_theme_constant_override("separation",5)
-	_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_list.add_theme_stylebox_override("panel",Field.cloth(12,8))
-	add_child(_list)
+	add_theme_stylebox_override("panel", Field.cloth(12, 8))
 	_names.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_list.add_child(_names)
+	add_child(_names)
 	var header := Label.new()
 	Field.lettering(header, Field.GOLD)
 	header.text = "尚未行动"
 	_names.add_child(header)
-	_list.hide()
-	Field.lettering(_caption)
-	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	add_child(_caption)
-	_caption.hide()
+	hide()
 
 func update_members(units: Array, records: Dictionary) -> void:
 	var key := PackedStringArray()
@@ -53,12 +44,9 @@ func update_members(units: Array, records: Dictionary) -> void:
 		Field.lettering(name_label)
 		name_label.text = records[unit].name
 		row.add_child(name_label)
-	_list.visible = not units.is_empty()
 
-func place(button_rect: Rect2, caption: String, hovered: bool) -> void:
-	_caption.text = caption
-	_caption.visible = hovered
-	visible = _list.visible or hovered
+func place(button_rect: Rect2, hovered: bool) -> void:
+	visible = hovered and not _key.is_empty()
 	if not visible: return
 	reset_size()
 	position = (button_rect.end - Vector2(size.x, button_rect.size.y + size.y + 5)).round()

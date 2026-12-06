@@ -6,8 +6,9 @@ var restoring := false
 
 func record_move(ui: Control, unit: Node2D) -> void:
 	var data: Dictionary = ui.roster.records[unit]
-	steps.append({"kind": "移动", "id": data.id, "cell": Board.from_world(unit.position),
-		"facing": unit.facing_dir, "moves_left": ui.moves_left})
+	var step := {"kind": "移动", "id": data.id, "cell": Board.from_world(unit.position),
+		"facing": unit.facing_dir, "moves_left": ui.moves_left}
+	steps.append(step)
 
 func record_combat(ui: Control, kind: String) -> void:
 	# 一击可以同时改变多人、整排地形，以及已经公布的敌方意图。
@@ -24,6 +25,8 @@ func record_combat(ui: Control, kind: String) -> void:
 	var board: Resource = ui.host.view.get_child(0).state
 	var enemy_id: int = ui.roster.records[ui.enemy].id if ui.roster.records.has(ui.enemy) else -1
 	steps.append({"kind": kind, "units": units, "intents": intents, "cells": board.cells.duplicate(true),
+		"goblin_kills": ui.combat.goblin_kills.duplicate(), "blocked_goblin_kills": ui.combat.blocked_goblin_kills,
+		"party_damage_taken": ui.combat.party_damage_taken,
 		"enemy_id": enemy_id, "next_id": ui.roster.next_id, "fallen": ui.combat.fallen_party.duplicate(), "last_aim": ui.last_attack_cell})
 
 func block_reason(ui: Control) -> String:
@@ -68,6 +71,7 @@ func undo(ui: Control) -> String:
 	return step.kind
 
 func _restore_combat(ui: Control, step: Dictionary) -> void:
+	ui.clear_kill_notices()
 	var roster = ui.roster
 	var by_id := {}
 	var original_order := {}
@@ -97,6 +101,9 @@ func _restore_combat(ui: Control, step: Dictionary) -> void:
 	if ui.actor != null: roster.push_legacy(ui.actor)
 	if ui.enemy != null: roster.push_legacy(ui.enemy)
 	ui.combat.fallen_party.assign(step.fallen)
+	ui.combat.goblin_kills = step.goblin_kills
+	ui.combat.blocked_goblin_kills = step.blocked_goblin_kills
+	ui.combat.party_damage_taken = step.party_damage_taken
 	ui.combat.last_result.clear()
 	ui.last_attack_cell = step.last_aim
 	ui.goblin_phase.intentions.clear()

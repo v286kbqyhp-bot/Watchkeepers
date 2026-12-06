@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scene_sha256": "06078e210d3c9c3cf567c99a2782d9897ebc39adb24c6d9f80d190f822c02298",
+  "change": "仅修改新游戏覆盖确认的正文与确认、关闭按钮文案",
+  "focused_gui_checks": {
+    "checks": 8,
+    "failures": 0,
+    "scope": [
+      "关闭保留存档",
+      "顶部返回保留存档",
+      "Esc保留存档",
+      "确认替换临时存档并开始漫画",
+      "实际弹窗截图"
+    ]
+  },
+  "full_title_suite": {
+    "checks": 155,
+    "failures": 24,
+    "first_failure": "Main Menu in camp settings saves and returns to the title",
+    "status": "未通过；未将此轮作为弹窗验收依据"
+  },
+  "save_isolation": "全部验证使用独立临时存档",
+  "visual_review": "已查看当前弹窗截图，正文与按钮文字完整显示"
+}

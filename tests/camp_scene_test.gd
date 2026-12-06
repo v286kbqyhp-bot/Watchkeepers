@@ -30,18 +30,26 @@ func _run() -> void:
 	win.add_child(camp)
 	await _wait_frames(4)
 
-	# 模拟鼠标移动与直接点击整备槽轮换武器，确认零空引用且状态就地更新
+	# 模拟鼠标移动并从战备进入所点武器的锻造页。
 	var mm := InputEventMouseMotion.new()
 	mm.position = Vector2(244, 510)
 	win.push_input(mm)
-	camp._cycle_slot("ranger_1", "weapon")
-	camp._cycle_slot("ranger_1", "weapon")
-	camp._cycle_slot("ranger_1", "weapon")
+	camp.open_modal("squad")
+	camp.battle_prep.inventory.get_node("weapon_bow").pressed.emit()
+	if camp.active_subscene_kind != "forge" or camp.active_subscene.selected_weapon_id != "weapon_bow":
+		printerr("FAIL: the backpack item did not open the selected weapon in the forge")
+		failures += 1
+	if camp.expedition.loadout("ranger_1").weapon != "weapon_staff":
+		printerr("FAIL: inspecting a weapon in the forge changed the loadout")
+		failures += 1
+	camp.close_subscene()
 	await _wait_frames(2)
 
 	# 1. 核对经济显示
-	if not (camp.dust_amount.digits.get_parsed_text() == "24" and "10 g" in camp.tax_label.text and "+4 g" in camp.tax_label.text):
-		printerr("FAIL: unexpected economy text: ", camp.dust_amount.digits.get_parsed_text(), " | ", camp.tax_label.text)
+	if not (camp.dust_amount.digits.get_parsed_text() == "24" and camp.coin_amount.digits.get_parsed_text() == "2"
+		and camp.tax_value.text == "10 g" and "下次税收" in camp.tax_chip.tooltip_text
+		and "+4 g" in camp.tax_chip.tooltip_text):
+		printerr("FAIL: unexpected economy text: ", camp.dust_amount.digits.get_parsed_text(), " | ", camp.tax_chip.tooltip_text)
 		failures += 1
 
 	var out_dir := OS.get_environment("CAMP_CAPTURE_DIR")
@@ -62,17 +70,18 @@ func _run() -> void:
 	if img_hub != null:
 		img_hub.save_png(out_dir.path_join("camp-2d-hub.png"))
 
-	# 2. 第一关只有白袍女。手动勾选尚未相遇角色也不能绕过招募门槛。
-	if camp._selected_depart_ids() != ["ranger_1"]:
+	# 2. 第一关只使用实际招募的白袍女。缺纹章时开始按钮给出名字。
+	if camp.recruited_party() != ["ranger_1"]:
 		printerr("FAIL: first expedition must contain only white robe")
 		failures += 1
-	camp.selected_for_depart["ranger_1"] = false
-	camp.selected_for_depart["ranger_2"] = true
+	camp.expedition.equip("ranger_1", "crest", null)
+	camp._refresh_all()
 	var err_blocked: Error = camp.attempt_depart()
-	if err_blocked == OK:
-		printerr("FAIL: unrecruited member bypassed departure gate")
+	if err_blocked != ERR_UNCONFIGURED or "艾琳缺少纹章" not in camp.toast_label.text:
+		printerr("FAIL: missing crest did not block departure and name the recruit")
 		failures += 1
-	camp.selected_for_depart["ranger_1"] = true
+	camp.expedition.equip("ranger_1", "crest", "crest_common_1")
+	camp._refresh_all()
 
 	# 3. 打开铁匠铺弹窗并截图
 	camp.open_modal("blacksmith")
@@ -101,8 +110,8 @@ func _run() -> void:
 		printerr("FAIL: shop subscene did not close")
 		failures += 1
 
-	# 5. 初次只有白袍女，进入真实部署而非直接开始玩家移动。
-	camp.selected_for_depart["ranger_3"] = false
+	# 5. 只有纹章是装备门槛。没装武器的队员进入正常部署，攻击不可用。
+	camp.expedition.equip("ranger_1", "weapon", null)
 	camp._refresh_all()
 	var err_ok: Error = camp.attempt_depart()
 	await _wait_frames(4)
@@ -113,6 +122,9 @@ func _run() -> void:
 	if not battle_ui.is_deploying() or battle_ui.deployment.units.size() != 1 or battle_ui.actor.character_id != "eirvanna":
 		printerr("FAIL: camp snapshot did not create white-robe-only deployment")
 		failures += 1
+	if battle_ui.roster.records[battle_ui.actor].weapon != "" or battle_ui.combat.can_attack(battle_ui.actor):
+		printerr("FAIL: the weaponless recruit received an attack")
+		failures += 1
 	camp.close_subscene()
 	await _wait_frames(2)
 	if not camp.expedition.party_snapshot().is_empty():
@@ -121,7 +133,7 @@ func _run() -> void:
 	if not camp.recruit_character("elf") or not camp.recruit_character("druid") or camp.recruit_character("elf"):
 		printerr("FAIL: encounter recruitment must be explicit and idempotent")
 		failures += 1
-	if camp._selected_depart_ids() != ["ranger_1","ranger_2","ranger_3"]:
+	if camp.recruited_party() != ["ranger_1","ranger_2","ranger_3"]:
 		printerr("FAIL: recruited party order must be white robe, elf, druid")
 		failures += 1
 

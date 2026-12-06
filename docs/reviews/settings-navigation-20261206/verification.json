@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "platform": "macOS / Godot 4.7.2 Compatibility",
+  "results": {
+    "settings-navigation": [
+      "Settings navigation failures=0"
+    ],
+    "settings-entries": [
+      "Settings icon failures=0"
+    ],
+    "title": [
+      "Title screen checks=155 failures=0"
+    ]
+  },
+  "sha256": {
+    "game/title/title_menu.gd": "cd621906bb68dc3165501fa5a6174e41a1c31a8b65302067a8d6351f56339295",
+    "game/title/title_screen.gd": "c1dc5f33d50e7cb5027382c9c8e9e3f0acd260eff25fffcfc3cde42386bfe2f6",
+    "game/title/title_screen.tscn": "52a0aef25722571dcf466882dfc07ab6e0e49cbc8ec2a792bd7f424d3283a960",
+    "game/title/display_options.gd": "52de716ecf6afec48228adc4bef2019bd0f87f449edc648eee880da9d3bb852c",
+    "game/title/display_options.tscn": "90b07f5e3d072cdbb01c779105e388eba8b4fa488357cebf3393412509949b6a",
+    "game/title/pause_options.tscn": "d84acc518e43bbaaac56df76c8883bcd9b393986fe964a026d8c1e2f9848d3ab",
+    "game/title/credits.gd": "1b5ec761f1acca458bbcfbf7cda8ecb4a2e27acee2e26e2383b2568ded428b50",
+    "game/title/comic_sequence.gd": "8c10d71b4a4de2e852ec5e4daeb9a42495716bd18a4ae05c6e190e2e4c13b2c2",
+    "game/battle/presentation/field_display_settings.gd": "12e34f7274c5eef6f72ecd055da95ab94e76fd3472a1282cfd16ed5c6505fec1",
+    "game/art/ui/book_popup.gd": "561ab023701175a1a4f0ab950be04d36d43f39c1a054b4be9dd609083b68ab33",
+    "game/art/ui/screen_fade.gd": "b59d02ff16203127662b9296a310735d9d5dd29daff2d1a40853c6fe010e4f97",
+    "game/camp/camp_scene.gd": "d4fb6312417f53595675f000afdfac25a676032933a41023da15b3e81179179f",
+    "game/shop/shop_scene.gd": "6eda7254f8b5121048db530812d6e33b55ddcc2f489b2640df8dc704309ad6d7",
+    "game/forge/forge_scene.gd": "4eadf097b3259d707dec60bab776fa1280c445794a84fbffc380721d4497084c",
+    "game/level_editor/level_editor.gd": "b9e9248ef5dab7c077e3d62cc485b17b6f6bd6164a432c82653da3a5c13ee949",
+    "game/battle/presentation/battle_turn_hud.gd": "543dbb054236561a0be37872c3b56195d0709816d7cbf51ea3d1fc1f396e660e"
+  },
+  "notes": [
+    "存档与偏好只写临时目录",
+    "设置入口检查早于漫画箭头移除，设置导航与标题检查使用无箭头版本",
+    "现有工作区包含其他对话并行的转场、战斗与锻造修改"
+  ]
+}

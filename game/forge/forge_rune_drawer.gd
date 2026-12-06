@@ -5,6 +5,7 @@ signal close_requested
 signal reveal_changed
 
 const BOOK := preload("res://forge/forge_book_skin.gd")
+const BookPopup := preload("res://art/ui/book_popup.gd")
 const CATALOG := preload("res://forge/forge_catalog.gd")
 const FONT := preload("res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf")
 const GAP := 4
@@ -58,23 +59,23 @@ func _init() -> void:
 	count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	handle.add_child(count_label)
-	var arrow := TextureRect.new()
+	var arrow := Label.new()
 	arrow.name = "FoldArrow"
-	arrow.texture = BOOK.navigation_arrow(true)
-	arrow.self_modulate = CREAM
+	arrow.text = BookPopup.BACK_SIGN
+	arrow.add_theme_font_override("font", FONT)
+	arrow.add_theme_font_size_override("font_size", 24)
+	arrow.add_theme_color_override("font_color", BookPopup.INK)
+	arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	arrow.size = Vector2(16,16)
-	arrow.pivot_offset = Vector2(8,8)
-	arrow.rotation = PI * 0.5
-	# 原稿为深墨箭头，置于同册的浅纸扣中。
 	var clasp := Panel.new()
 	clasp.name = "FoldClasp"
 	clasp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clasp.add_theme_stylebox_override("panel", BOOK.style(&"clasp"))
-	clasp.size = Vector2(20,18)
+	clasp.size = Vector2(24,24)
 	handle.add_child(clasp)
 	clasp.add_child(arrow)
-	arrow.position = Vector2(2,1)
+	arrow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	scroll.name = "InventoryScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -122,8 +123,8 @@ func fit(sheet: Vector2, compact: bool) -> void:
 	handle.add_theme_font_size_override("font_size", 16 if compact else 18)
 	count_label.add_theme_font_size_override("font_size", 13 if compact else 15)
 	count_label.position = Vector2(0,0)
-	count_label.size = Vector2(handle.size.x-27,handle.size.y)
-	handle.get_node("FoldClasp").position = Vector2(handle.size.x-20, roundf((handle.size.y-18)*0.5))
+	count_label.size = Vector2(handle.size.x-31,handle.size.y)
+	handle.get_node("FoldClasp").position = Vector2(handle.size.x-24, roundf((handle.size.y-24)*0.5))
 	scroll.position = Vector2(inset, head)
 	scroll.size = grid_size + Vector2(9,0)
 	grid.columns = columns

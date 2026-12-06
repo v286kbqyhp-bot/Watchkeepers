@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+CHECK 1 true 项目正式入口使用主菜单战役宿主
+CHECK 2 true 转场正常结束
+CHECK 3 true 点击前停在第 1 格
+CHECK 4 true 点击前停在第 2 格
+CHECK 5 true 点击前停在第 3 格
+CHECK 6 true 点击前停在第 4 格
+CHECK 7 true 四格之后进入独立致谢页
+CHECK 8 true 致谢文案正确
+CHECK 9 true 致谢页显示返回标题按钮，不再整页点击退出
+CHECK 10 true 致谢页复用主封面原画取景
+CHECK 11 true 致谢页没有原菜单、标题标识、返回箭头和齿轮
+CHECK 12 true 返回标题复用既有弹簧 UI 按钮
+CHECK 13 true 点击空白保留致谢页
+CHECK 14 true 返回按钮在窗口内 (1280, 720)
+CHECK 15 true 返回按钮在窗口内 (640, 360)
+CHECK 16 true 转场正常结束
+CHECK 17 true 实际点击返回标题，按钮随致谢页关闭
+Ending card checks=17 failures=0

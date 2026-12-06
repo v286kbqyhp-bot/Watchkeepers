@@ -4,11 +4,17 @@
 
 | 素材名称 | 作者 | 原始页面 | 许可证及链接 | 实际使用文件/部件 | 修改说明 | 需随包保留的声明/文件 |
 | --- | --- | --- | --- | --- | --- | --- |
+| Treasure Chest - Open Animation | ARTEL_3D_STUDIO | [原模型与动作](https://sketchfab.com/3d-models/treasure-chest-open-animation-9f3a4e2db338426dafc1ee985cfc15dd) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 关卡编辑器、地图宝箱和战后开箱 | 原模型双灯补光，金边沿用本作硬币色阶，开盖动作逐帧导出像素图与箱内发光遮罩 | [原件许可与署名](../../../art-library/sources/3d/environments/artel3d-treasure-chest/LICENSE.txt)，游戏设置的制作者名单亦已收录 |
 | Gold treasure icons 16x16 | Bonsaiheldin | [原作者页面](https://opengameart.org/content/gold-treasure-icons-16x16) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 战斗结算「国王税收」金冠 | 原包 `9.png` 原样使用 | [包内声明](../../../art-library/sources/2d/ui/bonsaiheldin-gold-treasure/Credits.txt) |
 
 正式采用时从 [候选清单](CANDIDATES.md) 和 `records/` 中填写，按素材而不是只按作者合并去重。发布时把相关条目及必要许可证文件带入发行包和致谢，不能只写姓名。
 
 CC BY 项目保留作者、作品链接、许可链接、修改说明及原作者要求保留的声明；MIT 项目保留版权和完整许可文本；CC0 项目可自愿致谢，但来源仍留档。不得把所有第三方内容统一重标为游戏代码的许可证。
+
+## 第一关林地、第二关河岸、第三关松林与第四关河谷
+
+- Quaternius 的 Stylized Nature MegaKit，Standard 版。阔叶树、松树、草、蕨、矮石及碎石沿用已审阅模型和原材质，重新摆放并烘焙日照、树影与透明布景图。[原作者](https://quaternius.com/packs/stylizednaturemegakit.html) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [原包许可](../../../art-library/sources/3d/environments/quaternius-stylized-nature-standard/License_Standard.txt)
+- Stylized Station 的 Ghibli/Anime Style Rocks Smart Material，原网格 Western Stylised Rock 来自 PixelGrapher。第一关林地的四块、第三关松林的六块和第四关河谷的九块苔岩复用本作关内模型、苔色与暖灰石色，调整大小、朝向并重新烘焙。两位作者同时列入游戏制作者名单。[Stylized Station](https://sketchfab.com/3d-models/ghiblianime-style-rocks-smart-material-7cd29c1e388f4f17b95465e00e89fa17) · [PixelGrapher](https://sketchfab.com/3d-models/western-stylised-rock-24c821bbe0a1469ba66b9d5894546d9a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## 首岛地震断层侧壁
 

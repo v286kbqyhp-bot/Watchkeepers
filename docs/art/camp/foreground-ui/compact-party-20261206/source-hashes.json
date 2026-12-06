@@ -1,0 +1,7 @@
+{
+  "game/camp/camp_scene.gd": "5cd1c6b661af5916efe3d1519a0f6d03caaa0045038930b0ae0c0792340f5662",
+  "game/camp/battle_prep_panel.gd": "2bcb58065f020f7a04e4d4086077e52ada33be9fac6e9ebf21817d5bb4724638",
+  "game/camp/battle_prep_item_card.gd": "07392a2aa7734961ac0024ac8be0be6813dfb8609762f1cb0a81561ea97626f4",
+  "tests/camp_party_progression_test.gd": "47ee44565c6282513978ce0375d1b4bb321c1e7db42853c87816e6def89401e7",
+  "tests/battle_prep_layout_test.gd": "f8f311ba9666fd5b20ad871f544e2f4ccaf9e3d07e2c10c1695d3baef64133b5"
+}

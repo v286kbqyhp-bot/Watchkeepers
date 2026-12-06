@@ -20,7 +20,7 @@ func click_at(point: Vector2) -> void:
 		event.pressed = pressed
 		Input.parse_input_event(event)
 		await process_frame
-func run() -> void:
+func verify_weapon_ranges() -> void:
 	var state = Board.new()
 	var origin := Vector2i(3,3)
 	var occupied: Array[Vector2i] = [Vector2i(5,3)]
@@ -38,8 +38,19 @@ func run() -> void:
 	bow = Rules.selection_cells("weapon_bow",origin,state,occupied)
 	check(Vector2i(4,3) in bow and Vector2i(5,3) not in bow,"Bow rock blocks shot")
 	var staff = Rules.selection_cells("weapon_staff",origin,state,occupied)
-	check(Vector2i(4,3) not in staff and Vector2i(5,3) in staff and Vector2i(7,3) in staff,"Staff min2 max4 crosses blockers")
-	check(Vector2i(5,5) not in staff,"Staff no diagonals")
+	check(Vector2i(4,3) not in staff and Vector2i(5,3) in staff and Vector2i(7,3) in staff,"Staff skips adjacent tile and crosses blockers")
+	for caster: Vector2i in [Vector2i(0,0), Vector2i(2,5), Vector2i(7,7)]:
+		var targets := Rules.selection_cells("weapon_staff", caster, state, occupied)
+		for y in Board.SIDE:
+			for x in Board.SIDE:
+				var cell := Vector2i(x,y)
+				var gap := (cell - caster).abs()
+				var in_line := (gap.x == 0 or gap.y == 0) and gap.x + gap.y >= 2
+				check(targets.has(cell) == in_line, "Staff reach from %s to %s" % [caster, cell])
+		check(targets.all(Board.inside), "Staff range ends at the board edge")
+
+func run() -> void:
+	verify_weapon_ranges()
 	root.size = Vector2i(1280,720)
 	var scene = load("res://battle/battle_scene.tscn").instantiate()
 	root.add_child(scene)

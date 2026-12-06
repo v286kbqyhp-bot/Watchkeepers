@@ -1,0 +1,19 @@
+{
+  "game/battle/presentation/battle_guide.gd": "5e89fd8cec06501fd718e9d88414bb5d3ee9cf1bc0bbbd9d0b6ccfb21fc0073a",
+  "game/battle/presentation/spotlight_guide.gd": "f0d6677f7fc56863a852e0e069207af1ad77fac98f25557e1e3d605c8ab32479",
+  "game/battle/presentation/harvest_guide.gdshader": "17083fdb95ecf9dc495600d330b0259875743078f1afbc82fec9491d28f30292",
+  "game/battle/presentation/attack_ribbon.gd": "b460431ddb4b073f67687fb4948b9f59de859109679dad1ef39d1ff5b9b98052",
+  "game/battle/presentation/attack_interaction.gd": "c461bfe57250e647b1be971b93178d4f57627218097b062fbebaec3aa9a21ea5",
+  "game/battle/presentation/pixel_world_view.gd": "10e32babb946218bc70fa5bd712874a8044bc1adfd056d5b2eafa52a2a6661ce",
+  "game/battle/presentation/chest_reveal.gd": "4f839dbfab2a9bbd177d4bacc627eb3d831fc4b9ec1f400b38662753323e9cf8",
+  "game/battle/battle_world.gd": "7bedfd0b750fcd1ace5361519a9ec6b0ea4bb8cbe0088822efd1af79fa841d5e",
+  "game/battle/units/treasure_chest.gd": "c0ef29893997ebab7e148c2793ad99c804462497768b3442a8cccdb745e16f10",
+  "game/battle/units/battle_unit_roster.gd": "b81e14d2733f1f6172bbb3c1b038ddbd2cf50b029e19fe9290fd8b5db3c05d0b",
+  "game/battle/art/treasure/closed.png": "a8950284eacc7e213bf3d5325d8b10e4f3ca8678466ebbd331500560b4770ebc",
+  "game/battle/art/treasure/opening.png": "6519387c5abd4e4db2335778487912f860924a5adbd84581611057251a8014ed",
+  "game/battle/art/treasure/interior.png": "bacb1a0ea7582aa9f56ec0d3291061b7c9da80c6b9a528b525d070a6246611e8",
+  "game/forge/art/folio/forge-rune-papers-front.png": "7d011263c569854bb9d85d2f9956c76a8fac51814ad96b1d8de0024fd6a440ff",
+  "game/levels/first_island/01.tres": "8930ea46185e7a5064dd8abd8025fb2161ca7fe2e15982f70f2d6e403492b482",
+  "tests/battle/harvest_guide_test.gd": "9a9770531bf8404f11424d104b870cce1564be4ed9f04866579b1d2dbfa94eea",
+  "tests/battle/chest_guide_test.gd": "3588e948db42a12f41d2e2e2a472de24ec922e56d445449f2f113eb006997eff"
+}

@@ -1,0 +1,337 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Accessibility: AccessKit driver loaded.
+Accessibility: window 0 adapter created.
+Using "default" pen tablet driver...
+OpenGL debugging not supported!
+Shader 'CanvasSdfShaderGLES3' SHA256: 0351518235562b40280da4c8fd665b94345bc9d7ea542e1e19d28c7cbe300186
+Shader 'SkeletonShaderGLES3' SHA256: dd5a8a960843a562b4e202e77c163c9b5734584ce1c3afeaf7f821824fd05aa6
+Shader 'ParticlesShaderGLES3' SHA256: f62fbdd7bcff96665121361fc1730eeda93548f679c8919d3af514ffaa65ac5f
+Shader 'ParticlesCopyShaderGLES3' SHA256: afbc89e4f2125d43db930e1b20f5fadfd98c3568f7798158609b491f71e87b05
+Shader 'CopyShaderGLES3' SHA256: 263cb895b84f717c735d4685e04321ac1a723fcb5ca3f6b76755576828aafe2d
+Shader 'CubemapFilterShaderGLES3' SHA256: 838cd5a17f2e71e8d6b74a1650435627a1f3c40bb611e29a0a399d547d1223de
+Shader 'GlowShaderGLES3' SHA256: ad957eba04103b3566291805ac4dcd05b4f9b6ef3e75688a12a7a2f4444b63ef
+Shader 'PostShaderGLES3' SHA256: 45b94dc01a23f6c2ec9eccaa69a9dc8d69e1f9c0de72ee1305bab70b9a67f4b1
+Shader 'FeedShaderGLES3' SHA256: d69fe9a3d4dd68bd804a2b7b8560e29eebd335498bfebad73b79878f86a3355b
+Shader 'CanvasShaderGLES3' SHA256: c64d74beb4e2d26eaa8ba2c8466b510c3d0a0d4d7e3dd357fc1877afc40e9f69
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 7f71eacc5a01beb1b47a60bf46a6ca68df02e06a0e15750abe3a96812f53c95c
+Shader 'SceneShaderGLES3' SHA256: fc86d46ef803d21c1fc95e2ba12adf0d0d1c5874d20507542fb3dc6bfec4ec6f
+Shader 'SkyShaderGLES3' SHA256: 9029b084ef92f69e7c1afeca04c39e7f415a63529a9e2c29d8b8e8d79a6043a0
+Shader 'TexBlitShaderGLES3' SHA256: d8be8e523827b1b3b0c0ca71ba3cf33bb763004d84e41be45a8ae1ef7e1d9a0a
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+CoreAudio: detected 2 channels
+CoreAudio: output sampling rate: 48000 Hz
+CoreAudio: output audio buffer frames: 512 calculated latency: 10ms
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://default_bus_layout.tres remapped: res://default_bus_layout.tres
+Completed load for: 'res://default_bus_layout.tres' remapped 'res://default_bus_layout.tres' at thread -1
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://../tests/shop_scene_test.gd remapped: res://../tests/shop_scene_test.gd
+Loading resource: res://shop/shop_scene.tscn remapped: res://shop/shop_scene.tscn
+Loading resource: res://shop/shop_scene.gd remapped: res://shop/shop_scene.gd
+Loading resource: res://shop/background_review.tscn remapped: res://shop/background_review.tscn
+Loading resource: res://shop/background_review/review.gd remapped: res://shop/background_review/review.gd
+Completed load for: 'res://shop/background_review/review.gd' remapped 'res://shop/background_review/review.gd' at thread -1
+Completed load for: 'res://shop/background_review.tscn' remapped 'res://shop/background_review.tscn' at thread -1
+Loading resource: res://art/crests/crest_common_glint.tres remapped: res://art/crests/crest_common_glint.tres
+Loading resource: res://art/crests/crest_glint.gdshader remapped: res://art/crests/crest_glint.gdshader
+Completed load for: 'res://art/crests/crest_glint.gdshader' remapped 'res://art/crests/crest_glint.gdshader' at thread -1
+Loading resource: res://art/crests/crest_common_normal.png remapped: res://art/crests/crest_common_normal.png
+Loading resource: res://.godot/imported/crest_common_normal.png-38e6619309a411d30984fc6d287c42aa.ctex remapped: res://.godot/imported/crest_common_normal.png-38e6619309a411d30984fc6d287c42aa.ctex
+Completed load for: 'res://art/crests/crest_common_normal.png' remapped 'res://art/crests/crest_common_normal.png' at thread -1
+Loading resource: res://art/crests/crest_common_highlight_mask.png remapped: res://art/crests/crest_common_highlight_mask.png
+Loading resource: res://.godot/imported/crest_common_highlight_mask.png-22b92a8092a76be3ce05baacbf6e64c9.ctex remapped: res://.godot/imported/crest_common_highlight_mask.png-22b92a8092a76be3ce05baacbf6e64c9.ctex
+Completed load for: 'res://art/crests/crest_common_highlight_mask.png' remapped 'res://art/crests/crest_common_highlight_mask.png' at thread -1
+Completed load for: 'res://art/crests/crest_common_glint.tres' remapped 'res://art/crests/crest_common_glint.tres' at thread -1
+Loading resource: res://shop/rune_alpha_glow.gdshader remapped: res://shop/rune_alpha_glow.gdshader
+Completed load for: 'res://shop/rune_alpha_glow.gdshader' remapped 'res://shop/rune_alpha_glow.gdshader' at thread -1
+Loading resource: res://economy/prototype.tres remapped: res://economy/prototype.tres
+Loading resource: res://economy/balance.gd remapped: res://economy/balance.gd
+Loading resource: res://art/crests/crest_common_color.png remapped: res://art/crests/crest_common_color.png
+Loading resource: res://.godot/imported/crest_common_color.png-5048d50682dbb252d6d2c5b0c1cd45b3.ctex remapped: res://.godot/imported/crest_common_color.png-5048d50682dbb252d6d2c5b0c1cd45b3.ctex
+Completed load for: 'res://art/crests/crest_common_color.png' remapped 'res://art/crests/crest_common_color.png' at thread -1
+Loading resource: res://art/crests/crest_sky_color.png remapped: res://art/crests/crest_sky_color.png
+Loading resource: res://.godot/imported/crest_sky_color.png-d82ba0f205572318c84e2956dcd3bf5e.ctex remapped: res://.godot/imported/crest_sky_color.png-d82ba0f205572318c84e2956dcd3bf5e.ctex
+Completed load for: 'res://art/crests/crest_sky_color.png' remapped 'res://art/crests/crest_sky_color.png' at thread -1
+Loading resource: res://art/crests/crest_up_color.png remapped: res://art/crests/crest_up_color.png
+Loading resource: res://.godot/imported/crest_up_color.png-9ad8c00e54551df66ff02b7af320b873.ctex remapped: res://.godot/imported/crest_up_color.png-9ad8c00e54551df66ff02b7af320b873.ctex
+Completed load for: 'res://art/crests/crest_up_color.png' remapped 'res://art/crests/crest_up_color.png' at thread -1
+Completed load for: 'res://economy/balance.gd' remapped 'res://economy/balance.gd' at thread -1
+Completed load for: 'res://economy/prototype.tres' remapped 'res://economy/prototype.tres' at thread -1
+Loading resource: res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf remapped: res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf
+Loading resource: res://.godot/imported/ark-pixel-12px-proportional-zh_hans.ttf-389dad570ee70d91976f511c0d4f26cd.fontdata remapped: res://.godot/imported/ark-pixel-12px-proportional-zh_hans.ttf-389dad570ee70d91976f511c0d4f26cd.fontdata
+Completed load for: 'res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf' remapped 'res://camp/art/fonts/ark-pixel-12px-proportional-zh_hans.ttf' at thread -1
+Loading resource: res://battle/art/ui/field/field-badges.png remapped: res://battle/art/ui/field/field-badges.png
+Loading resource: res://.godot/imported/field-badges.png-937f14c06b612bfe349371de634eee79.ctex remapped: res://.godot/imported/field-badges.png-937f14c06b612bfe349371de634eee79.ctex
+Completed load for: 'res://battle/art/ui/field/field-badges.png' remapped 'res://battle/art/ui/field/field-badges.png' at thread -1
+Loading resource: res://battle/art/ui/field/field-cloth.png remapped: res://battle/art/ui/field/field-cloth.png
+Loading resource: res://.godot/imported/field-cloth.png-1e0f58b49437a6ab98af2f31deaa4228.ctex remapped: res://.godot/imported/field-cloth.png-1e0f58b49437a6ab98af2f31deaa4228.ctex
+Completed load for: 'res://battle/art/ui/field/field-cloth.png' remapped 'res://battle/art/ui/field/field-cloth.png' at thread -1
+Loading resource: res://battle/art/ui/field/field-paper.png remapped: res://battle/art/ui/field/field-paper.png
+Loading resource: res://.godot/imported/field-paper.png-f7d3c87e72688b93d06adb14aadc9199.ctex remapped: res://.godot/imported/field-paper.png-f7d3c87e72688b93d06adb14aadc9199.ctex
+Completed load for: 'res://battle/art/ui/field/field-paper.png' remapped 'res://battle/art/ui/field/field-paper.png' at thread -1
+Loading resource: res://battle/art/ui/field/field-heading.fnt remapped: res://battle/art/ui/field/field-heading.fnt
+Loading resource: res://.godot/imported/field-heading.fnt-4666b44bace5f8b83f07065173904188.fontdata remapped: res://.godot/imported/field-heading.fnt-4666b44bace5f8b83f07065173904188.fontdata
+Completed load for: 'res://battle/art/ui/field/field-heading.fnt' remapped 'res://battle/art/ui/field/field-heading.fnt' at thread -1
+Loading resource: res://battle/presentation/round_icon.gdshader remapped: res://battle/presentation/round_icon.gdshader
+Completed load for: 'res://battle/presentation/round_icon.gdshader' remapped 'res://battle/presentation/round_icon.gdshader' at thread -1
+Loading resource: res://forge/art/folio/forge-illustrations.png remapped: res://forge/art/folio/forge-illustrations.png
+Loading resource: res://.godot/imported/forge-illustrations.png-ad9a195a2986bbf09204b792c643e41b.ctex remapped: res://.godot/imported/forge-illustrations.png-ad9a195a2986bbf09204b792c643e41b.ctex
+Completed load for: 'res://forge/art/folio/forge-illustrations.png' remapped 'res://forge/art/folio/forge-illustrations.png' at thread -1
+Loading resource: res://battle/art/ui/field/movement-boot.png remapped: res://battle/art/ui/field/movement-boot.png
+Loading resource: res://.godot/imported/movement-boot.png-0e5dce130b8475293865c261d5e17b67.ctex remapped: res://.godot/imported/movement-boot.png-0e5dce130b8475293865c261d5e17b67.ctex
+Completed load for: 'res://battle/art/ui/field/movement-boot.png' remapped 'res://battle/art/ui/field/movement-boot.png' at thread -1
+Loading resource: res://forge/art/folio/forge-workbook.png remapped: res://forge/art/folio/forge-workbook.png
+Loading resource: res://.godot/imported/forge-workbook.png-9d1ba38330e1ae38c7756a592979655f.ctex remapped: res://.godot/imported/forge-workbook.png-9d1ba38330e1ae38c7756a592979655f.ctex
+Completed load for: 'res://forge/art/folio/forge-workbook.png' remapped 'res://forge/art/folio/forge-workbook.png' at thread -1
+Loading resource: res://forge/art/folio/forge-rune-papers-back.png remapped: res://forge/art/folio/forge-rune-papers-back.png
+Loading resource: res://.godot/imported/forge-rune-papers-back.png-c465ac37049b7d21736994ea5540fc28.ctex remapped: res://.godot/imported/forge-rune-papers-back.png-c465ac37049b7d21736994ea5540fc28.ctex
+Completed load for: 'res://forge/art/folio/forge-rune-papers-back.png' remapped 'res://forge/art/folio/forge-rune-papers-back.png' at thread -1
+Loading resource: res://forge/art/folio/forge-rune-papers-front.png remapped: res://forge/art/folio/forge-rune-papers-front.png
+Loading resource: res://.godot/imported/forge-rune-papers-front.png-7f324d3c13c7eb0f0f5529715102215e.ctex remapped: res://.godot/imported/forge-rune-papers-front.png-7f324d3c13c7eb0f0f5529715102215e.ctex
+Completed load for: 'res://forge/art/folio/forge-rune-papers-front.png' remapped 'res://forge/art/folio/forge-rune-papers-front.png' at thread -1
+Loading resource: res://forge/art/runes/rune_sharp.png remapped: res://forge/art/runes/rune_sharp.png
+Loading resource: res://.godot/imported/rune_sharp.png-2213bd70c649e2a0be48dfea4e8bf9ce.ctex remapped: res://.godot/imported/rune_sharp.png-2213bd70c649e2a0be48dfea4e8bf9ce.ctex
+Completed load for: 'res://forge/art/runes/rune_sharp.png' remapped 'res://forge/art/runes/rune_sharp.png' at thread -1
+Loading resource: res://forge/art/runes/rune_flame.png remapped: res://forge/art/runes/rune_flame.png
+Loading resource: res://.godot/imported/rune_flame.png-ce64017a76b81286fe77c6b835e1e791.ctex remapped: res://.godot/imported/rune_flame.png-ce64017a76b81286fe77c6b835e1e791.ctex
+Completed load for: 'res://forge/art/runes/rune_flame.png' remapped 'res://forge/art/runes/rune_flame.png' at thread -1
+Loading resource: res://forge/art/runes/rune_value.png remapped: res://forge/art/runes/rune_value.png
+Loading resource: res://.godot/imported/rune_value.png-058da2d347fe67ff9357dfc01687904b.ctex remapped: res://.godot/imported/rune_value.png-058da2d347fe67ff9357dfc01687904b.ctex
+Completed load for: 'res://forge/art/runes/rune_value.png' remapped 'res://forge/art/runes/rune_value.png' at thread -1
+Loading resource: res://forge/art/runes/rune_tough.png remapped: res://forge/art/runes/rune_tough.png
+Loading resource: res://.godot/imported/rune_tough.png-225648298bc913a5cd0ec5fa34280245.ctex remapped: res://.godot/imported/rune_tough.png-225648298bc913a5cd0ec5fa34280245.ctex
+Completed load for: 'res://forge/art/runes/rune_tough.png' remapped 'res://forge/art/runes/rune_tough.png' at thread -1
+Loading resource: res://forge/art/runes/rune_xi.png remapped: res://forge/art/runes/rune_xi.png
+Loading resource: res://.godot/imported/rune_xi.png-02b44c6fd8046e2960fbb1ae66d2a548.ctex remapped: res://.godot/imported/rune_xi.png-02b44c6fd8046e2960fbb1ae66d2a548.ctex
+Completed load for: 'res://forge/art/runes/rune_xi.png' remapped 'res://forge/art/runes/rune_xi.png' at thread -1
+Loading resource: res://forge/art/folio/forge-controls.png remapped: res://forge/art/folio/forge-controls.png
+Loading resource: res://.godot/imported/forge-controls.png-3a0dfef0fd7d94dd59e33f322cfb7cd8.ctex remapped: res://.godot/imported/forge-controls.png-3a0dfef0fd7d94dd59e33f322cfb7cd8.ctex
+Completed load for: 'res://forge/art/folio/forge-controls.png' remapped 'res://forge/art/folio/forge-controls.png' at thread -1
+Loading resource: res://art/currency/coin.png remapped: res://art/currency/coin.png
+Loading resource: res://.godot/imported/coin.png-eb4a6721fc32e987eade884220c85253.ctex remapped: res://.godot/imported/coin.png-eb4a6721fc32e987eade884220c85253.ctex
+Completed load for: 'res://art/currency/coin.png' remapped 'res://art/currency/coin.png' at thread -1
+Loading resource: res://art/currency/crystal.png remapped: res://art/currency/crystal.png
+Loading resource: res://.godot/imported/crystal.png-71dea984f2f67edc008bdee776dcb747.ctex remapped: res://.godot/imported/crystal.png-71dea984f2f67edc008bdee776dcb747.ctex
+Completed load for: 'res://art/currency/crystal.png' remapped 'res://art/currency/crystal.png' at thread -1
+Loading resource: res://camp/art/fonts/fusion-pixel-12px-proportional-zh_hans.ttf remapped: res://camp/art/fonts/fusion-pixel-12px-proportional-zh_hans.ttf
+Loading resource: res://.godot/imported/fusion-pixel-12px-proportional-zh_hans.ttf-eeb36e87150689721b19a80f5093b8f4.fontdata remapped: res://.godot/imported/fusion-pixel-12px-proportional-zh_hans.ttf-eeb36e87150689721b19a80f5093b8f4.fontdata
+Completed load for: 'res://camp/art/fonts/fusion-pixel-12px-proportional-zh_hans.ttf' remapped 'res://camp/art/fonts/fusion-pixel-12px-proportional-zh_hans.ttf' at thread -1
+Loading resource: res://title/display_options.tscn remapped: res://title/display_options.tscn
+Loading resource: res://title/display_options.gd remapped: res://title/display_options.gd
+Completed load for: 'res://title/display_options.gd' remapped 'res://title/display_options.gd' at thread -1
+Completed load for: 'res://title/display_options.tscn' remapped 'res://title/display_options.tscn' at thread -1
+Loading resource: res://title/pause_options.tscn remapped: res://title/pause_options.tscn
+Completed load for: 'res://title/pause_options.tscn' remapped 'res://title/pause_options.tscn' at thread -1
+Loading resource: res://title/credits.tscn remapped: res://title/credits.tscn
+Loading resource: res://title/credits.gd remapped: res://title/credits.gd
+Completed load for: 'res://title/credits.gd' remapped 'res://title/credits.gd' at thread -1
+Completed load for: 'res://title/credits.tscn' remapped 'res://title/credits.tscn' at thread -1
+Loading resource: res://forge/art/sprites/Scroll_1.png remapped: res://forge/art/sprites/Scroll_1.png
+Loading resource: res://.godot/imported/Scroll_1.png-ef40b2b9d0ce23986c6a2839da3d1487.ctex remapped: res://.godot/imported/Scroll_1.png-ef40b2b9d0ce23986c6a2839da3d1487.ctex
+Completed load for: 'res://forge/art/sprites/Scroll_1.png' remapped 'res://forge/art/sprites/Scroll_1.png' at thread -1
+Loading resource: res://art/audio/promo_sfx/emergence.wav remapped: res://art/audio/promo_sfx/emergence.wav
+Loading resource: res://.godot/imported/emergence.wav-f8006871f9c20280c5337cda9ada9b5d.sample remapped: res://.godot/imported/emergence.wav-f8006871f9c20280c5337cda9ada9b5d.sample
+Completed load for: 'res://art/audio/promo_sfx/emergence.wav' remapped 'res://art/audio/promo_sfx/emergence.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/staff_release.wav remapped: res://art/audio/promo_sfx/staff_release.wav
+Loading resource: res://.godot/imported/staff_release.wav-ddc2a604bd62bef8847b6a28199bdf2b.sample remapped: res://.godot/imported/staff_release.wav-ddc2a604bd62bef8847b6a28199bdf2b.sample
+Completed load for: 'res://art/audio/promo_sfx/staff_release.wav' remapped 'res://art/audio/promo_sfx/staff_release.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/staff_impact.wav remapped: res://art/audio/promo_sfx/staff_impact.wav
+Loading resource: res://.godot/imported/staff_impact.wav-d7906f2dc30d7fe1152ffb9e227e2b47.sample remapped: res://.godot/imported/staff_impact.wav-d7906f2dc30d7fe1152ffb9e227e2b47.sample
+Completed load for: 'res://art/audio/promo_sfx/staff_impact.wav' remapped 'res://art/audio/promo_sfx/staff_impact.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/spell_contact.wav remapped: res://art/audio/promo_sfx/spell_contact.wav
+Loading resource: res://.godot/imported/spell_contact.wav-66348439feea60679fe20df9f3e906bd.sample remapped: res://.godot/imported/spell_contact.wav-66348439feea60679fe20df9f3e906bd.sample
+Completed load for: 'res://art/audio/promo_sfx/spell_contact.wav' remapped 'res://art/audio/promo_sfx/spell_contact.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/arrow.wav remapped: res://art/audio/promo_sfx/arrow.wav
+Loading resource: res://.godot/imported/arrow.wav-3ec4864c53ae9b3dfaf6a0598e252301.sample remapped: res://.godot/imported/arrow.wav-3ec4864c53ae9b3dfaf6a0598e252301.sample
+Completed load for: 'res://art/audio/promo_sfx/arrow.wav' remapped 'res://art/audio/promo_sfx/arrow.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/weapon_hit.wav remapped: res://art/audio/promo_sfx/weapon_hit.wav
+Loading resource: res://.godot/imported/weapon_hit.wav-e387c38f7941119a0499a14225076180.sample remapped: res://.godot/imported/weapon_hit.wav-e387c38f7941119a0499a14225076180.sample
+Completed load for: 'res://art/audio/promo_sfx/weapon_hit.wav' remapped 'res://art/audio/promo_sfx/weapon_hit.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/forge.wav remapped: res://art/audio/promo_sfx/forge.wav
+Loading resource: res://.godot/imported/forge.wav-5da9a9005bde3874d62e00eac8d7dd1e.sample remapped: res://.godot/imported/forge.wav-5da9a9005bde3874d62e00eac8d7dd1e.sample
+Completed load for: 'res://art/audio/promo_sfx/forge.wav' remapped 'res://art/audio/promo_sfx/forge.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/purchase.wav remapped: res://art/audio/promo_sfx/purchase.wav
+Loading resource: res://.godot/imported/purchase.wav-3d5cea9708672443ea1cf7325f3d6e7f.sample remapped: res://.godot/imported/purchase.wav-3d5cea9708672443ea1cf7325f3d6e7f.sample
+Completed load for: 'res://art/audio/promo_sfx/purchase.wav' remapped 'res://art/audio/promo_sfx/purchase.wav' at thread -1
+Loading resource: res://art/audio/promo_sfx/heavy_land.wav remapped: res://art/audio/promo_sfx/heavy_land.wav
+Loading resource: res://.godot/imported/heavy_land.wav-750cf31b6ec9d9ae9f3d56a87add6530.sample remapped: res://.godot/imported/heavy_land.wav-750cf31b6ec9d9ae9f3d56a87add6530.sample
+Completed load for: 'res://art/audio/promo_sfx/heavy_land.wav' remapped 'res://art/audio/promo_sfx/heavy_land.wav' at thread -1
+Completed load for: 'res://shop/shop_scene.gd' remapped 'res://shop/shop_scene.gd' at thread -1
+Completed load for: 'res://shop/shop_scene.tscn' remapped 'res://shop/shop_scene.tscn' at thread -1
+Loading resource: res://camp/camp_scene.tscn remapped: res://camp/camp_scene.tscn
+Loading resource: res://camp/camp_scene.gd remapped: res://camp/camp_scene.gd
+Loading resource: res://battle/art/settlement/tax-crown.png remapped: res://battle/art/settlement/tax-crown.png
+Loading resource: res://.godot/imported/tax-crown.png-ad28aeb097ad3d513b1c58a7e3542fb7.ctex remapped: res://.godot/imported/tax-crown.png-ad28aeb097ad3d513b1c58a7e3542fb7.ctex
+Completed load for: 'res://battle/art/settlement/tax-crown.png' remapped 'res://battle/art/settlement/tax-crown.png' at thread -1
+Loading resource: res://camp/art/menu/camp-menu.png remapped: res://camp/art/menu/camp-menu.png
+Loading resource: res://.godot/imported/camp-menu.png-1894a8822d366d278f8228880e5743ea.ctex remapped: res://.godot/imported/camp-menu.png-1894a8822d366d278f8228880e5743ea.ctex
+Completed load for: 'res://camp/art/menu/camp-menu.png' remapped 'res://camp/art/menu/camp-menu.png' at thread -1
+Loading resource: res://camp/pixel_wind_sway.gdshader remapped: res://camp/pixel_wind_sway.gdshader
+Completed load for: 'res://camp/pixel_wind_sway.gdshader' remapped 'res://camp/pixel_wind_sway.gdshader' at thread -1
+Loading resource: res://battle/art/terrain/grass/leaves_02_out.tres remapped: res://battle/art/terrain/grass/leaves_02_out.tres
+Loading resource: res://addons/dynamic_2d_grass/textures/leaves.png remapped: res://addons/dynamic_2d_grass/textures/leaves.png
+Loading resource: res://.godot/imported/leaves.png-f5324a3039983e54bcaa787765777901.ctex remapped: res://.godot/imported/leaves.png-f5324a3039983e54bcaa787765777901.ctex
+Completed load for: 'res://addons/dynamic_2d_grass/textures/leaves.png' remapped 'res://addons/dynamic_2d_grass/textures/leaves.png' at thread -1
+Completed load for: 'res://battle/art/terrain/grass/leaves_02_out.tres' remapped 'res://battle/art/terrain/grass/leaves_02_out.tres' at thread -1
+Loading resource: res://battle/art/terrain/grass/leaves_01_out.tres remapped: res://battle/art/terrain/grass/leaves_01_out.tres
+Completed load for: 'res://battle/art/terrain/grass/leaves_01_out.tres' remapped 'res://battle/art/terrain/grass/leaves_01_out.tres' at thread -1
+Loading resource: res://camp/camp_tree_shadows.gdshader remapped: res://camp/camp_tree_shadows.gdshader
+Completed load for: 'res://camp/camp_tree_shadows.gdshader' remapped 'res://camp/camp_tree_shadows.gdshader' at thread -1
+Loading resource: res://camp/art/forest_layers/tree_root_heights.tres remapped: res://camp/art/forest_layers/tree_root_heights.tres
+Completed load for: 'res://camp/art/forest_layers/tree_root_heights.tres' remapped 'res://camp/art/forest_layers/tree_root_heights.tres' at thread -1
+Loading resource: res://levels/first_island/01.tres remapped: res://levels/first_island/01.tres
+Loading resource: res://battle/art/scenery/first_island_01.png remapped: res://battle/art/scenery/first_island_01.png
+Loading resource: res://.godot/imported/first_island_01.png-c9d8f3caeeac0dab862e091309af9c42.ctex remapped: res://.godot/imported/first_island_01.png-c9d8f3caeeac0dab862e091309af9c42.ctex
+Completed load for: 'res://battle/art/scenery/first_island_01.png' remapped 'res://battle/art/scenery/first_island_01.png' at thread -1
+Completed load for: 'res://levels/first_island/01.tres' remapped 'res://levels/first_island/01.tres' at thread -1
+Loading resource: res://levels/first_island/02.tres remapped: res://levels/first_island/02.tres
+Loading resource: res://battle/art/scenery/first_island_02.png remapped: res://battle/art/scenery/first_island_02.png
+Loading resource: res://.godot/imported/first_island_02.png-2ad9eaa8f95a0af6579bb5bebb817900.ctex remapped: res://.godot/imported/first_island_02.png-2ad9eaa8f95a0af6579bb5bebb817900.ctex
+Completed load for: 'res://battle/art/scenery/first_island_02.png' remapped 'res://battle/art/scenery/first_island_02.png' at thread -1
+Loading resource: res://battle/art/scenery/first_island_02_river.png remapped: res://battle/art/scenery/first_island_02_river.png
+Loading resource: res://.godot/imported/first_island_02_river.png-7d3092ff3ef968c5ac29c0aa18865e95.ctex remapped: res://.godot/imported/first_island_02_river.png-7d3092ff3ef968c5ac29c0aa18865e95.ctex
+Completed load for: 'res://battle/art/scenery/first_island_02_river.png' remapped 'res://battle/art/scenery/first_island_02_river.png' at thread -1
+Completed load for: 'res://levels/first_island/02.tres' remapped 'res://levels/first_island/02.tres' at thread -1
+Loading resource: res://levels/first_island/03.tres remapped: res://levels/first_island/03.tres
+Completed load for: 'res://levels/first_island/03.tres' remapped 'res://levels/first_island/03.tres' at thread -1
+Loading resource: res://levels/first_island/04.tres remapped: res://levels/first_island/04.tres
+Completed load for: 'res://levels/first_island/04.tres' remapped 'res://levels/first_island/04.tres' at thread -1
+Loading resource: res://levels/first_island/05.tres remapped: res://levels/first_island/05.tres
+Completed load for: 'res://levels/first_island/05.tres' remapped 'res://levels/first_island/05.tres' at thread -1
+Loading resource: res://battle/presentation/harvest_guide.gdshader remapped: res://battle/presentation/harvest_guide.gdshader
+Completed load for: 'res://battle/presentation/harvest_guide.gdshader' remapped 'res://battle/presentation/harvest_guide.gdshader' at thread -1
+Completed load for: 'res://camp/camp_scene.gd' remapped 'res://camp/camp_scene.gd' at thread -1
+Loading resource: res://camp/forest_harmonize.gdshader remapped: res://camp/forest_harmonize.gdshader
+Completed load for: 'res://camp/forest_harmonize.gdshader' remapped 'res://camp/forest_harmonize.gdshader' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0011_0.png remapped: res://camp/art/forest_layers/Layer_0011_0.png
+Loading resource: res://.godot/imported/Layer_0011_0.png-c91020524b820a9b5c6bb66db6de087c.ctex remapped: res://.godot/imported/Layer_0011_0.png-c91020524b820a9b5c6bb66db6de087c.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0011_0.png' remapped 'res://camp/art/forest_layers/Layer_0011_0.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0010_1.png remapped: res://camp/art/forest_layers/Layer_0010_1.png
+Loading resource: res://.godot/imported/Layer_0010_1.png-89da991ff97c1e9996abe993750f776f.ctex remapped: res://.godot/imported/Layer_0010_1.png-89da991ff97c1e9996abe993750f776f.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0010_1.png' remapped 'res://camp/art/forest_layers/Layer_0010_1.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0009_2.png remapped: res://camp/art/forest_layers/Layer_0009_2.png
+Loading resource: res://.godot/imported/Layer_0009_2.png-ac9e49d55e2461fe38741e7a09ccf46a.ctex remapped: res://.godot/imported/Layer_0009_2.png-ac9e49d55e2461fe38741e7a09ccf46a.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0009_2.png' remapped 'res://camp/art/forest_layers/Layer_0009_2.png' at thread -1
+Loading resource: res://camp/art/ground/camp_parallel_ground.png remapped: res://camp/art/ground/camp_parallel_ground.png
+Loading resource: res://.godot/imported/camp_parallel_ground.png-6eb03da91f10026c23e4d58bc03f2133.ctex remapped: res://.godot/imported/camp_parallel_ground.png-6eb03da91f10026c23e4d58bc03f2133.ctex
+Completed load for: 'res://camp/art/ground/camp_parallel_ground.png' remapped 'res://camp/art/ground/camp_parallel_ground.png' at thread -1
+Loading resource: res://camp/art/ground/camp_canopy_shadows.png remapped: res://camp/art/ground/camp_canopy_shadows.png
+Loading resource: res://.godot/imported/camp_canopy_shadows.png-7d9c339074c466e788b70b458d02b58c.ctex remapped: res://.godot/imported/camp_canopy_shadows.png-7d9c339074c466e788b70b458d02b58c.ctex
+Completed load for: 'res://camp/art/ground/camp_canopy_shadows.png' remapped 'res://camp/art/ground/camp_canopy_shadows.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0008_3.png remapped: res://camp/art/forest_layers/Layer_0008_3.png
+Loading resource: res://.godot/imported/Layer_0008_3.png-c45526dd3400f53b8bef25d09d5ed0e9.ctex remapped: res://.godot/imported/Layer_0008_3.png-c45526dd3400f53b8bef25d09d5ed0e9.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0008_3.png' remapped 'res://camp/art/forest_layers/Layer_0008_3.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0007_Lights_soft.png remapped: res://camp/art/forest_layers/Layer_0007_Lights_soft.png
+Loading resource: res://.godot/imported/Layer_0007_Lights_soft.png-33e08a358be6e37003dde5e10d3f9731.ctex remapped: res://.godot/imported/Layer_0007_Lights_soft.png-33e08a358be6e37003dde5e10d3f9731.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0007_Lights_soft.png' remapped 'res://camp/art/forest_layers/Layer_0007_Lights_soft.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0006_4.png remapped: res://camp/art/forest_layers/Layer_0006_4.png
+Loading resource: res://.godot/imported/Layer_0006_4.png-c516e13c4892fa585d28e81c363bd77b.ctex remapped: res://.godot/imported/Layer_0006_4.png-c516e13c4892fa585d28e81c363bd77b.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0006_4.png' remapped 'res://camp/art/forest_layers/Layer_0006_4.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0005_5.png remapped: res://camp/art/forest_layers/Layer_0005_5.png
+Loading resource: res://.godot/imported/Layer_0005_5.png-45308be5db2f777eb2da3f1fcf731dea.ctex remapped: res://.godot/imported/Layer_0005_5.png-45308be5db2f777eb2da3f1fcf731dea.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0005_5.png' remapped 'res://camp/art/forest_layers/Layer_0005_5.png' at thread -1
+Loading resource: res://camp/camp_unit_forest_integrate.gdshader remapped: res://camp/camp_unit_forest_integrate.gdshader
+Completed load for: 'res://camp/camp_unit_forest_integrate.gdshader' remapped 'res://camp/camp_unit_forest_integrate.gdshader' at thread -1
+Loading resource: res://battle/art/terrain/ground/blend_breakup.png remapped: res://battle/art/terrain/ground/blend_breakup.png
+Loading resource: res://.godot/imported/blend_breakup.png-49bff7710a5e59dae46fc058bc01d970.s3tc.ctex remapped: res://.godot/imported/blend_breakup.png-49bff7710a5e59dae46fc058bc01d970.s3tc.ctex
+Completed load for: 'res://battle/art/terrain/ground/blend_breakup.png' remapped 'res://battle/art/terrain/ground/blend_breakup.png' at thread -1
+Loading resource: res://camp/art/units/camp_elf_idle_eyelevel.png remapped: res://camp/art/units/camp_elf_idle_eyelevel.png
+Loading resource: res://.godot/imported/camp_elf_idle_eyelevel.png-8bf46a20fa9792a6a409408c49ca40dc.ctex remapped: res://.godot/imported/camp_elf_idle_eyelevel.png-8bf46a20fa9792a6a409408c49ca40dc.ctex
+Completed load for: 'res://camp/art/units/camp_elf_idle_eyelevel.png' remapped 'res://camp/art/units/camp_elf_idle_eyelevel.png' at thread -1
+Loading resource: res://camp/art/units/camp_eirvanna_eyelevel.png remapped: res://camp/art/units/camp_eirvanna_eyelevel.png
+Loading resource: res://.godot/imported/camp_eirvanna_eyelevel.png-0c94c77186550abd6100973fdba3facd.ctex remapped: res://.godot/imported/camp_eirvanna_eyelevel.png-0c94c77186550abd6100973fdba3facd.ctex
+Completed load for: 'res://camp/art/units/camp_eirvanna_eyelevel.png' remapped 'res://camp/art/units/camp_eirvanna_eyelevel.png' at thread -1
+Loading resource: res://camp/art/units/camp_druid_idle_eyelevel.png remapped: res://camp/art/units/camp_druid_idle_eyelevel.png
+Loading resource: res://.godot/imported/camp_druid_idle_eyelevel.png-eaf051408688242000e57a90b7c5cee2.ctex remapped: res://.godot/imported/camp_druid_idle_eyelevel.png-eaf051408688242000e57a90b7c5cee2.ctex
+Completed load for: 'res://camp/art/units/camp_druid_idle_eyelevel.png' remapped 'res://camp/art/units/camp_druid_idle_eyelevel.png' at thread -1
+Loading resource: res://camp/art/props/camp_stone_firepit_eyelevel.png remapped: res://camp/art/props/camp_stone_firepit_eyelevel.png
+Loading resource: res://.godot/imported/camp_stone_firepit_eyelevel.png-088b01a0b4096df18e7b74b677efa48f.ctex remapped: res://.godot/imported/camp_stone_firepit_eyelevel.png-088b01a0b4096df18e7b74b677efa48f.ctex
+Completed load for: 'res://camp/art/props/camp_stone_firepit_eyelevel.png' remapped 'res://camp/art/props/camp_stone_firepit_eyelevel.png' at thread -1
+Loading resource: res://camp/camp_organic_fire.gdshader remapped: res://camp/camp_organic_fire.gdshader
+Completed load for: 'res://camp/camp_organic_fire.gdshader' remapped 'res://camp/camp_organic_fire.gdshader' at thread -1
+Loading resource: res://camp/art/props/camp_stone_firepit_front_rim.png remapped: res://camp/art/props/camp_stone_firepit_front_rim.png
+Loading resource: res://.godot/imported/camp_stone_firepit_front_rim.png-20393748473cf6d3f524b2b1a7647897.ctex remapped: res://.godot/imported/camp_stone_firepit_front_rim.png-20393748473cf6d3f524b2b1a7647897.ctex
+Completed load for: 'res://camp/art/props/camp_stone_firepit_front_rim.png' remapped 'res://camp/art/props/camp_stone_firepit_front_rim.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0004_Lights_soft.png remapped: res://camp/art/forest_layers/Layer_0004_Lights_soft.png
+Loading resource: res://.godot/imported/Layer_0004_Lights_soft.png-51646ce34b1b7db70e4c7ee61eafefa2.ctex remapped: res://.godot/imported/Layer_0004_Lights_soft.png-51646ce34b1b7db70e4c7ee61eafefa2.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0004_Lights_soft.png' remapped 'res://camp/art/forest_layers/Layer_0004_Lights_soft.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0003_6.png remapped: res://camp/art/forest_layers/Layer_0003_6.png
+Loading resource: res://.godot/imported/Layer_0003_6.png-50f2173aa0bfc82f76e60da831f2deaf.ctex remapped: res://.godot/imported/Layer_0003_6.png-50f2173aa0bfc82f76e60da831f2deaf.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0003_6.png' remapped 'res://camp/art/forest_layers/Layer_0003_6.png' at thread -1
+Loading resource: res://camp/art/forest_layers/Layer_0002_7.png remapped: res://camp/art/forest_layers/Layer_0002_7.png
+Loading resource: res://.godot/imported/Layer_0002_7.png-08df2114f71110f4c5342c22ba3bb436.ctex remapped: res://.godot/imported/Layer_0002_7.png-08df2114f71110f4c5342c22ba3bb436.ctex
+Completed load for: 'res://camp/art/forest_layers/Layer_0002_7.png' remapped 'res://camp/art/forest_layers/Layer_0002_7.png' at thread -1
+Loading resource: res://camp/camp_gaussian_blur.gdshader remapped: res://camp/camp_gaussian_blur.gdshader
+Completed load for: 'res://camp/camp_gaussian_blur.gdshader' remapped 'res://camp/camp_gaussian_blur.gdshader' at thread -1
+Loading resource: res://camp/art/foreground/hillside.png remapped: res://camp/art/foreground/hillside.png
+Loading resource: res://.godot/imported/hillside.png-fe24d7e95d98fdf46d47c04a28b558f7.ctex remapped: res://.godot/imported/hillside.png-fe24d7e95d98fdf46d47c04a28b558f7.ctex
+Completed load for: 'res://camp/art/foreground/hillside.png' remapped 'res://camp/art/foreground/hillside.png' at thread -1
+Loading resource: res://camp/art/foreground/observer-breathing.png remapped: res://camp/art/foreground/observer-breathing.png
+Loading resource: res://.godot/imported/observer-breathing.png-dbb1d33ed7d23399673914748deef8f7.ctex remapped: res://.godot/imported/observer-breathing.png-dbb1d33ed7d23399673914748deef8f7.ctex
+Completed load for: 'res://camp/art/foreground/observer-breathing.png' remapped 'res://camp/art/foreground/observer-breathing.png' at thread -1
+Loading resource: res://camp/foreground_observer.gd remapped: res://camp/foreground_observer.gd
+Completed load for: 'res://camp/foreground_observer.gd' remapped 'res://camp/foreground_observer.gd' at thread -1
+Loading resource: res://camp/art/foreground/observer-turn-right.png remapped: res://camp/art/foreground/observer-turn-right.png
+Loading resource: res://.godot/imported/observer-turn-right.png-8173c7f9a93ac615f27fd9f44de83ce3.ctex remapped: res://.godot/imported/observer-turn-right.png-8173c7f9a93ac615f27fd9f44de83ce3.ctex
+Completed load for: 'res://camp/art/foreground/observer-turn-right.png' remapped 'res://camp/art/foreground/observer-turn-right.png' at thread -1
+Loading resource: res://camp/art/foreground/observer-walking-right.png remapped: res://camp/art/foreground/observer-walking-right.png
+Loading resource: res://.godot/imported/observer-walking-right.png-0e2ee216a6fd23720dbe0b1b19997642.ctex remapped: res://.godot/imported/observer-walking-right.png-0e2ee216a6fd23720dbe0b1b19997642.ctex
+Completed load for: 'res://camp/art/foreground/observer-walking-right.png' remapped 'res://camp/art/foreground/observer-walking-right.png' at thread -1
+Loading resource: res://camp/art/foreground/observer-walking.png remapped: res://camp/art/foreground/observer-walking.png
+Loading resource: res://.godot/imported/observer-walking.png-73f058422c8b687caafd92cc1ac362f5.ctex remapped: res://.godot/imported/observer-walking.png-73f058422c8b687caafd92cc1ac362f5.ctex
+Completed load for: 'res://camp/art/foreground/observer-walking.png' remapped 'res://camp/art/foreground/observer-walking.png' at thread -1
+Loading resource: res://camp/camp_morning_lens.tres remapped: res://camp/camp_morning_lens.tres
+Loading resource: res://camp/camp_hd2d_lens.gdshader remapped: res://camp/camp_hd2d_lens.gdshader
+Completed load for: 'res://camp/camp_hd2d_lens.gdshader' remapped 'res://camp/camp_hd2d_lens.gdshader' at thread -1
+Completed load for: 'res://camp/camp_morning_lens.tres' remapped 'res://camp/camp_morning_lens.tres' at thread -1
+Loading resource: res://camp/camp_distant_mist.gdshader remapped: res://camp/camp_distant_mist.gdshader
+Completed load for: 'res://camp/camp_distant_mist.gdshader' remapped 'res://camp/camp_distant_mist.gdshader' at thread -1
+Loading resource: res://addons/dynamic_2d_grass/noise/Cloud_Noise.tres remapped: res://addons/dynamic_2d_grass/noise/Cloud_Noise.tres
+Completed load for: 'res://addons/dynamic_2d_grass/noise/Cloud_Noise.tres' remapped 'res://addons/dynamic_2d_grass/noise/Cloud_Noise.tres' at thread -1
+Loading resource: res://camp/camp_horizon_light.gdshader remapped: res://camp/camp_horizon_light.gdshader
+Completed load for: 'res://camp/camp_horizon_light.gdshader' remapped 'res://camp/camp_horizon_light.gdshader' at thread -1
+Loading resource: res://camp/camp_bush.gdshader remapped: res://camp/camp_bush.gdshader
+Completed load for: 'res://camp/camp_bush.gdshader' remapped 'res://camp/camp_bush.gdshader' at thread -1
+Completed load for: 'res://camp/camp_scene.tscn' remapped 'res://camp/camp_scene.tscn' at thread -1
+Completed load for: 'res://../tests/shop_scene_test.gd' remapped 'res://../tests/shop_scene_test.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://art/audio/background_music.gd remapped: res://art/audio/background_music.gd
+Loading resource: res://art/audio/title/stories_of_long_ago.ogg remapped: res://art/audio/title/stories_of_long_ago.ogg
+Loading resource: res://.godot/imported/stories_of_long_ago.ogg-95f25dbf9967379908f621d2631ce06f.oggvorbisstr remapped: res://.godot/imported/stories_of_long_ago.ogg-95f25dbf9967379908f621d2631ce06f.oggvorbisstr
+Completed load for: 'res://art/audio/title/stories_of_long_ago.ogg' remapped 'res://art/audio/title/stories_of_long_ago.ogg' at thread -1
+Completed load for: 'res://art/audio/background_music.gd' remapped 'res://art/audio/background_music.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://runes/types/rune_value.tscn remapped: res://runes/types/rune_value.tscn
+Loading resource: res://runes/rune_visual.gd remapped: res://runes/rune_visual.gd
+Loading resource: res://runes/glow_study/stone.glb remapped: res://runes/glow_study/stone.glb
+Loading resource: res://.godot/imported/stone.glb-5ebff2b43b9191a1483bd5c7150d0631.scn remapped: res://.godot/imported/stone.glb-5ebff2b43b9191a1483bd5c7150d0631.scn
+Completed load for: 'res://runes/glow_study/stone.glb' remapped 'res://runes/glow_study/stone.glb' at thread -1
+Loading resource: res://runes/glow_study/stone.gdshader remapped: res://runes/glow_study/stone.gdshader
+Completed load for: 'res://runes/glow_study/stone.gdshader' remapped 'res://runes/glow_study/stone.gdshader' at thread -1
+Loading resource: res://runes/glow_study/glyphs-outlined-noglow-alpha.png remapped: res://runes/glow_study/glyphs-outlined-noglow-alpha.png
+Loading resource: res://.godot/imported/glyphs-outlined-noglow-alpha.png-39eb9cb3c9a647228450c1048c84a748.ctex remapped: res://.godot/imported/glyphs-outlined-noglow-alpha.png-39eb9cb3c9a647228450c1048c84a748.ctex
+Completed load for: 'res://runes/glow_study/glyphs-outlined-noglow-alpha.png' remapped 'res://runes/glow_study/glyphs-outlined-noglow-alpha.png' at thread -1
+Loading resource: res://runes/glow_study/crystal_interior.gdshader remapped: res://runes/glow_study/crystal_interior.gdshader
+Completed load for: 'res://runes/glow_study/crystal_interior.gdshader' remapped 'res://runes/glow_study/crystal_interior.gdshader' at thread -1
+Completed load for: 'res://runes/rune_visual.gd' remapped 'res://runes/rune_visual.gd' at thread -1
+Completed load for: 'res://runes/types/rune_value.tscn' remapped 'res://runes/types/rune_value.tscn' at thread -1
+Loading resource: res://runes/types/rune_flame.tscn remapped: res://runes/types/rune_flame.tscn
+Completed load for: 'res://runes/types/rune_flame.tscn' remapped 'res://runes/types/rune_flame.tscn' at thread -1
+Loading resource: res://runes/types/rune_tough.tscn remapped: res://runes/types/rune_tough.tscn
+Completed load for: 'res://runes/types/rune_tough.tscn' remapped 'res://runes/types/rune_tough.tscn' at thread -1
+Loading resource: res://runes/types/rune_xi.tscn remapped: res://runes/types/rune_xi.tscn
+Completed load for: 'res://runes/types/rune_xi.tscn' remapped 'res://runes/types/rune_xi.tscn' at thread -1
+Loading resource: res://runes/types/rune_sharp.tscn remapped: res://runes/types/rune_sharp.tscn
+Completed load for: 'res://runes/types/rune_sharp.tscn' remapped 'res://runes/types/rune_sharp.tscn' at thread -1
+Loading resource: res://runes/types/rune_xi.tscn remapped: res://runes/types/rune_xi.tscn
+Completed load for: 'res://runes/types/rune_xi.tscn' remapped 'res://runes/types/rune_xi.tscn' at thread -1
+Loading resource: res://runes/types/rune_tough.tscn remapped: res://runes/types/rune_tough.tscn
+Completed load for: 'res://runes/types/rune_tough.tscn' remapped 'res://runes/types/rune_tough.tscn' at thread -1
+Loading resource: res://runes/types/rune_value.tscn remapped: res://runes/types/rune_value.tscn
+Completed load for: 'res://runes/types/rune_value.tscn' remapped 'res://runes/types/rune_value.tscn' at thread -1
+Shop scene test failures: 0

@@ -5,61 +5,52 @@
 
 [sub_resource type="Resource" id="Mission"]
 script = ExtResource("2")
-opening_tip = "两翼都有采集器。留一人守远端，另外两人应对向中路推进的断层和射手。"
-enemy_pool = Array[String](["goblin_raider", "goblin_archer", "dragon"])
+opening_tip = "全员存活到最后一回合。金色格将在本回合结束时塌陷。"
+require_party_survival = true
+enemy_pool = Array[String](["goblin_raider", "goblin_archer"])
 quake_rounds = {
-2: [Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7), Vector2i(6, 7)],
-3: [Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6)],
-4: [Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5)],
-5: [Vector2i(3, 4), Vector2i(4, 4)]
+2: [Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0)],
+3: [Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1)],
+4: [Vector2i(3, 2), Vector2i(4, 2), Vector2i(5, 2)]
 }
-bonus_goals = PackedStringArray("protect_all", "all_standing")
-reward_runes = PackedStringArray("rune_sharp", "rune_flame", "rune_value", "rune_tough")
 
 [resource]
 script = ExtResource("1")
 format_version = 2
 level_id = "island_05"
 level_number = 5
-turn_limit = 5
+turn_limit = 4
 mission = SubResource("Mission")
 auto_fill_opening = false
 reinforcement_waves = {
-2: [{"cell": Vector2i(6, 2), "template": "dragon"}],
-3: [{"cell": Vector2i(6, 4), "template": "dragon"}, {"cell": Vector2i(6, 2), "template": "goblin_raider"}],
-4: [{"cell": Vector2i(6, 2), "template": "dragon"}, {"cell": Vector2i(7, 5), "template": "goblin_archer"}],
-5: [{"cell": Vector2i(6, 4), "template": "goblin_archer"}]
+2: [{"cell": Vector2i(7, 4), "template": "goblin_raider"}],
+3: [{"cell": Vector2i(7, 4), "template": "goblin_archer"}],
+4: [{"cell": Vector2i(7, 5), "template": "goblin_archer"}]
 }
 cells = {
-Vector2i(0, 0): {"surface": "water"},
-Vector2i(1, 0): {"surface": "water"},
-Vector2i(6, 0): {"surface": "grass"},
-Vector2i(7, 0): {"surface": "grass"},
-Vector2i(1, 1): {"surface": "water"},
-Vector2i(2, 1): {"surface": "water"},
-Vector2i(5, 1): {"obstacle": "rock"},
-Vector2i(2, 2): {"collector": true},
-Vector2i(7, 2): {"surface": "sand"},
-Vector2i(3, 3): {"obstacle": "rock"},
-Vector2i(5, 3): {"collector": true},
-Vector2i(7, 3): {"surface": "sand"},
+Vector2i(2, 0): {"surface": "grass"},
+Vector2i(3, 0): {"surface": "grass"},
+Vector2i(3, 1): {"surface": "sand"},
+Vector2i(2, 2): {"obstacle": "rock"},
+Vector2i(6, 2): {"surface": "grass"},
+Vector2i(2, 3): {"collector": true},
 Vector2i(1, 4): {"surface": "pit"},
-Vector2i(4, 4): {"surface": "sand"},
-Vector2i(2, 5): {"collector": true},
-Vector2i(6, 5): {"obstacle": "rock"},
-Vector2i(3, 6): {"surface": "grass"},
-Vector2i(7, 6): {"surface": "pit"},
-Vector2i(2, 7): {"surface": "grass"},
-Vector2i(3, 7): {"surface": "grass"}
+Vector2i(5, 4): {"collector": true},
+Vector2i(3, 5): {"collector": true},
+Vector2i(5, 5): {"obstacle": "rock"},
+Vector2i(2, 6): {"surface": "grass"},
+Vector2i(4, 6): {"surface": "water"},
+Vector2i(5, 6): {"surface": "water"},
+Vector2i(4, 7): {"surface": "water"},
+Vector2i(5, 7): {"surface": "water"}
 }
 units = Array[Dictionary]([
-{"cell": Vector2i(6, 2), "template": "goblin_archer"},
-{"cell": Vector2i(5, 4), "template": "goblin_raider"},
-{"cell": Vector2i(7, 5), "template": "goblin_raider"},
-{"cell": Vector2i(5, 6), "template": "dragon"}
+{"cell": Vector2i(5, 2), "template": "goblin_raider"},
+{"cell": Vector2i(6, 3), "template": "goblin_archer"},
+{"cell": Vector2i(6, 5), "template": "goblin_raider"}
 ])
 player_party = Array[Dictionary]([
 {"template": "eirvanna", "enabled": true, "weapon": "weapon_staff", "health": 2, "max_health": 2},
-{"template": "elf", "enabled": true, "unit_type": "空中", "weapon": "weapon_bow", "max_health": 2, "health": 2, "attack_power": 1},
-{"template": "druid", "enabled": true, "weapon": "weapon_sword", "attack_power": 2}
+{"template": "elf", "enabled": true, "unit_type": "空中"},
+{"template": "druid", "enabled": true}
 ])

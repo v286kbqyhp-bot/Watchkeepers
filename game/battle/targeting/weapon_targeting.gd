@@ -30,9 +30,10 @@ static func selection_cells(weapon: String, origin: Vector2i, state: Resource, o
 			var cell: Vector2i = origin+direction
 			if Board.inside(cell): result.append(cell)
 		elif weapon == "weapon_staff":
-			for distance in range(2,5):
+			for distance in range(2, Board.SIDE):
 				var cell: Vector2i = origin+direction*distance
-				if Board.inside(cell): result.append(cell)
+				if not Board.inside(cell): break
+				result.append(cell)
 		elif weapon == "weapon_bow":
 			for distance in range(1,8):
 				var cell: Vector2i = origin+direction*distance

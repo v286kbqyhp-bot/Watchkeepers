@@ -197,6 +197,8 @@ func draw_illustrations() -> void:
 	draw_marks(glyphs,functions,sockets)
 	outline_plates()
 	finish_wood_and_iron()
+	var boot := Image.load_from_file(OS.get_environment("FORGE_BOOK_ROOT").path_join("game/battle/art/ui/field/movement-boot.png"))
+	functions.blit_rect(boot, Rect2i(0, 0, 16, 16), Vector2i(109, 134))
 
 # 32 格的构图稿只决定比例。把四向相邻的转角收成一级台阶，再在 64×128 原稿上画金属刻面和木纹。
 func enlarge_weapon_ink(weapons: Image, highlights: Image) -> void:
@@ -351,11 +353,14 @@ func diagonal_sword(im: Image, at: Vector2i) -> void:
 func draw_marks(index: Image, functions: Image, sockets: Image) -> void:
 	diagonal_sword(index,Vector2i(1,134))
 	stamp(index,Vector2i(19,134),[".kk....kkk",".kgkkkkgakk","..kgghhgaakk","...dk....kagk","....d.....kagk",".....d.....kgk","......d....kgk",".......d...kgk","........d..kak",".........dkgak","..........kakk","..........kgk",".........kgk","........kgk","........kk"])
-	stamp(index,Vector2i(37,134),[".......pp","......puvp",".....pvuvvp","....apwuvvpa","....abvvvvba",".....baggab","......agga","......ghha","......babb","......baab","......bbab","......baab","......babb","......aggb",".......gg"])
+	# 原法杖绕 16×16 格心顺时针转 45°，紫晶朝向右上。
+	stamp(index, Vector2i(37,134), [
+		"", "", "........appppp", "........bpwuvp",
+		".......bbvuvvp", "........agvvvp", ".......ggggvpp", "......bahgabba",
+		".....babba.b", "....bbaab", "...baaab", "...gbbb", "...ggb"])
 	stamp(index,Vector2i(55,134),[".......kkk","......klssk",".....klsmskk",".....ksmmkgkk","......kdkaggakk",".......kagkdmkk","......kbak.kdkk",".....kbak...kk","....kbak","...kbak","..kbak",".kgak",".kgk","..k"])
 	stamp(functions,Vector2i(73,134),["","...ree....eer","..reeee..eerrr",".rewweeeeeeerrr",".reeweeeeeerrrr",".reeeeeeerrrrrr","..reeeeerrrrrr","...reeerrrrrr","....reerrrrr",".....rerrrr","......rrrr",".......rr"])
 	diagonal_sword(functions,Vector2i(91,134))
-	stamp(functions,Vector2i(109,134),["","...kkkkkkk","...kgaaaak","...khggaak","....kbabk","....kggbk","....kbabk","...kggbak","...kbbbakk","..kaabbbaakk",".kgaaaaaagggkk",".kagggggggggak",".kdddddddddddk","..kkkkkkkkkkk"])
 	# 方孔铜币：正面十四像素币身，方孔内外两圈均由实际轮廓层描边。
 	stamp(functions,Vector2i(127,134),[
 		"................",".....gggggg.....","...gghhhhgggg...","..gghhhhggggaa..",

@@ -1,6 +1,7 @@
 extends SceneTree
 var failures := 0
 var ui
+var stage := SubViewport.new()
 func _initialize() -> void: run.call_deferred()
 func check(ok: bool, message: String) -> void:
 	if not ok:
@@ -8,16 +9,21 @@ func check(ok: bool, message: String) -> void:
 		push_error(message)
 func settle() -> void:
 	for i in range(5): await process_frame
-func click_at(point: Vector2) -> void:
-	Input.warp_mouse(point)
+func hover(point: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = point
+	event.global_position = point
+	stage.push_input(event, true)
+func click_at(point: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	hover(point)
 	await settle()
 	for pressed in [true,false]:
 		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_index = button
 		event.position = point
 		event.global_position = point
 		event.pressed = pressed
-		Input.parse_input_event(event)
+		stage.push_input(event, true)
 		await process_frame
 func select_actor() -> void:
 	if not ui.selected:
@@ -25,24 +31,33 @@ func select_actor() -> void:
 		await create_timer(.3).timeout
 func capture(name: String) -> void:
 	await RenderingServer.frame_post_draw
-	var path := ProjectSettings.globalize_path("res://../docs/art/battle/action-feedback")
+	var path := OS.get_environment("ACTION_FEEDBACK_CAPTURE_DIR")
+	if path.is_empty(): path = ProjectSettings.globalize_path("res://../docs/art/battle/action-feedback")
 	DirAccess.make_dir_recursive_absolute(path)
-	root.get_texture().get_image().save_png(path+"/"+name+".png")
+	stage.get_texture().get_image().save_png(path+"/"+name+".png")
 func run() -> void:
 	root.size = Vector2i(1280,720)
+	stage.size = Vector2i(1280,720)
+	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	if "--review" in OS.get_cmdline_user_args():
+		var display := SubViewportContainer.new()
+		root.add_child(display)
+		display.add_child(stage)
+	else:
+		root.add_child(stage)
+	stage.notify_mouse_entered()
 	var scene = load("res://battle/battle_scene.tscn").instantiate()
-	root.add_child(scene)
+	stage.add_child(scene)
 	await settle()
-	root.grab_focus()
 	ui = scene.get_node("AttackInteraction")
 	await select_actor()
 	var target: Vector2 = ui._screen_point(ui.Board.to_world(Vector2(2,4)))
-	Input.warp_mouse(target)
+	hover(target)
 	await settle()
 	check(ui.move_ghost.visible and ui.move_ghost.position == ui.Board.to_world(Vector2(2,4)),"Valid move shows ghost at destination")
 	check(ui.source_cell == Vector2i(1,4),"Hover does not move actor")
 	await capture("move-ghost")
-	Input.warp_mouse(ui.attack_button.get_global_rect().get_center())
+	hover(ui.attack_button.get_global_rect().get_center())
 	await settle()
 	check(not ui.info_panel.visible and not ui.move_ghost.visible,"Attack hover hides the ghost and shows no generic weapon preview")
 	await capture("attack-info")
@@ -54,12 +69,13 @@ func run() -> void:
 	ui.roster.apply_party_loadout([{"weapon":"weapon_sword", "forge_modifiers":forge.compute_weapon_combat_profile("weapon_sword")}])
 	await settle()
 	check(ui.action_balls == [ui.attack_button, ui.heal_button, ui.skill_button, ui.cancel_button] and ui.skill_button.visible and ui.skill_button.disabled, "Only the equipped active rune contributes a fourth command")
-	Input.warp_mouse(ui.skill_button.get_global_rect().get_center())
+	await click_at(ui.unit_tooltip.portrait_button.get_global_rect().get_center())
+	hover(ui.skill_button.get_global_rect().get_center())
 	await settle()
 	check(ui.info_panel.visible and ui.info_panel.content_key == "skill" and ui.info_panel.heading.get_parsed_text().contains("牵引"),"The equipped skill uses its own forge description")
-	Input.warp_mouse(ui.cancel_button.get_global_rect().get_center())
+	hover(ui.cancel_button.get_global_rect().get_center())
 	await settle()
-	check(not ui.info_panel.visible,"Cancel has no tooltip")
+	check(ui.info_panel.visible and ui.info_panel.preview_content is VideoStreamPlayer and ui.info_panel.content_key == "weapon_sword", "Moving off the skill returns the open card to the equipped attack")
 	var invalid: Vector2 = ui._screen_point(ui.Board.to_world(Vector2(7,7)))
 	await click_at(invalid)
 	check(not ui.selected and not ui.move_ghost.visible and not ui.move_overlay.visible,"Invalid movement deselects")
@@ -73,7 +89,7 @@ func run() -> void:
 	ui.set_weapon("weapon_bow")
 	check(not ui.skill_button.visible and not ui.action_balls.has(ui.skill_button), "Switching away from that weapon immediately removes the skill")
 	ui.begin_attack()
-	Input.warp_mouse(target)
+	hover(target)
 	await settle()
 	check(Vector2i(2,4) in ui.attack_cells and Vector2i(3,4) in ui.attack_cells and Vector2i(4,4) in ui.attack_cells and Vector2i(5,4) not in ui.attack_cells,"Bow range includes travel path and stops at enemy")
 	await capture("purple-bow")
@@ -89,18 +105,15 @@ func run() -> void:
 	await create_timer(.22).timeout
 	check(not ui.attack_button.visible and ui.actor_status_row.visible, "Actions disappear while health stays visible")
 	await capture("action-hidden-0")
-	var escape := InputEventKey.new()
-	escape.keycode = KEY_ESCAPE
-	escape.pressed = true
-	Input.parse_input_event(escape)
+	await click_at(ui._screen_point(ui.actor.position), MOUSE_BUTTON_RIGHT)
 	await create_timer(.3).timeout
-	check(ui.attack_button.visible and is_equal_approx(ui.attack_button.scale.x, full_scale), "Escape restores action buttons")
+	check(ui.attack_button.visible and is_equal_approx(ui.attack_button.scale.x, full_scale), "Right click restores action buttons")
 	ui.begin_attack()
 	await create_timer(.06).timeout
 	ui.cancel_attack()
 	await create_timer(.3).timeout
 	check(ui._ball_at(ui.attack_button.get_global_rect().get_center()) == 0, "Interrupted exit restores clickable button")
-	Input.warp_mouse(Vector2(700, 600))
+	hover(Vector2(700, 600))
 	await capture("head-ui-selected")
 	print("Action feedback failures=",failures)
 	if "--review" in OS.get_cmdline_user_args() and failures == 0: return

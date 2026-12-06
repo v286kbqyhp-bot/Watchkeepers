@@ -44,7 +44,6 @@ var sequence: Node2D
 var phase := Phase.COVER
 var panel_number := 0
 var elapsed := 0.0
-var _turn: Tween
 
 
 func _ready() -> void:
@@ -76,10 +75,10 @@ func set_selection(index: int, has_checkpoint: bool) -> void:
 
 func show_cover() -> void:
 	if sequence: sequence.stop()
-	if _turn: _turn.kill()
 	phase = Phase.COVER
 	panel_number = 0
 	portraits.show()
+	wordmark.show()
 	comic.hide()
 	reader.hide()
 	reader.disabled = false
@@ -91,18 +90,12 @@ func show_cover() -> void:
 	_pose(0.0)
 
 
-func start() -> void:
+func start(data_path := "res://title/art/prologue/pages.json") -> void:
 	if phase != Phase.COVER: return
 	phase = Phase.TURNING
 	panel_number = 1
-	comic.show()
-	menu_ink.show()
-	if DisplayServer.accessibility_should_reduce_animation():
-		_open_first_panel()
-		return
-	_turn = create_tween()
-	_turn.tween_method(_pose, 0.0, DURATION, DURATION)
-	_turn.tween_callback(_open_first_panel)
+	# 标题与漫画现在使用共用淡入淡出，原稿最终取景继续由 _pose 决定。
+	_open_first_panel(data_path)
 
 
 func _pose(seconds: float) -> void:
@@ -143,12 +136,12 @@ func _pose(seconds: float) -> void:
 	color = COVER_PAPER.lerp(PAGE_PAPER, smoothstep(0.72, 1.42, seconds))
 
 
-func _open_first_panel() -> void:
+func _open_first_panel(data_path: String) -> void:
 	_pose(DURATION)
 	phase = Phase.READING
 	portraits.hide()
 	comic.hide()
-	sequence.start()
+	sequence.start(data_path)
 	reader.show()
 	reader.grab_focus()
 
@@ -170,7 +163,6 @@ func advance() -> void:
 
 func finish() -> void:
 	if phase == Phase.COVER: return
-	if _turn: _turn.kill()
 	sequence.stop()
 	phase = Phase.COVER
 	reader.hide()

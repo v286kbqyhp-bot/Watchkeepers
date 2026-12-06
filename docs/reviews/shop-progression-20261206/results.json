@@ -1,0 +1,115 @@
+{
+  "failures": 0,
+  "visits": [
+    {
+      "cleared": [
+        "shop_first_clear"
+      ],
+      "offers": [
+        "rune_tough",
+        "rune_sharp",
+        "crest_common",
+        "crest_common",
+        "rune_value",
+        "rune_flame",
+        "crest_sky",
+        "crest_sky"
+      ],
+      "refresh_count": 2,
+      "rng_state": 4340144198025030216,
+      "sold": {},
+      "unlocked": [
+        "crest_common",
+        "crest_sky",
+        "rune_value",
+        "rune_flame",
+        "rune_sharp",
+        "rune_tough"
+      ]
+    },
+    {
+      "cleared": [
+        "shop_first_clear",
+        "shop_new_reward"
+      ],
+      "offers": [
+        "rune_tough",
+        "rune_sharp",
+        "crest_common",
+        "crest_sky",
+        "rune_xi",
+        "rune_value",
+        "crest_common",
+        "crest_sky"
+      ],
+      "refresh_count": 3,
+      "rng_state": 6258660703361440633,
+      "sold": {},
+      "unlocked": [
+        "crest_common",
+        "crest_sky",
+        "rune_value",
+        "rune_flame",
+        "rune_sharp",
+        "rune_tough",
+        "rune_xi"
+      ]
+    },
+    {
+      "cleared": [
+        "shop_first_clear",
+        "shop_new_reward"
+      ],
+      "offers": [
+        "rune_tough",
+        "rune_flame",
+        "crest_common",
+        "crest_common",
+        "rune_value",
+        "rune_xi",
+        "crest_sky",
+        "crest_sky"
+      ],
+      "refresh_count": 4,
+      "rng_state": 3567286024080958718,
+      "sold": {},
+      "unlocked": [
+        "crest_common",
+        "crest_sky",
+        "rune_value",
+        "rune_flame",
+        "rune_sharp",
+        "rune_tough",
+        "rune_xi"
+      ]
+    },
+    {
+      "cleared": [
+        "shop_first_clear",
+        "shop_new_reward"
+      ],
+      "offers": [
+        "rune_sharp",
+        "rune_flame",
+        "crest_common",
+        "crest_sky",
+        "rune_value",
+        "rune_tough",
+        "crest_common",
+        "crest_sky"
+      ],
+      "refresh_count": 5,
+      "rng_state": -4503695976959510681,
+      "sold": {},
+      "unlocked": [
+        "crest_common",
+        "crest_sky",
+        "rune_value",
+        "rune_flame",
+        "rune_sharp",
+        "rune_tough",
+        "rune_xi"
+      ]
+    }
+  ]
+}

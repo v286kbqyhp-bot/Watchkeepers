@@ -1,0 +1,106 @@
+{
+  "clips": [
+    {
+      "job": [
+        "elf",
+        "hammer",
+        "../weapons/hammer_02",
+        "elf-ground-hammer-low-memory-review.blend",
+        null,
+        0,
+        99,
+        3,
+        33
+      ],
+      "sha256": "a942f3f14918d2b52ca23ad84c9857244fafa31d1155885d2b491203afc48c4b",
+      "render_views": [
+        "front"
+      ]
+    },
+    {
+      "job": [
+        "elf",
+        "air_hammer",
+        "../weapons/hammer_02",
+        "elf-air-hammer-low-memory-review.blend",
+        null,
+        0,
+        99,
+        3,
+        33
+      ],
+      "sha256": "d1b913b01022778e346deb8f95c5cf89991a0125abe2805f4e2543c12f480682",
+      "render_views": [
+        "front"
+      ]
+    },
+    {
+      "job": [
+        "druid",
+        "hammer",
+        "../weapons/hammer_02",
+        "druid-ground-hammer-low-memory-review.blend",
+        null,
+        0,
+        179,
+        3,
+        84
+      ],
+      "sha256": "1a121f036bfaee2647cf9d64ddce91d53d0d7d065c73c0c1ce92d85085c8edcf",
+      "render_views": [
+        "front"
+      ]
+    },
+    {
+      "job": [
+        "druid",
+        "air_hammer",
+        "../weapons/hammer_02",
+        "druid-air-hammer-low-memory-review.blend",
+        null,
+        0,
+        179,
+        3,
+        84
+      ],
+      "sha256": "3ca36b6147888a6cfdf62bf6e29170ea2357a6108a1258a238974e80badf7db0",
+      "render_views": [
+        "front"
+      ]
+    },
+    {
+      "job": [
+        "eirvanna",
+        "hammer",
+        "../weapons/hammer_02",
+        "eirvanna-ground-hammer-fast-review.blend",
+        null,
+        0,
+        179,
+        3,
+        84
+      ],
+      "sha256": "814db5f7d626b4c29c8bdc4ba6a043e7037e686aacb9e602ac2fc1bfc15c7eee",
+      "render_views": [
+        "front"
+      ]
+    },
+    {
+      "job": [
+        "eirvanna",
+        "air_hammer",
+        "../weapons/hammer_02",
+        "eirvanna-air-hammer-fast-review.blend",
+        null,
+        0,
+        179,
+        3,
+        84
+      ],
+      "sha256": "5ce5c6ebe7c2c7b485e43417421dbbc60aa7f16e6cb6f93c640824afe82822d4",
+      "render_views": [
+        "front"
+      ]
+    }
+  ]
+}

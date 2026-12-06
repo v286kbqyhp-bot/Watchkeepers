@@ -6,6 +6,7 @@ const Rules = preload("res://battle/ai/goblin_rules.gd")
 const Reinforcements = preload("res://battle/ai/goblin_reinforcements.gd")
 signal changed
 signal battle_finished(outcome: StringName)
+signal ground_collapsed
 var interaction: Control
 var busy := false
 var advancing := false
@@ -50,10 +51,16 @@ func _on_units_changed() -> void:
 
 func check_defeat() -> bool:
 	if is_finished(): return true
+	var mission: Resource = interaction.host.level.mission
+	var survival_required: bool = mission != null and mission.require_party_survival
+	if survival_required and not interaction.combat.fallen_party.is_empty():
+		_finish_battle(&"defeat", "有队员坠入断层")
+		return true
 	var has_survivor: bool = interaction.roster.records.values().any(func(data): return data.kind == "player" and data.health > 0)
 	if not has_survivor:
 		_finish_battle(&"defeat", "全队濒死" if interaction.combat.fallen_party.is_empty() else "无人能继续作战")
 		return true
+	if survival_required: return false
 	var state: Resource = interaction.host.view.get_child(0).state
 	var collectors: Array[Vector2i] = state.flag_cells("collector")
 	if (not collectors.is_empty() or not initial_collectors.is_empty()) and collectors.all(func(cell): return state.terrain_health(cell) == 0):
@@ -61,14 +68,20 @@ func check_defeat() -> bool:
 		return true
 	return false
 
-func mission_goals() -> PackedStringArray:
+func _party_standing() -> bool:
+	return interaction.roster.records.values().all(func(data): return data.kind != "player" or data.health > 0)
+
+func mission_goals() -> Dictionary:
 	var level: Resource = interaction.host.level
-	if outcome != &"victory" or level.mission == null: return PackedStringArray()
-	var standing: bool = interaction.roster.records.values().all(func(data): return data.kind != "player" or data.health > 0)
-	return level.mission.completed_goals(interaction.host.view.get_child(0).state, initial_collectors, standing, interaction.combat.fallen_party)
+	if outcome != &"victory" or level.mission == null: return {}
+	return level.mission.completed_goals(interaction.host.view.get_child(0).state, initial_collectors,
+		_party_standing(), interaction.combat.fallen_party, interaction.combat.party_damage_taken,
+		reinforcements.blocked_goblins if reinforcements != null else 0)
 
 func _finish_battle(result: StringName, reason: String) -> void:
 	if is_finished(): return
+	# 回合结算中提前战败也先收箱，再生成账单；行动中退出／战败不提前收取。
+	if phase == "resolving": interaction.collect_round_chest()
 	outcome = result
 	phase = "round_complete"
 	intentions.clear()
@@ -205,7 +218,7 @@ func plan() -> void:
 	if mission != null:
 		if not quake_warning.is_empty():
 			interaction.hint.text = "地震将至 · 金色格将在敌方出手前塌陷"
-		elif round_index == 1:
+		elif round_index == 1 and not mission.opening_tip.is_empty():
 			interaction.hint.text = mission.opening_tip
 	busy = false
 	phase = "telegraph"
@@ -263,9 +276,14 @@ func resolve_attacks() -> void:
 	var state: Resource = interaction.host.view.get_child(0).state
 	var collapsing := quake_warning
 	_set_quake_warning([])
+	var ground_changed := false
 	for cell in collapsing:
-		state.set_cell(cell, {"surface":"chasm"})
-	if not collapsing.is_empty(): check_defeat()
+		if state.get_cell(cell).get("surface") == "chasm": continue
+		if state.set_cell(cell, {"surface":"chasm"}):
+			ground_changed = true
+	if ground_changed:
+		ground_collapsed.emit()
+		check_defeat()
 	for unit in attackers:
 		if is_finished(): break
 		refresh_intents()
@@ -279,14 +297,26 @@ func resolve_attacks() -> void:
 			if check_defeat(): break
 	intentions.clear()
 	refresh_intents()
+	# 敌方攻击结束后收取，必须早于援军部署和最终胜利账单。
+	if not is_finished(): interaction.collect_round_chest()
 	if not check_defeat() and reinforcements != null and not is_final_round():
-		await reinforcements.emerge()
+		var emerged_waves: PackedInt32Array = await reinforcements.emerge()
+		if not is_finished() and interaction.deployment != null:
+			if await interaction.deployment.begin_support(emerged_waves):
+				completed_rounds = round_index
+				busy = false
+				changed.emit()
+				return
 	busy = false
 	if not is_finished():
 		completed_rounds = round_index
 		phase = "round_complete"
 		if is_final_round():
-			_finish_battle(&"victory", "已守完全部 %d 回合" % turn_limit)
+			var mission: Resource = interaction.host.level.mission
+			if mission != null and mission.require_party_survival and not _party_standing():
+				_finish_battle(&"defeat", "最后一回合结束时仍有队员濒死")
+			else:
+				_finish_battle(&"victory", "已守完全部 %d 回合" % turn_limit)
 		else:
 			interaction.hint.text = "本回合已结束"
 	interaction.roster.refresh()

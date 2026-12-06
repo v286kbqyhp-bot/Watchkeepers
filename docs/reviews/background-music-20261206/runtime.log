@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Music checked: 主菜单 delta=1.03619062900543 peak=0.5628262758255 silent_chunks=0
+Music checked: 漫画 delta=1.04489779472351 peak=0.68680107593536 silent_chunks=0
+Music checked: 战斗首条引导 delta=1.0346667766571 peak=0.93782263994217 silent_chunks=0
+Music checked: 战斗下一条引导 delta=1.01333355903625 peak=1.0193145275116 silent_chunks=0
+Music checked: 读完恢复战斗 delta=1.03466653823853 peak=0.7624135017395 silent_chunks=0
+Music checked: 营地 delta=1.03619050979614 peak=0.50108653306961 silent_chunks=0
+Music checked: 背包引导 delta=1.05650806427002 peak=0.63562500476837 silent_chunks=0
+Music checked: 背包 delta=1.02458095550537 peak=0.4545165002346 silent_chunks=0
+Music checked: 锻造引导 delta=1.03328704833984 peak=0.54149240255356 silent_chunks=0
+Music checked: 锻造 delta=1.05360507965088 peak=0.4184043109417 silent_chunks=0
+Music checked: 商店引导 delta=1.0361909866333 peak=0.56753611564636 silent_chunks=0
+Music checked: 商店出售 delta=1.01296997070312 peak=0.47543650865555 silent_chunks=0
+Music checked: 商店赎回 delta=1.07682418823242 peak=0.66077518463135 silent_chunks=0
+Music checked: 营地设置 delta=1.03619194030762 peak=0.7044683098793 silent_chunks=0
+Music checked: 返回主菜单 delta=1.03619003295898 peak=0.45524096488953 silent_chunks=0
+Music checked: 关卡编辑器 delta=1.02458190917969 peak=0.64222460985184 silent_chunks=0
+Music checked: 编辑器试玩 delta=1.02400004863739 peak=0.25198498368263 silent_chunks=0
+Music checked: 返回编辑器 delta=1.10004425048828 peak=0.55591160058975 silent_chunks=0
+Background music failures=0

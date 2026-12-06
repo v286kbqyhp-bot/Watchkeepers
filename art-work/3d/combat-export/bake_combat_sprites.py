@@ -93,6 +93,10 @@ for who,clip,folder,file,scene_name,start,end,step,impact in jobs:
  bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False)
  s=bpy.data.scenes[scene_name] if scene_name else bpy.context.scene
  bpy.context.window.scene=s
+ if 'carry_recovery' in settings:
+  import runpy
+  fit_recovery = runpy.run_path(str(Path(__file__).with_name('archer_bow_recovery.py')))['fit_recovery']
+  fit_recovery(s, path.parent, settings['carry_recovery'])
  # QA ground is explicitly a reference surface, not part of the exported character.
  for obj in s.objects:
   if obj.name.startswith('QA Ground'):obj.hide_render=True
@@ -147,5 +151,7 @@ for who,clip,folder,file,scene_name,start,end,step,impact in jobs:
  else:
   manifest['characters'].setdefault(who,{})[clip]=data
   manifest['sources'][f'{who}/{clip}']={'file':str(path.relative_to(R)),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'scene':s.name,'frames':frames,'fps':data['fps'],'transform':settings.get('transform','Existing battle bake 80px, ortho 2.75, front/back + mirror; Elf existing battle lights x1.32; goblin/druid/eirvanna preserve source lights and color management; QA ground excluded')}
+ if 'carry_recovery' in settings:
+  manifest['sources'][f'{who}/{clip}']['carry_recovery'] = settings['carry_recovery']
  (out/'clips.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
  print('COMBAT_EXPORT_DONE',who,clip,flush=True)

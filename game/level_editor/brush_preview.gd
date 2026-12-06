@@ -19,13 +19,14 @@ func _ready() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cursor.add_child(row)
 	icon = TextureRect.new()
-	icon.custom_minimum_size = Vector2(40,35)
+	icon.custom_minimum_size = Vector2(24,21)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(icon)
 	caption = Label.new()
+	caption.theme = editor.theme
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(caption)
 	cursor.hide()
@@ -43,10 +44,10 @@ func _process(_delta: float) -> void:
 
 func update_pointer(point: Vector2) -> void:
 	var ui = editor.interaction
-	if not pointer_inside or not editor.is_visible_in_tree() or not editor.editing or editor.tool not in ["place","paint","erase","rock","erase_rock","collector"] or not ui._over_board(point):
+	if not pointer_inside or not editor.is_visible_in_tree() or not editor.editing or editor.tool not in ["place","chest","paint","erase","rock","erase_rock","collector"] or not ui._over_board(point):
 		clear()
 		return
-	hovered = Board.from_world(ui._world_point(point))
+	hovered = editor.brush_cell_at(ui._world_point(point).snappedf(1.0 / 1024.0))
 	if not Board.inside(hovered):
 		clear()
 		return

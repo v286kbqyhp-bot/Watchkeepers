@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-06T16:13:45.815937+08:00",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "git_head": "b5789d00eaa338e44979af5b0a9fd33cf0275f18",
+  "note": "Existing dirty working tree; hashes identify the final files. The temporary test harness is deleted after the review process loads it.",
+  "files_sha256": {
+    "game/battle/presentation/spotlight_guide.gd": "fd8aa3740a354136009c678c8ad125aebb58cee6a3277572aa8ebc5b55503168",
+    "game/battle/presentation/battle_guide.gd": "0cf9dd60d9d1f8e68c61a9ef9a4ca3c2b93782bf02f2af50ffd660c41a26039b",
+    "game/battle/presentation/tutorial_catalog.gd": "3243b7f69844f9432c180dff0ad4956821dcf235266285b46076d8e70c393ecc",
+    "game/battle/presentation/harvest_guide.gdshader": "17083fdb95ecf9dc495600d330b0259875743078f1afbc82fec9491d28f30292",
+    "game/battle/presentation/attack_interaction.gd": "7d07212add767d2a39d366b0a07d0cc371ba925b40dbfd901431541fe9fa41ec",
+    "game/battle/presentation/attack_ribbon.gd": "b460431ddb4b073f67687fb4948b9f59de859109679dad1ef39d1ff5b9b98052",
+    "game/battle/presentation/unit_hover_tooltip.gd": "8a93bab74abbbad1a0e0d65e71070d6f6a8cca7a3e2db1433da8b90a10aed2a9",
+    "game/battle/presentation/hover_descriptions.gd": "e30c74a9a61a6de83b967020dd0969a9499d3c15c21371071e1e29eb2a834eff",
+    "game/camp/tutorial_director.gd": "c8188ddb6a0d4b524cf88059aff1c6537b1f9717317f25fdbdaad737e4cb8e47",
+    "game/camp/tutorial_surface_guide.gd": "e3ca1ec117742ea9ba2070e607832f91807c2bc7e5d3f49d111cf750d2c21da3",
+    "game/camp/camp_scene.gd": "36c077a612e007ba699c9eaba3082c458b547c6d36378d191b8a3fc652fc6a09",
+    "game/title/title_screen.gd": "656e4a51ad195c80dd2804fafb7ca8d392d51adfcf56622e7625a2c4379766f7",
+    "game/title/camp_checkpoint.gd": "ba700375231e1abbaa012034ad98f9839db9fa965704a7cd37e74c80648fa535",
+    "game/art/ui/book_popup.gd": "561ab023701175a1a4f0ab950be04d36d43f39c1a054b4be9dd609083b68ab33",
+    "game/forge/forge_book_skin.gd": "72f8a3c1a21891404850dd4641b2fe63f45b974019d22ea7b8773baf1328d202",
+    "game/forge/art/folio/forge-workbook.png": "37db131fb0187e4670ccc71f6e50d8a1b8fd5baf6bd22768dc60dbc315c11e4f",
+    "game/art/audio/game_sfx.gd": "4ff2f1d61547c86f314cd87d788c32afcb241699095de57baf7d4a8b4c4653a8",
+    "game/levels/first_island/01.tres": "8705c447ca8f6b8d456f72ccb01cff3b54e9279564584b52b3616248a9ec9e69"
+  },
+  "temporary_checker": {
+    "path": "tests/tmp_tutorial_checks.gd",
+    "sha256": "cd0a03f1fe76efcb1d27344ce9789be31d0b01e9dd887d0f7a04779c8e6d5db9",
+    "removed": true
+  }
+}

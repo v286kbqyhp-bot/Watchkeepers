@@ -1,0 +1,16 @@
+{
+  "game/battle/presentation/battle_guide.gd": "e6488c8013cc7eb17dcf0aa063220e5812a53da57c0935a315d7f1c72efce397",
+  "game/battle/presentation/spotlight_guide.gd": "f0d6677f7fc56863a852e0e069207af1ad77fac98f25557e1e3d605c8ab32479",
+  "game/battle/presentation/harvest_guide.gdshader": "17083fdb95ecf9dc495600d330b0259875743078f1afbc82fec9491d28f30292",
+  "game/battle/presentation/attack_ribbon.gd": "b460431ddb4b073f67687fb4948b9f59de859109679dad1ef39d1ff5b9b98052",
+  "game/battle/presentation/unit_hover_tooltip.gd": "8a93bab74abbbad1a0e0d65e71070d6f6a8cca7a3e2db1433da8b90a10aed2a9",
+  "game/battle/presentation/attack_interaction.gd": "a2a652cb7dcfc34c526b47d3e87c164b1ce7106b3a386d08e3ba8f866b06d07c",
+  "game/battle/presentation/action_info_panel.gd": "dd62dfc77fd946274e526e2b30842f1f81fecf209c50aa73805d6dc61f56b117",
+  "game/battle/presentation/attack_preview.gd": "6de01abb82204fb9b47125d26b0544b3565292d17b042c006d558c7be76a840d",
+  "game/forge/forge_book_skin.gd": "72f8a3c1a21891404850dd4641b2fe63f45b974019d22ea7b8773baf1328d202",
+  "game/forge/art/folio/forge-rune-papers-front.png": "7d011263c569854bb9d85d2f9956c76a8fac51814ad96b1d8de0024fd6a440ff",
+  "game/levels/first_island/01.tres": "8930ea46185e7a5064dd8abd8025fb2161ca7fe2e15982f70f2d6e403492b482",
+  "tests/battle/harvest_guide_test.gd": "d5059458ca46629d1150129579a625215e322e60737b2eda7aaf3d29c61041fb",
+  "tests/battle/portrait_guide_test.gd": "23fadcf94edaf43d5ecd5662189460bdbabc7f2e5c4bdf6704bf4780f11bb608",
+  "game/battle/art/attack_demos/eirvanna-ground-staff.ogv": "7b0c8d96ef656f6892f3926c607a68d12d9dae631442c75e471caab888030109"
+}

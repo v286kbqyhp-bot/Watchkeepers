@@ -1,0 +1,15 @@
+{
+  "game/art/ui/screen_fade.gd": "b59d02ff16203127662b9296a310735d9d5dd29daff2d1a40853c6fe010e4f97",
+  "game/camp/camp_scene.gd": "d4fb6312417f53595675f000afdfac25a676032933a41023da15b3e81179179f",
+  "game/camp/battle_prep_panel.gd": "99effb1bc01791449d27fbffd84c1117a457492240e1cf1d94f162b0a39149e5",
+  "game/title/title_screen.gd": "c1dc5f33d50e7cb5027382c9c8e9e3f0acd260eff25fffcfc3cde42386bfe2f6",
+  "game/title/title_menu.gd": "cd621906bb68dc3165501fa5a6174e41a1c31a8b65302067a8d6351f56339295",
+  "game/title/opening_poster.gd": "5f1ee17312223a76949517d7557a7876efee32f1a047b5192e26bd4c41de2c84",
+  "game/title/comic_sequence.gd": "8c10d71b4a4de2e852ec5e4daeb9a42495716bd18a4ae05c6e190e2e4c13b2c2",
+  "game/level_editor/level_editor.gd": "b9e9248ef5dab7c077e3d62cc485b17b6f6bd6164a432c82653da3a5c13ee949",
+  "game/battle/presentation/field_display_settings.gd": "12e34f7274c5eef6f72ecd055da95ab94e76fd3472a1282cfd16ed5c6505fec1",
+  "game/battle/presentation/attack_interaction.gd": "2c8c0ec5a2826b1db99c9375139d993dc4b2696e0b1622b569ef09ff72b61ab1",
+  "game/shop/shop_scene.gd": "6eda7254f8b5121048db530812d6e33b55ddcc2f489b2640df8dc704309ad6d7",
+  "game/forge/forge_scene.gd": "4eadf097b3259d707dec60bab776fa1280c445794a84fbffc380721d4497084c",
+  "tests/screen_fade_test.gd": "a2d96d428dbf5a12d9815e08cb8890eafa065b8b3b650edc34c1de43be35ec9c"
+}

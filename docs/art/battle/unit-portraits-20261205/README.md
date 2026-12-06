@@ -17,6 +17,12 @@
 
 白袍女与德鲁伊源自 6 (@Atahan3D)，原模型保留 AI 来源声明。地精源自 rafa durand，弓沿用 Kevin Iglesias 的原工程部件。飞龙源自 Regina Cachoa。精灵使用 Scol3D 的头部、Kaan Tezcan 的银甲及既有红发。此次派生工作为相机取景与像素渲染，脚本由 Codex 辅助编写。[战斗素材来源与许可](../../../../game/battle/art/units/combat/SOURCE_LICENSE.md) · [精灵分件署名](../../../../art-work/3d/characters/elf-silver-armor/ATTRIBUTION.md) · [项目素材署名](../../library/CREDITS.md)
 
+## 第二关援军的半身像
+
+凯尔与布兰取自表中各自的待机第 0 帧。用同一个导出脚本加 `-- --dialogue`，会从原 Blender 场景重新取景，按各自腰线裁切，输出至 `game/battle/art/units/dialogue/`。两张立绘分别面向场内，游戏按眼睛在原图的位置，将她们放在屏幕中轴的两边。[凯尔](../../../../game/battle/art/units/dialogue/elf.png) · [布兰](../../../../game/battle/art/units/dialogue/druid.png)
+
+底部对白栏的布局参考《ATRI》的实机画面。姓名随说话者换边，正文保持左对齐。角色音节沿用序章已配给 elf 和 druid 的音库。[参考画面](https://www.4gamer.net/games/607/G060771/screenshot.html?num=003) · [音色来源](../../../../game/title/art/prologue/SOURCES.md)
+
 ## 持弓地精为什么显得歪
 
 左图为旧头像。它取自持弓待机第 0 帧，这段动作继承剑地精偏身、低头的原姿势。原镜头又从持弓侧的低处拍摄，画面中头骨轴线偏离竖直 19.6°，两肩连线偏离水平 25.7°。右图来自正式射箭工程第 135 帧，角色已收弓。新镜头能同时看到双眼、双肩和右侧的弓，两组投影角分别为 2.7° 和 0.6°。两次测量均取拟合骨架的 Head 头尾及左右 upperarm 起点，按各自无横滚的正交相机投影。[持弓待机来源](../../../../art-work/3d/characters/rafa-durand-goblin/archery/archer-idle-receipt.json)

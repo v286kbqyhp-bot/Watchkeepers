@@ -1,0 +1,55 @@
+extends SceneTree
+const Settlement = preload("res://battle/presentation/battle_settlement.gd")
+var stage := SubViewport.new()
+var capture_dir := ""
+var failures := 0
+func _initialize() -> void:
+	run.call_deferred()
+func frames(count: int) -> void:
+	for i in count: await process_frame
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		failures += 1
+		push_error(message)
+func click(point: Vector2) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	stage.push_input(motion, true)
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.pressed = down
+		stage.push_input(event, true)
+		await frames(4)
+
+
+func run() -> void:
+	capture_dir = "/tmp/battle-return-review"
+	DirAccess.make_dir_recursive_absolute(capture_dir)
+	stage.size = Vector2i(1280, 720)
+	stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(stage)
+	var editor = load("res://level_editor/level_editor.tscn").instantiate()
+	editor.level = load("res://levels/first_island/02.tres").duplicate(true)
+	stage.add_child(editor)
+	await frames(45)
+	editor.playtest()
+	await frames(90)
+	var battle = editor.playtest_scene
+	var ui = battle.get_node("AttackInteraction")
+	var back: Button = editor.return_to_editor_button
+	check(back.text == "返回编辑", "试玩保留返回编辑文字")
+	ui.goblin_phase._finish_battle(&"victory", "")
+	await frames(600)
+	var sheet: Settlement = ui.turn_hud.result_panel
+	check(sheet.visible and not sheet.running, "试玩结算完成")
+	check(back.is_visible_in_tree() and sheet.is_ancestor_of(back) and back.text == "返回编辑" and back.size.x >= 174, "结算使用原来的长文字返回按钮")
+	await RenderingServer.frame_post_draw
+	stage.get_texture().get_image().save_png(capture_dir.path_join("editor-settlement.png"))
+	await click(back.get_global_rect().get_center())
+	await frames(60)
+	check(not is_instance_valid(editor.playtest_scene), "真实点击返回编辑")
+	editor.free()
+	print("Battle return review failures=", failures)
+	quit(1 if failures else 0)

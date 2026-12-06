@@ -13,7 +13,7 @@ func check(condition: bool, label: String) -> void:
 func _initialize() -> void:
 	# Exercise fixed inputs on a private copy so editing the live balance doesn't break tests.
 	var b = BASE.duplicate()
-	b.full_yield_g = 30
+	b.collector_yield_g = 2
 	b.tax_base_g = 10
 	b.tax_growth = 1.2
 	b.all_destroyed_ratio = 0.07
@@ -22,9 +22,11 @@ func _initialize() -> void:
 	b.base_prices_g["rune"] = 4
 	check(b.tax_g(2) == 12, "stage tax growth")
 	check(b.price_g("rune", 2) == 6, "stage price growth")
-	check(b.harvest_g(1, 2, 3, false) == 20, "ordinary harvest")
-	check(b.harvest_g(1, 2, 3, true) == 10, "early retreat")
-	check(b.harvest_g(1, 0, 3, true) == 2, "total loss paid only once")
+	check(b.harvest_g(1, 1, 1, false) == 2 and b.harvest_g(1, 1, 3, false) == 2, "one intact collector yields two regardless of starting count")
+	check(b.harvest_g(1, 2, 3, false) == 4 and b.harvest_g(1, 3, 3, false) == 6, "each additional intact collector adds two")
+	check(b.harvest_g(1, 2, 3, true) == 2, "early retreat halves the surviving collectors' yield")
+	check(b.harvest_g(1, 0, 0, false) == 0 and b.harvest_g(1, 0, 3, true) == 0, "empty and fully destroyed small fields")
+	check(b.harvest_g(1, 0, 8, true) == 1, "total loss recovers the configured share once")
 	b.interest_step_g = 5
 	b.interest_gain_g = 1
 	b.interest_cap_g = 5
@@ -32,7 +34,5 @@ func _initialize() -> void:
 	b.warning_percent = 80
 	check(b.needs_warning(7, 10, false) and not b.needs_warning(8, 10, false), "threshold")
 	check(not b.needs_warning(7, 10, true), "one warning per visit")
-	b.redemption_multiplier = 1.1
-	check(b.redeem_g(10) == 11 and b.redeem_g(6) == 7, "redemption")
 	print("Economy test failures: ", failures)
 	quit(1 if failures else 0)

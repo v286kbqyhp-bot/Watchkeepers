@@ -74,7 +74,7 @@ func _check_visual_palette(forge: Control) -> void:
 	_check(forge.slips_frame.texture == BOOK_SKIN.PAPER_BACK and forge.cover_frame.texture == BOOK_SKIN.WORKBOOK and forge.slips_frame.region_rect != forge.cover_frame.region_rect, "independent loose paper and bound recipe artwork")
 	_check(not forge.loose_papers.get_global_rect().intersects(forge.recipe_cover.get_global_rect()) and forge.loose_papers.size.y < forge.recipe_cover.size.y*0.9, "separate silhouettes with one taller recipe book")
 	_check(controls.get_size() == Vector2i(BOOK_SKIN.COLUMNS.size(), BOOK_SKIN.ROWS.size()) * BOOK_SKIN.CELL, "all control UV cells are present")
-	for component in [forge.top_back_btn, forge.find_child("ConfirmUpgradeButton", true, false), forge.find_child("OpenBuyCoinButton", true, false)]:
+	for component in [forge.top_back_btn, forge.find_child("UpgradeAction_weapon_sword_damage", true, false), forge.find_child("OpenBuyCoinButton", true, false)]:
 		var painted: StyleBoxTexture = component._face_panel.get_theme_stylebox("panel")
 		_check(painted.texture == BOOK_SKIN.CONTROLS and painted.region_rect.position.y == BOOK_SKIN.region(component.skin_family).position.y, "the action reads its own painted material")
 	for chosen in [false,true]:
@@ -84,7 +84,7 @@ func _check_visual_palette(forge: Control) -> void:
 		_check(tab.get_parent()==forge.front_paper.get_parent() and tab.get_index()>forge.loose_papers.get_index() and tab.get_index()<forge.front_paper.get_index(),"paper tab physically sandwiched between rear stock and front sheet")
 	var tab_face := folio.get_pixel(15,270)
 	var title: Label = forge.heading_content.get_child(0).get_child(0)
-	var confirm: Control = forge.find_child("ConfirmUpgradeButton", true, false)
+	var confirm: Control = forge.find_child("UpgradeAction_weapon_sword_damage", true, false)
 	var action_text: Label = confirm.get_content_root().get_node("Caption")
 	_check(confirm.face_color.is_equal_approx(CAMP_PALETTE.HERO_BORDER), "primary action uses the camp expedition ochre")
 	for pair in [[Color("#30382f"), tab_face], [title.get_theme_color("font_color"), recipe], [forge.MUTED, recipe], [forge.MUTED, selection], [forge.AQUA, recipe], [action_text.get_theme_color("font_color"), confirm.face_color]]:
@@ -162,7 +162,7 @@ func _accept_key(down: bool, echo := false) -> void:
 	await _frames(2)
 
 func _check_action_surface(forge: Control) -> void:
-	var confirm: Control = forge.find_child("ConfirmUpgradeButton", true, false)
+	var confirm: Control = forge.find_child("UpgradeAction_weapon_sword_damage", true, false)
 	var point := confirm.get_global_rect().get_center()
 	var outside := Vector2(2, 2)
 	_point(point, outside)
@@ -241,7 +241,7 @@ func _check_item_input(forge: Control) -> void:
 	_check(forge.current_view=="record" and forge.selected_weapon_id=="weapon_sword","owned weapon description remains accessible")
 	await _frames(3)
 	var return_button: Button = forge.find_child("OwnedWeaponUpgrade",true,false)
-	_check(return_button.get_global_rect().is_equal_approx(effects_rect) and return_button.icon.region == BOOK_SKIN.navigation_arrow(false).region, "the same page corner returns to upgrades with the mirrored arrow")
+	_check(is_equal_approx(return_button.get_global_rect().end.x, effects_rect.end.x) and return_button.text == "<" and return_button.size.y >= 44, "the same page corner returns to upgrades with the larger back glyph")
 	await _capture("23-weapon-effects.png")
 	await _click_control(return_button)
 	_check(forge.current_view=="upgrade" and forge.selected_weapon_id=="weapon_sword", "the return arrow reopens the same weapon")
@@ -339,7 +339,8 @@ func _frame_ink_at(swatch: Image, ink: Color, extent: Vector2i, point: Vector2) 
 func _check_health_frames(forge: Control) -> void:
 	var wallet_coin := forge.wallet_card.find_child("CoinIcon",true,false) as TextureRect
 	var wallet_dust := forge.wallet_card.find_child("DustIcon",true,false) as TextureRect
-	var payment_coin := forge.find_child("ConfirmUpgradeButton",true,false).get_node("Price/CoinIcon") as TextureRect
+	var bow_action := forge.find_child("UpgradeAction_weapon_bow_hp", true, false)
+	var payment_coin := bow_action.find_child("CoinIcon", true, false) as TextureRect
 	var buy_dust := forge.find_child("OpenBuyCoinButton",true,false).get_node("Price/DustIcon") as TextureRect
 	_check(wallet_coin.texture == payment_coin.texture and wallet_dust.texture == buy_dust.texture, "both denominations use the same approved textures in the wallet and prices")
 	_check(wallet_coin.size==Vector2(32,32) and payment_coin.size==Vector2(16,16), "wallet and prices use integer multiples of native size")
@@ -471,14 +472,14 @@ func _check_backpack_drag() -> void:
 	var camp: Control = CAMP_SCENE.instantiate()
 	root.add_child(camp)
 	await _frames(4)
-	await _click_control(camp.nav_buttons[2])
+	await _click_control(camp.ui_stage.get_node("BlacksmithButton"))
 	await _frames(6)
 	var forge: Control = camp.active_subscene
 	var st: ForgeState = forge.state
 	var twin := st.add_inventory_rune("rune_value")
 	var uid := String(twin.uid)
 	var original := String(st.rune_inventory[0].uid)
-	_check(forge.upgrade_tab.text == "升级" and forge.craft_tab.text == "制作" and not forge.drawer.visible, "the two mode tabs name their actual recipes and the pocket starts closed")
+	_check(forge.upgrade_tab.is_visible_in_tree() and not forge.craft_tab.is_visible_in_tree() and not forge.drawer.visible, "only the upgrade mode tab is visible and the pocket starts closed")
 	await _click_named(forge,"WeaponRuneSlotBtn_0")
 	await create_timer(0.04).timeout
 	_check(forge.drawer.reveal > 0 and forge.drawer.reveal < 1 and forge.drawer.panel.position.y > 0, "the backpack rises through its lower sheet mask")
@@ -553,7 +554,7 @@ func _check_backpack_drag() -> void:
 	await _click_named(forge,"FreeClearRuneLink")
 	await _click_named(forge,"ModalCancelButton")
 	_check(st.get_slot_entry("weapon_sword",1) != null, "canceling the clear preserves the equipped rune")
-	await _click_named(forge,"CraftModeTab")
+	forge.switch_mode("craft")
 	await create_timer(0.2).timeout
 	_check(not forge.drawer.visible and forge.current_view == "craft" and forge.find_child("CraftPrimaryButton",true,false) != null, "switching to craft retracts the bag and opens an unlocked blueprint")
 	await _click_named(forge,"UpgradeModeTab")
@@ -772,8 +773,8 @@ func _run() -> void:
 	if not _is_headless():
 		await RenderingServer.frame_post_draw
 
-	# 2. 切到制作界面截图（制作前）
-	await _click_named(forge,"CraftModeTab")
+	# 2. 直接打开暂时隐藏的制作页，回归图纸和制作流程。
+	forge.switch_mode("craft")
 	await _click_named(forge,"WeaponTab_weapon_hammer")
 	_check(forge.current_view == "craft" and forge.weapon_tabs.get_child_count() == 1, "switched to craft view")
 	var plan: Control = forge.find_child("WeaponTab_weapon_hammer", true, false)
@@ -790,9 +791,10 @@ func _run() -> void:
 	await _click_named(forge,"WeaponTab_weapon_sword")
 	_check(forge.current_view == "upgrade", "returned to upgrade view")
 
-	# 3. 强化长剑伤害 +1 与槽位 1 锋锐符文（消耗 2 枚硬币），验证不可重复强化与硬币不足禁用
-	await _click_named(forge, "OptRow_weapon_sword_damage")
-	await _click_named(forge, "ConfirmUpgradeButton")
+	# 3. 右侧硬币直接强化，原位撤回后可再升级。
+	var sword_action: Control = forge.find_child("UpgradeAction_weapon_sword_damage", true, false)
+	var sword_action_rect := sword_action.get_global_rect()
+	await _click_control(sword_action)
 	_check(st.coins == 1, "upgraded sword_damage for 1 coin")
 	_check(not forge.trigger_selected_upgrade() and st.coins == 1 and forge.selected_option_key == "weapon:sword_damage", "a second press cannot pay for the next ability")
 	_check(forge.forge_bg.strikes_landed > 0 or forge.coin_amount.digits.get_parsed_text() == "2", "wallet holds its display until hammer contact")
@@ -808,14 +810,25 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	_check(forge.forge_bg.strikes_landed == 3, "all three hammer contacts play")
 	_check(st.upgrade_option("weapon_sword", "weapon:sword_damage") == ERR_ALREADY_EXISTS, "duplicate weapon upgrade rejected")
+	sword_action = forge.find_child("UpgradeAction_weapon_sword_damage", true, false)
+	_check(sword_action.get_global_rect().is_equal_approx(sword_action_rect) and sword_action.find_child("Caption", true, false).text == "撤回", "the coin button becomes Undo in the same place")
+	await _click_control(sword_action)
+	_check(st.coins == 2 and not st.get_upgrade_option("weapon_sword", "weapon:sword_damage").upgraded, "Undo refunds the coin and clears the weapon upgrade")
+	_check(st.revert_upgrade("weapon_sword", "weapon:sword_damage") != OK and st.coins == 2, "a stale Undo cannot refund again")
+	await _click_named(forge, "UpgradeAction_weapon_sword_damage")
+	_check(st.coins == 1 and st.get_upgrade_option("weapon_sword", "weapon:sword_damage").upgraded, "the reverted enhancement is purchasable again")
 
 	forge.select_upgrade_option("rune:0")
 	var up2: bool = forge.trigger_selected_upgrade()
 	_check(up2 and st.coins == 0, "upgraded equipped rune_sharp for 1 coin")
-	var spent: Control = forge.find_child("ConfirmUpgradeButton", true, false)
-	_check(spent.disabled and spent._face_panel.get_theme_stylebox("panel").region_rect == Rect2(BOOK_SKIN.region(&"brass", &"disabled")), "the paid upgrade displays its disabled brass UV")
+	var undo_rune: Control = forge.find_child("UpgradeAction_rune_0", true, false)
+	_check(not undo_rune.disabled and undo_rune.find_child("Caption", true, false).text == "撤回", "Undo is available with zero coins")
 	var slot0_data: Dictionary = st.get_slot_entry("weapon_sword", 0)
 	_check(bool(slot0_data.upgraded) and int(slot0_data.invested_coins) == 1, "slot 0 records invested coin")
+	var installed_uid := String(slot0_data.uid)
+	await _click_named(forge, "UpgradeAction_rune_0")
+	_check(st.coins == 1 and not slot0_data.upgraded and slot0_data.invested_coins == 0 and slot0_data.uid == installed_uid, "Undo refunds a rune enhancement while keeping the same rune installed")
+	await _click_named(forge, "UpgradeAction_rune_0")
 
 	forge.select_upgrade_option("weapon:sword_hp")
 	_check(not forge.trigger_selected_upgrade() and st.coins == 0, "upgrade blocked when coins == 0")
@@ -950,7 +963,7 @@ func _run() -> void:
 	forge.switch_mode("upgrade")
 	forge.select_weapon("weapon_sword")
 	await _frames(4)
-	var pay: Control = forge.find_child("ConfirmUpgradeButton", true, false)
+	var pay: Control = forge.find_child("OpenBuyCoinButton", true, false)
 	var pay_at := pay.get_global_rect()
 	var page_top: Rect2 = forge.detail_heading.get_global_rect()
 	for i in 4:
@@ -974,9 +987,11 @@ func _run() -> void:
 	_check(forge.toast.visible and forge.header.get_global_rect().encloses(forge.toast.get_global_rect()) and not forge.wallet_card.get_global_rect().intersects(forge.toast.get_global_rect()) and not forge.context_label.get_global_rect().intersects(forge.toast.get_global_rect()), "the refund receipt wraps inside the compact header")
 
 	var empty_state := ForgeState.create_default()
-	empty_state.setup_inventory([], [], [])
+	empty_state.setup_inventory([], ["weapon_hammer"], [])
 	forge.bind_state(empty_state)
-	_check(forge.current_view == "upgrade" and forge.selected_weapon_id.is_empty() and not forge.trigger_selected_upgrade(), "empty loadout exits rune assembly and cannot consume a coin")
+	_check(forge.current_view == "upgrade" and forge.weapon_tabs.get_child_count() == 0 and forge.find_child("CraftPrimaryButton", true, false) == null, "a blueprint-only inventory opens upgrades without exposing crafting")
+	_check(forge.selected_weapon_id.is_empty() and not forge.trigger_selected_upgrade(), "an empty weapon list cannot consume an upgrade coin")
+	empty_state.setup_inventory([], [], [])
 	forge.switch_mode("craft")
 	_check(forge.find_child("CraftPrimaryButton", true, false) == null and forge.item_layer.get_child_count() == 0, "empty blueprint and weapon lists display without a purchase action")
 
@@ -991,10 +1006,11 @@ func _run() -> void:
 	camp.day_cycle.set_hour(7.5)
 	await _capture("00-camp.png")
 
+	var forge_entry: Control = camp.ui_stage.get_node("BlacksmithButton")
 	if not _is_headless():
-		root.warp_mouse(camp.nav_buttons[2].get_global_rect().get_center())
+		root.warp_mouse(forge_entry.get_global_rect().get_center())
 		await _frames(3)
-	await _click_control(camp.nav_buttons[2])
+	await _click_control(forge_entry)
 	_check(camp.active_subscene_kind == "forge" and camp.subscene_host.visible, "clicking camp BlacksmithButton opens forge subscene")
 	var camp_forge: Control = camp.active_subscene
 	if camp_forge == null:
@@ -1005,6 +1021,7 @@ func _run() -> void:
 	_check(camp_grade.get_shader_parameter("ambient_color").is_equal_approx(camp_forge.forge_bg.optics.get_shader_parameter("ambient_color")), "morning forge uses the camp's light at entry")
 	await _capture("11-camp-entry.png")
 	_check(camp_forge.state == camp.forge_state, "camp and forge share the same inventory instance")
+	_check(camp_forge.current_view == "upgrade" and not camp_forge.craft_tab.is_visible_in_tree(), "the camp entry opens upgrades with the crafting tab hidden")
 	_check_health_row(camp_forge, "sword_hp", "生命值 3 → 5")
 	await _click_named(camp_forge, "WeaponTab_weapon_bow")
 	_check(camp_forge.selected_weapon_id == "weapon_bow", "camp index displays the longbow")
@@ -1012,7 +1029,7 @@ func _run() -> void:
 	_check(camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 2, "reading an upgrade preview leaves the bow at two health")
 	await _check_health_frames(camp_forge)
 	await _capture("17-bow.png")
-	await _click_named(camp_forge, "CraftModeTab")
+	camp_forge.switch_mode("craft")
 	await _click_named(camp_forge, "WeaponTab_weapon_hammer")
 	_check(camp_forge.selected_blueprint_id == "weapon_hammer", "camp index displays the warhammer blueprint")
 	await _capture("18-hammer.png")
@@ -1024,9 +1041,8 @@ func _run() -> void:
 	await _click_named(camp_forge, "CraftPrimaryButton")
 	_check_health_row(camp_forge, "hammer_hp", "生命值 4 → 5")
 	await _click_named(camp_forge, "WeaponTab_weapon_bow")
-	await _click_named(camp_forge, "OptRow_weapon_bow_hp")
 	var coins_before: int = camp.forge_state.coins
-	await _click_named(camp_forge, "ConfirmUpgradeButton")
+	await _click_named(camp_forge, "UpgradeAction_weapon_bow_hp")
 	_check_health_row(camp_forge, "bow_hp", "生命值 3")
 	_check(camp.forge_state.coins == coins_before - 1 and camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 3, "paid health matches the displayed preview in camp")
 	await _capture("21-bow-hp-upgraded.png")
@@ -1042,6 +1058,10 @@ func _run() -> void:
 	_check(night_forge.forge_bg.optics.get_shader_parameter("hearth_falloff") == night_forge.forge_bg.hearth_light.texture, "the forge projects its own hearth falloff")
 	_check(night_forge.slips_frame.texture == BOOK_SKIN.PAPER_BACK and night_forge.loose_papers.modulate == Color.WHITE, "night preserves the paper and text colors")
 	await _capture("12-night-forge.png")
+	await _click_named(night_forge, "WeaponTab_weapon_bow")
+	await _click_named(night_forge, "UpgradeAction_weapon_bow_hp")
+	_check_health_row(night_forge, "bow_hp", "生命值 2 → 3")
+	_check(camp.upgrade_coins == coins_before and camp.forge_state.compute_weapon_combat_profile("weapon_bow").hero_max_health == 2, "reopening the forge still allows Undo and restores the camp balance and combat attribute")
 	await _click_control(night_forge.top_back_btn)
 
 	# 11. 锻造强化与符文效果真实打通出征及战斗结算验证（采集器保护、锋锐满血增伤、逆转拉动、天空纹章空中类型、价值出售加成）
@@ -1057,7 +1077,6 @@ func _run() -> void:
 	_check(fstate.weapon_resale_value_g("weapon_hammer") == ECONOMY.resale_g(ECONOMY.price_g("weapon_craft", 1)) + 1, "rune_value adds +1g to weapon resale value")
 
 	camp._sync_from_forge_state()
-	camp.selected_for_depart["ranger_3"] = false
 	camp._refresh_all()
 	var dep_err: Error = camp.attempt_depart()
 	await _frames(4)

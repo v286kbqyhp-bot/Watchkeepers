@@ -116,11 +116,14 @@ func mouse(point: Vector2, down: bool) -> void:
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
 	stage.push_input(event, true)
 
-func click(point: Vector2) -> void:
+func hover(point: Vector2) -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.position = point
 	motion.global_position = point
 	stage.push_input(motion, true)
+
+func click(point: Vector2) -> void:
+	hover(point)
 	await next_frame()
 	mouse(point, true)
 	for i in 5:
@@ -141,9 +144,10 @@ func advance() -> void:
 		return
 	var previous_phase: String = phase.phase
 	var previous_round: int = phase.round_index
+	var was_deploying: bool = ui.is_deploying()
 	var rect := button.get_global_rect()
 	await click(rect.get_center())
-	if phase.phase == previous_phase and phase.round_index == previous_round:
+	if ui.is_deploying() == was_deploying and phase.phase == previous_phase and phase.round_index == previous_round:
 		check(false, "Button press missed in %s: original=%s current=%s hovered=%s" % [previous_phase, rect, button.get_global_rect(), stage.gui_get_hovered_control()])
 		quit(1)
 
@@ -182,6 +186,42 @@ func crack_pixels(cell: Vector2i) -> int:
 
 func dust_pixels(cell: Vector2i) -> int:
 	return measure_pixels(waves.effects[cell].dust, cell_region(cell, Vector2i(-25,-25), Vector2i(50,39))).count
+
+func has_yellow_mark(cell: Vector2i) -> bool:
+	var pixels := view.get_texture().get_image()
+	var samples: Array[bool] = []
+	# 按实际镜头投影分别读取竖笔、中间留白和下方的点。
+	for y in [-24.5, -20.0, -17.5]:
+		var point := Board.to_world(cell) + Vector2(0, y)
+		var p := pixels.get_pixelv(Vector2i(view.canvas_transform * point))
+		samples.append(p.r > .96 and p.g > .80 and p.g < .88 and p.b < .38)
+	return samples == [true, false, true]
+
+func mark_centered_on_crack(cell: Vector2i) -> bool:
+	var pixels := view.get_texture().get_image()
+	var center: Vector2 = view.canvas_transform * waves.effects[cell].position
+	var stem: Vector2 = view.canvas_transform * (waves.effects[cell].position + Vector2(0, -24))
+	var row := floori(stem.y)
+	var region := cell_region(cell, Vector2i(-16,-28), Vector2i(32,12))
+	var yellow_x: Array[int] = []
+	for x in range(region.position.x, region.end.x):
+		var p := pixels.get_pixel(x, row)
+		if p.r > .96 and p.g > .80 and p.g < .88 and p.b < .38:
+			yellow_x.append(x)
+	return not yellow_x.is_empty() and absf((yellow_x.front() + yellow_x.back() + 1.0) * 0.5 - center.x) <= 0.75
+
+func inspect_warning(cell: Vector2i, blocked: bool) -> void:
+	var name_by_type := {"goblin_raider":"地精", "goblin_archer":"射箭地精", "dragon":"飞行龙"}
+	var enemy_name: String = name_by_type[waves.pending[cell]]
+	var expected := "洞口已被堵住，%s暂时无法钻出。" if blocked else "这里下一回合会钻出%s。"
+	var mark := Board.to_world(cell) + Vector2(0,-24)
+	var point: Vector2 = ui._screen_point(mark)
+	check(Board.from_world(mark) != cell and waves.marker_cell_at(mark) == cell, "The raised icon identifies its own crack above the tile boundary")
+	hover(point)
+	await create_timer(ui.terrain_hover_delay + .12).timeout
+	await next_frame()
+	check(ui.terrain_panel.is_visible_in_tree() and ui.terrain_panel.heading.text == "出怪点" and ui.terrain_panel.description.text == expected % enemy_name,
+		"Hovering the yellow mark opens its current enemy description at %s (blocked=%s)" % [cell, blocked])
 
 func arrow_pixels() -> int:
 	var screen: Image = stage.get_texture().get_image()
@@ -235,6 +275,8 @@ func watch_opening(cells: Array) -> void:
 		distinct[effect.get_instance_id()] = true
 		initial[cell] = crack_pixels(cell)
 		check(initial[cell] > 0, "The crack at %s has visible brown pixels on the same frame as the arrow" % cell)
+		check(has_yellow_mark(cell), "Each warning immediately draws a legible yellow mark at %s" % cell)
+		check(mark_centered_on_crack(cell), "The yellow stem is directly above the crack intersection at %s" % cell)
 	check(distinct.size() == cells.size(), "Simultaneous holes use independent crack effects")
 	var first = waves.effects[cells[0]]
 	while first.clock < 1.2:
@@ -260,6 +302,7 @@ func cancel_hole(cell: Vector2i, surface: String) -> void:
 	await next_frame()
 	check(not waves.pending.has(cell) and not waves.effects.has(cell) and (not is_instance_valid(effect) or not effect.is_visible_in_tree()),
 		"Changing a hole to " + surface + " removes its pending enemy and visual")
+	check(not has_yellow_mark(cell) and ui._terrain_explanation(cell).title != "出怪点", "Cancelling a site removes its mark and dossier")
 
 func born_at(cell: Vector2i, initial_id: int) -> Node2D:
 	for unit in ui.roster.records:
@@ -290,10 +333,12 @@ func watch_attempt(success: Vector2i, blocked: Vector2i) -> void:
 	var actor: Node2D = ui.actor
 	await click(ui._screen_point(actor.position))
 	check(ui.selected and ui.reachable.has(blocked), "A warned hole is reachable by the player")
-	await click(ui._screen_point(Board.to_world(Vector2(blocked))))
+	await click(ui._screen_point(Board.to_world(Vector2(blocked)) + Vector2(0,-10)))
 	while actor.anim_state == "walk":
 		await next_frame()
 	check(ui.roster.unit_at(blocked) == actor, "Player walks onto the blocking hole")
+	await inspect_warning(blocked, true)
+	check(has_yellow_mark(blocked), "The player can cover a crack without covering its yellow mark")
 	var initial_id: int = ui.roster.next_id
 	var hp: int = ui.roster.records[actor].health
 	var warned: String = waves.pending[blocked]
@@ -321,6 +366,7 @@ func watch_attempt(success: Vector2i, blocked: Vector2i) -> void:
 		if is_instance_valid(birth) and birth.anim_state == "emerging":
 			if not watching:
 				watching = true
+				check(not has_yellow_mark(success) and ui._terrain_explanation(success).title != "出怪点", "The mark and description clear at birth while the crack is still open")
 				birth.emergence_finished.connect(func(): signalled.append(true), CONNECT_ONE_SHOT)
 			var sample := body_sample(birth, success)
 			if sample.pixels == 0 and sample.offset > 0:
@@ -348,6 +394,7 @@ func watch_attempt(success: Vector2i, blocked: Vector2i) -> void:
 			"The ordinary sprite is restored after emergence")
 	check(not blocked_birth and born_at(blocked, initial_id) == null and waves.pending.get(blocked) == warned and waves.effects.get(blocked) == held,
 		"A blocked hole retains its original crack and underground template and never renders a newborn")
+	check(has_yellow_mark(blocked), "A blocked enemy keeps its mark into the next player turn")
 	check(disturb_seen and blocked_dust > 2 and impact_seen and ui.roster.records[actor].health == hp-1,
 		"Blocked emergence replays actual dust and a real hit reaction, and costs one HP")
 	print("Emergence GPU samples=", mid.size(), " rising=", rising, " block_dust_pixels=", blocked_dust)
@@ -368,6 +415,7 @@ func last_round(blocked: Vector2i) -> void:
 			check(waves.effects.get(blocked) == old_effect and waves.pending.has(blocked), "The same occupied warning survives through the third player phase")
 	check(waves.pending.is_empty() and waves.effects.is_empty() and (not is_instance_valid(old_effect) or not old_effect.is_visible_in_tree()),
 		"The final player phase clears the surviving blocked warning")
+	check(not has_yellow_mark(blocked) and ui._terrain_explanation(blocked).title != "出怪点", "Final-round cancellation clears the retry mark and description")
 	record(view.get_texture().get_image(), "final_player_frame")
 
 func three_enemy_types() -> void:
@@ -384,6 +432,8 @@ func three_enemy_types() -> void:
 		seen[kind] = {"hidden":false, "first":-1.0, "last_depth":-1.0, "partial":[], "step":0}
 	var types: Array = holes.values()
 	check(holes.size() == 3 and expected.keys().all(func(kind): return kind in types), "The wave actually contains all three enemy templates")
+	for cell: Vector2i in holes:
+		await inspect_warning(cell, false)
 	var initial_id: int = ui.roster.next_id
 	await advance()
 	while phase.round_index < 2 or phase.busy or phase.advancing:
@@ -447,7 +497,13 @@ func run() -> void:
 		if cells.size() == 3:
 			start_sequence(cells[0])
 			await watch_opening(cells)
+			await inspect_warning(cells[2], false)
+			hover(ui._screen_point(Board.to_world(cells[2])))
+			await next_frame()
+			check(ui.terrain_panel.heading.text == "出怪点", "Hovering the crack itself has the same description as its raised mark")
 			await cancel_hole(cells[2], "water")
+			check(ui.terrain_panel.is_visible_in_tree() and ui.terrain_panel.heading.text == "水地", "A stationary pointer reads the new terrain when its warning is cancelled")
+			check(waves.marker_cell_at(Board.to_world(cells[2]) + Vector2(0,-24)) == waves.NO_CELL, "A cancelled marker releases its raised hover target")
 			await watch_attempt(cells[0], cells[1])
 			await last_round(cells[1])
 		await three_enemy_types()

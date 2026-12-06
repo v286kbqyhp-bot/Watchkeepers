@@ -11,9 +11,10 @@ var spoken: Array = []
 var samples: Array = []
 var typography: Array = []
 var scratch := OS.get_temp_dir().path_join("watchkeepers-comic-%d" % OS.get_process_id())
-var out := "res://../docs/reviews/comic-sequence"
+var out := OS.get_environment("COMIC_CAPTURE_DIR")
 
 func _initialize() -> void:
+	if out.is_empty(): out = "res://../docs/reviews/comic-sequence"
 	Engine.max_fps = 60
 	run.call_deferred()
 
@@ -25,7 +26,7 @@ func frames(count := 3) -> void:
 	for i in count: await process_frame
 
 func click() -> void:
-	var at := game.title_menu.poster.board.to_global(Vector2(888, 504))
+	var at := game.title_menu.poster.board.to_global(Vector2(480, 270))
 	var motion := InputEventMouseMotion.new()
 	motion.position=at;motion.global_position=at
 	root.push_input(motion,true)
@@ -131,7 +132,7 @@ func run() -> void:
 			for extent in [Vector2i(800,600),Vector2i(640,360),Vector2i(1280,720)]:
 				root.size = extent;await frames(5)
 				var bounds := root.get_visible_rect()
-				check(bounds.encloses(sequence.panel_root.get_global_rect()) and bounds.encloses(sequence.next_icon.get_global_rect()), "Panel and large icon fit %s" % extent)
+				check(bounds.encloses(sequence.panel_root.get_global_rect()), "Panel fits %s" % extent)
 				if extent == Vector2i(640,360): await shot("compact-640")
 	for i in range(1, spoken.size()):
 		check(spoken[i][3] - spoken[i - 1][3] >= 70, "Syllables are not retriggered on each frame")
@@ -164,6 +165,7 @@ func run() -> void:
 		game.close_subscene();await frames(5)
 		check(game.camp_world.visible and game.ui_stage.visible, "Returning from battle restores the existing camp")
 	# Replay + click-to-complete: no skipped-text audio burst, no accidental double advance.
+	sequence.character_interval = 0.079
 	game._show_title();game._new_game();await frames(120)
 	await wait_state(Sequence.State.TYPING)
 	var old_index := sequence.panel_index
@@ -173,7 +175,7 @@ func run() -> void:
 	await frames(10)
 	check(sequence.sound_count == count_after_skip, "Skipped characters do not flood the audio channel")
 	game.title_menu.cancel();await frames(15)
-	check(game.active_subscene_kind == "battle", "Esc skips both pages directly to the first mission")
+	check(game.title_menu.commands.is_visible_in_tree() and game.active_subscene_kind.is_empty(), "Returning from a comic restores the main menu")
 	var summary := {"checks": checks, "failures": failures, "spoken_syllables": spoken.size(), "voices": by_speaker, "visited": visited, "typography": typography}
 	FileAccess.open(out.path_join("results.json"), FileAccess.WRITE).store_string(JSON.stringify(summary,"  "))
 	print("Comic sequence checks=",checks," failures=",failures)

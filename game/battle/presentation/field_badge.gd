@@ -1,5 +1,5 @@
 extends Button
-## 设置为圆形图标，推进和结束回合使用带文字的主行动按钮。
+## 设置为共用圆形齿轮，推进和结束回合使用带文字的主行动按钮。
 const Field = preload("res://battle/presentation/field_skin.gd")
 enum { SETTINGS, ADVANCE, PENDING }
 var symbol := ADVANCE:
@@ -9,11 +9,11 @@ var symbol := ADVANCE:
 			queue_redraw()
 
 func _ready() -> void:
-	clip_text = true
 	if symbol == SETTINGS:
 		var gear_material := Field.round_icon_material()
 		gear_material.set_shader_parameter("settings_gear", true)
 		material = gear_material
+	clip_text = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var empty := StyleBoxEmpty.new()
@@ -88,13 +88,13 @@ func _draw() -> void:
 	var gap := 6.0
 	var total_w := text_size.x + gap + (3.0 if pending else arrow_w)
 	var start_x := roundf((w - total_w) * 0.5)
-	var baseline_y := roundf((h + Field.FONT.get_ascent(font_px) - Field.FONT.get_descent(font_px)) * 0.5 + dy)
+	# 这套像素字的可见字面中心比行框中心低一像素。
+	var baseline_y := roundf((h + Field.FONT.get_ascent(font_px) - Field.FONT.get_descent(font_px)) * 0.5 + dy) - 1
 	draw_string(Field.FONT, Vector2(start_x, baseline_y), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px, ink)
 	var ax := start_x + text_size.x + gap
 	var ay := roundf(h * 0.5 + dy)
 	if pending:
-		draw_rect(Rect2(ax, ay - 6, 3, 7), ink)
-		draw_rect(Rect2(ax, ay + 3, 3, 3), ink)
+		Field.draw_exclamation(self, Vector2(ax, ay - 6), ink)
 	else:
 		var arrow := PackedVector2Array([
 			Vector2(ax, ay - 2), Vector2(ax + arrow_w - 6, ay - 2),

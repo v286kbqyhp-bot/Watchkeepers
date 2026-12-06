@@ -1,0 +1,167 @@
+{
+  "failures": 0,
+  "readings": [
+    {
+      "advance_seconds": 1.03619062900543,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.5628262758255,
+      "silent_chunks": 0,
+      "surface": "主菜单",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.04489779472351,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.686801075935364,
+      "silent_chunks": 0,
+      "surface": "漫画",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.0346667766571,
+      "chunks": 5,
+      "paused": true,
+      "peak": 0.937822639942169,
+      "silent_chunks": 0,
+      "surface": "战斗首条引导",
+      "track": "res://art/audio/battle/tiny_swords_duel.ogg"
+    },
+    {
+      "advance_seconds": 1.01333355903625,
+      "chunks": 5,
+      "paused": true,
+      "peak": 1.0193145275116,
+      "silent_chunks": 0,
+      "surface": "战斗下一条引导",
+      "track": "res://art/audio/battle/tiny_swords_duel.ogg"
+    },
+    {
+      "advance_seconds": 1.03466653823853,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.762413501739502,
+      "silent_chunks": 0,
+      "surface": "读完恢复战斗",
+      "track": "res://art/audio/battle/tiny_swords_duel.ogg"
+    },
+    {
+      "advance_seconds": 1.03619050979614,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.501086533069611,
+      "silent_chunks": 0,
+      "surface": "营地",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.05650806427002,
+      "chunks": 5,
+      "paused": true,
+      "peak": 0.635625004768372,
+      "silent_chunks": 0,
+      "surface": "背包引导",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.02458095550537,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.454516500234604,
+      "silent_chunks": 0,
+      "surface": "背包",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.03328704833984,
+      "chunks": 5,
+      "paused": true,
+      "peak": 0.541492402553558,
+      "silent_chunks": 0,
+      "surface": "锻造引导",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.05360507965088,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.418404310941696,
+      "silent_chunks": 0,
+      "surface": "锻造",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.0361909866333,
+      "chunks": 5,
+      "paused": true,
+      "peak": 0.567536115646362,
+      "silent_chunks": 0,
+      "surface": "商店引导",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.01296997070312,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.475436508655548,
+      "silent_chunks": 0,
+      "surface": "商店出售",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.07682418823242,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.660775184631348,
+      "silent_chunks": 0,
+      "surface": "商店赎回",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.03619194030762,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.704468309879303,
+      "silent_chunks": 0,
+      "surface": "营地设置",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.03619003295898,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.455240964889526,
+      "silent_chunks": 0,
+      "surface": "返回主菜单",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.02458190917969,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.642224609851837,
+      "silent_chunks": 0,
+      "surface": "关卡编辑器",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    },
+    {
+      "advance_seconds": 1.02400004863739,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.251984983682632,
+      "silent_chunks": 0,
+      "surface": "编辑器试玩",
+      "track": "res://art/audio/battle/tiny_swords_duel.ogg"
+    },
+    {
+      "advance_seconds": 1.10004425048828,
+      "chunks": 5,
+      "paused": false,
+      "peak": 0.555911600589752,
+      "silent_chunks": 0,
+      "surface": "返回编辑器",
+      "track": "res://art/audio/title/stories_of_long_ago.ogg"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "game/battle/presentation/battle_guide.gd": "0a646e2e5ddd9c73f658cacd380d1a1ebb74700e350cda455b9cce2ca1fae963",
+  "game/battle/presentation/spotlight_guide.gd": "f0d6677f7fc56863a852e0e069207af1ad77fac98f25557e1e3d605c8ab32479",
+  "game/battle/presentation/harvest_guide.gdshader": "17083fdb95ecf9dc495600d330b0259875743078f1afbc82fec9491d28f30292",
+  "game/battle/presentation/attack_ribbon.gd": "b460431ddb4b073f67687fb4948b9f59de859109679dad1ef39d1ff5b9b98052",
+  "game/battle/presentation/unit_hover_tooltip.gd": "8a93bab74abbbad1a0e0d65e71070d6f6a8cca7a3e2db1433da8b90a10aed2a9",
+  "game/battle/presentation/attack_interaction.gd": "c461bfe57250e647b1be971b93178d4f57627218097b062fbebaec3aa9a21ea5",
+  "game/battle/presentation/action_info_panel.gd": "dd62dfc77fd946274e526e2b30842f1f81fecf209c50aa73805d6dc61f56b117",
+  "game/battle/presentation/attack_preview.gd": "6de01abb82204fb9b47125d26b0544b3565292d17b042c006d558c7be76a840d",
+  "game/forge/forge_book_skin.gd": "72f8a3c1a21891404850dd4641b2fe63f45b974019d22ea7b8773baf1328d202",
+  "game/forge/art/folio/forge-rune-papers-front.png": "7d011263c569854bb9d85d2f9956c76a8fac51814ad96b1d8de0024fd6a440ff",
+  "game/levels/first_island/01.tres": "8930ea46185e7a5064dd8abd8025fb2161ca7fe2e15982f70f2d6e403492b482",
+  "tests/battle/harvest_guide_test.gd": "373cd3547b4a03543524e588177178c7c249a7942f40e1b8422826a89955f4dc",
+  "tests/battle/portrait_guide_test.gd": "154e30a0811c1f8ed2c65c63a76d55de47fbd11cbd1e612001685960b440d7e8",
+  "game/battle/art/attack_demos/eirvanna-ground-staff.ogv": "7b0c8d96ef656f6892f3926c607a68d12d9dae631442c75e471caab888030109",
+  "game/battle/units/player_action_history.gd": "ea29158cc4bc65e9650729d756e9a5d63f0e4d5aba6afcd3b41dfb2f03da2aa1",
+  "game/battle/units/battle_combat.gd": "29a910b6354008b66850be7b4759c6d5c658488d123cd9425b6905028efe3b59",
+  "tests/battle/undo_guide_test.gd": "cf0bf541f8d5033bf35ba84cbd79d993269b9c2e89d28776f72cf3e2ed3b5bcc",
+  "tests/battle/player_action_undo_test.gd": "144fbe61ee5e1cf6fb7f73983108edef44f5ee0e1485149777ffeb211ce85ae7",
+  "tests/battle/battle_guide_sequence_test.gd": "f960f59d11bd82d0aea790a49b59c315dd76f60c80ad96c62eb14747f7be5bc3"
+}

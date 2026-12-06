@@ -1,5 +1,7 @@
 # 免费商用美术候选
 
+2026-12-06 作者选定 ARTEL_3D_STUDIO 的金边宝箱。原始 GLB 与 CC BY 4.0 许可已入库，Blender 读回箱身、箱盖、三张内嵌 2K 贴图和 8 秒开合循环。同轮还核对了 Poly Haven 写实旧木箱及 The Pixel Lab 原生 C4D 海盗箱。[宝箱预览与核对记录](records/treasure-chest-20261206.md)
+
 2026-12-05 作者选定 Bonsaiheldin 的 16×16 金冠用于战斗结算的国王税收。使用原包第九枚图标，CC0 1.0。[预览](../../../game/battle/art/settlement/tax-crown.png) · [来源与许可](../../../game/battle/art/settlement/SOURCE.md)
 
 2026-12-05 标题页可比较 Theme Assist、Maaack’s Menus Template Addon 和 Settings Menu Lite。配套记录列出原作者预览、许可与适用范围，当前封面沿用营地控件。[标题页 UI 插件候选](../title-screen/README.md#ui-插件候选)

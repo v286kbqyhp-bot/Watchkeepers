@@ -1,0 +1,10 @@
+{
+  "game/camp/battle_prep_panel.gd": "7b4fc3c6e85c638a8fab7d1cfe37c4be52cb8c82162d2e529c99db6f608f62f2",
+  "game/camp/battle_prep_item_card.gd": "06e034d38b265944117b2e4f9aefe6268166b6230cb1cc79407bd398de70b91d",
+  "game/camp/camp_scene.gd": "d323bff0c8b5094b0e91a73ff8d451ef87b01b2ddaae67db74823188421e1c06",
+  "game/art/ui/tooltip_skin.gd": "887070694bf19a787d5909e009972e12a274251467fb54da4c9f0384ba502a54",
+  "tests/battle_prep_layout_test.gd": "7e9e8e22d1136a7df7a14ed53a56024725c55662db9e05baf814f1ba814f9e53",
+  "game/camp/art/prep_figures/druid.png": "1d3533609c0e2ca0d6dcdecbcdd96724ec629c0a9d4329a756cf221b64eed62c",
+  "game/camp/art/prep_figures/elf.png": "8155c92235455b74e4861a59cb7122f78f997127a1e7b78970f74f141068e475",
+  "game/camp/art/prep_figures/eirvanna.png": "16c52324bdd34da7f42f1d954864c93ecc1a34f2c83332d44534cc7ae7a9d46f"
+}

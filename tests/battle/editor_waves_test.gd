@@ -107,7 +107,6 @@ func run() -> void:
 	var path := "user://wave-layout-%d.tres" % OS.get_process_id()
 	var opening: Vector2i = editor.level.units[0].cell
 	var second: Vector2i = editor.level.reinforcement_waves[2][0].cell
-	var added := Vector2i(6,1)
 	check(editor.loaded_path == "res://levels/first_island/01.tres" and editor.active_wave == 1, "进入时直接编辑第一关第一波")
 	check(panel.wave_picker.item_count == 3 and panel.wave_summary.text.contains(panel.Mission.coordinate(opening) + " 基础地精"), "第一波显示当前关卡的开场敌人与坐标")
 	await capture("01-editor-wave-1")
@@ -117,9 +116,20 @@ func run() -> void:
 	await choose(3)
 	check(editor.interaction.roster.records.is_empty() and panel.wave_summary.text.contains("无怪"), "空波明确可见")
 	await click(panel.unit_buttons.goblin_archer.get_global_rect().get_center())
+	# 编辑器打开作者最新地图。用本次实际可放的格子测试第三波。
+	var added := Vector2i(-1,-1)
+	for y in range(Board.SIDE):
+		for x in range(Board.SIDE - 1, -1, -1):
+			var candidate := Vector2i(x,y)
+			if candidate not in [opening, second] and panel.can_apply_brush(candidate):
+				added = candidate
+				break
+		if Board.inside(added): break
+	check(Board.inside(added), "第三波有可用的出生格")
+	if not Board.inside(added): quit(1); return
 	await click(editor.interaction._screen_point(Board.to_world(Vector2(added))))
 	var archer: Node2D = editor.interaction.roster.unit_at(added)
-	check(archer != null and panel.wave_summary.text.contains("G2 射箭地精"), "从真实兵种画笔在第三波放置射手")
+	check(archer != null and panel.wave_summary.text.contains(panel.Mission.coordinate(added) + " 射箭地精"), "从真实兵种画笔在第三波放置射手")
 	if archer == null: quit(1); return
 	await click(panel.tool_buttons.select.get_global_rect().get_center())
 	await click(editor.interaction._screen_point(Board.to_world(Vector2(added))))

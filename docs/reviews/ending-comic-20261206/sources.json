@@ -1,0 +1,26 @@
+[
+  {
+    "source": "docs/art/comic/storyboard-20261206/01-crystal-pickup.jpg",
+    "runtime": "game/title/art/ending/01-crystal-pickup.jpg",
+    "sha256": "b7bffc5ed4c1296ec17e3cbd56452d485208e2e037ffebfa35b422839a14a186",
+    "unchanged": true
+  },
+  {
+    "source": "docs/art/comic/storyboard-20261206/02-earthquake.jpg",
+    "runtime": "game/title/art/ending/02-earthquake.jpg",
+    "sha256": "94ed0e9aa5867236b5b4244fedd2aad4a000c9e80bcd6d527e09ff6c8daa357c",
+    "unchanged": true
+  },
+  {
+    "source": "docs/art/comic/storyboard-20261206/03-ruined-camp.jpg",
+    "runtime": "game/title/art/ending/03-ruined-camp.jpg",
+    "sha256": "df559338ab810681f5f4900415ddc57b142eb9d1333029af0e881905e4608c59",
+    "unchanged": true
+  },
+  {
+    "source": "docs/art/comic/storyboard-20261206/04-trio-journey.jpg",
+    "runtime": "game/title/art/ending/04-trio-journey.jpg",
+    "sha256": "c698a00da5e30262f02c9dfda6d478babe042fcae0b0e758fbd8cfc5bbd321a1",
+    "unchanged": true
+  }
+]

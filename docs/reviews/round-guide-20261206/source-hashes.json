@@ -1,0 +1,18 @@
+{
+  "game/battle/presentation/harvest_guide.gd": "b5f4494df4d17377d926407c1054101b2d3b8d33f3178f003264e462d457557a",
+  "game/battle/presentation/harvest_guide.gdshader": "17083fdb95ecf9dc495600d330b0259875743078f1afbc82fec9491d28f30292",
+  "game/battle/presentation/attack_ribbon.gd": "b460431ddb4b073f67687fb4948b9f59de859109679dad1ef39d1ff5b9b98052",
+  "game/battle/presentation/attack_interaction.gd": "a2a652cb7dcfc34c526b47d3e87c164b1ce7106b3a386d08e3ba8f866b06d07c",
+  "game/battle/presentation/battle_turn_hud.gd": "9104a6654a944932d981456e794abb720b6cb99900b137e54425ff30dd73c79c",
+  "game/battle/presentation/harvest_strip.gd": "9afecd12c1dc3bb16bc0e276a5989cfebd462babced3b0cb33a5bc93ebcc76f9",
+  "game/battle/presentation/support_backdrop.gdshader": "33ffb5494346b4d447b2684d5038b5514a2ade025262a9e75ceff17e00f6d2f5",
+  "game/forge/forge_book_skin.gd": "72f8a3c1a21891404850dd4641b2fe63f45b974019d22ea7b8773baf1328d202",
+  "game/forge/art/folio/forge-rune-papers-front.png": "7d011263c569854bb9d85d2f9956c76a8fac51814ad96b1d8de0024fd6a440ff",
+  "game/levels/first_island/01.tres": "8930ea46185e7a5064dd8abd8025fb2161ca7fe2e15982f70f2d6e403492b482",
+  "tests/battle/harvest_guide_test.gd": "1ca1cd3ce1b2bd418c1dd7ccb1a18f019ee1d0a98d035ec877e80294e5c3452d",
+  "tests/battle/enemy_intent_visibility_test.gd": "cdb664841cdf216a5d50079566b5823620922dbe3cd68b3456ac0c2a6effccb3",
+  "game/battle/presentation/spotlight_guide.gd": "f0d6677f7fc56863a852e0e069207af1ad77fac98f25557e1e3d605c8ab32479",
+  "game/battle/presentation/battle_guide.gd": "bef3a9b28761bc4f2f33b54f2ae3d962593747851433708a9a72a15a34407337",
+  "tests/battle/battle_guide_sequence_test.gd": "f960f59d11bd82d0aea790a49b59c315dd76f60c80ad96c62eb14747f7be5bc3",
+  "tests/battle/guide_window_input_test.gd": "1e7e1409b90880d004398141f1703335a08084e5c364c35dc0c86a8493348142"
+}

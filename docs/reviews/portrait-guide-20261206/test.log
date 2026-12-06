@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M5
+
+Review window focused=true
+Portrait guide review ready
+Guide step completed: portrait
+Guide finished; gameplay resumed
+Dossier opening dossier-1280: expanded=false, focus=true, face=[P: (23.0, 639.0), S: (60.0, 60.0)], presses=0
+Dossier closing dossier-1280: expanded=true, focus=true, face=[P: (23.0, 639.0), S: (60.0, 60.0)], presses=1
+Dossier closed dossier-1280: expanded=false, info=false, presses=2
+Dossier opening dossier-640: expanded=false, focus=true, face=[P: (16.0, 302.0), S: (44.0, 44.0)], presses=2
+Dossier closing dossier-640: expanded=true, focus=true, face=[P: (16.0, 302.0), S: (44.0, 44.0)], presses=3
+Dossier closed dossier-640: expanded=false, info=false, presses=4
+Portrait guide failures=0

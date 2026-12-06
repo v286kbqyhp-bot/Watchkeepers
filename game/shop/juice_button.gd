@@ -33,6 +33,7 @@ signal toggled(is_on: bool)
 
 ## 报价直接挂在按钮上。固定命中区，按压与拒绝反馈仍作用于按钮表面。
 var fixed_bounds := false
+var keyboard_focus := false
 
 var _shadow_panel: Panel
 var _base_panel: Panel
@@ -75,6 +76,10 @@ func _ready() -> void:
 	mouse_entered.connect(_on_enter)
 	mouse_exited.connect(_on_exit)
 	resized.connect(_sync_layout)
+	if keyboard_focus:
+		focus_mode = Control.FOCUS_ALL
+		focus_entered.connect(_rebuild_styles)
+		focus_exited.connect(_rebuild_styles)
 	_rebuild_styles()
 	_sync_layout()
 
@@ -134,7 +139,7 @@ func _rebuild_styles() -> void:
 	_base_panel.add_theme_stylebox_override(&"panel", _make_box(b))
 	var b_col := border_color
 	var b_w := 2 if b_col.a > 0.01 else 0
-	if _hovered and not disabled:
+	if (_hovered or (keyboard_focus and has_focus())) and not disabled:
 		b_col = Color("#f0cf82") if b_w > 0 else Color(1.0, 0.94, 0.80, 0.45)
 		b_w = 2
 	_face_panel.add_theme_stylebox_override(&"panel", _make_box(f, b_col, b_w))
@@ -168,6 +173,11 @@ func _on_exit() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if disabled:
+		return
+	if keyboard_focus and event.is_action_pressed("ui_accept") and has_focus():
+		pressed.emit()
+		trigger_pop()
+		accept_event()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:

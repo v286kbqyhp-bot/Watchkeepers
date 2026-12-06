@@ -12,7 +12,15 @@
         3,
         106
       ],
-      "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e"
+      "sha256": "09feb8057bce37d846a43fc3472b936991aae02015efa53e0286a342d45b3c6e",
+      "frame_shift_px": {"front": [-16, 0]},
+      "carry_recovery": {
+        "from_frame": 129,
+        "to_frame": 144,
+        "file": "goblin-archer-idle-review.blend",
+        "scene": "Archer carry - idle",
+        "sha256": "99960826645f7e7f501fece76d03bdf69511e40a2e357e99597e6b78e9975045"
+      }
     }
   ]
 }

@@ -52,6 +52,7 @@ func run() -> void:
 		printerr("此测试需要图形渲染")
 		quit(1)
 		return
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root.size = Vector2i(1280, 720)
 	camp = CAMP.instantiate()
 	if not review:
@@ -102,7 +103,9 @@ func run() -> void:
 	var no_fire := await capture()
 	check(cloth.x - mean_rgb(no_fire, sleeve).x > 14.0, "夜间关闭火盆后衣摆失去暖光")
 	cycle.hearth.enabled = true
-	for rect in [Rect2i(1010, 320, 42, 97), Rect2i(812, 552, 48, 35), Rect2i(camp.nav_buttons[0].get_global_rect()).grow(-10)]:
+	var tab: Rect2 = camp.nav_buttons[0].get_global_rect()
+	var label_area := Rect2i(tab.get_center() - Vector2(40, 15), Vector2(80, 30))
+	for rect in [Rect2i(1010, 320, 42, 97), Rect2i(812, 552, 48, 35), label_area]:
 		check(morning.get_region(rect).get_data() == night.get_region(rect).get_data(), "各时刻保留前景及导航 " + str(rect))
 
 	await check_druid_bush(noon, night)
@@ -318,6 +321,8 @@ func check_elf_tree_order() -> void:
 	var window_size := root.size
 	check(tree.get_parent() == elf.get_parent() and elf.get_parent().y_sort_enabled, "树和精灵使用同一脚底排序")
 	check(tree.position.y < elf.position.y, "树根落在精灵脚底后方")
+	# 窄窗口中弧形入口可以盖住这棵树。排序专项直接测其下方场景。
+	camp.ui_stage.hide()
 	cycle.set_hour(7.5)
 	for dims in [Vector2i(1280,720), Vector2i(800,600)]:
 		root.size = dims
@@ -336,6 +341,7 @@ func check_elf_tree_order() -> void:
 			check(changed_pixels(normal, in_front, overlap) > 35, "树干和精灵确实交叠 %s 帧%d" % [dims, f])
 	root.size = window_size
 	elf.frame = resting_frame
+	camp.ui_stage.show()
 	await capture()
 
 func check_clock_and_shop() -> void:

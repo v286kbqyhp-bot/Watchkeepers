@@ -7,6 +7,7 @@ const Placeholder = preload("res://battle/presentation/attack_placeholder.gd")
 const StatusRow = preload("res://battle/presentation/status_icon_row.gd")
 const Ghost = preload("res://battle/presentation/unit_preview_ghost.gd")
 const Catalog = preload("res://battle/units/unit_catalog.gd")
+const Level = preload("res://levels/level_data.gd")
 const IDS = Catalog.IDS
 const LABELS = Catalog.LABELS
 var interaction: Control
@@ -17,22 +18,17 @@ var last_error := ""
 static func defaults(template: String) -> Dictionary:
 	return Catalog.defaults(template)
 
-func load_entries(entries: Array[Dictionary], party: Array[Dictionary] = []) -> void:
+func load_entries(entries: Array[Dictionary], party: Array[Dictionary] = [], gear_by_template: Dictionary = {}) -> void:
 	# 初始关卡在 UI 基础节点创建后加载；不借用硬编码玩家／敌人坐标。
 	var all_entries: Array[Dictionary] = entries.duplicate(true)
 	all_entries.append_array(party)
-	var starter_gear: RefCounted
-	if interaction.host.level.mission != null and not party.is_empty():
-		starter_gear = preload("res://forge/forge_state.gd").create_default()
 	for entry in all_entries:
 		var unit := _instantiate(entry.template,entry.get("cell",Vector2i.ZERO))
 		var data: Dictionary = records[unit]
 		if not entry.has("cell"):
 			data.deployed = false
 			unit.hide()
-		_apply_entry(unit,entry)
-		if starter_gear != null and data.kind == "player":
-			data.forge_modifiers = starter_gear.compute_weapon_combat_profile(data.weapon)
+		_apply_entry(unit, entry, gear_by_template.get(entry.template, {}))
 		if data.kind == "player" and interaction.actor == null:
 			interaction.actor = unit
 			interaction.actor_status_row = data.row
@@ -55,10 +51,11 @@ func load_entries(entries: Array[Dictionary], party: Array[Dictionary] = []) -> 
 		push_legacy(interaction.enemy)
 	refresh()
 
-func _apply_entry(unit: Node2D, entry: Dictionary) -> void:
+func _apply_entry(unit: Node2D, entry: Dictionary, gear: Dictionary = {}) -> void:
 	var data: Dictionary = records[unit]
-	for key in preload("res://levels/level_data.gd").FIELDS:
+	for key in Level.FIELDS:
 		if entry.has(key): data[key] = entry[key].duplicate(true) if entry[key] is Array else entry[key]
+	data.merge(gear.duplicate(true), true)
 	unit.set_weapon_visual(data.weapon)
 	unit.set_unit_type_visual(data.unit_type)
 
@@ -308,6 +305,9 @@ func refresh() -> void:
 	interaction._clear_unit_hover()
 	interaction.unit_state_changed.emit()
 
+static func defines_party(party_profiles: Array) -> bool:
+	return not party_profiles.is_empty() and party_profiles.all(func(profile): return profile.get("template") in Level.PLAYER_IDS)
+
 func apply_party_loadout(party_profiles: Array) -> void:
 	if party_profiles.is_empty():
 		return
@@ -317,7 +317,7 @@ func apply_party_loadout(party_profiles: Array) -> void:
 		if records[u].kind == "player":
 			player_units.append(u)
 	# 营地提供明确模板时，出征快照决定队伍人数和外观，不套默认关卡的单人样例。
-	if party_profiles.all(func(profile): return profile.get("template","") in ["elf","druid","eirvanna"]):
+	if defines_party(party_profiles):
 		for unit in player_units: remove(unit)
 		player_units.clear()
 		for profile in party_profiles:
@@ -330,10 +330,14 @@ func apply_party_loadout(party_profiles: Array) -> void:
 		var unit: Node2D = player_units[i]
 		var prof: Dictionary = party_profiles[i]
 		var data: Dictionary = records[unit]
-		data.name = String(prof.get("name",data.name)).trim_prefix("守望者·")
-		data.party_id = String(prof.get("id",""))
+		data.name = Catalog.player_display_name(data.template, prof.get("name", data.name))
+		data.party_id = String(prof.get("id", data.get("party_id", "")))
+		var crest := String(prof.get("crest", data.get("crest", "")))
+		if prof.has("starting_crest_experience") or crest != data.get("crest", ""):
+			data.starting_crest_experience = int(prof.get("starting_crest_experience", 0))
+		data.crest = crest
 		var wid := String(prof.get("weapon", data.weapon))
-		if wid in interaction.WeaponTargeting.IDS:
+		if wid.is_empty() or wid in interaction.WeaponTargeting.IDS:
 			data.weapon = wid
 			unit.set_weapon_visual(wid)
 		data.attack_power = int(prof.get("attack_power", data.attack_power))

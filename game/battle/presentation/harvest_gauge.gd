@@ -41,7 +41,7 @@ func set_amounts(tax_paid: int, net_income: int, uncollected: int) -> void:
 	_tax_paid = tax_paid
 	_net_income = net_income
 	lost = uncollected
-	tax_label.text = str(tax_paid)
+	tax_label.text = signed_amount(-tax_paid)
 	net_label.text = signed_amount(net_income)
 	loss_label.text = signed_amount(-uncollected)
 	_layout_labels()

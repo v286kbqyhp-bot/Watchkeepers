@@ -3,9 +3,20 @@ extends Resource
 const Board = preload("res://battle/board/board_state.gd")
 const Rewards = preload("res://levels/mission_rewards.gd")
 const ENEMIES := ["goblin_raider", "goblin_archer", "dragon"]
-const GOALS := {"protect_all":"保住全部采集器", "all_standing":"全体出战者站着归队", "no_falls":"全队无人坠入断层"}
+const PARTY_DAMAGE_LIMIT := 4
+const GOALS := {
+	"protect_all": "保住全部水晶采集器",
+	"protect_four": "至少保住 4 台水晶采集器",
+	"limit_party_damage": "全队累计受伤少于 %d 点" % PARTY_DAMAGE_LIMIT,
+	"block_three_goblins": "阻止地精钻出 3 次",
+	"party_damage_at_most_four": "全队累计受伤不超过 4 点",
+	"all_standing": "不要有角色死亡",
+	"no_falls": "全队无人坠入断层",
+}
 
 @export var opening_tip := ""
+## 全员生还关以队员存活判胜，采集器只影响收入。
+@export var require_party_survival := false
 @export var enemy_pool: Array[String] = []
 ## 每轮预告的增援名额。未配置的轮次为零，实际末轮统一撤洞。
 @export var waves := PackedInt32Array()
@@ -13,18 +24,6 @@ const GOALS := {"protect_all":"保住全部采集器", "all_standing":"全体出
 @export var quake_rounds: Dictionary = {}
 @export var bonus_goals := PackedStringArray()
 @export var defended_cell := Vector2i(-1, -1)
-@export var reward_runes := PackedStringArray()
-## 可选混合奖池。每次仍抽一件。支持 coin、crystal（1 g）、crest_common、符文 ID、blueprint:武器ID。
-## 留空时沿用原关卡的 reward_runes。
-@export var reward_pool := PackedStringArray()
-
-func available_rewards(known_weapons: Array = []) -> PackedStringArray:
-	var pool := PackedStringArray()
-	for id in (reward_pool if not reward_pool.is_empty() else reward_runes):
-		if Rewards.title(id).is_empty(): continue
-		if Rewards.blueprint_weapon(id) in known_weapons: continue
-		pool.append(id)
-	return pool
 
 func quake_cells(round_number: int) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
@@ -41,21 +40,43 @@ func goal_text(goal: String) -> String:
 	if goal == "protect_cell": return "保住 %s 采集器" % coordinate(defended_cell)
 	return GOALS.get(goal, "")
 
-func briefing() -> String:
-	var goals := PackedStringArray()
-	for goal in bonus_goals: goals.append(goal_text(goal))
-	return "%s\n附加目标（每项一枚强化硬币）　%s" % [opening_tip, "、".join(goals)]
+func reward_item(goal: String) -> String:
+	match goal:
+		"block_three_goblins": return Rewards.CRYSTAL
+		"party_damage_at_most_four": return Rewards.NEW_LEGENDARY
+		"limit_party_damage": return Rewards.CREST
+	return Rewards.COIN
 
-func completed_goals(board: Resource, collectors: Array[Vector2i], party_standing: bool, fallen: Array) -> PackedStringArray:
-	var achieved := PackedStringArray()
+func reward_for(goal: String) -> Variant:
+	if goal == "block_three_goblins": return {Rewards.CRYSTAL: 3}
+	return reward_item(goal)
+
+func briefing() -> String:
+	if bonus_goals.is_empty(): return opening_tip
+	var goals := PackedStringArray()
+	for goal in bonus_goals:
+		var item := reward_item(goal)
+		var reward: Variant = reward_for(goal)
+		var amount := " ×%d" % int(reward[item]) if reward is Dictionary else ""
+		goals.append("%s（%s%s）" % [goal_text(goal), Rewards.title(item), amount])
+	return "%s\n附加目标　%s" % [opening_tip, "、".join(goals)]
+
+## 结算使用达成任务的名称和对应物品，物品类型与 HUD 取自同一处。
+func completed_goals(board: Resource, collectors: Array[Vector2i], party_standing: bool, fallen: Array, party_damage: int, blocked_goblins := 0) -> Dictionary:
+	var achieved := {}
+	var surviving := collectors.filter(func(cell): return board.terrain_kind(cell) == "collector" and board.terrain_health(cell) > 0).size()
 	for goal in bonus_goals:
 		var met := false
 		match goal:
-			"protect_all": met = not collectors.is_empty() and collectors.all(func(cell): return board.terrain_health(cell) > 0)
+			"protect_all": met = surviving > 0 and surviving == collectors.size()
+			"protect_four": met = surviving >= 4
+			"limit_party_damage": met = party_damage < PARTY_DAMAGE_LIMIT
+			"block_three_goblins": met = blocked_goblins >= 3
+			"party_damage_at_most_four": met = party_damage <= 4
 			"protect_cell": met = board.terrain_kind(defended_cell) == "collector" and board.terrain_health(defended_cell) > 0
 			"all_standing": met = party_standing and fallen.is_empty()
 			"no_falls": met = fallen.is_empty()
-		if met: achieved.append(goal_text(goal))
+		if met: achieved[goal_text(goal)] = reward_for(goal)
 	return achieved
 
 func validation_errors(board: Resource) -> PackedStringArray:
@@ -77,9 +98,5 @@ func validation_errors(board: Resource) -> PackedStringArray:
 		if goal == "protect_cell":
 			if board.terrain_kind(defended_cell) != "collector": errors.append("指定保护格须有采集器。")
 		elif not GOALS.has(goal): errors.append("未知的关卡附加目标。")
-	var pool := reward_pool if not reward_pool.is_empty() else reward_runes
-	if pool.is_empty(): errors.append("缺少关卡奖池。")
-	for id in pool:
-		if Rewards.title(id).is_empty(): errors.append("关卡奖池中有未知奖励：" + id)
-	if board.flag_cells("collector").is_empty(): errors.append("护采任务至少需要一台采集器。")
+	if not require_party_survival and board.flag_cells("collector").is_empty(): errors.append("护采任务至少需要一台采集器。")
 	return errors

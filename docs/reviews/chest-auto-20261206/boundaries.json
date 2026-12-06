@@ -1,0 +1,55 @@
+{
+	"cases": [
+		{
+			"case": "last_round",
+			"chest": {
+				"coin": 2,
+				"crest_sky": 1,
+				"crystal": 7,
+				"rune_sharp": 2
+			},
+			"outcome": "victory",
+			"removed": 1
+		},
+		{
+			"case": "enemy_defeat",
+			"chest": {
+				"coin": 2,
+				"crest_sky": 1,
+				"crystal": 7,
+				"rune_sharp": 2
+			},
+			"outcome": "defeat",
+			"removed": 1
+		},
+		{
+			"case": "quake_defeat",
+			"chest": {
+				"coin": 2,
+				"crest_sky": 1,
+				"crystal": 7,
+				"rune_sharp": 2
+			},
+			"outcome": "defeat",
+			"removed": 1
+		},
+		{
+			"case": "no_chest",
+			"chest": {},
+			"outcome": "victory",
+			"removed": 0
+		},
+		{
+			"case": "midturn_defeat",
+			"chest": {},
+			"outcome": "defeat",
+			"removed": 0
+		},
+		{
+			"case": "new_game_first_trigger",
+			"seen_saved": true,
+			"shown": 1
+		}
+	],
+	"failures": 0
+}

@@ -15,4 +15,6 @@ victory_music = ExtResource("3_victory_music")
 defeat_music = ExtResource("4_defeat_music")
 
 [node name="BattleMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
 stream = ExtResource("2_battle_music")
+bus = &"Music"
