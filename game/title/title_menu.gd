@@ -219,6 +219,12 @@ func _skin(button: NavButton, primary: bool) -> void:
 
 func _fit() -> void:
 	var area := size
+	# Explicit bounds also cover release templates that omit anchor layout.
+	if is_instance_valid(poster):
+		poster.position = Vector2.ZERO
+		poster.size = area
+		poster.reader.position = Vector2.ZERO
+		poster.reader.size = area
 	frame.size = area
 	var compact := area.y < 480 or area.x < 640
 	var medium := area.x < 1050 or area.y < 620
