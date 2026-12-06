@@ -15,11 +15,11 @@
 
 ## 下载与运行（Windows）
 
-[下载 Windows x64 发行包（ZIP，约 82 MB）](https://github.com/v286kbqyhp-bot/Watchkeepers/raw/refs/heads/main/releases/windows/Watchkeepers-Windows-x64-28ce2b3.zip)
+[下载 Windows x64 发行包（ZIP，约 82 MB）](https://github.com/v286kbqyhp-bot/Watchkeepers/raw/refs/heads/main/releases/windows/Watchkeepers-Windows-x64-45fb711.zip)
 
 解压整个文件夹，双击 `Watchkeepers.exe` 即可游玩，无需安装 Godot 或 Dora SSR。请将 `Watchkeepers.exe` 和 `Watchkeepers.pck` 保持在同一文件夹中，不要直接在压缩包内运行。
 
-此发行包对应源码提交 `28ce2b3fa07f38511e2b0f79c1b5b5d06426945e`，使用 Godot 4.7.2 Standard 导出。已验证 Windows 上发行版主菜单启动与正常退出；出征和经济规则测试均为 0 失败。包内附运行说明、许可及素材署名。[文件与校验信息](releases/windows/README.md)
+此发行包对应源码提交 `45fb7118c3ee09c60e1436ced2db81a51b40f29a`，使用 Godot 4.7.2 Standard 导出。已修复发行版封面及漫画区域尺寸为零的问题，验证封面、漫画推进及第一关部署画面；出征和经济规则测试均为 0 失败。包内附运行说明、许可及素材署名。[文件与校验信息](releases/windows/README.md)
 
 ## 操作说明
 
