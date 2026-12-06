@@ -29,3 +29,5 @@ SFX_CAPTURE_DIR=<绝对输出目录> Godot --path game --fixed-fps 60 --max-fps 
 提交只包含本轮音效及对应事件钩子；主工作树原有未提交改动保持原状。
 
 提交隔离复验：从 Git 暂存区导出独立游戏副本，不携带主树的其他未提交改动。该副本完成资源导入和同一项 GUI/PCM 验证，failures=0；见 staged-validation.json。
+
+归档收尾：远端 codex/promo-video-20261206 已回读到 7b556434；24 份原音源/录制/成片哈希一致。宣传片本地工作树、分支及本对话挂载已清理；远端分支继续保留，未合入 main。经济试玩工作树和主树原有 179 项已跟踪文件改动保持。详细回执见 closeout.json。

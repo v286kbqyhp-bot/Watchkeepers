@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-06T16:27:51+08:00",
+  "remote": "git@github.com:v286kbqyhp-bot/Watchkeepers.git",
+  "promo_branch": "codex/promo-video-20261206",
+  "promo_remote_commit": "7b55643464b6463d6c0c63756215644ef8c441a1",
+  "promo_archive_url": "https://github.com/v286kbqyhp-bot/Watchkeepers/tree/codex/promo-video-20261206",
+  "remote_confirmed_by": "git ls-remote --heads origin codex/promo-video-20261206",
+  "archive_assets_sha256_verified": 24,
+  "promo_worktree_removed": true,
+  "promo_local_branch_removed": true,
+  "promo_chat_attachment_removed": true,
+  "promo_branch_merged_to_main": false,
+  "formal_audio_commit": "2bb580702eb7c4953fe833e75544930dc35ba87e",
+  "formal_audio_gui_test_failures": 0,
+  "formal_audio_isolated_staged_test_failures": 0,
+  "preexisting_dirty_tracked_files_preserved": 179,
+  "economy_playtest_worktree_preserved": true,
+  "bilibili": "v04 已上传，用户明确接手最终投稿；尚未确认发布或过审。"
+}
