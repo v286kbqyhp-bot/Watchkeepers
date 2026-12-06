@@ -1,6 +1,7 @@
 extends "res://battle/presentation/elf_staff_unit.gd"
 ## 已有 Blender 动作的战场播放适配；复用原四朝向、水域、阴影与选择逻辑。
 signal emergence_finished
+const Sfx := preload("res://art/audio/game_sfx.gd")
 const CLIP_DIR := "res://battle/art/units/combat/"
 const EMERGE_FRAMES := 10
 const EMERGE_FRAME_TIME := 0.15
@@ -40,6 +41,7 @@ var finish_callback: Callable
 var impact_sent := false
 var staff_attack_pending := false
 var staff_released := false
+var _sound_weapon := ""
 var staff_anchors := {}
 var reaction_count := 0
 var displacement_start := Vector2.ZERO
@@ -74,6 +76,7 @@ func _ready() -> void:
 	spell_impact.connect(func():
 		if staff_attack_pending and not impact_sent:
 			impact_sent = true
+			_play_impact_sound()
 			impact_callback.call()
 	)
 	clip_material = mat_walk.duplicate()
@@ -210,6 +213,7 @@ func _apply_clip_frame() -> void:
 	front_fx.visible = staff_glow
 
 func play_attack(weapon: String, target: Vector2i, origin: Vector2i, on_impact: Callable, on_finish: Callable) -> void:
+	_sound_weapon = weapon.trim_prefix("weapon_")
 	impact_callback = on_impact
 	finish_callback = on_finish
 	impact_sent = false
@@ -229,8 +233,23 @@ func play_attack(weapon: String, target: Vector2i, origin: Vector2i, on_impact: 
 	else:
 		# 没有运行图集的武器在规则结算当帧触发受击。
 		impact_sent = true
+		_play_impact_sound()
 		on_impact.call()
 		on_finish.call_deferred()
+
+func _release_spell() -> void:
+	super._release_spell()
+	if staff_attack_pending and not ghost_mode:
+		Sfx.play(self, &"staff_release")
+
+func _play_impact_sound() -> void:
+	if ghost_mode: return
+	match _sound_weapon:
+		"staff":
+			Sfx.play(self, &"staff_impact")
+			Sfx.play(self, &"spell_contact")
+		"bow": Sfx.play(self, &"arrow")
+		"sword", "hammer": Sfx.play(self, &"weapon_hit")
 
 func _start_clip(key: String) -> void:
 	snap_to_cell()
@@ -301,6 +320,7 @@ func reaction_remaining() -> float:
 
 func begin_emergence() -> void:
 	_set_idle_clip()
+	if not ghost_mode: Sfx.play(self, &"emergence")
 	anim_state = "emerging"
 	emergence_time = 0.0
 	shadow_node.hide()
@@ -383,6 +403,7 @@ func _process(delta: float) -> void:
 					_release_spell()
 			elif not impact_sent:
 				impact_sent = true
+				_play_impact_sound()
 				impact_callback.call()
 		if clip_name == advancing_clip and clip_time + 0.0000001 >= clip.finish_time:
 			var was_attack: bool = clip.impact >= 0

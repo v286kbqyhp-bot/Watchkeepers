@@ -1,0 +1,102 @@
+{
+	"audible_peak": 0.702403783798218,
+	"events": [
+		{
+			"bus": "SFX",
+			"cue": "arrow",
+			"frame": 220
+		},
+		{
+			"bus": "SFX",
+			"cue": "emergence",
+			"frame": 304
+		},
+		{
+			"bus": "SFX",
+			"cue": "staff_release",
+			"frame": 763
+		},
+		{
+			"bus": "SFX",
+			"cue": "staff_impact",
+			"frame": 785
+		},
+		{
+			"bus": "SFX",
+			"cue": "spell_contact",
+			"frame": 785
+		},
+		{
+			"bus": "SFX",
+			"cue": "staff_release",
+			"frame": 1032
+		},
+		{
+			"bus": "SFX",
+			"cue": "staff_impact",
+			"frame": 1054
+		},
+		{
+			"bus": "SFX",
+			"cue": "spell_contact",
+			"frame": 1054
+		},
+		{
+			"bus": "SFX",
+			"cue": "staff_release",
+			"frame": 1248
+		},
+		{
+			"bus": "SFX",
+			"cue": "staff_impact",
+			"frame": 1269
+		},
+		{
+			"bus": "SFX",
+			"cue": "spell_contact",
+			"frame": 1269
+		},
+		{
+			"bus": "SFX",
+			"cue": "weapon_hit",
+			"frame": 1480
+		},
+		{
+			"bus": "SFX",
+			"cue": "forge",
+			"frame": 1632
+		},
+		{
+			"bus": "SFX",
+			"cue": "forge",
+			"frame": 1650
+		},
+		{
+			"bus": "SFX",
+			"cue": "forge",
+			"frame": 1668
+		},
+		{
+			"bus": "SFX",
+			"cue": "purchase",
+			"frame": 1696
+		},
+		{
+			"bus": "SFX",
+			"cue": "heavy_land",
+			"frame": 1702
+		},
+		{
+			"bus": "SFX",
+			"cue": "forge",
+			"frame": 1710
+		},
+		{
+			"bus": "SFX",
+			"cue": "forge",
+			"frame": 1788
+		}
+	],
+	"failures": 0,
+	"muted_peak": 0.0
+}

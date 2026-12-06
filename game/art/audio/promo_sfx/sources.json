@@ -1,0 +1,106 @@
+{
+  "approved_video": "watchkeepers-promo-v04.mp4",
+  "approved_date": "2026-12-06",
+  "source_library": "必剪 3.11.24 内置音效库",
+  "license_status": "来源已记录；未取得可再分发或开源许可证明，不将这些音频声明为项目代码许可证的一部分。",
+  "assets": [
+    {
+      "cue": "emergence",
+      "file": "emergence.wav",
+      "source": "bcut-magic-portal.m4a",
+      "source_sha256": "35536b3380261ba179a607ab993753bdaa66d475c0f2992d2cded87993f40e26",
+      "source_in": 0,
+      "duration": 1.85,
+      "gain_db": -6,
+      "filters": "anull",
+      "sha256": "a135d4a645fa3f0a96daea0436d4303ccd6e2f695681f76205435d59b0edf49f"
+    },
+    {
+      "cue": "staff_release",
+      "file": "staff_release.wav",
+      "source": "bcut-magic-fire.m4a",
+      "source_sha256": "5e3cfbf3d7b03a2558e2c7bcf9e298e22709eaa0fe89a631ea4aba963e2fff6a",
+      "source_in": 0.24,
+      "duration": 0.36,
+      "gain_db": -9,
+      "filters": "anull",
+      "sha256": "df8ff0d14d5635e8c2833a30eebb0752339152b366e71cce7855e8760a924183"
+    },
+    {
+      "cue": "staff_impact",
+      "file": "staff_impact.wav",
+      "source": "bcut-magic-fire.m4a",
+      "source_sha256": "5e3cfbf3d7b03a2558e2c7bcf9e298e22709eaa0fe89a631ea4aba963e2fff6a",
+      "source_in": 0.6,
+      "duration": 0.95,
+      "gain_db": -9,
+      "filters": "anull",
+      "sha256": "8e5d0929c6111bbc87cb1ae0b91080fdd7ad730e750e0b44e82b1c528e60fad8"
+    },
+    {
+      "cue": "arrow",
+      "file": "arrow.wav",
+      "source": "bcut-arrow.m4a",
+      "source_sha256": "0d31f0ebc4a7ce7de000b2145a3554d84751e1ac8496c7ee06d3c563d62b5d91",
+      "source_in": 0.76,
+      "duration": 0.17,
+      "gain_db": 4,
+      "filters": "anull",
+      "sha256": "1d23b24d30a15bd0af02b56a76b45200aca842a823b66ccbca79db6c215e33c8"
+    },
+    {
+      "cue": "weapon_hit",
+      "file": "weapon_hit.wav",
+      "source": "bcut-impact-b.m4a",
+      "source_sha256": "fd4e34f3f69e6ed60ca40cf8ba2572a4bf10dd83c04706222bfd21b6be367267",
+      "source_in": 0.19,
+      "duration": 0.39,
+      "gain_db": -5,
+      "filters": "anull",
+      "sha256": "f7731abd922f9abd98c37edb929d5b282ef60d7b219cdbc08746ef69e7a6a9f0"
+    },
+    {
+      "cue": "spell_contact",
+      "file": "spell_contact.wav",
+      "source": "bcut-impact-a.m4a",
+      "source_sha256": "cd4039f20731a7e7b476f603ceab96cfe15c5bde70b00a88c91149a0b4991de5",
+      "source_in": 0.145,
+      "duration": 0.32,
+      "gain_db": -8,
+      "filters": "anull",
+      "sha256": "c611831d93e158c22f5be0e7a0232942a7c457c0790a415fb7cde1d77c366fc8"
+    },
+    {
+      "cue": "forge",
+      "file": "forge.wav",
+      "source": "bcut-metal-large.m4a",
+      "source_sha256": "4aaf4b78cb6f8eb3d13d3c76e37eccefab1940ddae88fb21945b1bf277d7cae9",
+      "source_in": 0.13,
+      "duration": 0.9,
+      "gain_db": -4,
+      "filters": "highpass=f=400,equalizer=f=2600:t=q:w=1:g=2",
+      "sha256": "ee74ab71820a3e3b2d686bbc20a8263da141cac5b1bee1d095c79978605e9659"
+    },
+    {
+      "cue": "purchase",
+      "file": "purchase.wav",
+      "source": "bcut-impact-a.m4a",
+      "source_sha256": "cd4039f20731a7e7b476f603ceab96cfe15c5bde70b00a88c91149a0b4991de5",
+      "source_in": 0.145,
+      "duration": 0.24,
+      "gain_db": -12,
+      "filters": "anull",
+      "sha256": "e1f5a1ecd3d9701961956aa4497949e9d20852ceb2a90431e52ea0634ca76b62"
+    },
+    {
+      "cue": "heavy_land",
+      "file": "heavy_land.wav",
+      "sources": [
+        "bcut-impact-b.m4a",
+        "bcut-heavy-b.mp3"
+      ],
+      "filter_graph": "[0:a]aresample=48000,asetpts=N/SR/TB,atrim=start=0.205:duration=0.385,asetpts=PTS-STARTPTS,volume=-7dB,afade=t=out:st=0.285:d=0.10,apad=whole_dur=1.115[a];[1:a]aresample=48000,asetpts=N/SR/TB,atrim=start=4.265:duration=1.115,asetpts=PTS-STARTPTS,highpass=f=35,lowpass=f=420,volume=-10dB,afade=t=out:st=1.015:d=0.10[b];[a][b]amix=inputs=2:normalize=0,afade=t=in:d=0.003,alimiter=limit=0.86:level=0:latency=1[m]",
+      "sha256": "e67d81467d91818fa0663c30c37c61947d7f9122f6bd8fb385553810c5b1e0d9"
+    }
+  ]
+}

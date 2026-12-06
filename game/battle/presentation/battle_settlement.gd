@@ -244,7 +244,9 @@ func _set_fall(progress: float) -> void:
 	var landed := _fall < 1.0 and progress >= 1.0
 	_fall = progress
 	_place()
-	if landed: banner_landed.emit()
+	if landed:
+		preload("res://art/audio/game_sfx.gd").play(self, &"heavy_land")
+		banner_landed.emit()
 
 func _shake(progress: float) -> void:
 	# 与营地按钮的阻尼振荡同频。撞击首帧向下推整幅画面，振幅随接触时间衰减。

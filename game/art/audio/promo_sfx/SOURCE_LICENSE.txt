@@ -1,0 +1,10 @@
+守望者正式游戏音效 · 作者于 2026-12-06 选定宣传片 v04 中的音色并要求接入。
+
+来源：必剪 3.11.24 → 音频 → 音效。
+原音源与下载来源记录保留在远端 codex/promo-video-20261206 分支的 promo/audio/、audio-sources.json、audio-sources-v03.json。
+本目录按真实游戏动作截取、调整响度，并将视频片尾的短撞击和低频尾音混为 heavy_land.wav。
+每个文件的原音源、截取位置、处理参数和 SHA-256 见 sources.json。
+
+这份来源记录不等于独立的开源或再分发授权。尚未核实这些必剪库素材用于独立游戏、原音源再分发的单独许可，不将它们标为 CC0、MIT 或项目代码许可证下的内容。
+必剪公开服务协议参考：https://www.bilibili.com/blackboard/activity-iPJCc96ZmI.html
+音乐继续使用原有音轨及各自的 SOURCE_LICENSE.md，没有替换游戏 BGM。

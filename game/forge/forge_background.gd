@@ -4,6 +4,8 @@ extends Node2D
 
 signal first_impact
 
+const Sfx := preload("res://art/audio/game_sfx.gd")
+
 const NATIVE := Vector2i(420, 300)
 const SPRITES := "res://forge/art/sprites"
 const SURFACE := preload("res://shop/background_review/surface.gdshader")
@@ -269,6 +271,7 @@ func _process(delta: float) -> void:
 		var impacts := mini(3, maxi(0, floori(swings - 0.78) + 1))
 		while strikes_landed < impacts:
 			strikes_landed += 1
+			Sfx.play(self, &"forge")
 			if strikes_landed == 1:
 				first_impact.emit()
 			for i in 14:

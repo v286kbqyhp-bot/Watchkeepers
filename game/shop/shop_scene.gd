@@ -804,6 +804,7 @@ func buy_slot(slot: int) -> bool:
 	)
 	_sync_all_buttons()
 	item_purchased.emit(slot, item.duplicate(true), cost)
+	preload("res://art/audio/game_sfx.gd").play(self, &"purchase")
 	return true
 
 
