@@ -387,6 +387,7 @@ func _show_battle_result(result: StringName) -> void:
 		add_return_button("ReturnToCampButton", "返回营地", func():
 			preload("res://art/ui/screen_fade.gd").change_scene(self, "res://camp/camp_scene.tscn"))
 	if before_result_guide.is_valid(): await before_result_guide.call()
+	if not is_instance_valid(self) or not is_inside_tree(): return
 	panel.hide()
 	turn_reminder.hide()
 	unit_tooltip.hide()
@@ -394,7 +395,9 @@ func _show_battle_result(result: StringName) -> void:
 	turn_hud.end_battle_hud()
 	update_status_icons()
 	await host.play_evacuation()
+	if not is_instance_valid(self) or not is_inside_tree(): return
 	await turn_hud.reveal_chest(receipt.get("chest", {}))
+	if not is_instance_valid(self) or not is_inside_tree(): return
 	turn_hud.result_panel.screen_shake.connect(host.set_result_shake)
 	turn_hud.result_panel.banner_landed.connect(host.play_settlement_music.bind(result), CONNECT_ONE_SHOT)
 	turn_hud.result_panel.present(receipt, turn_hud.stage_label.text, goblin_phase.completed_rounds,

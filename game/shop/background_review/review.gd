@@ -89,15 +89,32 @@ var layer_groups := {}
 
 func pigment(path: String) -> Image:
 	if not source_cache.has(path):
-		var loaded := Image.new()
-		var result := loaded.load_png_from_buffer(FileAccess.get_file_as_bytes(path))
-		if result != OK:
-			assembly_errors.append("Missing or invalid PNG: " + path)
+		var loaded: Image = null
+		if ResourceLoader.exists(path):
+			var resource := ResourceLoader.load(path)
+			if resource is Texture2D:
+				loaded = (resource as Texture2D).get_image()
+			elif resource is Image:
+				loaded = (resource as Image).duplicate()
+		if loaded == null or loaded.is_empty():
+			loaded = Image.new()
+			var bytes := FileAccess.get_file_as_bytes(path)
+			if bytes.is_empty() or loaded.load_png_from_buffer(bytes) != OK:
+				assembly_errors.append("Missing or invalid PNG: " + path)
+		else:
+			if loaded.is_compressed():
+				loaded.decompress()
+			if loaded.get_format() != Image.FORMAT_RGBA8:
+				loaded.convert(Image.FORMAT_RGBA8)
 		source_cache[path] = loaded
 	return source_cache[path]
 
 
 func shader_file(path: String) -> Shader:
+	if ResourceLoader.exists(path):
+		var loaded := ResourceLoader.load(path)
+		if loaded is Shader:
+			return loaded as Shader
 	var result := Shader.new()
 	result.code = FileAccess.get_file_as_string(path)
 	return result
@@ -447,6 +464,8 @@ func build_right_wainscot() -> void:
 	# 复用既有 Shelf_Arch 原图背板木条补封右下角交易按钮后方空洞，向左多收 12px 严密压在柜台背后不留黑缝。
 	var shelf_img := pigment(BASE + "/sprites/Shelf_Arch.png")
 	var shelf_nrm := pigment(BASE + "/sprites/Shelf_Arch_normal.png")
+	if shelf_img.is_empty() or shelf_nrm.is_empty():
+		return
 	var panel_rect := Rect2i(14, 122, 130, 68)
 	var panel_img := shelf_img.get_region(panel_rect)
 	var panel_nrm := shelf_nrm.get_region(panel_rect)
@@ -473,6 +492,9 @@ func build_shelf_shadows() -> void:
 	var source := pigment(BASE + "/sprites/Shelf_Arch.png")
 	var normal := pigment(BASE + "/sprites/Shelf_Arch_normal.png")
 	var support := pigment(BASE + "/sprites/Shelf_Arch_support.png")
+	if source.is_empty() or normal.is_empty() or support.is_empty():
+		return
+	var support_size := support.get_size()
 	for entry in layout.layers:
 		if int(entry.role) != 1:
 			continue
@@ -480,7 +502,9 @@ func build_shelf_shadows() -> void:
 		var mask := Image.create(source.get_width(), source.get_height(), false, Image.FORMAT_RGBA8)
 		for row in layout.shelf_shadow_rows:
 			for y in range(int(row.support_y) - 2, int(row.support_y) + 1):
-				for x in range(14, 146):
+				if y < 0 or y >= support_size.y:
+					continue
+				for x in range(14, mini(146, support_size.x)):
 					if support.get_pixel(x, y).r > 0.5:
 						mask.set_pixel(x, y, Color.WHITE)
 			var area := Rect2i(14, row.front_bottom_y, 130, row.receiver_height)

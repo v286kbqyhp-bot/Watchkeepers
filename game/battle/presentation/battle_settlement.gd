@@ -61,6 +61,7 @@ var _impact_px := Vector2.ZERO
 var _compact := false
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	focus_mode = Control.FOCUS_ALL
 	theme = Theme.new()

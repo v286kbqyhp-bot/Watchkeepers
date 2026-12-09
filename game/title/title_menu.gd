@@ -60,6 +60,7 @@ func setup(preferences_path: String) -> void:
 	settings = settings_overlay.options
 	settings_overlay.closed.connect(_settings_closed)
 	prologue_settings.closed.connect(_settings_closed)
+	overwrite.get_node("Center").set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overwrite_page.add_theme_stylebox_override("panel", BookPopup.Book.workbook_style(26, 20))
 	BookPopup.style_close(overwrite_close)
 	BookPopup.style_button(overwrite_back)
