@@ -1,10 +1,10 @@
 # Windows x64 修正版
 
-文件：Watchkeepers-Windows-x64-45fb711.zip
-源码提交：45fb7118c3ee09c60e1436ced2db81a51b40f29a
-大小：82124557 字节
-SHA-256：046232CC276B10C745D938B98D476B595AE048C067EA6F4E136AC8B3715DC551
+文件：Watchkeepers-Windows-x64-35a2f54.zip
+源码提交：35a2f549d5879c330b0f81017098e3da2534e516
+大小：80936378 字节
+SHA-256：B75B58F8C3E6036952F6C5C34266CEAA73CB1A1A59E82A232D1D9B1FF82B3353
 
-修复发行版封面与漫画显示区域为零、阅读点击区域异常的问题。已使用 Windows Release 模板实际运行并检查封面、两页漫画推进到第一关部署的画面。未完成五关通关验收。
+修复发行版点击商店时直接读取未打包 PNG 原始字节导致背景加载失败与崩溃的问题，改用 `ResourceLoader` 加载导入资源；同时补齐结算界面、覆盖存档确认框及开场封面在发行模板下的 `layout_mode` 布局，并加固战斗结算异步等待后的生命周期检查。已使用 Windows Release 模板实机验证打开商店与完整五关端到端流程（0 失败）。
 
-解压后运行 Watchkeepers.exe，EXE 与 PCK 保持同一目录，无需安装 Godot。旧 28ce2b3 包已由此修正版取代。
+解压后运行 Watchkeepers.exe，EXE 与 PCK 保持同一目录，无需安装 Godot。旧 45fb711 包已由此修正版取代。
